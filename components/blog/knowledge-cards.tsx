@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useState, type ReactNode } from 'react';
-import { ArrowDownRight, ChevronLeft, ChevronRight, Eye } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Eye, Maximize2 } from 'lucide-react';
 import { Dialog, DialogContent, DialogTitle } from '@/components/ui/dialog';
 import styles from './knowledge-cards.module.css';
 
@@ -10,7 +10,7 @@ type KnowledgeCard = {
   title: string;
   kind: '概念' | '公式' | '辨析';
   summary: string;
-  notation?: string;
+  notation?: readonly string[];
   application: ReactNode;
   example: ReactNode;
   pitfall?: ReactNode;
@@ -64,7 +64,7 @@ export function KnowledgeCards({ cards }: { cards: readonly KnowledgeCard[] }) {
                   setActiveIndex(index);
                 }}
               >
-                <ArrowDownRight aria-hidden size={19} />
+                <Maximize2 aria-hidden size={17} />
               </button>
             </div>
             <div className={styles.title}>{card.title}</div>
@@ -76,7 +76,11 @@ export function KnowledgeCards({ cards }: { cards: readonly KnowledgeCard[] }) {
             ) : (
               <>
                 <div className={styles.summary}>{card.summary}</div>
-                {card.notation && <div className={styles.notation}>{card.notation}</div>}
+                {card.notation && (
+                  <div className={styles.notation}>
+                    {card.notation.map((line) => <div key={line}>{line}</div>)}
+                  </div>
+                )}
               </>
             )}
           </article>

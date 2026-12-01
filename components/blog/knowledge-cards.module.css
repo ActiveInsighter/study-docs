@@ -154,7 +154,7 @@
   padding-block-start: 0.7rem;
   border-top: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
   color: var(--accent);
-  font: 600 0.91rem/1.5 var(--font-mono), monospace;
+  font: 600 0.84rem/1.6 var(--font-mono), monospace;
   overflow-wrap: anywhere;
 }
 
@@ -262,7 +262,7 @@
   opacity: 0.42;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 700px) {
   .grid {
     grid-template-columns: 1fr;
     gap: 0.6rem;
