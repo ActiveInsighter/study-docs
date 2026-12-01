@@ -17,6 +17,17 @@ import { MotionScene } from '@/components/blog-hero/motion-scene';
 import { MathPlot2D, MathPlot3D } from '@/components/math-plot';
 import { Callout } from '@/components/mdx/callout';
 import { Card, CardStep, CardSteps, Cards } from '@/components/mdx/card';
+import {
+  KnowledgeBlock,
+  KnowledgeCard,
+  KnowledgeCards,
+  KnowledgeDetail,
+  KnowledgeFormula,
+  KnowledgeMenu,
+  KnowledgeQuestion,
+  KnowledgeSection,
+  KnowledgeSubpage,
+} from '@/components/knowledge-card';
 import { Mermaid } from '@/components/mdx/mermaid';
 import { MindMap } from '@/components/mdx/mind-map';
 import { DocTable } from '@/components/mdx/doc-table';
@@ -77,6 +88,15 @@ export function getMDXComponents(components?: MDXComponents) {
     Cards,
     CardStep,
     CardSteps,
+    KnowledgeBlock,
+    KnowledgeCard,
+    KnowledgeCards,
+    KnowledgeDetail,
+    KnowledgeFormula,
+    KnowledgeMenu,
+    KnowledgeQuestion,
+    KnowledgeSection,
+    KnowledgeSubpage,
     Icon,
     table: DocTable,
     MathPlot2D,

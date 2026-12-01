@@ -1,0 +1,250 @@
+---
+title: 知识点卡片组件：概括、弹窗详解与二级专题
+description: 类似单词卡片的 KnowledgeCard 组件：主界面呈现标题、标签与核心概括，点击右上角展开弹窗详解，并支持在弹窗内通过二级菜单推入例题、推导或拓展子页面。
+date: 2026-11-01
+author: Study 编辑部
+---
+
+`KnowledgeCard` 为笔记和专题页面设计：主界面保持克制，只放标题、标签和核心概括（公式、概念对比或要点清单）；点击右上角的展开按钮，在弹窗里阅读完整推导、易错辨析与结构化模块；还可以通过 `KnowledgeMenu` 与 `KnowledgeSubpage` 把练习题、证明细节或代码模板收进**二级菜单**，点按后从右侧滑入独立子页面。
+
+## 实时示例：点击卡片右上角展开
+
+下面两张卡片分别演示了**公式类**（带左侧速览栏）与**概念对比类**知识点的写法。点击每张卡片右上角的展开按钮，体验弹窗详解与二级菜单子页面：
+
+<KnowledgeCards columns={2}>
+  <KnowledgeCard
+    title="贝叶斯公式"
+    subtitle="由果溯因的概率更新法则"
+    badge="概率论 · 核心"
+    icon="sigma"
+    tags={['条件概率', '全概率', '高频考点']}
+    tone="sage"
+  >
+    已知结果 $B$ 发生，反推它来自第 $i$ 个原因 $A_i$ 的后验概率：
+
+    <KnowledgeFormula label="核心公式" note="分子为联合概率，分母为全概率公式展开。">
+      $$P(A_i \mid B) = \frac{P(A_i)\,P(B \mid A_i)}{\sum_{j=1}^{n} P(A_j)\,P(B \mid A_j)}$$
+    </KnowledgeFormula>
+
+    <KnowledgeDetail
+      subtitle="执果索因：用似然度把先验概率更新为后验概率"
+      aside={
+        <>
+          <KnowledgeBlock title="一句话直觉" icon="lightbulb" tone="idea">
+            先验概率代表“经验判断”，似然度代表“新证据的支持度”，二者相乘再归一化，就得到看到证据后的新判断。
+          </KnowledgeBlock>
+          <KnowledgeBlock title="使用前提" icon="check-circle-2" tone="success">
+            $A_1, A_2, \dots, A_n$ 必须构成样本空间的一个**完备事件组**：两两互斥，且并集为全集 $\Omega$。
+          </KnowledgeBlock>
+          <KnowledgeBlock title="常见失分点" icon="triangle-alert" tone="warning">
+            分母漏掉某个互斥分支，或把 $P(B \mid A_i)$ 与 $P(A_i \mid B)$ 的条件方向写反。
+          </KnowledgeBlock>
+        </>
+      }
+    >
+      <KnowledgeSection title="结构拆解与推导" icon="git-branch" meta="3 步完成">
+        <KnowledgeBlock title="1. 从条件概率定义出发">
+          由乘法公式 $P(A_i B) = P(B)\,P(A_i \mid B) = P(A_i)\,P(B \mid A_i)$，当 $P(B) > 0$ 时直接移项即可得到：
+          $$P(A_i \mid B) = \frac{P(A_i)\,P(B \mid A_i)}{P(B)}$$
+        </KnowledgeBlock>
+        <KnowledgeBlock title="2. 用全概率公式展开分母">
+          把事件 $B$ 按完备事件组 $\{A_j\}$ 拆分成互斥的若干条路径：
+          $$P(B) = \sum_{j=1}^{n} P(A_j)\,P(B \mid A_j)$$
+        </KnowledgeBlock>
+      </KnowledgeSection>
+
+      <KnowledgeMenu label="二级专题与巩固练习" meta="点击进入子页面">
+        <KnowledgeSubpage
+          title="例题 1：两台机床的次品来源推断"
+          description="已知抽到一件次品，反推它来自甲机床的概率"
+          badge="例题 · 单选"
+          icon="pencil-line"
+          tags={['基础计算', '真题同源']}
+          hint="进入作答"
+        >
+          <KnowledgeQuestion
+            label="巩固练习 · 单选题"
+            stem={
+              <p>
+                甲、乙两台机床加工同一种零件，产量分别占 <strong>60%</strong> 和 <strong>40%</strong>，次品率分别为 <strong>2%</strong> 和 <strong>5%</strong>。现从全部产品中任取一件，发现是次品，则该次品由甲机床加工的概率为多少？
+              </p>
+            }
+            options={[
+              { content: '3/8', correct: true },
+              { content: '5/8', correct: false },
+              { content: '1/2', correct: false },
+              { content: '2/7', correct: false },
+            ]}
+            solution={
+              <>
+                <p>设 $A_1, A_2$ 分别表示零件来自甲、乙机床，$B$ 表示取到次品，则：</p>
+                <p>$$P(A_1)=0.6,\; P(B \mid A_1)=0.02 \implies P(A_1 B)=0.012$$</p>
+                <p>$$P(A_2)=0.4,\; P(B \mid A_2)=0.05 \implies P(A_2 B)=0.020$$</p>
+                <p>由贝叶斯公式：</p>
+                <p>$$P(A_1 \mid B) = \frac{0.012}{0.012 + 0.020} = \frac{12}{32} = \frac{3}{8}$$</p>
+              </>
+            }
+          />
+        </KnowledgeSubpage>
+
+        <KnowledgeSubpage
+          title="拓展：序列更新与垃圾邮件过滤"
+          description="当新证据不断到来时，上一次的后验就是下一次的先验"
+          badge="拓展阅读"
+          icon="sparkles"
+          tags={['贝叶斯推断', '工程直觉']}
+          hint="查看详情"
+          aside={
+            <KnowledgeBlock title="核心思想" icon="repeat" tone="info">
+              后验概率不需要一次性算完。每观察到一个新特征，都可以把当前信念当作先验继续迭代。
+            </KnowledgeBlock>
+          }
+        >
+          <KnowledgeBlock title="从单次推断到朴素贝叶斯">
+            在文本分类或垃圾邮件识别中，特征往往不止一个（例如同时包含“中奖”“转账”“链接”）。在条件独立假设下，每出现一个词 $w_k$，就乘上它的似然比：
+            $$P(S \mid w_1, \dots, w_m) \propto P(S)\prod_{k=1}^{m} P(w_k \mid S)$$
+          </KnowledgeBlock>
+          <KnowledgeBlock title="为什么“假阳性”容易被高估？" tone="warning" icon="alert-circle">
+            当某件事的基础先验极低（如罕见病患病率仅 $0.1\%$）时，即使检测准确率达到 $99\%$，阳性结果中仍有大量假阳性，这正是忽略先验概率导致的基础比率谬误。
+          </KnowledgeBlock>
+        </KnowledgeSubpage>
+      </KnowledgeMenu>
+    </KnowledgeDetail>
+  </KnowledgeCard>
+
+  <KnowledgeCard
+    title="页面置换算法"
+    subtitle="缺页中断时淘汰哪一页的四种策略"
+    badge="408 · OS"
+    icon="layers"
+    tags={['虚拟内存', 'Belady 异常', '考点对比']}
+    tone="sky"
+  >
+    <ul>
+      <li><strong>OPT（最佳）</strong>：淘汰未来最长时间不再访问的页，理论最优，不可实现。</li>
+      <li><strong>FIFO（先进先出）</strong>：淘汰最先进入内存的页，可能出现 <strong>Belady 异常</strong>。</li>
+      <li><strong>LRU（最近最久未使用）</strong>：淘汰最久未被访问的页，局部性好但硬件开销大。</li>
+      <li><strong>Clock（时钟）</strong>：利用访问位循环扫描，兼顾性能与实现成本。</li>
+    </ul>
+
+    <KnowledgeDetail
+      subtitle="从理论下界到工程折中：四类页面置换策略全解"
+      aside={
+        <>
+          <KnowledgeBlock title="Belady 异常记忆" icon="zap" tone="warning">
+            分配的物理块数增多，缺页次数反而上升。只有 <strong>FIFO</strong> 会出现，LRU、OPT 均属于堆栈类算法，不会出现。
+          </KnowledgeBlock>
+          <KnowledgeBlock title="考试高频问法" icon="bookmark" tone="info">
+            手算访问序列的缺页次数与缺页率时，注意区分“置换次数”和“缺页次数”（初始装入也算缺页，不算置换）。
+          </KnowledgeBlock>
+        </>
+      }
+    >
+      <KnowledgeSection title="核心维度对比" icon="table-2">
+        <KnowledgeBlock title="OPT vs LRU：向前看 vs 向后看">
+          OPT 依据<strong>未来</strong>访问序列做决定，只能作为性能评估标尺；LRU 依据<strong>过去</strong>最近的访问历史预测未来，利用了时间局部性原理。
+        </KnowledgeBlock>
+        <KnowledgeBlock title="Clock（NRU）为什么最实用？" tone="success" icon="cpu">
+          LRU 需要寄存器或双向链表记录每次访存顺序，硬件成本过高；简单 Clock 只需每页 1 bit 访问位，指针扫过时将 1 置 0，遇到 0 即淘汰。
+        </KnowledgeBlock>
+      </KnowledgeSection>
+
+      <KnowledgeMenu label="实战检验" meta="二级菜单">
+        <KnowledgeSubpage
+          title="思考题：缺页次数与置换次数的区别"
+          description="手算页面序列时最容易混淆的概念辨析"
+          badge="简答自测"
+          icon="help-circle"
+          tags={['概念辨析']}
+          hint="展开自测"
+        >
+          <KnowledgeQuestion
+            type="essay"
+            label="自测题 · 概念辨析"
+            stem={
+              <p>
+                假设系统为某进程分配 <strong>3 个物理块</strong>（初始为空），页面访问序列为 <code>1, 2, 3, 4, 1, 2</code>。使用 FIFO 算法时，缺页次数与页面置换次数分别是多少？
+              </p>
+            }
+            solution={
+              <>
+                <p><strong>缺页次数 = 6 次，页面置换次数 = 3 次。</strong></p>
+                <p>前 3 次访问 <code>1, 2, 3</code> 时物理块尚有空位，属于缺页中断并直接装入，<strong>不发生置换</strong>；后续访问 <code>4, 1, 2</code> 时物理块已满，每次缺页都需要淘汰队首旧页，因此发生 3 次置换。</p>
+              </>
+            }
+          />
+        </KnowledgeSubpage>
+      </KnowledgeMenu>
+    </KnowledgeDetail>
+  </KnowledgeCard>
+</KnowledgeCards>
+
+## 单张独立卡片：方法论与模板
+
+`KnowledgeCard` 也可以单独使用（不包在 `KnowledgeCards` 里），自动占满正文宽度。下面用一张 `violet` 色调卡片演示方法论总结：
+
+<KnowledgeCard
+  title="动态规划解题四步法"
+  subtitle="从状态定义到空间压缩的通用思维框架"
+  badge="算法模板"
+  icon="workflow"
+  tags={['DP', '状态转移', '模板']}
+  tone="violet"
+>
+  1. **定义状态**：明确 `dp[i][j]` 每个维度与下标的物理含义。
+  2. **推导转移**：从“最后一步有哪些选择”写出状态转移方程。
+  3. **确定初值**：让边界状态严格服从状态定义，而非盲目全填 0。
+  4. **安排顺序**：外层循环与内层循环方向必须保证前驱状态已就绪。
+
+  <KnowledgeDetail subtitle="以 0-1 背包与完全背包为例，走通完整推导">
+    <KnowledgeSection title="核心原则" icon="compass">
+      <KnowledgeBlock title="为什么一维 0-1 背包必须倒序遍历容量？" tone="info" icon="arrow-left-right">
+        二维转移方程 `dp[i][j] = max(dp[i-1][j], dp[i-1][j-w] + v)` 依赖上一行的左侧状态。压缩成一维数组后，若正序遍历 `j`，`dp[j-w]` 会提前被本轮更新，导致同一物品被重复选取；倒序遍历则保证了 `dp[j-w]` 仍保留上一轮的值。
+      </KnowledgeBlock>
+    </KnowledgeSection>
+
+    <KnowledgeMenu label="题型演练" meta="1 道典型题">
+      <KnowledgeSubpage
+        title="0-1 背包 vs 完全背包代码对照"
+        description="仅一行遍历方向之差，对应完全不同的语义"
+        badge="代码对照"
+        icon="code-2"
+        tags={['背包问题', '一维优化']}
+        hint="查看对照"
+      >
+        <KnowledgeBlock title="0-1 背包（每件物品最多选一次）" tone="success">
+          ```cpp
+          for (int i = 0; i < n; ++i) {
+            for (int j = W; j >= w[i]; --j) {
+              dp[j] = max(dp[j], dp[j - w[i]] + v[i]);
+            }
+          }
+          ```
+        </KnowledgeBlock>
+        <KnowledgeBlock title="完全背包（每件物品可选无限次）" tone="idea">
+          ```cpp
+          for (int i = 0; i < n; ++i) {
+            for (int j = w[i]; j <= W; ++j) {
+              dp[j] = max(dp[j], dp[j - w[i]] + v[i]);
+            }
+          }
+          ```
+        </KnowledgeBlock>
+      </KnowledgeSubpage>
+    </KnowledgeMenu>
+  </KnowledgeDetail>
+</KnowledgeCard>
+
+## 组件结构与属性速查
+
+| 组件 | 作用 | 常用属性 |
+| --- | --- | --- |
+| `KnowledgeCards` | 多卡响应式网格容器 | `columns`（1–3，默认 2） |
+| `KnowledgeCard` | 主界面卡片（顶栏 + 内容区） | `title`、`subtitle`、`badge`、`tags`、`icon`、`tone` |
+| `KnowledgeDetail` | 右上角展开后的弹窗详解 | `subtitle`、`aside`、`asideRatio`、`size`、`height` |
+| `KnowledgeMenu` | 弹窗内的二级菜单分组容器 | `label`、`meta`、`description` |
+| `KnowledgeSubpage` | 二级菜单项，点击推入右侧子页面 | `title`、`description`、`badge`、`icon`、`tags`、`hint`、`aside` |
+| `KnowledgeSection` | 弹窗内带标题与图标的内容分区 | `title`、`meta`、`icon` |
+| `KnowledgeBlock` | 结构化提示 / 推导 / 易错块 | `title`、`icon`、`tone`（`neutral` / `info` / `success` / `warning` / `error` / `idea`） |
+| `KnowledgeFormula` | 公式展示框（含标签与变量说明） | `label`、`note` |
+| `KnowledgeQuestion` | 互动单选 / 自测简答题 | `type`（`single` / `essay`）、`label`、`stem`、`options`、`solution` |
