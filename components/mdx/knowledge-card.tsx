@@ -1,7 +1,7 @@
 'use client';
 
 import { ChevronRight, Maximize2 } from 'lucide-react';
-import { createContext, useContext, useId, type ReactNode } from 'react';
+import { createContext, useContext, useId, useRef, type ReactNode } from 'react';
 import {
   Modal,
   ModalBody,
@@ -61,7 +61,7 @@ export function KnowledgeCardDetails({ children }: { children: ReactNode }) {
   if (!card) throw new Error('KnowledgeCardDetails must be inside KnowledgeCard.');
 
   return (
-    <ModalContent size="lg" height="39rem">
+    <ModalContent size="lg">
       <ModalHeader>
         <ModalTitle>{card.title}</ModalTitle>
         {card.tags?.[0] ? (
@@ -85,9 +85,14 @@ export function KnowledgeCardPage({
   description?: string;
   children: ReactNode;
 }) {
+  const trigger = useRef<HTMLButtonElement>(null);
+
   return (
     <Modal>
-      <ModalTrigger className={styles.pageLink}>
+      <ModalTrigger
+        className={styles.pageLink}
+        onClick={(event) => { trigger.current = event.currentTarget; }}
+      >
         <span className={styles.pageLinkCopy}>
           <span className={styles.pageLinkHeading}>
             {label ? <span className={styles.pageLabel}>{label}</span> : null}
@@ -97,7 +102,7 @@ export function KnowledgeCardPage({
         </span>
         <ChevronRight aria-hidden="true" size={17} />
       </ModalTrigger>
-      <ModalContent>
+      <ModalContent finalFocus={trigger}>
         <ModalHeader>
           <ModalTitle>{title}</ModalTitle>
           {label ? <ModalTags aria-hidden="true"><ModalTag>{label}</ModalTag></ModalTags> : null}

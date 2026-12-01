@@ -98,6 +98,7 @@
 .summary > :global(.katex-display) {
   margin-block: 0.8125rem 0;
   padding: 0.625rem;
+  font-size: clamp(0.8rem, 3.5vw, 0.9375rem);
   overflow-x: auto;
   border-radius: var(--ui-radius-control);
   background: var(--card-tint);
