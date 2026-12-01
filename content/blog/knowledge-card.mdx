@@ -1,0 +1,263 @@
+---
+title: 知识点卡片组件：KnowledgeCard
+description: 面向公式、概念与考点的卡片组件：主界面呈现顶部栏与核心概括，点击右上角展开按钮进入双栏详解弹窗，并支持在二级菜单中查看例题、推导与延伸内容。
+date: 2026-11-10
+author: Study 编辑部
+---
+
+`KnowledgeCard` 是为知识点、公式与概念总结设计的交互卡片组件，延续了单词卡片的柔和色板与 `StudyCard` 弹窗体验：
+
+- **主界面**：顶部栏（分类徽章、标题、副标题、标签、右上角展开按钮）+ 内容区（写公式、要点概括或一组概念）。
+- **详解弹窗**：点击右上角展开按钮，在左侧固定展示标题与核心概览，右侧按结构化分节展开详细讲解；如果放在 `<KnowledgeCards>` 组里，还可以直接用 `←` / `→` 切换相邻卡片。
+- **二级菜单**：在弹窗内使用 `<KnowledgeMenu>` 与 `<KnowledgeMenuItem>` 组织例题、对比或深度推导，点击后从右侧滑入二级页面，支持 `← 返回` 与 `Esc` 逐级退回。
+
+## 多学科示例（点击每张卡片右上角展开）
+
+<KnowledgeCards columns={2}>
+  <KnowledgeCard
+    title="贝叶斯定理"
+    subtitle="Bayes' Theorem"
+    badge="概率论"
+    tags={['条件概率', '核心公式']}
+    tone="sky"
+  >
+    <KnowledgeSummary>
+      $$P(A \mid B) = \frac{P(B \mid A)\,P(A)}{P(B)}$$
+
+      用观测到的新证据 $B$（似然度），去更新对事件 $A$ 的先验判断，得到后验概率。
+    </KnowledgeSummary>
+
+    <KnowledgeDetail>
+      <KnowledgeSection label="公式拆解" meta="四个核心概率" icon="sparkles">
+        - **先验概率 $P(A)$**：在获得证据 $B$ 之前，事件 $A$ 发生的初始概率。
+        - **似然度 $P(B \mid A)$**：假设 $A$ 成立时，观察到证据 $B$ 的可能性。
+        - **边缘概率 $P(B)$**：证据 $B$ 在所有可能情况下的总概率，常用全概率公式展开：
+          $$P(B) = \sum_{i=1}^{n} P(A_i)\,P(B \mid A_i)$$
+        - **后验概率 $P(A \mid B)$**：结合证据 $B$ 后，对 $A$ 发生概率的修正结果。
+      </KnowledgeSection>
+
+      <KnowledgeSection label="常见误区" icon="triangle-alert">
+        最常见的错误是**忽略基准率（Base Rate Fallacy）**：即使检测灵敏度很高，当事件本身先验概率极低时，阳性结果中的假阳性比例依然可能很高。
+      </KnowledgeSection>
+
+      <KnowledgeMenu label="例题与延伸" meta="点击进入二级页面">
+        <KnowledgeMenuItem
+          title="例题：医疗检测阳性率"
+          description="已知患病率 1%，灵敏度 99%，特异度 95%，求检测呈阳性时的真实患病概率。"
+          badge="例题"
+          icon="calculator"
+        >
+          设 $A$ 表示“确实患病”，$B$ 表示“检测呈阳性”。由题意知：
+          - $P(A) = 0.01$，$P(\bar{A}) = 0.99$
+          - $P(B \mid A) = 0.99$（真阳性率 / 灵敏度）
+          - $P(B \mid \bar{A}) = 1 - 0.95 = 0.05$（假阳性率）
+
+          <KnowledgeReveal label="查看参考答案与计算过程">
+            先用全概率公式计算检测呈阳性的总概率：
+            $$P(B) = P(A)P(B \mid A) + P(\bar{A})P(B \mid \bar{A}) = 0.01 \times 0.99 + 0.99 \times 0.05 = 0.0594$$
+
+            再代入贝叶斯公式求后验概率：
+            $$P(A \mid B) = \frac{0.01 \times 0.99}{0.0594} = \frac{1}{6} \approx 16.67\%$$
+
+            即使检测准确率看起来很高，因为基础患病率只有 $1\%$，阳性结果中仍有超过 $83\%$ 是假阳性。
+          </KnowledgeReveal>
+        </KnowledgeMenuItem>
+
+        <KnowledgeMenuItem
+          title="延伸：从 MLE 到 MAP"
+          description="均匀先验下，最大后验估计（MAP）如何退化为最大似然估计（MLE）。"
+          badge="延伸"
+          icon="git-branch"
+        >
+          在参数估计中，贝叶斯公式写作 $P(\theta \mid D) \propto P(D \mid \theta)\,P(\theta)$：
+          - **MLE（最大似然）**&#x2060;只最大化似然项 $P(D \mid \theta)$；
+          - **MAP（最大后验）**&#x2060;同时最大化 $P(D \mid \theta)\,P(\theta)$，相当于给目标函数加上了正则项（如高斯先验对应 $L_2$ 正则，拉普拉斯先验对应 $L_1$ 正则）。
+        </KnowledgeMenuItem>
+      </KnowledgeMenu>
+    </KnowledgeDetail>
+  </KnowledgeCard>
+
+  <KnowledgeCard
+    title="分页存储与快表 TLB"
+    badge="408 · 操作系统"
+    tags={['内存管理', '高频考点']}
+    tone="sage"
+  >
+    <KnowledgeSummary>
+      - **TLB 命中**：查快表 + 访物理内存，共 **1 次**主存访问。
+      - **TLB 缺失**：查快表 + 查页表 + 访物理内存，共 **2 次**主存访问（单级页表）。
+    </KnowledgeSummary>
+
+    <KnowledgeDetail>
+      <KnowledgeSection label="有效访问时间 (EAT)" meta="核心计算模型" icon="cpu">
+        设快表查找时间为 $\lambda$，主存访问时间为 $t$，TLB 命中率为 $\alpha$：
+
+        - **并行查找（TLB 与慢表同时查）**：
+          $$\text{EAT} = \alpha(\lambda + t) + (1 - \alpha)(\lambda + 2t) = \lambda + (2 - \alpha)t$$
+        - **串行查找（先查 TLB，未命中再查页表）**：
+          公式形式相同，但注意部分题目会规定未命中时需额外计算一次 TLB 更新开销。
+      </KnowledgeSection>
+
+      <KnowledgeSection label="多级页表提醒" icon="layers">
+        如果是 **$k$ 级页表**且 TLB 未命中，访问一次数据总共需要 **$k + 1$** 次主存访问（$k$ 次查各级页表 + 1 次读写目标数据）。
+      </KnowledgeSection>
+
+      <KnowledgeMenu label="真题与辨析">
+        <KnowledgeMenuItem
+          title="真题演练：有效访问时间求解"
+          description="快表访问 10ns，内存访问 100ns，命中率 90%，求系统平均访存时间。"
+          badge="真题"
+          icon="calculator"
+        >
+          某分页式虚拟存储系统采用单级页表，已知快表（TLB）访问时间为 $10\text{ ns}$，主存访问时间为 $100\text{ ns}$，TLB 命中率为 $90\%$（假设未发生缺页中断）。求平均访存时间。
+
+          <KnowledgeReveal label="查看解答步骤">
+            - TLB 命中时耗时：$10 + 100 = 110\text{ ns}$
+            - TLB 未命中时耗时：$10 + 100 + 100 = 210\text{ ns}$
+
+            $$\text{EAT} = 0.9 \times 110 + 0.1 \times 210 = 99 + 21 = 120\text{ ns}$$
+          </KnowledgeReveal>
+        </KnowledgeMenuItem>
+
+        <KnowledgeMenuItem
+          title="为什么多级页表反而能节省内存？"
+          description="单级页表必须连续分配全部页表项，而多级页表按需分配。"
+          badge="辨析"
+          icon="lightbulb"
+        >
+          以 32 位地址空间、4KB 页大小为例，单级页表需要 $2^{20}$ 个页表项（约 4MB），即使进程只使用了几页，也必须为其分配完整的页表空间。
+
+          采用二级页表后，顶级页目录只需 4KB，只有真正被映射到的二级页表才需要分配物理页框，从而大幅降低空闲进程的内存占用。
+        </KnowledgeMenuItem>
+      </KnowledgeMenu>
+    </KnowledgeDetail>
+  </KnowledgeCard>
+
+  <KnowledgeCard
+    title="0-1 背包与倒序遍历"
+    badge="算法 · 动态规划"
+    tags={['DP', '空间优化']}
+    tone="terracotta"
+  >
+    <KnowledgeSummary>
+      $$dp[j] = \max(dp[j],\; dp[j - w_i] + v_i)$$
+
+      一维滚动数组优化时，容量 $j$ 必须**从大到小倒序遍历**，保证每个物品最多只被选取一次。
+    </KnowledgeSummary>
+
+    <KnowledgeDetail>
+      <KnowledgeSection label="二维到一维的状态压缩" icon="code">
+        二维状态下，$dp[i][j]$ 只依赖上一行 $dp[i-1][j]$ 与左上方 $dp[i-1][j - w_i]$。
+
+        如果内层循环正序更新，$dp[j - w_i]$ 已经变成了第 $i$ 行的结果，相当于物品 $i$ 被重复放入（变成了完全背包）；**倒序遍历**则确保读取到的 $dp[j - w_i]$ 仍然是第 $i - 1$ 行的旧值。
+
+        ```ts
+        for (let i = 0; i < n; i++) {
+          for (let j = capacity; j >= weight[i]; j--) {
+            dp[j] = Math.max(dp[j], dp[j - weight[i]] + value[i]);
+          }
+        }
+        ```
+      </KnowledgeSection>
+
+      <KnowledgeMenu label="对比与变式">
+        <KnowledgeMenuItem
+          title="对比：0-1 背包 vs 完全背包"
+          description="一维数组写法中，遍历顺序是两者唯一的区别。"
+          badge="对比"
+          icon="list-checks"
+        >
+          | 题型 | 每个物品可选次数 | 内层容量遍历方向 |
+          | --- | --- | --- |
+          | 0-1 背包 | 最多 1 次 | 倒序（`capacity` $\to w_i$） |
+          | 完全背包 | 无限次 | 正序（$w_i \to$ `capacity`） |
+        </KnowledgeMenuItem>
+      </KnowledgeMenu>
+    </KnowledgeDetail>
+  </KnowledgeCard>
+
+  <KnowledgeCard
+    title="虚拟语气的省略倒装"
+    subtitle="Were / Had / Should + 主语"
+    badge="考研英语"
+    tags={['长难句', '语法']}
+    tone="plum"
+  >
+    <KnowledgeSummary>
+      当 `if` 引导的非真实条件句中含有 `were`、`had` 或 `should` 时，可省略 `if`，并将其提前至句首构成**部分倒装**。
+    </KnowledgeSummary>
+
+    <KnowledgeDetail>
+      <KnowledgeSection label="三种时态对照" icon="book-open">
+        | 假设时间 | 原句（含 if） | 省略倒装形式 |
+        | --- | --- | --- |
+        | 与现在事实相反 | If I were you, ... | **Were I** you, ... |
+        | 与过去事实相反 | If he had known it, ... | **Had he** known it, ... |
+        | 与将来事实相反 | If it should rain, ... | **Should it** rain, ... |
+      </KnowledgeSection>
+
+      <KnowledgeMenu label="长难句拆解">
+        <KnowledgeMenuItem
+          title="例句精析：Had it not been for..."
+          description="否定词 not 在倒装结构中的位置是常见考点。"
+          badge="精析"
+          icon="pen-line"
+        >
+          > **Had it not been for** your timely help, we would not have finished the task on schedule.
+
+          **拆解要点**：
+          1. 还原正常语序：`If it had not been for your timely help...`（要不是你及时相助……）。
+          2. 否定词 `not` **留在主语后面**，切勿写成 `Hadn't it been for...`。
+        </KnowledgeMenuItem>
+      </KnowledgeMenu>
+    </KnowledgeDetail>
+  </KnowledgeCard>
+</KnowledgeCards>
+
+## 单卡用法（不放进 `<KnowledgeCards>` 也可独立使用）
+
+当只需要在文档段落中插入单张知识点卡片时，可以直接写 `<KnowledgeCard>`：
+
+<KnowledgeCard
+  title="主定理 (Master Theorem)"
+  badge="算法分析"
+  tags={['分治', '时间复杂度']}
+  tone="amber"
+>
+  <KnowledgeSummary>
+    对于递推式 $T(n) = aT(n/b) + f(n)$（其中 $a \ge 1, b > 1$），只需比较 $n^{\log_b a}$ 与 $f(n)$ 的阶，即可直接写出渐近复杂度。
+  </KnowledgeSummary>
+
+  <KnowledgeDetail>
+    <KnowledgeSection label="三种情况速查" icon="sparkles">
+      1. 若 $f(n) = O(n^{\log_b a - \epsilon})$（叶节点主导），则 $T(n) = \Theta(n^{\log_b a})$。
+      2. 若 $f(n) = \Theta(n^{\log_b a} \log^k n)$（各层均衡），则 $T(n) = \Theta(n^{\log_b a} \log^{k+1} n)$。
+      3. 若 $f(n) = \Omega(n^{\log_b a + \epsilon})$ 且满足正则条件（根节点主导），则 $T(n) = \Theta(f(n))$。
+    </KnowledgeSection>
+
+    <KnowledgeMenu label="常见递推式示例">
+      <KnowledgeMenuItem
+        title="归并排序：T(n) = 2T(n/2) + O(n)"
+        description="a = 2, b = 2，属于第二种情况。"
+        badge="Case 2"
+        icon="calculator"
+      >
+        这里 $n^{\log_b a} = n^{\log_2 2} = n^1$，与 $f(n) = \Theta(n)$ 同阶（$k = 0$），因此：
+        $$T(n) = \Theta(n \log n)$$
+      </KnowledgeMenuItem>
+    </KnowledgeMenu>
+  </KnowledgeDetail>
+</KnowledgeCard>
+
+## 组件与属性说明
+
+| 组件 / 属性 | 说明 |
+| --- | --- |
+| `KnowledgeCards` | 卡片网格容器，`columns` 支持 `1 \| 2 \| 3`（默认 `2`）；组内卡片共享一个 `StudyCard` 弹窗，支持 `← / →` 切换。 |
+| `KnowledgeCard` | 单个知识点卡片，支持 `title`、`subtitle`、`badge`、`tags`、`tone`（`sage` / `sky` / `terracotta` / `plum` / `amber` / `olive` / `rose` / `neutral`）、`modalSize`、`asideRatio`。 |
+| `KnowledgeSummary` | 主界面内容区内容，同时自动固定在展开弹窗的左侧栏作为概览。 |
+| `KnowledgeDetail` | 展开弹窗的右侧详解区容器。 |
+| `KnowledgeAside` | 可选，向弹窗左侧栏追加自定义内容。 |
+| `KnowledgeSection` | 弹窗内的结构化分节，支持 `label`、`meta`、`icon`。 |
+| `KnowledgeMenu` / `KnowledgeMenuItem` | 弹窗内的二级菜单链接列表；点击 `KnowledgeMenuItem` 从右侧推入二级子页面，支持 `title`、`description`、`badge`、`meta`、`icon`。 |
+| `KnowledgeReveal` | 可折叠的答案 / 解析 / 提示块，支持 `label` 与 `defaultOpen`。 |

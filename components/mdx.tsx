@@ -38,6 +38,17 @@ import {
   StageSwitch,
   StageText,
 } from '@/components/motion-stage';
+import {
+  KnowledgeAside,
+  KnowledgeCard,
+  KnowledgeCards,
+  KnowledgeDetail,
+  KnowledgeMenu,
+  KnowledgeMenuItem,
+  KnowledgeReveal,
+  KnowledgeSection,
+  KnowledgeSummary,
+} from '@/components/knowledge-card';
 import { WordCardModeToggle, WordCards } from '@/components/vocabulary/word-cards';
 import * as AccordionComponents from 'fumadocs-ui/components/accordion';
 import * as FilesComponents from 'fumadocs-ui/components/files';
@@ -115,6 +126,15 @@ export function getMDXComponents(components?: MDXComponents) {
     TypeTable,
     WordCardModeToggle,
     WordCards,
+    KnowledgeCards,
+    KnowledgeCard,
+    KnowledgeSummary,
+    KnowledgeDetail,
+    KnowledgeAside,
+    KnowledgeSection,
+    KnowledgeMenu,
+    KnowledgeMenuItem,
+    KnowledgeReveal,
     ...components,
   } satisfies MDXComponents;
 }

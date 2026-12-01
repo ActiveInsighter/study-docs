@@ -27,6 +27,7 @@
 /* MDX cards with Lucide icons by name, and card steps (components/mdx/card). */
 @import '../styles/doc-card.css';
 @import '../styles/doc-card-steps.css';
+@import '../styles/knowledge-card.css';
 /* MDX and code-fence tabs: gliding underline, panel fade, height easing (components/mdx/tabs.tsx). */
 @import '../styles/doc-tabs.css';
 
