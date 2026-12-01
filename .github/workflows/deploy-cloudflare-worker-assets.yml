@@ -649,6 +649,12 @@ jobs:
           worker_name="$(bash scripts/cloudflare-worker-name.sh)"
           echo "name=${worker_name}" >> "${GITHUB_OUTPUT}"
           echo "- Cloudflare Worker target: \`${worker_name}\`" >> "${GITHUB_STEP_SUMMARY}"
+          config=wrangler.jsonc
+          if [[ "${GITHUB_REF}" != 'refs/heads/main' ]]; then
+            config=wrangler.preview.json
+            jq 'del(.routes, .route)' wrangler.jsonc > "${config}"
+          fi
+          echo "config=${config}" >> "${GITHUB_OUTPUT}"
 
       - name: Install Wrangler CLI
         if: ${{ env.CLOUDFLARE_PREUPLOAD == 'true' }}
@@ -666,7 +672,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           wranglerVersion: '4.136.3'
-          command: deploy --config wrangler.jsonc --name ${{ steps.worker.outputs.name }}
+          command: deploy --config ${{ steps.worker.outputs.config }} --name ${{ steps.worker.outputs.name }}
 
       - name: Verify Cloudflare deployment
         if: ${{ (github.event_name == 'push' && github.ref != 'refs/heads/codex/optimize-build-deploy-20261020') || (github.event_name == 'workflow_dispatch' && inputs.deploy == true && github.ref != 'refs/heads/codex/optimize-build-deploy-20261020') }}
