@@ -1,58 +1,101 @@
 ---
-title: 把知识点做成可以自测的卡片
-description: 用三张概率论卡片试试浏览、查看详解和点击揭示答案。
+title: 知识卡片
+description: 用两张概率论笔记体验卡面概览、弹窗详解与随堂练习。
 date: 2026-12-01
 ---
 
-import { KnowledgeCards } from '@/components/blog/knowledge-cards';
+先扫一眼卡面上的结论，想看推导或做题时，点右上角的展开按钮。
 
-复习概率论时，看到公式觉得眼熟，换一道题却容易选错分母。下面用三张卡试一个办法：浏览时记住一句话，切到自测后用这句话做一道小题。
+<KnowledgeCard title="条件概率" tags={['概率论', '公式']}>
 
-<KnowledgeCards cards={[
-  {
-    id: 'conditional-probability',
-    title: '条件概率',
-    kind: '概念',
-    summary: '已知 B 发生，就只在 B 的范围内计算 A 的概率。',
-    notation: ['P(A|B) = P(A∩B) / P(B)'],
-    application: '题目已经告诉你某个事件发生，或者给定了一个子群体。公式要求 P(B) 大于 0。',
-    example: '40 人中有 10 人戴眼镜，其中 6 人是女生。已知随机选到的人戴眼镜，选到女生的概率是 6/10。',
-    pitfall: '分母取满足已知条件的 10 人。6/40 算的是「既戴眼镜又是女生」的概率。',
-    quiz: {
-      prompt: '40 人里有 10 人戴眼镜，其中 6 人是女生。从戴眼镜的人中随机选一人，选到女生的概率是多少？',
-      answer: '6/10 = 60%。已知选自戴眼镜的人，分母就是 10。',
-    },
-  },
-  {
-    id: 'total-probability',
-    title: '全概率公式',
-    kind: '公式',
-    summary: '按互不重叠、覆盖全部情况的类别分组，把每组的概率加权相加。',
-    notation: ['P(A) = Σ P(Bᵢ)P(A|Bᵢ)'],
-    application: '当整体概率难以直接计算，但各组占比和各组内部的概率已知时，用全概率公式。',
-    example: '两条产线分别生产 70% 和 30% 的产品，次品率分别是 1% 和 3%。随机抽到次品的概率是 0.7 × 1% + 0.3 × 3% = 1.6%。',
-    pitfall: '各组产量不同时，直接把两组次品率平均会得到错误结果。',
-    quiz: {
-      prompt: '抽奖时有 80% 的机会进入甲池、20% 的机会进入乙池。两池的中奖率分别为 10% 和 30%。总中奖率是多少？',
-      answer: '14%。0.8 × 10% + 0.2 × 30% = 14%。',
-    },
-  },
-  {
-    id: 'independent-vs-disjoint',
-    title: '独立与互斥',
-    kind: '辨析',
-    summary: '互斥看两件事能否同时发生，独立看一件事发生后会不会改变另一件事的概率。',
-    notation: ['互斥 A∩B = ∅', '独立 P(A∩B) = P(A)P(B)'],
-    application: '题目说「不能同时发生」时考虑互斥，说「互不影响」时用乘积关系检验独立。',
-    example: '掷一次骰子，掷出 1 点和掷出 6 点互斥。连续独立掷两次时，第一次掷出 1 点和第二次掷出 6 点独立。',
-    pitfall: '两个事件的概率都大于零时，互斥就意味着它们不独立。',
-    quiz: {
-      prompt: '从一副标准扑克牌中抽一张，「抽到红桃」和「抽到黑桃」是独立、互斥，还是两者都有？',
-      answer: '互斥。两者不可能同时发生，但各自的概率相乘大于零。',
-    },
-  },
-]} />
+已知 $B$ 发生后，把样本空间缩小到 $B$，再看其中有多少结果也属于 $A$。
 
-## 一张卡写多少
+$$
+P(A\mid B)=\frac{P(A\cap B)}{P(B)},\qquad P(B)>0
+$$
 
-卡面只放能在几秒内扫完的结论。判断条件、例子和常见误区留在详情里。自测题尽量换一个场景检验同一个判断，这样答对时，你能说清楚为什么。
+<KnowledgeCardDetails>
+
+<h3>怎么确定分母</h3>
+
+先圈出题目已经确定的范围 $B$。分母是这个范围的概率，分子是 $A$ 和 $B$ 同时成立的概率。有限等可能样本可以直接用相应的计数相除。
+
+<h3>例题与自测</h3>
+
+<KnowledgeCardPage title="从戴眼镜的人里抽一人" label="例题" description="用实际人数对应分子和分母">
+
+40 人中有 10 人戴眼镜，其中 6 人是女生。从戴眼镜的人中随机选一人，选到女生的概率是多少？
+
+$B$ 是「戴眼镜」，所以可选范围有 10 人。其中符合「女生」的有 6 人。
+
+$$
+P(\text{女生}\mid\text{戴眼镜})=\frac{6/40}{10/40}=\frac{6}{10}=60\%
+$$
+
+$6/40$ 对应的是从全体 40 人中抽到一位戴眼镜的女生。
+
+</KnowledgeCardPage>
+
+<KnowledgeCardPage title="条件反过来会怎样？" label="自测" description="先列出两个条件概率的分母，再查看答案">
+
+从一副 52 张的标准扑克牌中取一张。分别求「已知它是红桃，抽到 A」和「已知它是 A，抽到红桃」的概率。
+
+<details>
+<summary>查看答案</summary>
+
+红桃有 13 张，A 有 4 张，同时符合两个条件的牌只有红桃 A。两个条件概率分别是 $1/13$ 和 $1/4$。
+
+</details>
+
+</KnowledgeCardPage>
+
+</KnowledgeCardDetails>
+</KnowledgeCard>
+
+<KnowledgeCard title="独立与互斥" tags={['概率论', '概念辨析']}>
+
+- **互斥**关心两件事能否同时发生。
+- **独立**关心知道一件事发生后，另一件事的概率会不会改变。
+
+<KnowledgeCardDetails>
+
+<h3>用交集判断</h3>
+
+| 关系 | 判据 | 例子 |
+| --- | --- | --- |
+| 互斥 | $A\cap B=\varnothing$ | 同一次投骰子，掷出 1 点与掷出 6 点 |
+| 独立 | $P(A\cap B)=P(A)P(B)$ | 独立投两次骰子，第一次掷出 1 点与第二次掷出 6 点 |
+
+<KnowledgeCardPage title="互斥与独立能同时成立吗？" label="辨析">
+
+如果两个事件的概率都大于零，互斥意味着 $P(A\cap B)=0$，独立却要求这个概率等于正数 $P(A)P(B)$。此时两种关系无法同时成立。
+
+当其中一个事件的概率为零时，可以同时成立。例如 $A=\varnothing$，与任何事件 $B$ 都互斥且独立。
+
+</KnowledgeCardPage>
+
+</KnowledgeCardDetails>
+</KnowledgeCard>
+
+## 在 MDX 里写一张卡
+
+`KnowledgeCard` 写标题、标签和卡面内容。把详解放在 `KnowledgeCardDetails` 里。需要单独展示题目、例子或延伸阅读时，用 `KnowledgeCardPage` 添加入口。每个区域都可以直接写 Markdown 或公式。
+
+```mdx
+<KnowledgeCard title="条件概率" tags={['概率论', '公式']}>
+
+已知 $B$ 发生后，在 $B$ 的范围内计算 $A$ 的概率。
+
+<KnowledgeCardDetails>
+
+分母取 $P(B)$，分子取 $P(A\cap B)$。
+
+<KnowledgeCardPage title="从戴眼镜的人里抽一人" label="例题">
+
+10 位戴眼镜的人中有 6 位女生，所求概率为 $6/10$。
+
+</KnowledgeCardPage>
+
+</KnowledgeCardDetails>
+</KnowledgeCard>
+```

@@ -21,6 +21,7 @@ import { Mermaid } from '@/components/mdx/mermaid';
 import { MindMap } from '@/components/mdx/mind-map';
 import { DocTable } from '@/components/mdx/doc-table';
 import { Icon } from '@/components/mdx/icon';
+import { KnowledgeCard, KnowledgeCardDetails, KnowledgeCardPage } from '@/components/mdx/knowledge-card';
 import { InlineSvg } from '@/components/mdx/inline-svg';
 import { MdxPreview, MdxPreviewCanvas } from '@/components/mdx/mdx-preview';
 import * as TabsComponents from '@/components/mdx/tabs';
@@ -78,6 +79,9 @@ export function getMDXComponents(components?: MDXComponents) {
     CardStep,
     CardSteps,
     Icon,
+    KnowledgeCard,
+    KnowledgeCardDetails,
+    KnowledgeCardPage,
     table: DocTable,
     MathPlot2D,
     MathPlot3D,
