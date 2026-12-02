@@ -70,6 +70,28 @@ describe('Android Markdown export', () => {
     expect(result).toContain(':::wordcards');
     expect(result).not.toContain('WordCardModeToggle');
   });
+
+  it('removes the Fumadocs TOC flag from headings in both exports', async () => {
+    const source = [
+      '## 示例 [!toc] ##',
+      '<Steps><Step>\n\n### 第一步：计算 $f(e)$ [!toc]\n\n保留正文。\n\n</Step></Steps>',
+      '正文里的 [!toc]',
+      '### 行内代码 `[!toc]`',
+      '~~~md\n### 代码示例 [!toc]\n~~~',
+    ].join('\n\n');
+    const android = renderAndroidMarkdown(source, { title: '目录标记' });
+    const plain = await renderStaticMarkdown(source, { title: '目录标记', url: '/docs/example' });
+
+    expect(android).toContain(':::steps\n\n:::step\n\n### 第一步：计算 $f(e)$\n');
+    for (const result of [android, plain]) {
+      expect(result).toContain('## 示例 ##\n');
+      expect(result).toContain('### 第一步：计算 $f(e)$\n');
+      expect(result).toContain('正文里的 [!toc]');
+      expect(result).toContain('### 行内代码 `[!toc]`');
+      expect(result).toContain('~~~md\n### 代码示例 [!toc]\n~~~');
+    }
+  });
+
   it('exports imported and inline vocabularies, SVG diagrams, and text outlines', () => {
     const result = renderAndroidMarkdown([
       '<WordCards words={phraseWords.slice(0, 2)} />',
