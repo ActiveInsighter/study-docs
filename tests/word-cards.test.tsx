@@ -49,6 +49,20 @@ const words: WordCardData[] = [
 ];
 
 describe('WordCards', () => {
+  it('keeps corpus frequency and contextual examples separate when sense counts are absent', () => {
+    const html = renderToStaticMarkup(<WordCards words={[{
+      word: 'stand',
+      label: '重要性 18',
+      meanings: [{ pos: 'v.', text: '容忍' }],
+      frequency: { total: 20, exam: 8, articles: 10, cet6: 2, documents: 16 },
+      usages: [{ gloss: '容忍', examples: [{ text: 'I cannot stand the noise.', translation: '我受不了这噪声。' }] }],
+    }]} />);
+    expect(html).toContain('考研真题 8');
+    expect(html).toContain('文档数 16');
+    expect(html).toContain('我受不了这噪声。');
+    expect(html).not.toContain('wc-sense-pct');
+  });
+
   it('renders the vocabulary card structure, automatic percentages and translated examples', () => {
     const html = renderToStaticMarkup(<WordCards words={words} />);
     expect(html).toContain('class="word-list"');

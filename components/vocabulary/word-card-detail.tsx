@@ -26,6 +26,7 @@ import {
 import { prefersReducedMotion } from './reduced-motion';
 import { SenseDistribution } from './sense-distribution';
 import { SenseExample } from './sense-example';
+import { FrequencySummary, UsageContexts } from './usage-contexts';
 
 /*
  * The full card of a compact word: only the vocabulary content. The study
@@ -116,7 +117,12 @@ function WordCardBody({ word }: { word: WordCardData }) {
         ) : null}
       </StudyCardAside>
       <StudyCardMain>
-        <SenseContexts summary={summary} senseId={senseId} />
+        {word.frequency ? <FrequencySummary frequency={word.frequency} /> : null}
+        {word.usages?.length ? (
+          <StudyCardSection label="义项与例句" meta="悬停或点按例句查看译文">
+            <UsageContexts usages={word.usages} />
+          </StudyCardSection>
+        ) : <SenseContexts summary={summary} senseId={senseId} />}
       </StudyCardMain>
     </>
   );

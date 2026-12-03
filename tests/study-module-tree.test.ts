@@ -132,6 +132,7 @@ describe('study module metadata structure', () => {
       'index',
       'vocabulary',
       'supplement-vocabulary',
+      'basic-vocabulary',
       'phrases',
       'kaoyan-methods',
       'kaoyan-changnanju',

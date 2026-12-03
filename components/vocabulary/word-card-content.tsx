@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { MeaningText, PosTag } from './meaning-text';
 import { cardLabel, summarizeSenses, type SenseStat, type WordCardData } from './model';
 import { SenseExample } from './sense-example';
+import { FrequencySummary, UsageContexts } from './usage-contexts';
 
 type WordCardContentProps = {
   word: WordCardData;
@@ -60,6 +61,8 @@ export function WordCardContent({
         </div>
       ) : null}
       {showSenses && word.senses?.length ? <SenseList senses={summarizeSenses(word.senses).senses} /> : null}
+      {showSenses && word.frequency ? <FrequencySummary frequency={word.frequency} /> : null}
+      {showSenses && word.usages?.length ? <UsageContexts usages={word.usages} /> : null}
     </>
   );
 }
