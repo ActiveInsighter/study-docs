@@ -366,16 +366,6 @@
   white-space: nowrap;
 }
 
-.wc-frequency {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  margin: 8px 0;
-  color: var(--phonetic-text);
-  font-size: 0.8em;
-  font-variant-numeric: tabular-nums;
-}
-
 /* Examples hang under the gloss text rather than under the bullet. */
 .wc-sense-examples {
   display: flex;

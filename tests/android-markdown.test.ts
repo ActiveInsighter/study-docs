@@ -109,6 +109,25 @@ describe('Android Markdown export', () => {
     expect(result).toContain('> # 知识树\n> - 要点');
     expect(result).toContain('<WordCards words={inlineExample} />');
   });
+
+  it.each([
+    ['01', 176, 416],
+    ['02', 176, 349],
+    ['03', 176, 341],
+    ['04', 175, 336],
+  ])('exports basic vocabulary module %s with examples in senses', (module, cardCount, exampleCount) => {
+    const result = renderAndroidMarkdown(`<WordCards words={basicWords${module}} />`, { title: '基础词' });
+    const payload = result.match(/^:::wordcards\n```json\n(.*)$/m)?.[1];
+    const cards = JSON.parse(payload ?? '[]');
+
+    expect(cards).toHaveLength(cardCount);
+    expect(cards.every((card: { senses?: unknown[] }) => card.senses?.length)).toBe(true);
+    expect(cards.flatMap((card: { senses: { examples: unknown[] }[] }) =>
+      card.senses.flatMap((sense) => sense.examples),
+    )).toHaveLength(exampleCount);
+    expect(result).not.toMatch(/"(?:usages|frequency)":/);
+  });
+
   it('resolves relative document and card links using the published source path', () => {
     const result = renderAndroidMarkdown([
       '[导论](./导论/#例题)',

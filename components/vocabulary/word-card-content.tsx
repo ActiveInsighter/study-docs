@@ -1,8 +1,7 @@
 import type { ReactNode } from 'react';
 import { MeaningText, PosTag } from './meaning-text';
-import { cardLabel, summarizeSenses, type SenseStat, type WordCardData } from './model';
+import { cardLabel, summarizeSenses, type SenseSummary, type WordCardData } from './model';
 import { SenseExample } from './sense-example';
-import { FrequencySummary, UsageContexts } from './usage-contexts';
 
 type WordCardContentProps = {
   word: WordCardData;
@@ -60,14 +59,12 @@ export function WordCardContent({
           ))}
         </div>
       ) : null}
-      {showSenses && word.senses?.length ? <SenseList senses={summarizeSenses(word.senses).senses} /> : null}
-      {showSenses && word.frequency ? <FrequencySummary frequency={word.frequency} /> : null}
-      {showSenses && word.usages?.length ? <UsageContexts usages={word.usages} /> : null}
+      {showSenses && word.senses?.length ? <SenseList summary={summarizeSenses(word.senses)} /> : null}
     </>
   );
 }
 
-function SenseList({ senses }: { senses: readonly SenseStat[] }) {
+function SenseList({ summary: { senses, total } }: { summary: SenseSummary }) {
   return (
     <div className="wc-senses">
       {senses.map((sense, senseIndex) => (
@@ -77,13 +74,15 @@ function SenseList({ senses }: { senses: readonly SenseStat[] }) {
               <span className="wc-sense-dot" aria-hidden="true" />
               <span className="wc-sense-gloss">{sense.gloss}</span>
             </div>
-            <div className="wc-stats">
-              <span className="wc-sense-count">{sense.count} 次</span>
-              <span className="wc-bar" aria-hidden="true">
-                <span className="wc-bar-fill" style={{ width: `${sense.percentage}%` }} />
-              </span>
-              <span className="wc-sense-pct">{sense.percentage}%</span>
-            </div>
+            {total > 0 || sense.percentage > 0 ? (
+              <div className="wc-stats">
+                <span className="wc-sense-count">{sense.count} 次</span>
+                <span className="wc-bar" aria-hidden="true">
+                  <span className="wc-bar-fill" style={{ width: `${sense.percentage}%` }} />
+                </span>
+                <span className="wc-sense-pct">{sense.percentage}%</span>
+              </div>
+            ) : null}
           </div>
           <div className="wc-sense-examples">
             {sense.examples?.length ? (

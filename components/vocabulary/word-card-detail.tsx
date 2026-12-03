@@ -26,7 +26,6 @@ import {
 import { prefersReducedMotion } from './reduced-motion';
 import { SenseDistribution } from './sense-distribution';
 import { SenseExample } from './sense-example';
-import { FrequencySummary, UsageContexts } from './usage-contexts';
 
 /*
  * The full card of a compact word: only the vocabulary content. The study
@@ -112,17 +111,12 @@ function WordCardBody({ word }: { word: WordCardData }) {
     <>
       <StudyCardAside className="wc-detail-side">
         <WordHero word={word} />
-        {summary.senses.length ? (
+        {summary.total > 0 ? (
           <SenseDistribution word={word.word} summary={summary} order={word.meanings.length} onSelect={showSense} />
         ) : null}
       </StudyCardAside>
       <StudyCardMain>
-        {word.frequency ? <FrequencySummary frequency={word.frequency} /> : null}
-        {word.usages?.length ? (
-          <StudyCardSection label="义项与例句" meta="悬停或点按例句查看译文">
-            <UsageContexts usages={word.usages} />
-          </StudyCardSection>
-        ) : <SenseContexts summary={summary} senseId={senseId} />}
+        <SenseContexts summary={summary} senseId={senseId} />
       </StudyCardMain>
     </>
   );
@@ -157,14 +151,22 @@ function WordHero({ word }: { word: WordCardData }) {
   );
 }
 
-function SenseContexts({ summary, senseId }: { summary: SenseSummary; senseId: (order: number) => string }) {
-  const { senses } = summary;
+function SenseContexts({ summary: { senses, total }, senseId }: { summary: SenseSummary; senseId: (order: number) => string }) {
   return (
-    <StudyCardSection label="真题语境" meta={senses.length ? '悬停或点按例句查看译文' : null}>
+    <StudyCardSection
+      label={senses.length && total === 0 ? '义项与例句' : '真题语境'}
+      meta={senses.length ? '悬停或点按例句查看译文' : null}
+    >
       {senses.length ? (
         <ol className="wc-detail-sense-list">
           {senses.map((sense, order) => (
-            <SenseBlock key={`${sense.gloss}-${order}`} id={senseId(order)} sense={sense} order={order} />
+            <SenseBlock
+              key={`${sense.gloss}-${order}`}
+              id={senseId(order)}
+              sense={sense}
+              order={order}
+              showStats={total > 0 || sense.percentage > 0}
+            />
           ))}
         </ol>
       ) : (
@@ -174,7 +176,7 @@ function SenseContexts({ summary, senseId }: { summary: SenseSummary; senseId: (
   );
 }
 
-function SenseBlock({ id, sense, order }: { id: string; sense: SenseStat; order: number }) {
+function SenseBlock({ id, sense, order, showStats }: { id: string; sense: SenseStat; order: number; showStats: boolean }) {
   const style = { '--wc-sense-color': senseColor(order), '--wc-share': `${sense.percentage}%` } as CSSProperties;
   return (
     <li id={id} className="wc-detail-sense" {...studyCardReveal(order + 1, style)}>
@@ -185,13 +187,15 @@ function SenseBlock({ id, sense, order }: { id: string; sense: SenseStat; order:
           {formatOrder(order)}
         </span>
         <span className="wc-detail-sense-gloss">{sense.gloss}</span>
-        <span className="wc-detail-sense-stats">
-          <span className="wc-detail-count">
-            {sense.count}
-            <span className="wc-detail-unit">次</span>
+        {showStats ? (
+          <span className="wc-detail-sense-stats">
+            <span className="wc-detail-count">
+              {sense.count}
+              <span className="wc-detail-unit">次</span>
+            </span>
+            <span className="wc-detail-pct">{sense.percentage}%</span>
           </span>
-          <span className="wc-detail-pct">{sense.percentage}%</span>
-        </span>
+        ) : null}
       </div>
       {sense.examples?.length ? (
         <ul className="wc-detail-examples">
