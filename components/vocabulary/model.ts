@@ -24,28 +24,12 @@ export type WordSense = {
   percentage?: number;
 };
 
-/** Observed uses without an occurrence count for each sense. */
-export type WordUsage = {
-  gloss: string;
-  examples: WordExample[];
-};
-
-export type WordFrequency = {
-  total: number;
-  exam: number;
-  articles: number;
-  cet6: number;
-  documents: number;
-};
-
 export type WordCardData = {
   word: string;
   phonetic?: string;
   label?: string;
   meanings: WordMeaning[];
   senses?: WordSense[];
-  usages?: WordUsage[];
-  frequency?: WordFrequency;
 };
 
 /** A sense with its count made non-negative and its share of the word resolved. */
