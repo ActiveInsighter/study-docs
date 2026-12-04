@@ -119,10 +119,22 @@ describe('Android Markdown export', () => {
     const result = renderAndroidMarkdown(`<WordCards words={basicWords${module}} />`, { title: '基础词' });
     const payload = result.match(/^:::wordcards\n```json\n(.*)$/m)?.[1];
     const cards: Array<{
+      word: string;
+      meanings: Array<{ key?: boolean; text: string }>;
       senses: Array<{ count: number; examples: Array<{ text: string; translation: string }> }>;
     }> = JSON.parse(payload ?? '[]');
 
     expect(cards).toHaveLength(cardCount);
+    expect(cards.every(({ meanings }) => {
+      const count = meanings.filter((meaning) => meaning.key).length;
+      return count <= 2 && count < meanings.length;
+    })).toBe(true);
+    if (module === '03') {
+      const emphasis = (word: string) => cards.find((card) => card.word === word)
+        ?.meanings.filter((meaning) => meaning.key).map((meaning) => meaning.text);
+      expect(emphasis('opinion')).toEqual(['专业意见；法院裁判意见']);
+      expect(emphasis('wonder')).toEqual(['难怪、不足为奇；难道还值得奇怪吗？']);
+    }
     expect(cards.every((card) => card.senses?.length)).toBe(true);
     const senses = cards.flatMap((card) => card.senses);
     expect(senses.every(({ count, examples }) =>
