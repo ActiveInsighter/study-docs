@@ -1,8 +1,6 @@
-const DEFAULT_SITE_ORIGIN = 'https://study-docs.any1.tech';
+import { getSiteOrigin } from './site-origin.mjs';
 
-export function getSiteOrigin() {
-  return (process.env.NEXT_PUBLIC_SITE_URL?.trim() || DEFAULT_SITE_ORIGIN).replace(/\/+$/, '');
-}
+export { getSiteOrigin } from './site-origin.mjs';
 
 export function toAbsoluteSiteUrl(path: string, origin = getSiteOrigin()) {
   return new URL(path, `${origin.replace(/\/+$/, '')}/`).toString();

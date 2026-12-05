@@ -107,6 +107,61 @@ describe('question Markdown export', () => {
     expect('__exportExecuted' in globalThis).toBe(false);
   });
 
+  it('removes the repeated page title and normalizes prose spaces while preserving code and math', async () => {
+    const sample = '~~~md\n# 练习\n保留&nbsp;\n~~~';
+    const result = await renderStaticMarkdown([
+      '# 练习 #', '', '地址&nbsp;解析、IP&#160;和&#xA0;ARP。', '',
+      '保留 `&nbsp;`、\\&nbsp; 和 $\\text{&#160;}$。', '', sample, '', '# 附录',
+    ].join('\n'), metadata);
+    expect(result).toContain('# 练习 (/docs/practice)\n\n地址 解析、IP 和 ARP。');
+    expect(result).toContain('保留 `&nbsp;`、\\&nbsp; 和 $\\text{&#160;}$。');
+    expect(result).toContain(sample);
+    expect(result).toContain('# 附录');
+  });
+
+  it('makes Markdown and MDX images portable across both export entry points', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://study.example.test/');
+    const raw = [
+      '![根目录](/images/拓扑(1).svg?raw=1#图 "拓扑")',
+      '![相对路径](../figures/map.svg)',
+      '![CDN](//cdn.example.test/map.svg)',
+      '![外部](https://cdn.example.test/other.svg)',
+      '![引用][图]', '', '[图]: /images/map.svg "参考图"', '',
+      '<InlineSvg src="/images/model.svg" alt={"模型"} />',
+      '<a href="/images/detail.svg"><img src="/images/detail.svg" alt="放大图" /></a>',
+      '', '[普通链接](/docs/other)', '', '`![代码](/images/code.svg)`',
+      '', '~~~mdx', '<img src="/images/example.svg" />', '~~~',
+    ].join('\n');
+    const result = await renderStaticMarkdown(raw, metadata);
+    expect(result).toContain('![根目录](<https://study.example.test/images/%E6%8B%93%E6%89%91(1).svg?raw=1#%E5%9B%BE> "拓扑")');
+    expect(result).toContain('![相对路径](<https://study.example.test/docs/figures/map.svg>)');
+    expect(result).toContain('![CDN](<https://cdn.example.test/map.svg>)');
+    expect(result).toContain('![外部](https://cdn.example.test/other.svg)');
+    expect(result).toContain('[图]: <https://study.example.test/images/map.svg> "参考图"');
+    expect(result).toContain('![模型](<https://study.example.test/images/model.svg>)');
+    expect(result).toContain('[![放大图](<https://study.example.test/images/detail.svg>)](</images/detail.svg>)');
+    expect(result).toContain('[普通链接](/docs/other)');
+    expect(result).toContain('`![代码](/images/code.svg)`');
+    expect(result).toContain('~~~mdx\n<img src="/images/example.svg" />\n~~~');
+    const page = { data: { title: metadata.title, getText: async () => raw }, url: metadata.url };
+    expect(await getLLMText(page as unknown as Parameters<typeof getLLMText>[0])).toBe(result);
+  });
+
+  it('exports diagrams inside mindmap fences and preserves their outline and nested code samples', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://study.example.test');
+    const raw = [
+      '````mindmap', '---', 'markmap:', '  layout: two-sided', '---', '',
+      '# 练习', '', '## 拓扑图', '', '- <img src="/images/diagram.svg" alt="结构图">',
+      '- ![路由](/images/network.svg)', '',
+      '```html', '<img src="/images/example.svg">', '```', '````',
+    ].join('\n');
+    const result = await renderStaticMarkdown(raw, metadata);
+    expect(result).toContain('````mindmap\n---\nmarkmap:\n  layout: two-sided\n---\n\n# 练习\n\n## 拓扑图');
+    expect(result).toContain('- ![结构图](<https://study.example.test/images/diagram.svg>)');
+    expect(result).toContain('- ![路由](<https://study.example.test/images/network.svg>)');
+    expect(result).toContain('```html\n<img src="/images/example.svg">\n```\n````');
+  });
+
   it('keeps multiline practice callout titles and card descriptions', async () => {
     const result = await renderStaticMarkdown([
       '<Callout', ' type="info" title="来源:2024 真题 · 巩固练习">',
