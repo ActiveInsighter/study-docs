@@ -6,7 +6,8 @@
     "04-string",
     "05-tree",
     "06-graph",
-    "07-search"
+    "07-search",
+    "08-sort"
   ],
   "defaultOpen": false
 }
