@@ -143,6 +143,7 @@ describe('study module metadata structure', () => {
       'vocabulary',
       'supplement-vocabulary',
       'basic-vocabulary',
+      'junior-vocabulary',
       'phrases',
       'kaoyan-methods',
       'kaoyan-changnanju',
@@ -159,6 +160,48 @@ describe('study module metadata structure', () => {
       'module-07',
       'module-08',
     ]);
+  });
+
+  it('publishes the remaining junior vocabulary as compact, non-duplicated tables', () => {
+    const vocabularyRoot = join(docsRoot, 'english', 'junior-vocabulary');
+    const sections = { 'a-d': 277, 'e-l': 277, 'm-r': 215, 's-z': 254, appendix: 136 };
+    expect(readJson(join(vocabularyRoot, 'meta.json')).pages).toEqual([
+      'index',
+      ...Object.keys(sections),
+    ]);
+
+    const cardWords = new Set<string>();
+    const cardRoot = join(process.cwd(), 'data', 'vocabulary');
+    for (const folder of ['basic-source', 'kaoyan-source', 'supplemental-source', 'phrase-source']) {
+      const sourceDir = join(cardRoot, folder);
+      for (const file of readdirSync(sourceDir).filter((name) => name.endsWith('.json'))) {
+        const cards = JSON.parse(readFileSync(join(sourceDir, file), 'utf8')) as { word: string }[];
+        for (const { word } of cards) {
+          for (const form of word.split('/')) cardWords.add(form.trim());
+        }
+      }
+    }
+
+    const shortWords = new Set<string>();
+    for (const [section, count] of Object.entries(sections)) {
+      const body = readFileSync(join(vocabularyRoot, section + '.mdx'), 'utf8');
+      const rows = body.split('\n').filter((line) =>
+        line.startsWith('| ') && !line.startsWith('| 单词 |') && !line.startsWith('| --- |'),
+      );
+      expect(rows).toHaveLength(count);
+      for (const row of rows) {
+        const [, headword, phonetic, meaning, end, ...extra] = row.split('|');
+        expect(end).toBe('');
+        expect(extra).toHaveLength(0);
+        expect(phonetic).toMatch(/\/[^/]+\//u);
+        expect(meaning).toMatch(/\p{Script=Han}/u);
+        for (const form of headword.split('/').map((word) => word.trim())) {
+          expect(cardWords.has(form), form).toBe(false);
+          expect(shortWords.has(form), form).toBe(false);
+          shortWords.add(form);
+        }
+      }
+    }
   });
 
   it('organizes additional English card sets into focused review paths', () => {

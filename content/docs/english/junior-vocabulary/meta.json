@@ -1,0 +1,13 @@
+{
+  "title": "初中词汇",
+  "description": "未收录基础词的音标与释义",
+  "pages": [
+    "index",
+    "a-d",
+    "e-l",
+    "m-r",
+    "s-z",
+    "appendix"
+  ],
+  "defaultOpen": false
+}
