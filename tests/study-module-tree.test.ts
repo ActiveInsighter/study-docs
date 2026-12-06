@@ -117,14 +117,24 @@ describe('study module metadata structure', () => {
     expect(coursesExamMeta.pages).toEqual(['index']);
   });
 
-  it('keeps politics special reviews and recitation collections in order', () => {
+  it('keeps politics reviews and essay summaries in order', () => {
     expect(politicsMeta.pages).toEqual([
       'index',
       'special-review',
+      'essay-summary',
       'xiao-1000-notes',
       'beisong-shouce',
       '27肖帽子题背诵版',
     ]);
+    const essays = ['34-mayuan', '35-maozhongte', '36-shigang', '37-sixiufazhi', '38-dangdai'];
+    const essayRoot = join(docsRoot, 'politics', 'essay-summary');
+    expect(readJson(join(essayRoot, 'meta.json')).pages).toEqual(['index', ...essays]);
+    const landing = readFileSync(join(essayRoot, 'index.mdx'), 'utf8');
+    for (const slug of essays) {
+      expect(landing).toContain('/docs/politics/essay-summary/' + slug + '/');
+      expect(readFileSync(join(essayRoot, slug + '.mdx'), 'utf8'))
+        .toContain('title: "第' + slug.slice(0, 2) + '题');
+    }
   });
 
   it('organizes English vocabulary as a dedicated eight-part study path', () => {
