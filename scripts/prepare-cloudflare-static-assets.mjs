@@ -80,6 +80,9 @@ export function buildCloudflareHeaders() {
     '/*.md',
     '  Content-Type: text/markdown; charset=utf-8',
     '',
+    '/doc-versions.json',
+    '  Cache-Control: public, max-age=0, must-revalidate',
+    '',
   ].join('\n');
 }
 
