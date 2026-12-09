@@ -18,21 +18,22 @@ description: "第 3 章 数据链路层：介质访问控制、信道划分、CD
 介质访问控制方法可分为三大类：
 
 ```mermaid
-mindmap
-  root((介质访问控制))
-    信道划分
-      FDM
-      TDM
-      WDM
-      CDMA
-    随机访问
-      ALOHA
-      CSMA
-      CSMA/CD
-      CSMA/CA
-    受控访问
-      轮询
-      令牌传递
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":10,"padding":6}}}%%
+flowchart LR
+    N0["介质访问控制"]
+    N0 --> N1["信道划分"]
+    N1 --> N2["FDM"]
+    N1 --> N3["TDM"]
+    N1 --> N4["WDM"]
+    N1 --> N5["CDMA"]
+    N0 --> N6["随机访问"]
+    N6 --> N7["ALOHA"]
+    N6 --> N8["CSMA"]
+    N6 --> N9["CSMA/CD"]
+    N6 --> N10["CSMA/CA"]
+    N0 --> N11["受控访问"]
+    N11 --> N12["轮询"]
+    N11 --> N13["令牌传递"]
 ```
 
 | 类别 | 核心思想 | 典型方法 |

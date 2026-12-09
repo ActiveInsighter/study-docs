@@ -260,6 +260,7 @@ for token in postfix:
 ### 20.2 流程图
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":16,"nodeSpacing":10,"padding":6}}}%%
 flowchart TD
     A[初始化操作数栈] --> B[读取下一个记号]
     B --> C{是否扫描结束}
@@ -268,7 +269,7 @@ flowchart TD
     D -->|操作数| E[操作数入栈]
     E --> B
     D -->|运算符| F[依次弹出 B 与 A]
-    F --> G[计算 A op B 并将结果入栈]
+    F --> G["计算 A op B 并将<br/>结果入栈"]
     G --> B
 ```
 
@@ -355,12 +356,13 @@ ab-c-
 ### 21.5 流程图
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":16,"nodeSpacing":10,"padding":6}}}%%
 flowchart TD
     A[初始化运算符栈] --> B[从左到右读取记号]
     B --> C{记号类型}
     C -->|操作数| D[直接输出]
     C -->|左括号| E[入栈]
-    C -->|右括号| F[弹出并输出直到遇到左括号]
+    C -->|右括号| F["弹出并输出直到<br/>遇到左括号"]
     F --> G[弹出左括号但不输出]
     C -->|普通运算符| H{当前运算符可直接入栈?}
     H -->|是| I[当前运算符入栈]

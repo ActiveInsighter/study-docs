@@ -596,16 +596,17 @@ CPU 正在执行一个程序时，如果出现某些特殊事件，就需要暂�
 ### 3. CPU 从用户态进入内核态的三种常见途径
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":16,"nodeSpacing":10,"padding":6}}}%%
 flowchart TD
     U["CPU处于用户态"] --> A["系统调用：主动请求"]
-    U --> B["内部异常：执行指令引发"]
-    U --> C["外部中断：外部事件引发"]
+    U --> B["内部异常：<br/>执行指令引发"]
+    U --> C["外部中断：<br/>外部事件引发"]
     A --> D["硬件完成受控状态切换"]
     B --> D
     C --> D
     D --> K["CPU处于内核态"]
     K --> H["执行对应内核处理程序"]
-    H --> R["处理结束后适时返回用户态"]
+    H --> R["处理结束后适时<br/>返回用户态"]
 
 ```
 
@@ -792,6 +793,7 @@ D：进入内核态不一定更换地址空间，因此不能断言必须更新�
 遇到中断与异常的选择题，依次判断：
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
 flowchart TD
     A["分析事件来源"] --> B{"是否由当前指令引发？"}
     B -->|否| C["外部中断"]
@@ -1237,6 +1239,7 @@ $$
 理解下面这个完整场景，比单独记忆多个结论有效得多。
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
 flowchart TD
     A["进程A请求磁盘读操作"] --> B["通过系统调用进入内核"]
     B --> C["启动磁盘设备"]
@@ -1427,6 +1430,7 @@ $$
 #### 宏内核结构
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
 flowchart TD
     U["用户应用程序"] --> S["系统调用接口"]
     subgraph K["内核态：宏内核"]
@@ -1449,6 +1453,7 @@ flowchart TD
 #### 微内核结构
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
 flowchart TD
     subgraph U["用户态"]
         A["用户应用程序"]

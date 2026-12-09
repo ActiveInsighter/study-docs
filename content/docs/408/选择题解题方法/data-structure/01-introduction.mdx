@@ -139,17 +139,18 @@ $$
 遇到任何复杂度计算题，都可以按照以下步骤分析：
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":16,"nodeSpacing":10,"padding":6}}}%%
 flowchart TD
  A["确定问题规模 n"] --> B["寻找主要基本操作"]
  B --> C{"代码属于哪种结构？"}
  C --> D["普通循环：反推次数"]
- C --> E["嵌套循环：分析变量依赖"]
+ C --> E["嵌套循环：<br/>分析变量依赖"]
  C --> F["递归：分析调用树"]
  D --> G["建立总执行次数表达式"]
  E --> G
  F --> G
- G --> H["求和、化简或确定增长阶"]
- H --> I["保留主导项，选择紧确复杂度"]
+ G --> H["求和、化简或<br/>确定增长阶"]
+ H --> I["保留主导项，<br/>选择紧确复杂度"]
 
 ```
 
@@ -1289,6 +1290,7 @@ int maxFunc(TreeNode* root) {
 这是一个求二叉树高度的算法。
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
 flowchart TD
  A["根结点"] --> B["左孩子"]
  A --> C["右孩子"]
@@ -1524,6 +1526,7 @@ int f2(int n) {
 以 `f1(5)` 为例，其全部调用关系如下：
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
 flowchart TD
  A["f(5)"] --> B["f(4)"]
  A --> C["f(3)"]
@@ -1663,6 +1666,7 @@ $$
 假设初始区间为 $[0,7]$，递归关系为：
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
 flowchart TD
  A["[0,7]：长度8"] --> B["[0,3]：长度4"]
  A --> C["[4,7]：长度4"]
@@ -1895,6 +1899,7 @@ $$
 假设完全二叉树有 15 个结点：
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
 flowchart TD
  A["1"] --> B["2"]
  A --> C["3"]
@@ -2099,6 +2104,7 @@ $$
 #### 逻辑结构
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
 flowchart TD
  A["逻辑结构"] --> B["集合结构"]
  A --> C["线性结构"]

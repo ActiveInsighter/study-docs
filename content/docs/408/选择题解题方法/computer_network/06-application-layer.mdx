@@ -294,7 +294,8 @@ flowchart TD
   <Tab value="迭代查询">
 
 ```mermaid
-flowchart LR
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
+flowchart TD
     H["用户主机"] <-->|"递归查询"| L["本地域名服务器"]
     L <-->|"① 查询与转介"| R["根域名服务器"]
     L <-->|"② 查询与转介"| T["顶级域名服务器"]
@@ -579,7 +580,8 @@ FTP 的命题方式非常固定，核心就是：
 ### 1. FTP 的两条 TCP 连接
 
 ```mermaid
-flowchart LR
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
+flowchart TD
     subgraph C["FTP客户端"]
         C1["控制进程"]
         C2["数据传输进程"]
@@ -1898,6 +1900,7 @@ ARP 也不是每次访问网页时都一定产生新的请求。例如已有有�
 ### 2. 访问网页的完整网络通信过程
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
 flowchart TD
     A["主机接入网络"] --> B["必要时通过DHCP获得IP、网关、DNS配置"]
     B --> C["浏览器输入URL"]
@@ -2038,17 +2041,18 @@ D. HTTP
 应用层选择题可按以下流程分类。
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":16,"nodeSpacing":10,"padding":6}}}%%
 flowchart TD
     A["阅读应用层选择题"] --> B{"属于计算题吗？"}
     B -->|"否"| C["识别协议及功能"]
-    C --> D["检查传输层与服务器端口"]
-    D --> E["检查通信角色与连接方向"]
-    E --> F["检查绝对化表述与题目限定"]
-    B -->|"是"| G["明确统计对象和计时起点"]
+    C --> D["检查传输层与<br/>服务器端口"]
+    D --> E["检查通信角色与<br/>连接方向"]
+    E --> F["检查绝对化表述与<br/>题目限定"]
+    B -->|"是"| G["明确统计对象和<br/>计时起点"]
     G --> H["检查DNS解析及缓存"]
     H --> I["统计HTML及引用对象"]
-    I --> J["确定服务器数量及连接方式"]
-    J --> K["区分串行、并行、流水线"]
+    I --> J["确定服务器数量及<br/>连接方式"]
+    J --> K["区分串行、<br/>并行、流水线"]
     K --> L{"存在MSS或窗口限制？"}
     L -->|"是"| M["逐RTT模拟数据发送"]
     L -->|"否"| N["应用理想RTT公式"]

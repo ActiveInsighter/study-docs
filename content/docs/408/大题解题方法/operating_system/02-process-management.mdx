@@ -778,7 +778,7 @@ Process Clerk {
 ### 2. 第一步：画出工作流水线
 
 ```mermaid
-graph LR
+graph TD
     A[甲：挖坑] --> B[乙：放树苗]
     B --> C[乙：填土]
     C --> D[丙：浇水]
@@ -1748,7 +1748,8 @@ $$
 封装进程 PZ 必须取得一个音频块和五个视频块，才能完成封装并归还全部六个缓冲块。
 
 ```mermaid
-graph LR
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
+graph TD
     A[音频编码PA] -->|1个音频块| Z[封装PZ]
     A -->|管道传递时间戳| B[视频编码PV]
     B -->|5个视频块| Z
@@ -1928,6 +1929,7 @@ $$
 资源分配图可表示为：
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
 graph LR
     R1[R1 × 1] --> P2((P2))
     R2[R2 × 2] --> P1((P1))
@@ -2783,7 +2785,7 @@ $$
 ### 1. 三状态模型必须完全掌握
 
 ```mermaid
-graph LR
+graph TD
     Ready[就绪态] -->|被调度| Running[运行态]
     Running -->|时间片用完或被抢占| Ready
     Running -->|请求I/O或资源不可用| Blocked[阻塞态]
@@ -2992,7 +2994,8 @@ graph TD
 把整个章节压缩成一张知识结构图：
 
 ```mermaid
-graph TD
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
+graph LR
     A[进程管理大题] --> B[同步互斥]
     A --> C[CPU调度]
     A --> D[死锁]

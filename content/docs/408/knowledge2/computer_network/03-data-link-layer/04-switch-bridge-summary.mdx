@@ -327,7 +327,8 @@ $$
 | IEEE 802 LAN | 可从体系结构上理解为 LLC + MAC 子层 |
 
 ```mermaid
-flowchart LR
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
+flowchart TD
     A[网络层分组] --> B[组帧与透明传输]
     B --> C[差错检测/纠错]
     C --> D[可靠传输 ARQ]

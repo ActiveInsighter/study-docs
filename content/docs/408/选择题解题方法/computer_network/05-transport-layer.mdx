@@ -123,7 +123,8 @@ D. 校验和
 从发送方视角理解复用，从接收方视角理解分用。
 
 ```mermaid
-flowchart LR
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
+flowchart TD
     A[应用进程 A] --> D[UDP 复用]
     B[应用进程 B] --> D
     C[应用进程 C] --> D
@@ -1364,6 +1365,7 @@ $$
 假设客户端选择的初始序号为 $x$，服务器选择的初始序号为 $y$。
 
 ```mermaid
+%%{init: {"sequence":{"wrap":true,"width":112,"actorMargin":20,"messageMargin":23}}}%%
 sequenceDiagram
     participant C as 客户端
     participant S as 服务器
@@ -1685,6 +1687,7 @@ $$
 答案：B。
 
 ```mermaid
+%%{init: {"sequence":{"wrap":true,"width":112,"actorMargin":20,"messageMargin":23}}}%%
 sequenceDiagram
     participant C as 客户端
     participant S as 服务器
@@ -1720,6 +1723,7 @@ $$
 由于问最短时间，服务器可以将第二次与第三次挥手合并，不需要在中间继续传输数据。
 
 ```mermaid
+%%{init: {"sequence":{"wrap":true,"width":112,"actorMargin":20,"messageMargin":23}}}%%
 sequenceDiagram
     participant C as 客户 C
     participant S as 服务器 S

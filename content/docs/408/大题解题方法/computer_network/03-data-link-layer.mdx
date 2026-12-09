@@ -112,6 +112,7 @@ $$
 ### 2.2 停止等待协议的时间轴
 
 ```mermaid
+%%{init: {"sequence":{"wrap":true,"width":112,"actorMargin":20,"messageMargin":23}}}%%
 sequenceDiagram
     participant A as 发送方 A
     participant B as 接收方 B
@@ -975,7 +976,8 @@ $$
 两者是完全不同的问题。
 
 ```mermaid
-flowchart TD
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
+flowchart LR
     R[路由器] --- S[交换机]
     S --- H1[主机 H1]
     S --- H[集线器]
@@ -1250,7 +1252,7 @@ H4 向 H5 发送 IP 分组，求 H5 接收到的 802.11 帧中的三个地址。
 传输路径如下：
 
 ```mermaid
-flowchart LR
+flowchart TD
     A[H4] -->|无线帧 To DS=1| B[AP]
     B -->|无线帧 From DS=1| C[H5]
 ```
@@ -1306,7 +1308,7 @@ H4 发出的帧、AP 接收的帧、AP 转发的帧、H5 接收的帧。
 该题使用以下网络场景：
 
 ```mermaid
-flowchart LR
+flowchart TD
     H[服务器 Host-S] --- S[交换机 S]
     S --- AP[桥接模式 AP]
     AP --- A[STA1]
@@ -1460,6 +1462,7 @@ STA1 与 STA2 可以分别和 AP 通信，
 #### RTS/CTS 如何缓解隐藏终端问题？
 
 ```mermaid
+%%{init: {"sequence":{"wrap":true,"width":112,"actorMargin":20,"messageMargin":23}}}%%
 sequenceDiagram
     participant A as STA1
     participant B as AP
@@ -1555,15 +1558,16 @@ STA1 向 Host-S 连续发送多个 TCP 数据段。
 这种跨层综合题可以用一条主线解决：
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":16,"nodeSpacing":10,"padding":6}}}%%
 flowchart TD
     A[无线链路发送数据帧] --> B{MAC 层重试是否成功}
-    B -->|是| C[TCP 可能感知不到这次丢帧]
-    B -->|否| D[TCP 接收端出现数据缺口]
+    B -->|是| C["TCP 可能感知不到<br/>这次丢帧"]
+    B -->|否| D["TCP 接收端出现<br/>数据缺口"]
     D --> E[后续乱序数据到达]
     E --> F[产生重复累计 ACK]
     F --> G{满足经典快速重传条件}
     G -->|是| H[快速重传缺失数据段]
-    G -->|否| I[通常等待超时或其他恢复机制]
+    G -->|否| I["通常等待超时或<br/>其他恢复机制"]
 ```
 
 必须区分：
@@ -1727,6 +1731,7 @@ $$
 网络结构可简化为：
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
 flowchart TD
     R[路由器 R] ---|VLAN-10 接口| S1[交换机 S1]
     R ---|VLAN-20 接口| S1
