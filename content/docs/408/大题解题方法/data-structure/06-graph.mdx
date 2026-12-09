@@ -1316,6 +1316,7 @@ $$
 原图的全部有向边为：
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
 flowchart LR
     V1((1)) -->|2| V2((2))
     V1 -->|3| V3((3))
@@ -1388,6 +1389,7 @@ $$
 这道题中，其余 9 条边均为关键活动。从源点到汇点沿关键活动枚举，得到三条关键路径。
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
 flowchart LR
     A((1)) -->|2| B((2))
     A -->|3| C((3))
@@ -1669,6 +1671,7 @@ $$
 $$
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":16,"nodeSpacing":10,"padding":6}}}%%
 graph TD
     subgraph S1["方案一：费用 16"]
         T1((TL)) ---|2| J1((JN))
@@ -2750,34 +2753,35 @@ A 到 C 的最短路径是直接经过 AC，距离为 5。
 ## 十五、整章知识思维导图
 
 ```mermaid
-flowchart TD
-    G["图的大题核心体系"]
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
+flowchart LR
+    G["图的<br/>大题核心体系"]
 
-    G --> A["存储与基本操作"]
+    G --> A["存储与<br/>基本操作"]
     G --> B["图的遍历"]
     G --> C["图的经典应用"]
-    G --> D["数学性质与实际建模"]
+    G --> D["数学性质与<br/>实际建模"]
 
-    A --> A1["邻接矩阵：行出列入"]
-    A --> A2["邻接表：逐边扫描"]
-    A --> A3["度数统计、EL路径"]
+    A --> A1["邻接矩阵：<br/>行出列入"]
+    A --> A2["邻接表：<br/>逐边扫描"]
+    A --> A3["度数统计、<br/>EL路径"]
 
-    B --> B1["DFS：可达性、连通分量"]
-    B --> B2["BFS：层次遍历、无权最短路"]
+    B --> B1["DFS：<br/>可达性、<br/>连通分量"]
+    B --> B2["BFS：<br/>层次遍历、<br/>无权最短路"]
 
     C --> C1["拓扑排序"]
     C --> C2["关键路径"]
     C --> C3["最小生成树"]
     C --> C4["最短路径"]
 
-    C1 --> E1["入度、唯一性、删边"]
-    C2 --> E2["正向取大、逆向取小"]
-    C3 --> E3["Prim、Kruskal、等权替换"]
-    C4 --> E4["Dijkstra、Floyd、松弛"]
+    C1 --> E1["入度、唯一性、<br/>删边"]
+    C2 --> E2["正向取大、<br/>逆向取小"]
+    C3 --> E3["Prim、Kruskal、<br/>等权替换"]
+    C4 --> E4["Dijkstra、Floyd、<br/>松弛"]
 
-    D --> D1["矩阵的幂与压缩存储"]
-    D --> D2["OSPF、光缆、工程调度"]
-    D --> D3["正确性证明与构造反例"]
+    D --> D1["矩阵的幂与<br/>压缩存储"]
+    D --> D2["OSPF、光缆、<br/>工程调度"]
+    D --> D3["正确性证明与<br/>构造反例"]
 
 ```
 

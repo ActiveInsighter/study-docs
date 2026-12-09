@@ -358,6 +358,7 @@ D. 将磁盘索引结点中的链接计数器减1
 ### 5.2 三种物理分配方式的本质
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":16,"nodeSpacing":10,"padding":6}}}%%
 flowchart TD
  subgraph A["连续分配"]
  A1["起始块 10"] --> A2["块 10"] --> A3["块 11"] --> A4["块 12"]
@@ -446,6 +447,7 @@ FAT 属于显式链接分配。
 ### 6.1 从树的角度理解混合索引
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
 flowchart TD
  A["inode"] --> B["直接索引指针"]
  A --> C["一级间接指针"]
@@ -696,7 +698,8 @@ $$
 #### 第三步：统计新读取的块
 
 ```mermaid
-flowchart TD
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
+flowchart LR
  A["inode：已在内存"] --> B["一级索引块"]
  B --> C["数据块 1033"]
  A --> D["二级根索引块"]

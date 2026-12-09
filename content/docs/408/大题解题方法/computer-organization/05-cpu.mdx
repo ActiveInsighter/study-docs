@@ -558,7 +558,8 @@ $$
 ### 3.1 单周期数据通路的基本模型
 
 ```mermaid
-flowchart LR
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
+flowchart TD
  PC[PC] --> IM[指令存储器]
  IM --> RF[寄存器堆]
  IM --> EXT[立即数扩展器]
@@ -1138,7 +1139,8 @@ $$
 看似陌生，其实就是基址、变址、移位和立即数扩展的组合。
 
 ```mermaid
-flowchart LR
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
+flowchart TD
  A[Index] --> SH[组合移位器]
  S[ShiftOp] -.-> SH
  B[Base] --> ADD1[加法器1]
@@ -1549,7 +1551,7 @@ $$
 如果后续指令正好需要这个结果，完全可以通过旁路直接获得，而不必等待 WB。
 
 ```mermaid
-flowchart LR
+flowchart TD
  A[ALU] --> B[EX/MEM]
  B --> C[MEM]
  C --> D[MEM/WB]
@@ -2355,7 +2357,7 @@ T  N  N  N  T
 常见标准饱和计数器的状态转换如下：
 
 ```mermaid
-flowchart LR
+flowchart TD
  A["00 强不跳转"] -->|T| B["01 弱不跳转"]
  B -->|T| C["10 弱跳转"]
  C -->|T| D["11 强跳转"]

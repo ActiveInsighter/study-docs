@@ -67,6 +67,7 @@ description: "IPv4 子网划分、路由表、ARP、NAT、路由协议、分片�
 整个过程可以拆解为：
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
 flowchart TD
 A[源主机构造 IP 数据报] --> B{目的 IP 属于本地子网?}
 B -->|是| C[直接交付目的主机]

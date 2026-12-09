@@ -1062,6 +1062,7 @@ $$
 ### 3. 缺页异常完整处理过程
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
 flowchart TD
     A[CPU 访问虚拟地址] --> B[检查地址映射与访问条件]
     B --> C{合法页面是否在内存}

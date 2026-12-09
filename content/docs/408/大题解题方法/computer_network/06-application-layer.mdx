@@ -1447,7 +1447,7 @@ HTTP 的默认服务端口为 80。
 ### 1. 邮件传输的完整过程
 
 ```mermaid
-flowchart LR
+flowchart TD
     A["发送方邮件客户端"] -->|SMTP| B["发送方邮件服务器"]
     B -->|SMTP| C["接收方邮件服务器"]
     C -->|POP3或IMAP| D["接收方邮件客户端"]

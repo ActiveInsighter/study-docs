@@ -1046,7 +1046,7 @@ IP地址负责标识端到端的通信对象，MAC地址负责以太网链路上
 假设H1通过两个路由器R1、R2访问H2：
 
 ```mermaid
-flowchart LR
+flowchart TD
  H1[主机 H1] --> R1[路由器 R1] --> R2[路由器 R2] --> H2[主机 H2]
 ```
 
@@ -1189,12 +1189,13 @@ H1与H2属于同一子网，H3与H4也属于同一子网，在题设正常链路
 #### 通用的连通性分析流程
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":16,"nodeSpacing":10,"padding":6}}}%%
 flowchart TD
- A[使用发送方掩码判断目的地址] --> B{目的地址是直连子网?}
- B -->|是| C[检查二层连通性并解析目标主机 MAC]
+ A["使用发送方掩码<br/>判断目的地址"] --> B{目的地址是直连子网?}
+ B -->|是| C["检查二层连通性并<br/>解析目标主机 MAC"]
  B -->|否| D[查找下一跳或默认网关]
  D --> E{网关可达?}
- E -->|是| F[交给路由器并继续检查路由]
+ E -->|是| F["交给路由器并继续<br/>检查路由"]
  E -->|否| G[无法按该路由正常交付]
  C --> H[检查反向通信路径]
  F --> H
@@ -1510,6 +1511,7 @@ ICMP属于网络层辅助协议，其报文直接封装在IP数据报中，不�
 ### 1. DHCP四步过程
 
 ```mermaid
+%%{init: {"sequence":{"wrap":true,"width":112,"actorMargin":20,"messageMargin":23}}}%%
 sequenceDiagram
  participant C as DHCP 客户端
  participant S as DHCP 服务器
@@ -2197,7 +2199,7 @@ OpenFlow 1.0并不意味着可以直接匹配HTTP报文中的URL等任意应用�
 固定主机B向A发送数据报。
 
 ```mermaid
-flowchart LR
+flowchart TD
  B[固定主机 B] -->|目的 IP：永久地址| H[归属代理]
  H -->|外层目的 IP：转交地址| F[外地代理]
  F -->|解封装并交付原数据报| A[移动主机 A]

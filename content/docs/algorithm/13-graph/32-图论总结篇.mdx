@@ -31,7 +31,8 @@ summary: 系统回顾图的存储、DFS/BFS、网格图、并查集、最小生�
 ## 1. 图论知识地图
 
 ```mermaid
-flowchart TD
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
+flowchart LR
     A[图论问题] --> B[图的表示]
     A --> C[搜索与遍历]
     A --> D[连通性与成环]
@@ -44,21 +45,21 @@ flowchart TD
 
     C --> C1[DFS]
     C --> C2[BFS]
-    C1 --> C3[回溯 / 路径枚举]
-    C1 --> C4[网格染色 / 连通块]
-    C2 --> C5[层序扩散 / 单位权最短路]
+    C1 --> C3["回溯 /<br/>路径枚举"]
+    C1 --> C4["网格染色 /<br/>连通块"]
+    C2 --> C5["层序扩散 /<br/>单位权最短路"]
 
     D --> D1[DFS / BFS]
     D --> D2[并查集]
 
     E --> E1[Prim]
-    E --> E2[Kruskal + 并查集]
+    E --> E2["Kruskal +<br/>并查集"]
 
     F --> F1[拓扑排序]
 
     G --> G1[BFS]
     G --> G2[Dijkstra]
-    G --> G3[Bellman-Ford / SPFA]
+    G --> G3["Bellman-Ford /<br/>SPFA"]
     G --> G4[Floyd-Warshall]
     G --> G5[A*]
 ```

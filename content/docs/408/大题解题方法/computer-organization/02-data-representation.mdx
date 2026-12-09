@@ -380,7 +380,8 @@ $$
 因此，减法只需要在加法器的基础上增加取反控制和最低位进位控制。
 
 ```mermaid
-graph LR
+%%{init: {"flowchart":{"rankSpacing":18,"nodeSpacing":12,"padding":6}}}%%
+graph TD
  A["操作数 A"] --> ADD["n 位加法器"]
  B["操作数 B"] --> XOR["按位异或控制"]
  SUB["减法控制信号 SUB"] --> XOR
