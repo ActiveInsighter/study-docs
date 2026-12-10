@@ -30,6 +30,18 @@ export function buildMindMapLegacyRedirects(routes) {
   return redirects;
 }
 
+// The replacement archive has no overview MDX. Keep previously shared entry links alive.
+export function buildChoiceAnalysisLegacyRedirects() {
+  const source = '/docs/408/choice-analysis';
+  const target = `${source}/data-structure/chapter-01/concepts`;
+  return [
+    { source, destination: `${target}/` },
+    { source: `${source}/`, destination: `${target}/` },
+    { source: `${source}.md`, destination: `${target}.md` },
+    { source: `/android${source}.md`, destination: `/android${target}.md` },
+  ];
+}
+
 export function buildCloudflareRedirects(rewrites, staticRedirects = []) {
   if (!Array.isArray(rewrites) || rewrites.length === 0) {
     throw new Error('Expected at least one EdgeOne rewrite to translate for Cloudflare.');
@@ -182,7 +194,7 @@ export async function prepareCloudflareStaticAssets(outputRoot = path.resolve('.
   const legacyRoutes = JSON.parse(await readFile(new URL('../lib/mind-map/legacy-routes.json', import.meta.url), 'utf8'));
   const redirects = buildCloudflareRedirects(
     [...edgeOneConfig.rewrites, ...canonicalNames.rewrites],
-    buildMindMapLegacyRedirects(legacyRoutes),
+    [...buildMindMapLegacyRedirects(legacyRoutes), ...buildChoiceAnalysisLegacyRedirects()],
   );
 
   await stat(notFoundPath);

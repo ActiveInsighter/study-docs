@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 // @ts-expect-error The deployment helper is intentionally a Node.js ESM script.
 import {
+  buildChoiceAnalysisLegacyRedirects,
   buildCloudflareAssetsIgnore,
   buildCloudflareHeaders,
   buildCloudflareRedirects,
@@ -27,6 +28,17 @@ describe('Cloudflare Workers Static Assets deployment', () => {
     }
     expect(text.indexOf(' 301\n')).toBeLessThan(text.indexOf(' 200\n'));
     expect(legacy.length).toBeLessThan(CLOUDFLARE_STATIC_REDIRECT_LIMIT);
+  });
+
+  it('takes old choice-analysis entry links to the new first article', () => {
+    const target = '/docs/408/choice-analysis/data-structure/chapter-01/concepts';
+    expect(existsSync(resolve('content', target.slice(1) + '.mdx'))).toBe(true);
+    expect(buildChoiceAnalysisLegacyRedirects()).toEqual([
+      { source: '/docs/408/choice-analysis', destination: target + '/' },
+      { source: '/docs/408/choice-analysis/', destination: target + '/' },
+      { source: '/docs/408/choice-analysis.md', destination: target + '.md' },
+      { source: '/android/docs/408/choice-analysis.md', destination: '/android' + target + '.md' },
+    ]);
   });
 
   it('rejects redirect chains, loops, wildcard aliases and oversized static lists', () => {
