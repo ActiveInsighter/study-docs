@@ -149,6 +149,8 @@ describe('study module metadata structure', () => {
       'kaoyan-methods',
       'kaoyan-changnanju',
       'knowledge-points',
+      'translation-summary-1210',
+      'essay-vocabulary',
     ]);
     expect(englishVocabularyMeta.pages).toEqual([
       'index',
