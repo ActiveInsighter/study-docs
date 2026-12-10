@@ -67,6 +67,7 @@ describe('study module metadata structure', () => {
       'knowledge2',
       'mind-maps',
       '选择题解题方法',
+      'choice-analysis',
       '大题解题方法',
       'exam',
     ]);
