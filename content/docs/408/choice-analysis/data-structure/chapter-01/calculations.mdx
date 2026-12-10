@@ -1,0 +1,832 @@
+---
+title: 绪论 · 计算题
+description: 循环次数、数列求和、递推式、平均复杂度与空间峰值的计算方法
+---
+
+本章计算题的核心是时间复杂度与空间复杂度。表面上是各种 C/C++ 代码，实际上大部分都能转化为数列求和、不等式反解、递归树计数或整体计数。以下来源与题目模型沿用原稿；补充变式不是真题。
+
+| 真题 | 计算模型 | 结果 |
+| --- | --- | --- |
+| 2011 | 倍增循环 | $O(\log n)$ |
+| 2012 | 阶乘递归 | $O(n)$ |
+| 2014 | 独立双层循环 | $O(n\log n)$ |
+| 2017 | 累加反解 | $O(\sqrt n)$ |
+| 2019 | 平方终止条件 | $O(\sqrt n)$ |
+| 2022 | 等比型依赖循环 | $O(n)$ |
+| 2025 | 根号范围与等差求和 | $O(n)$ |
+
+2023 年真题（顺序有序表操作代价）见概念题。王道第 1 套第 2 题见依赖循环；其余模拟题的具体执行机制见分析题。
+
+## 基本计算方法
+
+```mermaid
+flowchart TD
+    A[确定规模与基本操作] --> B{问什么?}
+    B -->|时间| C[统计全部工作量]
+    B -->|空间| D[统计峰值空间]
+    C --> E{执行结构}
+    E -->|循环| F[反解次数或求和]
+    E -->|递归| G[递推式或递归树]
+```
+
+通常以固定字长的基本算术、比较和赋值为常数时间，不考虑大整数与溢出。计算出总量后忽略常数系数、低阶项和对数的固定底数，选最紧确的增长阶。
+
+<Accordions>
+<Accordion title="常用数列求和公式">
+
+| 求和 | 数量级 |
+| --- | --- |
+| $\sum_{i=1}^n1=n$ | $\Theta(n)$ |
+| $\sum_{i=1}^ni=n(n+1)/2$ | $\Theta(n^2)$ |
+| $\sum_{i=1}^ni^2=n(n+1)(2n+1)/6$ | $\Theta(n^3)$ |
+| $\sum_{i=1}^ni^p$（固定 $p\geq0$） | $\Theta(n^{p+1})$ |
+| $\sum_{i=0}^k2^i=2^{k+1}-1$ | $\Theta(2^k)$ |
+| $\sum_{i=0}^k n/2^i$ | $\Theta(n)$ |
+| $\sum_{i=1}^n1/i$ | $\Theta(\log n)$ |
+| $\sum_{i=1}^n\log i$ | $\Theta(n\log n)$ |
+
+</Accordion>
+<Accordion title="上下界夹逼与最大项判断">
+
+例如 $T(n)=1+2+\cdots+n$，上界为 $n^2$，取后约一半的项，每项至少为 $n/2$，得到下界 $n^2/4$，于是 $T(n)=\Theta(n^2)$。
+
+正项固定公比且公比不等于 1 的等比数列，其和与最大项同阶；等差数列不能只看最大项，应同时考虑项数。若循环中的变量数值增长很快，但不参与终止条件且不改变基本操作成本，也无需将数值大小直接作为复杂度。
+
+</Accordion>
+<Accordion title="复杂度表达式化简">
+
+| 原式 | 化简 |
+| --- | --- |
+| $O(\log(n^2))$ | $O(\log n)$ |
+| $O(\log(2^n))$、$O(2^{\log_2n})$ | $O(n)$ |
+| $O(2^{2\log_2n})$ | $O(n^2)$ |
+| $O(n+\sqrt n\log n)$ | $O(n)$ |
+| $O(n^2+n\log n)$ | $O(n^2)$ |
+| $O(n\log n+n)$、$O(n\log(n^2))$ | $O(n\log n)$ |
+| $O(\log(n!))$ | $O(n\log n)$ |
+
+任意固定正幂次的多项式最终增长快于固定幂次的对数函数，例如 $(\log n)^{100}=o(n^{0.01})$。任意固定底数大于 1 的指数函数最终增长快于固定次数的多项式。两个独立规模 $m,n$ 必须保留，不能任意视为同阶。
+
+</Accordion>
+</Accordions>
+
+## 单层循环与累加反解
+
+<Tabs items={['加减型', '乘除型', '幂次条件', '累加型']}>
+<Tab value="加减型">
+
+固定步长的加减型循环，执行次数取决于循环区间长度，而非最终变量值。
+
+| 循环 | 复杂度 |
+| --- | --- |
+| `i=0; i<n; i++` | $O(n)$ |
+| `i=0; i<n; i+=3` | $O(n)$ |
+| `i=n; i>0; i--` | $O(n)$ |
+| `i=0; i<n*n; i++` | $O(n^2)$ |
+| `i=n/2; i<n; i++` | $O(n)$ |
+| `i=n; i<n+10; i++` | $O(1)$ |
+
+</Tab>
+<Tab value="乘除型">
+
+**2011 年真题**
+
+```c
+x = 2;
+while (x < n / 2)
+    x = 2 * x;
+```
+
+执行 $t$ 次后 $x=2^{t+1}$。终止时 $2^{t+1}\geq\lfloor n/2\rfloor$，因此 $t=\Theta(\log n)$。
+
+一般从正数 $a$ 开始，每次乘以固定常数 $q>1$，直到达到 $b$（$b>a$），次数约为 $\log_q(b/a)$。决定数量级的是终值与初值的比例。
+
+| 循环 | 复杂度 |
+| --- | --- |
+| `i=1; i<n; i*=2` | $O(\log n)$ |
+| `i=1; i<n; i*=3` | $O(\log n)$ |
+| `i=n; i>0; i/=2` | $O(\log n)$（整数） |
+| `i=1; i<n*n; i*=2` | $O(\log n)$ |
+| `i=1; i*i<n; i*=2` | $O(\log n)$ |
+| `i=n; i>n/8; i/=2` | $O(1)$ |
+
+<Accordions>
+<Accordion title="拓展：每次平方的双对数循环">
+
+```c
+i = 2;
+while (i < n)
+    i = i * i;
+```
+
+执行 $t$ 次后 $i=2^{2^t}$。由 $2^{2^t}\geq n$，连续取两次对数，得到 $t=\Theta(\log\log n)$。
+
+</Accordion>
+</Accordions>
+
+</Tab>
+<Tab value="幂次条件">
+
+**2019 年真题**
+
+```c
+x = 0;
+while (n >= (x + 1) * (x + 1))
+    x = x + 1;
+```
+
+条件为 $(x+1)^2\leq n$，更新每次加 1，所以恰好执行 $\lfloor\sqrt n\rfloor$ 次，复杂度为 $O(\sqrt n)$。
+
+| 条件 | 更新 | 复杂度 |
+| --- | --- | --- |
+| $i<n$ | `i++` | $O(n)$ |
+| $i^k<n$ | `i++` | $O(n^{1/k})$ |
+| $i^k<n$ | `i*=2` | $O(\log n)$ |
+
+其中 $k$ 为固定正整数，变量从适当的正常数开始。更新方式决定如何增长，终止条件决定增长到哪里。条件中有平方，并不意味着复杂度一定为平方阶或根号阶。
+
+</Tab>
+<Tab value="累加型">
+
+**2017 年真题**
+
+```c
+int func(int n) {
+    int i = 0, sum = 0;
+    while (sum < n)
+        sum += ++i;
+    return i;
+}
+```
+
+执行 $t$ 次后，$i=t$，累加值依次为 1、3、6、10……。终止次数是满足以下不等式的最小非负整数 $t$：
+
+$$
+1+2+\cdots+t=\frac{t(t+1)}2\geq n
+$$
+
+所以 $t=\Theta(\sqrt n)$。不能因 `++i` 就判断为线性阶，终止条件实际取决于 `sum`。
+
+如果每轮累加值为 $a_i$，先建立 $S(t)=\sum_{i=1}^t a_i$，再反解使 $S(t)\geq n$ 的最小次数（假设非负累加且能终止）。
+
+| 每轮累加 | 累加量 | 复杂度 |
+| --- | --- | --- |
+| 正常数 | $\Theta(t)$ | $O(n)$ |
+| $i$ | $\Theta(t^2)$ | $O(\sqrt n)$ |
+| $i^2$ | $\Theta(t^3)$ | $O(n^{1/3})$ |
+| $i^p$ | $\Theta(t^{p+1})$ | $O(n^{1/(p+1)})$ |
+| $2^i$ | $\Theta(2^t)$ | $O(\log n)$ |
+
+这里 $i$ 每轮加 1，$p$ 为固定非负整数；等比累加也可用每轮 `i*=2` 实现。
+
+</Tab>
+</Tabs>
+
+## 多层循环
+
+先检查内层是否依赖外层，以及是否在每轮重新初始化。顺序执行做加法，独立嵌套做乘法，依赖嵌套做求和；不重置的单调指针则要整体计数。
+
+$$
+T(n)=\Theta\left(m+\sum_{k=1}^m f(i_k)\right)
+$$
+
+其中 $m$ 为外层次数，$f(i_k)$ 为第 $k$ 轮内层实际执行次数（每次常数代价）。外层自身开销不能遗漏。
+
+<Tabs items={['独立循环', '等差/幂次', '等比', '步长依赖']}>
+<Tab value="独立循环">
+
+**2014 年真题**
+
+```c
+count = 0;
+for (k = 1; k <= n; k *= 2)
+    for (j = 1; j <= n; j++)
+        count++;
+```
+
+外层取值 $1,2,4,\ldots,2^{\lfloor\log_2n\rfloor}$，执行 $\lfloor\log_2n\rfloor+1$ 次。内层每次执行 $n$ 次：
+
+$$
+T(n)=n(\lfloor\log_2n\rfloor+1)
+$$
+
+结果为 $\Theta(n\log n)$。注意外层包括初始的 1，不能少算一次。
+
+| 外层次数 | 内层次数 | 总量级 |
+| --- | --- | --- |
+| $n$ | $n$ | $n^2$ |
+| $n$ | $\log n$ | $n\log n$ |
+| $\log n$ | $\log n$ | $(\log n)^2$ |
+| $\sqrt n$ | $n$ | $n^{3/2}$ |
+| $\sqrt n$ | $\sqrt n$ | $n$ |
+| $\sqrt n$ | $\log n$ | $\sqrt n\log n$ |
+
+</Tab>
+<Tab value="等差/幂次">
+
+**三角形循环**：外层从 1 到 $n$，内层从 1 到 $i$，或者内层从 $i$ 到 $n$，总次数都是 $n(n+1)/2=\Theta(n^2)$。
+
+**27 王道第 1 套第 2 题**
+
+```c
+for (i = 1; i <= n; i++) {
+    for (j = 2 * i; j <= n; j++) {
+        y += i * j;
+    }
+}
+```
+
+只有 $2i\leq n$ 时内层才会执行。令 $m=\lfloor n/2\rfloor$，内层次数为 $n-2i+1$，故：
+
+$$
+\begin{aligned}
+W(n)&=\sum_{i=1}^{m}(n-2i+1)\\
+&=m(n-m)=\Theta(n^2)
+\end{aligned}
+$$
+
+`j=2*i` 是初值，而不是更新方式，实际更新为 `j++`。外层仍执行 $n$ 次，但不影响最终平方阶。
+
+**2025 年真题**
+
+```c
+for (i = 1; i * i <= n; i++)
+    for (j = 1; j <= i; j++)
+        count++;
+```
+
+设 $m=\lfloor\sqrt n\rfloor$，总工作量为 $m(m+1)/2=\Theta(n)$。
+
+**通用幂次模型**：若外层固定步长从 1 增至 $n^a$，内层工作量为 $\Theta(i^b)$（固定 $a>0,b\geq0$），则：
+
+$$
+T(n)=\Theta(n^{a(b+1)})
+$$
+
+| 外层最大值 | 内层次数 | 总量级 |
+| --- | --- | --- |
+| $n$ | $i$ / $i^2$ | $n^2$ / $n^3$ |
+| $\sqrt n$ | $i$ / $i^2$ | $n$ / $n^{3/2}$ |
+| $n^{1/3}$ | $i$ / $i^2$ | $n^{2/3}$ / $n$ |
+
+</Tab>
+<Tab value="等比">
+
+**2022 年真题**
+
+```c
+int sum = 0;
+for (int i = 1; i < n; i *= 2)
+    for (int j = 0; j < i; j++)
+        sum++;
+```
+
+当 $n=16$，外层取值 1、2、4、8，总执行次数为 15。一般 $n>1$，令 $m=\lceil\log_2n\rceil$，则：
+
+$$
+W(n)=1+2+\cdots+2^{m-1}=2^m-1
+$$
+
+所以 $T(n)=\Theta(n)$。与 2014 年的区别在于每轮的工作量不是固定的 $n$，而是随 $i$ 倍增。
+
+| 外层取值（省略取整） | 内层次数 | 总量级 |
+| --- | --- | --- |
+| $1,2,4,\ldots,n$ | $i$ | $n$ |
+| $1,2,4,\ldots,n$ | $i^2$ | $n^2$ |
+| $1,2,4,\ldots,n$ | $\sqrt i$ | $\sqrt n$ |
+| $1,2,4,\ldots,\sqrt n$ | $i$ | $\sqrt n$ |
+| $1,2,4,\ldots,\sqrt n$ | $i^2$ | $n$ |
+| $n,n/2,n/4,\ldots,1$ | $i$ | $n$ |
+
+等比递减时 $n\leq n+\lfloor n/2\rfloor+\cdots<2n$。固定公比的正项等比数列（公比不为 1），和与最大项同阶。
+
+</Tab>
+<Tab value="步长依赖">
+
+```c
+for (i = 1; i <= n; i++)
+    for (j = i; j <= n; j += i)
+        count++;
+```
+
+固定 $i$，内层次数为 $\lfloor n/i\rfloor$：
+
+$$
+\begin{aligned}
+T(n)&=\Theta\left(\sum_{i=1}^n\left\lfloor\frac ni\right\rfloor\right)\\
+&=\Theta(n\log n)
+\end{aligned}
+$$
+
+若改为 `j=i*i; j<=n; j+=i*i`，内层仅在 $i\leq\sqrt n$ 时执行，总次数为 $\sum_{i=1}^{\lfloor\sqrt n\rfloor}\lfloor n/i^2\rfloor=\Theta(n)$（平方倒数级数收敛），加上外层开销仍为 $\Theta(n)$。
+
+| 内层循环（外层 $i=1,\ldots,n$） | 总量级 |
+| --- | --- |
+| `j=1; j<=i; j++` | $n^2$ |
+| `j=i; j<=n; j++` | $n^2$ |
+| `j=i; j<=n; j+=i` | $n\log n$ |
+| `j=1; j<=i; j*=2` | $n\log n$ |
+| `j=1; j<=i; j+=i` | $n$ |
+
+`j+=i` 与 `j*=i` 不同，后者还需检查 $i=1$ 时能否终止。内层为对数级时可用后半段夹逼：后约一半的 $i$ 均有 $\Theta(\log n)$ 次操作。
+
+</Tab>
+</Tabs>
+
+## 递归复杂度计算
+
+时间复杂度需要统计全部调用的工作量；空间复杂度需要统计最大同时存活的辅助空间。具体递归调用机制及树高、斐波那契等模拟题见分析题。
+
+<Tabs items={['单分支', '多分支', '空间计算']}>
+<Tab value="单分支">
+
+**2012 年真题（阶乘）**
+
+```c
+int fact(int n) {
+    if (n <= 1) return 1;
+    return n * fact(n - 1);
+}
+```
+
+每次只产生一个规模减一的子调用，且额外工作为常数。$T(n)=T(n-1)+\Theta(1)=\Theta(n)$。结果为 $n!$ 不代表计算时间为阶乘级。
+
+| 递推式 | 时间复杂度 |
+| --- | --- |
+| $T(n)=T(n-1)+\Theta(1)$ | $\Theta(n)$ |
+| $T(n)=T(n-1)+\Theta(n)$ | $\Theta(n^2)$ |
+| $T(n)=T(n-1)+\Theta(n^2)$ | $\Theta(n^3)$ |
+| $T(n)=T(n/2)+\Theta(1)$ | $\Theta(\log n)$ |
+| $T(n)=T(n/2)+\Theta(n)$ | $\Theta(n)$ |
+| $T(n)=T(n/2)+\Theta(n^2)$ | $\Theta(n^2)$ |
+
+规模减一是等差型展开，规模减半是等比型展开。减半且每次常数工作时才是对数级；如果每次还扫描当前规模的数据，则总量为 $n+n/2+n/4+\cdots=\Theta(n)$。
+
+</Tab>
+<Tab value="多分支">
+
+以两个规模减半的子调用为例：
+
+```mermaid
+flowchart TD
+    A[第0层：1次] --> B[第1层：2次]
+    B --> C[第2层：4次]
+    C --> D[最后一层：约n次]
+```
+
+假设 $n$ 为 2 的幂，每个调用额外工作为常数，总调用数为 $1+2+4+\cdots+n=2n-1$，所以 $T(n)=\Theta(n)$。
+
+如果每次调用还要线性扫描当前子问题，则每层总工作量为 $\Theta(n)$，共有 $\Theta(\log n)$ 层，总时间为 $\Theta(n\log n)$，例如归并排序。
+
+<Accordions>
+<Accordion title="主定理（常用分治模型）">
+
+若 $T(n)=aT(n/b)+\Theta(n^d)$，其中 $a\geq1,b>1,d\geq0$ 为固定常数，递归在常数规模停止，令 $p=\log_ba$：
+
+$$
+T(n)=\begin{cases}
+\Theta(n^p),&p>d\\
+\Theta(n^d\log n),&p=d\\
+\Theta(n^d),&p<d
+\end{cases}
+$$
+
+| 递推关系 | 结果 |
+| --- | --- |
+| $2T(n/2)+\Theta(1)$ | $\Theta(n)$ |
+| $2T(n/2)+\Theta(n)$ | $\Theta(n\log n)$ |
+| $2T(n/2)+\Theta(n^2)$ | $\Theta(n^2)$ |
+| $4T(n/2)+\Theta(1)$ 或 $\Theta(n)$ | $\Theta(n^2)$ |
+| $4T(n/2)+\Theta(n^2)$ | $\Theta(n^2\log n)$ |
+| $3T(n/2)+\Theta(n)$ | $\Theta(n^{\log_2 3})$ |
+
+不符合这一递推形式时，优先递归展开或递归树求和。
+
+</Accordion>
+<Accordion title="指数级递归">
+
+若 $T(n)=2T(n-1)+\Theta(1)$，每层调用数翻倍，深度线性，总量 $\Theta(2^n)$。朴素斐波那契递归为 $T(n)=T(n-1)+T(n-2)+\Theta(1)$，紧确阶为 $\Theta(\varphi^n)$，其中 $\varphi=(1+\sqrt5)/2$；通常只需识别其指数级性质，常用上界 $O(2^n)$。
+
+</Accordion>
+</Accordions>
+
+</Tab>
+<Tab value="空间计算">
+
+对于非递归算法，固定数量的变量为 $O(1)$；长度为 $2n+10$、$\sqrt n$、$n\log n$ 的额外数组分别为 $O(n)$、$O(\sqrt n)$、$O(n\log n)$；$n\times n$ 的矩阵为 $O(n^2)$。
+
+普通串行递归且每层常数空间时，辅助栈空间与最大调用深度同阶。若每个栈帧还占用随规模变化的数组，则需要沿活动调用链求和（假设局部数组在子调用执行时仍存在）。
+
+| 每次规模变化 | 每层空间 | 总辅助空间 |
+| --- | --- | --- |
+| 减一 | $\Theta(1)$ | $\Theta(n)$ |
+| 减半 | $\Theta(1)$ | $\Theta(\log n)$ |
+| 减半 | $\Theta(n_i)$ | $\Theta(n)$ |
+| 减一 | $\Theta(n_i)$ | $\Theta(n^2)$ |
+
+后两项分别由 $n+n/2+n/4+\cdots$ 与 $n+(n-1)+\cdots+1$ 得到。若还存在其他长期存活的辅助结构，也需计入峰值。
+
+| 算法 | 时间量级 | 辅助空间量级 |
+| --- | --- | --- |
+| 递归阶乘 | $n$ | $n$ |
+| 迭代阶乘 | $n$ | $1$ |
+| 递归折半查找（最坏） | $\log n$ | $\log n$ |
+| 迭代折半查找（最坏） | $\log n$ | $1$ |
+| 普通二叉树完整遍历 | $n$ | $h$ |
+| 双分支减半、常数工作 | $n$ | $\log n$ |
+| 双指针扫描 | $n$ | 通常为 $1$ |
+
+</Tab>
+</Tabs>
+
+## 平均操作次数
+
+若各输入情况发生概率为 $p_i$，平均执行时间为 $\sum_i p_iT_i(n)$；最好和最坏分别取同规模下的最小值与最大值。
+
+| 问题（等概率假设） | 平均次数 |
+| --- | --- |
+| 顺序查找成功 | $(1+\cdots+n)/n=(n+1)/2$ |
+| 顺序表插入 | $(n+\cdots+0)/(n+1)=n/2$ |
+| 顺序表删除 | $((n-1)+\cdots+0)/n=(n-1)/2$ |
+
+以上平均次数均为线性阶。顺序表插入位置等概率且容量充足，删除位置等概率。2023 年真题中，折半定位虽只需对数时间，但整体插入仍要考虑移动代价。
+
+<Callout type="idea" title="整体计数题与特殊算法">
+
+双指针、滑动窗口、自底向上建堆不能简单将每轮的最大代价乘以轮数。其具体过程、证明及模拟题已归入分析题；计算时仍须计入外层控制开销。
+
+</Callout>
+
+## 综合变式训练
+
+以下 10 道为原稿的原创迁移练习，并非题库原题。涉及整体计数、递归或树的变式保留在此作为数值量级自测，分析题不再重复展示。
+
+**第 1 题：累加与终止条件**
+
+```c
+int i = 0, s = 0;
+while (s < n * n) {
+    i++;
+    s += i;
+}
+```
+
+A. $O(\sqrt n)$
+
+B. $O(n)$
+
+C. $O(n\log n)$
+
+D. $O(n^2)$
+
+<Accordions>
+<Accordion title="答案与解析">
+
+**答案：B。**
+
+执行 $t$ 次之后：
+
+$$
+s=\frac{t(t+1)}2
+$$
+
+令：
+
+$$
+t^2=\Theta(n^2)
+$$
+
+得到：
+
+$$
+t=\Theta(n)
+$$
+
+</Accordion>
+</Accordions>
+
+**第 2 题：根号与幂级数结合**
+
+```c
+for (i = 1; i * i <= n; i++)
+    for (j = 1; j <= i * i; j++)
+        count++;
+```
+
+A. $O(n)$
+
+B. $O(n\log n)$
+
+C. $O(n^{3/2})$
+
+D. $O(n^2)$
+
+<Accordions>
+<Accordion title="答案与解析">
+
+**答案：C。**
+
+$$
+T(n)=\sum_{i=1}^{\lfloor\sqrt n\rfloor}i^2 =\Theta((\sqrt n)^3) =\Theta(n^{3/2})
+$$
+
+</Accordion>
+</Accordions>
+
+**第 3 题：倍增型依赖循环**
+
+```c
+for (i = 1; i * i <= n; i *= 2)
+    for (j = 1; j <= i; j++)
+        count++;
+```
+
+A. $O(\log n)$
+
+B. $O(\sqrt n)$
+
+C. $O(n)$
+
+D. $O(n\log n)$
+
+<Accordions>
+<Accordion title="答案与解析">
+
+**答案：B。**
+
+外层变量形成等比数列，最大项为 $\Theta(\sqrt n)$。
+
+因此：
+
+$$
+T(n)=1+2+4+\cdots+\Theta(\sqrt n) =\Theta(\sqrt n)
+$$
+
+</Accordion>
+</Accordions>
+
+**第 4 题：调和级数模型**
+
+```c
+for (i = 1; i <= n; i++)
+    for (j = 0; j < n; j += i)
+        count++;
+```
+
+A. $O(n)$
+
+B. $O(n\log n)$
+
+C. $O(n^2)$
+
+D. $O(n^2\log n)$
+
+<Accordions>
+<Accordion title="答案与解析">
+
+**答案：B。**
+
+$$
+T(n)=\sum_{i=1}^{n}\left\lceil\frac ni\right\rceil =\Theta(n\log n)
+$$
+
+</Accordion>
+</Accordions>
+
+**第 5 题：对数级内层与倍增外层**
+
+```c
+for (i = 1; i <= n; i *= 2)
+    for (j = 1; j <= i; j *= 2)
+        count++;
+```
+
+A. $O(\log n)$
+
+B. $O((\log n)^2)$
+
+C. $O(n)$
+
+D. $O(n\log n)$
+
+<Accordions>
+<Accordion title="答案与解析">
+
+**答案：B。**
+
+设：
+
+$$
+m=\lfloor\log_2n\rfloor
+$$
+
+外层变量为 $2^0,2^1,\ldots,2^m$。
+
+对应的内层次数为：
+
+$$
+1,2,3,\ldots,m+1
+$$
+
+所以：
+
+$$
+T(n)=\frac{(m+1)(m+2)}2 =\Theta((\log n)^2)
+$$
+
+这道题特别值得掌握：**循环变量虽然呈等比增长，但内层执行次数却呈等差增长。**
+
+</Accordion>
+</Accordions>
+
+**第 6 题：整体计数**
+
+```c
+int j = 1;
+for (i = 1; i <= n; i++)
+    while (j <= i)
+        j *= 2;
+```
+
+A. $O(\log n)$
+
+B. $O(n)$
+
+C. $O(n\log n)$
+
+D. $O(n^2)$
+
+<Accordions>
+<Accordion title="答案与解析">
+
+**答案：B。**
+
+整个程序中 `j*=2` 累计执行 $O(\log n)$ 次，但外层循环仍执行 $n$ 次。
+
+因此：
+
+$$
+T(n)=\Theta(n+\log n)=\Theta(n)
+$$
+
+不能只统计内层操作而忽略更高阶的外层控制开销。
+
+</Accordion>
+</Accordions>
+
+**第 7 题：分治递归**
+
+```c
+void fun(int n) {
+    if (n <= 1) return;
+
+    for (int i = 0; i < n; i++)
+        count++;
+
+    fun(n / 2);
+    fun(n / 2);
+}
+```
+
+A. $O(\log n)$
+
+B. $O(n)$
+
+C. $O(n\log n)$
+
+D. $O(n^2)$
+
+<Accordions>
+<Accordion title="答案与解析">
+
+**答案：C。**
+
+$$
+T(n)=2T(n/2)+\Theta(n)
+$$
+
+每层的工作量为 $\Theta(n)$，共 $\Theta(\log n)$ 层。
+
+所以：
+
+$$
+T(n)=\Theta(n\log n)
+$$
+
+</Accordion>
+</Accordions>
+
+**第 8 题：空间复杂度**
+
+```c
+void fun(int n) {
+    if (n <= 1) return;
+
+    int A[n];
+    fun(n / 2);
+    fun(n / 2);
+}
+```
+
+A. $O(\log n)$
+
+B. $O(n)$
+
+C. $O(n\log n)$
+
+D. $O(n^2)$
+
+<Accordions>
+<Accordion title="答案与解析">
+
+**答案：B。**
+
+普通串行递归中，两个子调用不同时保留各自的全部栈帧。假设局部数组在其栈帧存活期间占用空间，则峰值空间为：
+
+$$
+S(n)=n+\frac n2+\frac n4+\cdots =\Theta(n)
+$$
+
+</Accordion>
+</Accordions>
+
+**第 9 题：累加变量与双层循环**
+
+```c
+int i = 0, sum = 0;
+while (sum < n) {
+    i++;
+    sum += i;
+
+    for (int j = 0; j < i; j++)
+        count++;
+}
+```
+
+A. $O(\sqrt n)$
+
+B. $O(n)$
+
+C. $O(n\log n)$
+
+D. $O(n^{3/2})$
+
+<Accordions>
+<Accordion title="答案与解析">
+
+**答案：B。**
+
+首先由累加终止条件得到：
+
+$$
+1+2+\cdots+t\geq n
+$$
+
+因此：
+
+$$
+t=\Theta(\sqrt n)
+$$
+
+然后统计内层循环：
+
+$$
+T(n)=1+2+\cdots+t =\Theta(t^2) =\Theta(n)
+$$
+
+这是将 2017 年真题和 2025 年真题的核心模型结合起来的变式。
+
+</Accordion>
+</Accordions>
+
+**第 10 题：递归与树的遍历**
+
+```c
+int fun(TreeNode* p) {
+    if (p == NULL) return 0;
+
+    return 1 + fun(p->left) + fun(p->right);
+}
+```
+
+设二叉树共有 $n$ 个结点，高度为 $h$，则时间复杂度和辅助空间复杂度分别为：
+
+A. $O(h),O(h)$
+
+B. $O(n),O(n)$
+
+C. $O(n),O(h)$
+
+D. $O(h),O(n)$
+
+<Accordions>
+<Accordion title="答案与解析">
+
+**答案：C。**
+
+每个结点都访问一次，所以时间复杂度为 $O(n)$。
+
+递归栈的峰值深度取决于树高，因此辅助空间复杂度为 $O(h)$。
+
+</Accordion>
+</Accordions>
