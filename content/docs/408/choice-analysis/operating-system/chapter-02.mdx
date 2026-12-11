@@ -130,9 +130,10 @@ PCB 通常包含：
 引入线程后，可以让多个执行流程共享同一个进程的资源，同时分别维护自己的执行状态。
 
 ```mermaid
-flowchart TD
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
+flowchart LR
     P["进程 P：资源分配单位"]
-    P --> R["共享资源：代码段、全局变量、堆、打开文件"]
+    P --> R["共享资源：代码段、<br/>全局变量、堆、打开文件"]
     P --> T1["线程 T1"]
     P --> T2["线程 T2"]
     P --> T3["线程 T3"]
@@ -401,6 +402,7 @@ flowchart TD
 **三种线程映射模型**
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
     subgraph A["多对一模型"]
         A1["用户线程1"] --> AK["内核线程"]
@@ -414,6 +416,8 @@ flowchart TD
     subgraph C["多对多模型"]
         C1["多个用户线程"] --> CK["多个内核线程"]
     end
+    A ~~~ B
+    B ~~~ C
 ```
 
 **多对一**
@@ -799,6 +803,7 @@ A 必须先生成数据，B 才能处理该数据，这就是同步关系。
 A 和 C 都需要独占使用打印机，同一时刻只能有一个使用，这就是互斥关系。
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
     subgraph A["同步：具有执行先后约束"]
         P1["生产数据"] --> P2["处理数据"]
@@ -807,6 +812,7 @@ flowchart TD
         T1["进程1"] --> R["临界资源"]
         T2["进程2"] --> R
     end
+    A ~~~ B
 ```
 
 | 对比      | 同步      | 互斥     |
@@ -1287,7 +1293,8 @@ flowchart TD
 **安全状态、不安全状态与死锁状态**
 
 ```mermaid
-flowchart TD
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
+flowchart LR
     A["系统状态"] --> B["安全状态"]
     A --> C["不安全状态"]
     B --> D["存在至少一个安全序列"]
@@ -2994,6 +3001,7 @@ Finish 表示哪些进程已经在模拟过程中被认为可以完成。
 **安全性检测的核心过程**
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
     A["Work = Available"] --> B["所有进程标记为未完成"]
     B --> C{"存在未完成进程且 Need ≤ Work？"}

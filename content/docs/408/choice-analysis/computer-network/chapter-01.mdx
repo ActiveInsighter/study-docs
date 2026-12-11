@@ -2397,7 +2397,8 @@ $$
 完整的考场判断流程：
 
 ```mermaid
-flowchart TD
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
+flowchart LR
     A["先看题目要求"] --> B{"考查对象？"}
     B -->|层次与服务| C["确定通信范围、对等实体"]
     B -->|协议| D["区分格式、含义、顺序"]

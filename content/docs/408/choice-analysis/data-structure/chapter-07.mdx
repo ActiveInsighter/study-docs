@@ -300,14 +300,18 @@ $$
 分块查找又称索引顺序查找。
 
 ```mermaid
-graph TD
-    A["索引表：最大关键字及块地址"]
-    A --- B["索引项：5"]
-    A --- C["索引项：9"]
-    A --- D["索引项：12"]
-    B --> E["块1：3、1、5"]
-    C --> F["块2：9、6、7"]
-    D --> G["块3：12、10、11"]
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 3
+    index["索引表：最大关键字及块地址"]:3
+    i1["最大值 5"] i2["最大值 9"] i3["最大值 12"]
+    b1["块 1<br/>3、1、5"] b2["块 2<br/>9、6、7"] b3["块 3<br/>12、10、11"]
+    index --- i1
+    index --- i2
+    index --- i3
+    i1 --> b1
+    i2 --> b2
+    i3 --> b3
 
 ```
 
@@ -406,9 +410,14 @@ $$
 例如：
 
 ```mermaid
-graph TD
-    A((10)) --- B((5))
-    B --- C((8))
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 3
+    space top(("10")) space
+    left(("5")) space:2
+    space right(("8")) space
+    top --- left
+    left --- right
 
 ```
 
@@ -764,12 +773,15 @@ B 树经常被理解成一种复杂的多叉搜索树，但实际上它只是在
 这就是 B 树的基本思路。
 
 ```mermaid
-graph TD
-    A["20 | 40 | 60"]
-    A --> B["关键字小于20"]
-    A --> C["关键字介于20和40之间"]
-    A --> D["关键字介于40和60之间"]
-    A --> E["关键字大于60"]
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 4
+    topIndex["20 | 40 | 60"]:4
+    leaf0["k＜20"] leaf1["20＜k＜40"] leaf2["40＜k＜60"] leaf3["k＞60"]
+    topIndex --> leaf0
+    topIndex --> leaf1
+    topIndex --> leaf2
+    topIndex --> leaf3
 
 ```
 
@@ -895,17 +907,23 @@ B 树所有实际叶结点位于同一层，所有外部失败结点也位于同
 **B+ 树的结构**
 
 ```mermaid
-graph TD
-    A["根索引：30 | 60 | 90"]
-    A --> B["10 | 20 | 30"]
-    A --> C["40 | 50 | 60"]
-    A --> D["70 | 80 | 90"]
-    B -->|叶链指针| C
-    C -->|叶链指针| D
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 3
+    block:rootbox:3
+        columns 3
+        k1["30"] k2["60"] k3["90"]
+    end
+    l1["10 | 20 | 30"] l2["40 | 50 | 60"] l3["70 | 80 | 90"]
+    k1 --> l1
+    k2 --> l2
+    k3 --> l3
+    l1 --> l2
+    l2 --> l3
 
 ```
 
-上图采用每个索引关键字表示对应子树最大关键字的常见教材定义。
+上排三个键同属根结点，每个键表示对应子树的最大关键字。向下的箭头是子树指针，同一排从左到右的箭头是叶链指针。
 
 B+ 树的内部结点只负责索引，所有实际记录或对应的记录指针集中在叶结点中。
 
@@ -1184,11 +1202,20 @@ $$
 链地址法为每个散列地址建立一个链表或其他桶内结构。
 
 ```mermaid
-graph TD
-    A["桶0"] --> B["空"]
-    C["桶1"] --> D["8"] --> E["15"] --> F["22"]
-    G["桶2"] --> H["9"] --> I["16"]
-    J["桶3"] --> K["空"]
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 4
+    b0["桶 0"] e0["空"] space:2
+    b1["桶 1"] n8["8"] n15["15"] n22["22"]
+    b2["桶 2"] n9["9"] n16["16"] space
+    b3["桶 3"] e3["空"] space:2
+    b0 --> e0
+    b1 --> n8
+    n8 --> n15
+    n15 --> n22
+    b2 --> n9
+    n9 --> n16
+    b3 --> e3
 
 ```
 
@@ -3223,6 +3250,7 @@ $$
 **B 树插入的完整流程**
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 graph TD
     A["从根开始查找插入位置"] --> B["插入实际叶结点"]
     B --> C{"关键字数超过m-1?"}
@@ -3259,9 +3287,13 @@ $$
 发生上溢，中间关键字 20 提升：
 
 ```mermaid
-graph TD
-    A["20"] --- B["10"]
-    A --- C["30"]
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 2
+    topIndex["20"]:2
+    leaf0["10"] leaf1["30"]
+    topIndex --- leaf0
+    topIndex --- leaf1
 
 ```
 
@@ -3291,11 +3323,14 @@ $$
 最终：
 
 ```mermaid
-graph TD
-    A["6 | 9"]
-    A --- B["2 | 5"]
-    A --- C["8"]
-    A --- D["12 | 13 | 15"]
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 3
+    topIndex["6 | 9"]:3
+    leaf0["2 | 5"] leaf1["8"] leaf2["12 | 13 | 15"]
+    topIndex --- leaf0
+    topIndex --- leaf1
+    topIndex --- leaf2
 
 ```
 
@@ -3362,10 +3397,13 @@ $$
 假设一棵 5 阶 B 树局部结构为：
 
 ```mermaid
-graph TD
-    A["40"]
-    A --- B["10 | 20 | 30"]
-    A --- C["50 | 60"]
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 2
+    topIndex["40"]:2
+    leaf0["10 | 20 | 30"] leaf1["50 | 60"]
+    topIndex --- leaf0
+    topIndex --- leaf1
 
 ```
 
@@ -3382,10 +3420,13 @@ graph TD
 得到：
 
 ```mermaid
-graph TD
-    A["30"]
-    A --- B["10 | 20"]
-    A --- C["40 | 50"]
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 2
+    topIndex["30"]:2
+    leaf0["10 | 20"] leaf1["40 | 50"]
+    topIndex --- leaf0
+    topIndex --- leaf1
 
 ```
 
@@ -3398,11 +3439,14 @@ graph TD
 仍然考虑 5 阶 B 树。
 
 ```mermaid
-graph TD
-    A["30 | 60"]
-    A --- B["10 | 20"]
-    A --- C["40 | 50"]
-    A --- D["70 | 80"]
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 3
+    topIndex["30 | 60"]:3
+    leaf0["10 | 20"] leaf1["40 | 50"] leaf2["70 | 80"]
+    topIndex --- leaf0
+    topIndex --- leaf1
+    topIndex --- leaf2
 
 ```
 
@@ -3419,10 +3463,13 @@ $$
 得到：
 
 ```mermaid
-graph TD
-    A["60"]
-    A --- B["10 | 20 | 30 | 40"]
-    A --- C["70 | 80"]
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 2
+    topIndex["60"]:2
+    leaf0["10 | 20 | 30 | 40"] leaf1["70 | 80"]
+    topIndex --- leaf0
+    topIndex --- leaf1
 
 ```
 
@@ -3437,14 +3484,18 @@ graph TD
 原 3 阶 B 树可以表示为：
 
 ```mermaid
-graph TD
-    A["47"]
-    A --- B["20"]
-    A --- C["60"]
-    B --- D["18"]
-    B --- E["23"]
-    C --- F["55"]
-    C --- G["71"]
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 4
+    topIndex["47"]:4
+    n20["20"]:2 n60["60"]:2
+    n18["18"] n23["23"] n55["55"] n71["71"]
+    topIndex --- n20
+    topIndex --- n60
+    n20 --- n18
+    n20 --- n23
+    n60 --- n55
+    n60 --- n71
 
 ```
 
@@ -3461,11 +3512,14 @@ graph TD
 最终：
 
 ```mermaid
-graph TD
-    A["20 | 47"]
-    A --- B["18"]
-    A --- C["23"]
-    A --- D["55 | 60"]
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 3
+    topIndex["20 | 47"]:3
+    leaf0["18"] leaf1["23"] leaf2["55 | 60"]
+    topIndex --- leaf0
+    topIndex --- leaf1
+    topIndex --- leaf2
 
 ```
 
@@ -3601,6 +3655,7 @@ $$
 然后检查其父结点颜色。
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 graph TD
     A["按BST插入红色结点"] --> B{"是否成为根?"}
     B -->|是| C["将根染黑"]

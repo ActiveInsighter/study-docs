@@ -343,6 +343,7 @@ www.abc.xyz.com.
 ```
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
     R[根域 .] --> C[com]
     R --> CN[cn]
@@ -2930,18 +2931,15 @@ HTTP 状态码、HEAD 方法、Web 缓存、DNS 资源记录、IMAP、Web 邮件
 整个应用层可以压缩成下面这张知识结构图。
 
 ```mermaid
-flowchart TD
-    A[应用层] --> B[网络应用模型]
-    B --> B1[C/S 与 P2P]
-    A --> C[DNS]
-    C --> C1[层次、递归、迭代、缓存]
-    A --> D[FTP]
-    D --> D1[控制连接、数据连接、主动与被动]
-    A --> E[电子邮件]
-    E --> E1[SMTP、POP3、MIME]
-    A --> F[WWW 与 HTTP]
-    F --> F1[请求与响应、连接复用、RTT]
-    F1 --> G[综合：DNS、TCP、ARP]
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 3
+    topLabel["应用层"]:3
+    h0["网络应用模型"] c0["C/S 与 P2P"]:2
+    h1["DNS"] c1["层次、递归、迭代、缓存"]:2
+    h2["FTP"] c2["控制连接与数据连接<br/>主动模式与被动模式"]:2
+    h3["电子邮件"] c3["SMTP、POP3、MIME"]:2
+    h4["WWW 与 HTTP"] c4["请求与响应、连接复用、RTT<br/>综合：DNS、TCP、ARP"]:2
 ```
 
 **应用层最核心的底层逻辑，不是记忆协议名称，而是理解每一种协议究竟解决什么问题，通信双方是谁，谁发起请求，谁返回结果，数据通过什么连接传输，以及是否能够利用缓存、并行和连接复用减少开销。**

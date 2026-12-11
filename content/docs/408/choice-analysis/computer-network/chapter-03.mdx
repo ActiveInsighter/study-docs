@@ -2527,7 +2527,8 @@ $$
 原题拓扑简化如下：
 
 ```mermaid
-flowchart TD
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
+flowchart LR
     S[交换机] ---|端口1| A[主机 A]
     S ---|端口2| B[主机 B]
     S ---|端口3| C[主机 C]

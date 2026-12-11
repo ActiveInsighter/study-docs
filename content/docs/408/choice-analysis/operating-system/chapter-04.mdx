@@ -586,10 +586,16 @@ flowchart TD
 为每个文件建立索引表，索引表的第 $i$ 项直接指向该文件第 $i$ 个逻辑块。
 
 ```mermaid
-flowchart TD
-    A["文件索引表"] --> B["索引项 0 → 数据块"]
-    A --> C["索引项 1 → 数据块"]
-    A --> D["索引项 2 → 数据块"]
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 2
+    topIndex["文件索引表"]:2
+    i0["索引项 0"] b0["数据块"]
+    i1["索引项 1"] b1["数据块"]
+    i2["索引项 2"] b2["数据块"]
+    i0 --> b0
+    i1 --> b1
+    i2 --> b2
 ```
 
 它结合了连续分配与链接分配的优点：
@@ -894,9 +900,16 @@ VFS 虽然历史考频较低，但属于考纲明确列出的内容，而且本�
 **VFS 统一的是访问接口，而不是各个文件系统的内部实现。**
 
 ```mermaid
-flowchart TD
-    A["用户程序统一接口"] --> B["VFS"]
-    B --> C["FAT"] & D["ext4"] & E["NTFS"]
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 3
+    app["用户程序统一接口"]:3
+    vfs["VFS"]:3
+    fat["FAT"] ext["ext4"] ntfs["NTFS"]
+    app --> vfs
+    vfs --> fat
+    vfs --> ext
+    vfs --> ntfs
 ```
 
 **2025 年第 28 题**
@@ -2069,9 +2082,16 @@ flowchart TD
 两个进程可以具有相同数字的 fd，因为 fd 只在各自进程的描述符表中具有意义。
 
 ```mermaid
-flowchart TD
-    P1["P1：fd"] --> A["独立打开记录 1"] --> I["inode 100"]
-    P2["P2：fd"] --> B["独立打开记录 2"] --> I
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 2
+    p1["P1：fd"] p2["P2：fd"]
+    o1["独立打开记录 1"] o2["独立打开记录 2"]
+    ino["inode 100"]:2
+    p1 --> o1
+    p2 --> o2
+    o1 --> ino
+    o2 --> ino
 ```
 
 两个进程也可以采用不同的打开模式，因为打开模式是一次打开操作的状态，而不是文件自身唯一的属性。
