@@ -4,6 +4,7 @@
   "root": true,
   "pages": [
     "index",
+    "syllabus-frequency",
     "knowledge2",
     "mind-maps",
     "选择题解题方法",
