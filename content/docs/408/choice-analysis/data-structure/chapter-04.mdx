@@ -789,6 +789,7 @@ S[5] == P[-1]
 采用 1 基下标时，哨兵状态变为 $j=0$，其他思想不变。
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
   A[开始或继续匹配] --> B{"j 为哨兵？"}
   B -->|是| C[推进 i 和 j，不比较字符]
@@ -2594,7 +2595,8 @@ P' = ababab
 面对本章任何一道 KMP 选择题，都可以按照下面的流程处理。
 
 ```mermaid
-flowchart TD
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
+flowchart LR
   A[识别下标与数组约定] --> B{题目要求}
   B -->|单项 next| C[求对应前后缀]
   B -->|指针变化| D[追踪失配回退与哨兵]

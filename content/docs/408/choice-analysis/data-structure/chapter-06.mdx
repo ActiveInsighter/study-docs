@@ -305,7 +305,8 @@ $$
 **必须掌握的三个反例**
 
 ```mermaid
-graph TD
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
+graph LR
  subgraph G1["反例一：三角形加孤立点"]
  A1((A)) --- B1((B))
  B1 --- C1((C))
@@ -399,7 +400,8 @@ $$
 例如：
 
 ```mermaid
-graph TD
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
+graph LR
  A["A"] --> B["B"] --> C["C"]
  D["B"] --> E["A"] --> F["D"]
  G["C"] --> H["A"]
@@ -1218,7 +1220,8 @@ $$
 想要让图不连通，同时尽可能多地容纳边，最优方法是将尽可能多的顶点集中在一个连通分量中，其余顶点孤立。
 
 ```mermaid
-graph TD
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
+graph LR
  subgraph A["完全图 K5"]
  V1((1)) --- V2((2))
  V1 --- V3((3))
@@ -2067,6 +2070,7 @@ $$
 **1. Kahn 拓扑排序的执行过程**
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
  A["计算所有顶点的入度"] --> B["将入度为0的顶点加入集合"]
  B --> C{"集合是否为空？"}
@@ -2449,8 +2453,9 @@ $$
 **2. 固定执行套路**
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
- A["初始化源点距离为0，其余按直连边或无穷大初始化"] --> B["选取未确定顶点中dist最小的顶点u"]
+ A["初始化源点距离为0，其余<br/>按直连边或无穷大初始化"] --> B["选取未确定顶点中<br/>dist最小的顶点u"]
  B --> C["将u加入已确定集合S"]
  C --> D["枚举u的出边"]
  D --> E["计算dist[u]+w(u,v)"]

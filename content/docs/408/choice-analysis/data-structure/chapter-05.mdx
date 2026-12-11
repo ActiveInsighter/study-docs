@@ -197,13 +197,14 @@ $$
 **每个结点具有明确区分的左子树和右子树，即使只有一个孩子，也必须区分左右。**
 
 ```mermaid
-flowchart TD
-  subgraph L[仅左孩子]
-    A1((A)) -->|左| B1((B))
-  end
-  subgraph R[仅右孩子]
-    A2((A)) -->|右| B2((B))
-  end
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 6
+    titleL["仅左孩子"]:3 titleR["仅右孩子"]:3
+    space a1(("A")) space space a2(("A")) space
+    b1(("B")) space:4 b2(("B"))
+    a1 --> b1
+    a2 --> b2
 ```
 
 上面两棵二叉树的结点值、结点数量、高度、度数分布都相同，但它们是不同的二叉树。
@@ -540,13 +541,14 @@ void Traverse(TreeNode *p) {
 例如下面两棵树：
 
 ```mermaid
-flowchart TD
-  subgraph L[仅左孩子]
-    A1((A)) -->|左| B1((B))
-  end
-  subgraph R[仅右孩子]
-    A2((A)) -->|右| B2((B))
-  end
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 6
+    titleL["仅左孩子"]:3 titleR["仅右孩子"]:3
+    space a1(("A")) space space a2(("A")) space
+    b1(("B")) space:4 b2(("B"))
+    a1 --> b1
+    a2 --> b2
 ```
 
 先序都是AB，后序都是BA。
@@ -1042,6 +1044,7 @@ $$
 剩余三个权值均为2，因此存在不同的合并选择。
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
   subgraph X[高度 3]
     R1((6)) --> A1((2))

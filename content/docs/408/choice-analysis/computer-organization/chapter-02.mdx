@@ -90,18 +90,13 @@ C 语言数据类型转换虽然没有在新版考纲这一章中单独列为一
 **本章知识体系**
 
 ```mermaid
-flowchart TD
-    A["数据的表示和运算"] --> B["数据如何编码"]
-    A --> C["数据如何运算"]
-    A --> D["数据如何转换"]
-    B --> E["无符号数、原码、反码、补码、移码"]
-    B --> F["IEEE 754 浮点数"]
-    C --> G["加减法与标志位"]
-    C --> H["乘除法与移位"]
-    C --> I["浮点数对阶、规格化、舍入"]
-    D --> J["整数扩展与截断"]
-    D --> K["有符号与无符号转换"]
-    D --> L["整数与浮点数转换"]
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 3
+    topLabel["数据的表示和运算"]:3
+    h0["如何编码"] c0["无符号数、原码、反码、补码、移码<br/>IEEE 754 浮点数"]:2
+    h1["如何运算"] c1["加减法与标志位、乘除与移位<br/>浮点数对阶、规格化、舍入"]:2
+    h2["如何转换"] c2["整数扩展与截断<br/>有符号与无符号转换<br/>整数与浮点数转换"]:2
 
 ```
 
@@ -700,13 +695,18 @@ $$
 **IEEE 754 的字段组成**
 
 ```mermaid
-flowchart TD
-    A["32位 float"] --> B["数符 S：1位"]
-    A --> C["阶码 E：8位"]
-    A --> D["小数字段 F：23位"]
-    B --> E["决定正负"]
-    C --> F["正常指数 E - 127"]
-    D --> G["正常有效数 1.F"]
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 3
+    head["32 位 float（字段示意）"]:3
+    sign["数符 S：1 位"] exponent["阶码 E：8 位"] fraction["小数 F：23 位"]
+    s0["决定正负"] e0["正常指数 E − 127"] f0["正常有效数 1.F"]
+    head --> sign
+    head --> exponent
+    head --> fraction
+    sign --> s0
+    exponent --> e0
+    fraction --> f0
 
 ```
 
@@ -2178,6 +2178,7 @@ $$
 **标准解题流程**
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
     A["给出IEEE 754十六进制机器数"] --> B["划分S、E、F三个字段"]
     B --> C{"阶码E的情况"}
@@ -2728,6 +2729,7 @@ $$
 整数转换可以建立统一模型。
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
     A["源整数及其数据类型"] --> B{"目标位宽与源位宽关系"}
     B -->|"相同"| C["保留机器数"]

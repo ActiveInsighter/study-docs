@@ -69,23 +69,16 @@ description: 408 计算机组成原理选择题考点、真题分析与解题方
 **本章整体知识框架**
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
-    A[计算机系统概述] --> B[计算机系统层次结构]
-    A --> C[计算机性能指标]
-    B --> D[冯·诺依曼结构]
-    B --> E[程序与指令的执行]
-    B --> F[程序翻译过程]
-    B --> G[ISA与微体系结构]
-    B --> H[机器字长与硬件组成]
-    C --> I[主频与时钟周期]
-    C --> J[CPI与IPC]
-    C --> K[CPU执行时间]
-    C --> L[MIPS与FLOPS]
-    C --> M[响应时间与吞吐量]
-    C --> N[性能优化与加速比]
-    I --> K
-    J --> K
-    K --> N
+    A["计算机系统概述"]
+    A --> B["计算机系统层次结构"]
+    A --> C["计算机性能指标"]
+    B --> D["冯·诺依曼结构<br/>程序与指令的执行<br/>程序翻译过程<br/>ISA 与微体系结构<br/>机器字长与硬件组成"]
+    C --> E["主频、时钟周期<br/>CPI 与 IPC"]
+    E --> K["CPU 执行时间"]
+    K --> N["性能优化与加速比"]
+    C --> M["MIPS 与 FLOPS<br/>响应时间与吞吐量"]
 ```
 
 **本章最值得投入时间的两块内容：ISA 与微体系结构的边界，以及 CPU 执行时间的完整计算模型。** 前者代表近年概念题的重要方向，后者不仅是本章传统计算题的核心，还可以与 Cache、流水线、编译优化、多处理器等知识组合出题。
@@ -114,6 +107,7 @@ flowchart TD
 经典模型以运算器为中心，现代计算机通常采用以存储器为中心的组织方式。
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
     I[输入设备] --> M[主存储器]
     M --> O[输出设备]
@@ -716,7 +710,8 @@ $$
 传统的非重叠多周期模型中，可以用下图理解它们的关系。
 
 ```mermaid
-flowchart TD
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
+flowchart LR
     A[指令周期] --> B[取指阶段]
     A --> C[其他必要阶段]
     A --> D[执行阶段]
@@ -2123,7 +2118,8 @@ $$
 所有真正影响 CPU 时间的优化，最终都必须通过指令数、平均 CPI 或主频体现。
 
 ```mermaid
-flowchart TD
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
+flowchart LR
     A[CPU执行时间] --> B[动态指令数]
     A --> C[平均CPI]
     A --> D[时钟周期]

@@ -108,7 +108,8 @@ description: 408 数据结构选择题考点、真题分析与解题方法
 | 数据对象 | 性质相同的数据元素的集合        | 全班学生的记录集合 |
 
 ```mermaid
-flowchart TD
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
+flowchart LR
     A["数据对象：学生集合"] --> B["数据元素：学生 A"]
     A --> C["数据元素：学生 B"]
     A --> D["数据元素：学生 C"]
@@ -166,7 +167,8 @@ flowchart TD
 **2. 四种基本逻辑结构**
 
 ```mermaid
-flowchart TD
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
+flowchart LR
     A["数据逻辑结构"] --> B["集合结构"]
     A --> C["线性结构"]
     A --> D["树形结构"]
@@ -1523,7 +1525,8 @@ void fun(int n) {
 注意，它与上一种情况只相差一个递归调用，但时间复杂度完全不同。
 
 ```mermaid
-flowchart TD
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
+flowchart LR
     A["8"] --> B["4"]
     A --> C["4"]
     B --> D["2"]
@@ -1896,6 +1899,7 @@ $$
 有序性只能帮助你通过折半查找排除一半搜索范围。
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
     A["在有序数组中查找 25"] --> B["访问中间元素"]
     B --> C{"与 25 比较"}
@@ -2232,7 +2236,8 @@ $$
 例如：
 
 ```mermaid
-flowchart TD
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
+flowchart LR
     A["A：高度 3"] --> B["B：高度 2"]
     A --> C["C：高度 2"]
     B --> D["D：高度 1"]
@@ -2401,7 +2406,8 @@ $$
 以 15 个结点的满二叉树为例：
 
 ```mermaid
-flowchart TD
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
+flowchart LR
     A["根：最多下沉 3 层"] --> B["最多 2 层"]
     A --> C["最多 2 层"]
     B --> D["最多 1 层"]
@@ -2523,7 +2529,8 @@ $$
 以 `f1(5)` 为例：
 
 ```mermaid
-flowchart TD
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
+flowchart LR
     A["f1(5)"] --> B["f1(4)"]
     A --> C["f1(3)"]
     B --> D["f1(3)"]
@@ -2876,7 +2883,8 @@ $$
 假设初始区间为 $[0,7]$。
 
 ```mermaid
-flowchart TD
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
+flowchart LR
     A["fun(0,7)"] --> B["fun(0,3)"]
     A --> C["fun(4,7)"]
     B --> D["fun(0,1)"]
@@ -2978,11 +2986,12 @@ int *arr
 本章不管遇到多么陌生的代码，都建议按下面的流程处理。
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
     A["确定实际问题规模 n"] --> B{"题目问什么？"}
     B -->|"时间复杂度"| C{"是否有递归？"}
     B -->|"空间复杂度"| D["统计额外空间的最大同时占用量"]
-    C -->|"有"| E["分析子调用数量、子问题规模、单次工作量"]
+    C -->|"有"| E["分析子调用数量、<br/>子问题规模、单次工作量"]
     C -->|"没有"| F{"循环变量之间是否相关？"}
     E --> G["递推式或递归树"]
     F -->|"不相关"| H["计算各层次数并相乘"]

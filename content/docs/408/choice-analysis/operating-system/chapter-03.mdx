@@ -116,9 +116,16 @@ description: 408 操作系统选择题考点、真题分析与解题方法
 假设两个进程都访问虚拟地址 `0x1000`，并不意味着它们访问的是同一块物理内存。
 
 ```mermaid
-flowchart TD
-    A["P1：0x1000"] --> B["P1 页表"] --> C["物理页框 5"]
-    D["P2：0x1000"] --> E["P2 页表"] --> F["物理页框 9"]
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 2
+    a["P1：0x1000"] b["P2：0x1000"]
+    t1["P1 页表"] t2["P2 页表"]
+    f1["物理页框 5"] f2["物理页框 9"]
+    a --> t1
+    b --> t2
+    t1 --> f1
+    t2 --> f2
 ```
 
 操作系统通过为进程建立不同的地址映射关系，实现地址空间的隔离。
@@ -291,6 +298,7 @@ $$
 伙伴系统把内存组织为大小为 2 的幂次的块。例如：
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
     A["64 KB"] --> B["32 KB"] & C["32 KB"]
     B --> D["16 KB"] & E["16 KB"]
@@ -422,9 +430,16 @@ flowchart TD
 假设两个进程共享数据：
 
 ```mermaid
-flowchart TD
-    A["进程 R：虚页 5"] --> B["R 的页表"] --> E["同一个物理页框 20"]
-    C["进程 S：虚页 9"] --> D["S 的页表"] --> E
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 2
+    a["R：虚页 5"] b["S：虚页 9"]
+    t1["R 的页表"] t2["S 的页表"]
+    page["同一个物理页框 20"]:2
+    a --> t1
+    b --> t2
+    t1 --> page
+    t2 --> page
 ```
 
 对于共享的同一个驻留页面：
@@ -474,6 +489,7 @@ $$
 多级页表将这张大表拆分为多个小页表，由上一级页表记录下一级页表的位置。
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
     A["页表基址寄存器 PTBR"] --> B["一级页表"]
     B --> C["二级页表 A"] & D["二级页表 B"] & E["未建立的二级页表"]
@@ -643,6 +659,7 @@ CPU 执行指令时，需要访问一个合法的虚拟页面，但该页面尚�
 **缺页处理的完整逻辑**
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
     A["CPU 产生虚拟地址"] --> B{"地址和访问合法？"}
     B -->|否| C["非法访问异常处理"]
@@ -1929,6 +1946,7 @@ $$
 采用教材中常见的串行地址转换模型：
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
     A["CPU 产生虚拟地址"] --> B["查询 TLB"] --> C{"TLB 命中？"}
     C -->|是| D["获得有效地址映射"]

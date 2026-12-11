@@ -120,6 +120,7 @@ description: 408 计算机网络选择题考点、真题分析与解题方法
 这个问题就是通过传输层端口实现的。
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
     A[浏览器] --> D[传输层 TCP / UDP]
     B[聊天程序] --> D
@@ -236,6 +237,7 @@ $$
 对于 TCP，应用程序提交的三块数据会被看成一个连续的 600B 字节流。TCP 可以根据 MSS、发送窗口等条件决定如何分段。
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
     A["应用程序提交 100B、200B、300B"] --> B[UDP]
     A --> C[TCP]
@@ -2531,6 +2533,7 @@ $$
 **通用做题流程**
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
     A[收到ACK] --> B{确认号是否前进}
     B -->|是| C[更新累计确认位置]
@@ -2751,6 +2754,7 @@ ACK=2000 丢失不一定产生重传。
 建议从最外层逐层拆解：
 
 ```mermaid
+%%{init: {"flowchart":{"rankSpacing":28,"nodeSpacing":14,"padding":8}}}%%
 flowchart TD
     A[IPv4 数据报总长度] --> B[减去 IPv4 首部]
     B --> C[得到传输层报文长度]
@@ -2955,24 +2959,16 @@ TCP 中每一个事件都可能导致一个或多个状态变量发生变化。
 尤其在复杂分析题中，不要只计算一个数值，而是要判断题目给出的事件究竟改变了哪些状态。
 
 ```mermaid
-flowchart TD
-    A[阅读TCP题目] --> B{主要询问什么}
-    B -->|序号或确认号| C[维护双向字节序号空间]
-    B -->|窗口或发送量| D[计算cwnd、rwnd、在途数据]
-    B -->|所需时间| E[画RTT事件时间线]
-    B -->|丢包或重传| F[寻找缺口并检查ACK]
-    B -->|连接状态| G[定位握手或挥手阶段]
-    C --> H[检查SYN和FIN是否消耗序号]
-    D --> I[检查ACK是否确认了新数据]
-    E --> J[检查报文是否可以合并或携带数据]
-    F --> K[检查是快重传还是超时重传]
-    G --> L[检查主动和被动关闭方]
-    H --> M[检查题目真正要求的量]
-    I --> M
-    J --> M
-    K --> M
-    L --> M
-    M --> N[选择答案]
+%%{init: {"block":{"padding":16}}}%%
+block-beta
+    columns 3
+    topLabel["阅读 TCP 题：先确定问什么"]:3
+    h0["序号或确认号"] c0["维护双向字节序号<br/>检查 SYN、FIN 是否占序号"]:2
+    h1["窗口或发送量"] c1["比较 cwnd、rwnd 与在途数据<br/>检查 ACK 是否确认新数据"]:2
+    h2["所需时间"] c2["画 RTT 时间线<br/>检查能否合并报文或携带数据"]:2
+    h3["丢包或重传"] c3["查缺口与 ACK<br/>判断快重传还是超时重传"]:2
+    h4["连接状态"] c4["定位握手或挥手阶段<br/>区分主动、被动关闭方"]:2
+    foot["核对题目所求，再选答案"]:3
 ```
 ## 推荐重做题目
 
