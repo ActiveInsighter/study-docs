@@ -738,11 +738,16 @@ $$
 对应大根堆：
 
 ```mermaid
-flowchart TD
-    A((25)) --- B((13))
-    A --- C((10))
-    B --- D((12))
-    B --- E((9))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space:2 A(("25")) space
+    space B(("13")) space C(("10"))
+    D(("12")) space E(("9")) space
+    A --- B
+    A --- C
+    B --- D
+    B --- E
 ```
 
 必须注意，堆只要求父子之间满足大小关系，不要求：
@@ -793,11 +798,16 @@ flowchart TD
 例如：
 
 ```mermaid
-flowchart TD
-    A((10)) --- B((9))
-    A --- C((1))
-    B --- D((8))
-    B --- E((7))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space:2 A(("10")) space
+    space B(("9")) space C(("1"))
+    D(("8")) space E(("7")) space
+    A --- B
+    A --- C
+    B --- D
+    B --- E
 ```
 
 最小值 1 是叶结点，但不在最深层。
@@ -1655,12 +1665,17 @@ $$
 插入后：
 
 ```mermaid
-flowchart TD
-    A((25)) --- B((13))
-    A --- C((10))
-    B --- D((12))
-    B --- E((9))
-    C --- F((18))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 5
+    space:2 A(("25")) space:2
+    space B(("13")) space:2 C(("10"))
+    D(("12")) space E(("9")) F(("18")) space
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    C --- F
 ```
 
 18 与父结点 10 比较并交换，再与根结点 25 比较，停止。
@@ -2459,13 +2474,18 @@ $$
 初始完全二叉树：
 
 ```mermaid
-flowchart TD
-    A((6)) --- B((1))
-    A --- C((5))
-    B --- D((9))
-    B --- E((8))
-    C --- F((4))
-    C --- G((7))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 6
+    space:2 A(("6")) space:3
+    space B(("1")) space:2 C(("5")) space
+    D(("9")) space E(("8")) F(("4")) space G(("7"))
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    C --- F
+    C --- G
 ```
 
 最后一个非叶结点下标为：
@@ -2499,13 +2519,18 @@ $$
 $$
 
 ```mermaid
-flowchart TD
-    N0(("9")) --- N1(("8"))
-    N0(("9")) --- N2(("7"))
-    N1(("8")) --- N3(("1"))
-    N1(("8")) --- N4(("6"))
-    N2(("7")) --- N5(("4"))
-    N2(("7")) --- N6(("5"))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 6
+    space:2 N0(("9")) space:3
+    space N1(("8")) space:2 N2(("7")) space
+    N3(("1")) space N4(("6")) N5(("4")) space N6(("5"))
+    N0 --- N1
+    N0 --- N2
+    N1 --- N3
+    N1 --- N4
+    N2 --- N5
+    N2 --- N6
 ```
 
 **逐个插入建堆**
@@ -2616,8 +2641,12 @@ j < m
 例如：
 
 ```mermaid
-flowchart TD
-    A((38)) --- B((49))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 2
+    space A(("38"))
+    B(("49")) space
+    A --- B
 ```
 
 若 49 恰好位于最后一个位置，本应向上替换 38，却可能因错误的边界条件被跳过。

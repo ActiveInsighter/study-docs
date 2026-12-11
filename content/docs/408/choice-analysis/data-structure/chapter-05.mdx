@@ -336,10 +336,15 @@ $$
 **让每个结点占据其在对应满二叉树中的位置，通过数组下标表达父子关系。**
 
 ```mermaid
-flowchart TD
-  A(("A")) -->|左| B(("B"))
-  A(("A")) -->|右| C(("C"))
-  B(("B")) -->|右| D(("D"))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space A(("A")) space
+    B(("B")) space C(("C"))
+    space D(("D")) space
+    A --> B
+    A --> C
+    B --> D
 ```
 
 该二叉树采用从1开始编号的顺序存储时：
@@ -445,13 +450,18 @@ $$
 | 层序遍历 | 逐层从左到右 | 队列     |
 
 ```mermaid
-flowchart TD
-  A(("A")) -->|左| B(("B"))
-  A(("A")) -->|右| C(("C"))
-  B(("B")) -->|左| D(("D"))
-  B(("B")) -->|右| E(("E"))
-  C(("C")) -->|左| F(("F"))
-  C(("C")) -->|右| G(("G"))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 6
+    space:2 A(("A")) space:3
+    space B(("B")) space:2 C(("C")) space
+    D(("D")) space E(("E")) F(("F")) space G(("G"))
+    A --> B
+    A --> C
+    B --> D
+    B --> E
+    C --> F
+    C --> G
 ```
 
 | 遍历方式 | 结果            |
@@ -857,21 +867,31 @@ $$
 例如原树（补画示意）：
 
 ```mermaid
-flowchart TD
-  A((A)) --> B((B))
-  A --> C((C))
-  A --> D((D))
-  B --> E((E))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space A(("A")) space:2
+    B(("B")) space C(("C")) D(("D"))
+    E(("E")) space:3
+    A --> B
+    A --> C
+    A --> D
+    B --> E
 ```
 
 转换后的二叉树：
 
 ```mermaid
-flowchart TD
-  A(("A")) -->|左| B(("B"))
-  B(("B")) -->|右| C(("C"))
-  C(("C")) -->|右| D(("D"))
-  B(("B")) -->|左| E(("E"))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 6
+    space:2 A(("A")) space:3
+    space B(("B")) space C(("C")) space D(("D"))
+    E(("E")) space:5
+    A --> B
+    B --> C
+    C --> D
+    B --> E
 ```
 
 这两幅图必须彻底理解。
@@ -1144,13 +1164,18 @@ $$
 对应表达式树：
 
 ```mermaid
-flowchart TD
-  M[×] --> P[+]
-  M --> S[−]
-  P --> A[A]
-  P --> B[B]
-  S --> C[C]
-  S --> D[D]
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 6
+    space:2 M(("×")) space:3
+    space P(("+")) space:2 S(("−")) space
+    A(("A")) space B(("B")) C(("C")) space D(("D"))
+    M --> P
+    M --> S
+    P --> A
+    P --> B
+    S --> C
+    S --> D
 ```
 
 | 遍历方式     | 对应表达式               |
@@ -2366,13 +2391,19 @@ a | b d | c e g f
 继续递归处理，得到：
 
 ```mermaid
-flowchart TD
-  a(("a")) -->|左| b(("b"))
-  a(("a")) -->|右| c(("c"))
-  b(("b")) -->|右| d(("d"))
-  c(("c")) -->|左| e(("e"))
-  c(("c")) -->|右| f(("f"))
-  e(("e")) -->|右| g(("g"))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 5
+    space a(("a")) space:3
+    b(("b")) space:2 c(("c")) space
+    space d(("d")) e(("e")) space f(("f"))
+    space:3 g(("g")) space
+    a --> b
+    a --> c
+    b --> d
+    c --> e
+    c --> f
+    e --> g
 ```
 
 第三步，根据森林转换规则：
@@ -2509,12 +2540,18 @@ $$
 给出如下空白树形，其后序遍历序列为：
 
 ```mermaid
-flowchart TD
-  A((空)) -->|左| B((空))
-  A -->|右| C((空))
-  B -->|左| D((空))
-  B -->|右| E((空))
-  D -->|右| F((空))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space:2 A(("空")) space
+    space B(("空")) space C(("空"))
+    D(("空")) space E(("空")) space
+    space F(("空")) space:2
+    A --> B
+    A --> C
+    B --> D
+    B --> E
+    D --> F
 ```
 
 $$
@@ -2548,12 +2585,18 @@ f d | b | e
 最终得到：
 
 ```mermaid
-flowchart TD
-  a(("a")) -->|左| e(("e"))
-  a(("a")) -->|右| c(("c"))
-  e(("e")) -->|左| d(("d"))
-  e(("e")) -->|右| b(("b"))
-  d(("d")) -->|右| f(("f"))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space:2 a(("a")) space
+    space e(("e")) space c(("c"))
+    d(("d")) space b(("b")) space
+    space f(("f")) space:2
+    a --> e
+    a --> c
+    e --> d
+    e --> b
+    d --> f
 ```
 
 因此先序遍历为：

@@ -209,17 +209,22 @@ $$
 每次向下取整选择中间元素，可以得到如下判定树：
 
 ```mermaid
-graph TD
-    A((5)) --- B((2))
-    A --- C((8))
-    B --- D((1))
-    B --- E((3))
-    E --- F((4))
-    C --- G((6))
-    C --- H((9))
-    G --- I((7))
-    H --- J((10))
-
+%%{init: {"block":{"padding":5}}}%%
+block-beta
+    columns 7
+    space:3 A(("5")) space:3
+    space B(("2")) space:3 C(("8")) space
+    D(("1")) space E(("3")) space G(("6")) space H(("9"))
+    space:2 F(("4")) space I(("7")) space J(("10"))
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    E --- F
+    C --- G
+    C --- H
+    G --- I
+    H --- J
 ```
 
 折半查找判定树具有以下性质。
@@ -357,13 +362,18 @@ $$
 例如下面这棵树：
 
 ```mermaid
-graph TD
-    A((50)) --- B((30))
-    A --- C((70))
-    B --- D((20))
-    B --- E((60))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space:2 A(("50")) space
+    space B(("30")) space C(("70"))
+    D(("20")) space E(("60")) space
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    classDef danger fill:#fee2e2,stroke:#dc2626,color:#7f1d1d
     class E danger
-
 ```
 
 虽然 60 大于其父结点 30，但是 60 位于 50 的左子树中，因此它还必须小于 50。
@@ -662,10 +672,13 @@ $$
 插入 20 后发生 LR 型失衡，调整后：
 
 ```mermaid
-graph TD
-    A((20)) --- B((10))
-    A --- C((30))
-
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space A(("20")) space
+    B(("10")) space C(("30"))
+    A --- B
+    A --- C
 ```
 
 最后插入的 20 成为了根结点。
@@ -1678,13 +1691,17 @@ $$
 例如：
 
 ```mermaid
-graph TD
-    A((40)) --- B((20))
-    A --- C((60))
-    B --- D((10))
-    B --- E((30))
-    C --- F((50))
-
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 5
+    space:2 A(("40")) space:2
+    space B(("20")) space:2 C(("60"))
+    D(("10")) space E(("30")) F(("50")) space
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    C --- F
 ```
 
 在各关键字等概率条件下：
@@ -1724,14 +1741,18 @@ $$
 由于高度为 3 的二叉树最多只有 7 个结点，所以必须形成满二叉搜索树。
 
 ```mermaid
-graph TD
-    A((4)) --- B((2))
-    A --- C((6))
-    B --- D((1))
-    B --- E((3))
-    C --- F((5))
-    C --- G((7))
-
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 6
+    space:2 A(("4")) space:3
+    space B(("2")) space:2 C(("6")) space
+    D(("1")) space E(("3")) F(("5")) space G(("7"))
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    C --- F
+    C --- G
 ```
 
 生成这棵树必须满足：
@@ -2816,12 +2837,16 @@ $$
 目标树可以表示为：
 
 ```mermaid
-graph TD
-    A((4)) --- B((2))
-    A --- C((5))
-    B --- D((1))
-    B --- E((3))
-
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space:2 A(("4")) space
+    space B(("2")) space C(("5"))
+    D(("1")) space E(("3")) space
+    A --- B
+    A --- C
+    B --- D
+    B --- E
 ```
 
 四个插入序列：
@@ -3102,14 +3127,18 @@ $$
 2013 年真题依次插入 1～7，经过多次 RR 型调整，最终得到：
 
 ```mermaid
-graph TD
-    A((4)) --- B((2))
-    A --- C((6))
-    B --- D((1))
-    B --- E((3))
-    C --- F((5))
-    C --- G((7))
-
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 6
+    space:2 A(("4")) space:3
+    space B(("2")) space:2 C(("6")) space
+    D(("1")) space E(("3")) F(("5")) space G(("7"))
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    C --- F
+    C --- G
 ```
 
 平衡因子为 0 的分支结点共有 3 个，即 2、4、6。
@@ -3127,12 +3156,16 @@ graph TD
 例如原 AVL：
 
 ```mermaid
-graph TD
-    A((2)) --- B((1))
-    A --- C((4))
-    C --- D((3))
-    C --- E((5))
-
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space A(("2")) space:2
+    B(("1")) space C(("4")) space
+    space D(("3")) space E(("5"))
+    A --- B
+    A --- C
+    C --- D
+    C --- E
 ```
 
 删除 1 后，根结点 2 右侧过高，需要左旋。
@@ -3140,12 +3173,16 @@ graph TD
 调整后再插入 1：
 
 ```mermaid
-graph TD
-    A((4)) --- B((2))
-    A --- C((5))
-    B --- D((1))
-    B --- E((3))
-
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space:2 A(("4")) space
+    space B(("2")) space C(("5"))
+    D(("1")) space E(("3")) space
+    A --- B
+    A --- C
+    B --- D
+    B --- E
 ```
 
 虽然关键字集合没有变化，但树形已经改变。
@@ -3157,10 +3194,13 @@ graph TD
 例如原 AVL 为：
 
 ```mermaid
-graph TD
-    A((2)) --- B((1))
-    A --- C((3))
-
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space A(("2")) space
+    B(("1")) space C(("3"))
+    A --- B
+    A --- C
 ```
 
 删除 2，使用前驱 1 替换根，再插入 2。

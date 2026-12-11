@@ -401,12 +401,17 @@ $$
 ![原题 SVG：初始大根堆](https://exam.any1.tech/images/exams/408-jingcheng-2027/02-42-heap.svg)
 
 ```mermaid
-graph TD
-    A["50"] --- B["25"]
-    A --- C["19"]
-    B --- D["7"]
-    B --- E["18"]
-    C --- F["3"]
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 5
+    space:2 A(("50")) space:2
+    space B(("25")) space:2 C(("19"))
+    D(("7")) space E(("18")) F(("3")) space
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    C --- F
 ```
 
 从原图可以看到，50 不小于两个孩子 25、19；25 不小于 7、18；19 不小于 3。
@@ -1004,12 +1009,17 @@ $$
 **第一步：将序列直接画成完全二叉树**
 
 ```mermaid
-graph TD
-    A["18"] --- B["25"]
-    A --- C["3"]
-    B --- D["7"]
-    B --- E["50"]
-    C --- F["19"]
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 5
+    space:2 A(("18")) space:2
+    space B(("25")) space:2 C(("3"))
+    D(("7")) space E(("50")) F(("19")) space
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    C --- F
 ```
 
 画树时，只需要从上到下、从左到右填入原序列。
@@ -1286,13 +1296,18 @@ $$
 最终：
 
 ```mermaid
-graph TD
-    A["68"] --- B["47"]
-    A --- C["50"]
-    B --- D["10"]
-    B --- E["37"]
-    C --- F["24"]
-    C --- G["15"]
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 6
+    space:2 A(("68")) space:3
+    space B(("47")) space:2 C(("50")) space
+    D(("10")) space E(("37")) F(("24")) space G(("15"))
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    C --- F
+    C --- G
 ```
 
 检验时逐个检查父子结点大小关系即可，不需要判断中序遍历是否有序。
@@ -1387,16 +1402,22 @@ $$
 最终小根堆：
 
 ```mermaid
-graph TD
-    A["12"] --- B["26"]
-    A --- C["29"]
-    B --- D["59"]
-    B --- E["31"]
-    C --- F["39"]
-    C --- G["48"]
-    D --- H["78"]
-    D --- I["65"]
-    E --- J["35"]
+%%{init: {"block":{"padding":5}}}%%
+block-beta
+    columns 7
+    space:3 A(("12")) space:3
+    space:2 B(("26")) space:2 C(("29")) space
+    space D(("59")) space E(("31")) F(("39")) space G(("48"))
+    H(("78")) space I(("65")) J(("35")) space:3
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    C --- F
+    C --- G
+    D --- H
+    D --- I
+    E --- J
 ```
 
 两次输出分别为：
@@ -2036,17 +2057,24 @@ $$
 对应树形结构：
 
 ```mermaid
-graph TD
-    A["395"] --- B["195"]
-    A --- C["200"]
-    B --- D["85"]
-    B --- E["110"]
-    D --- F["45"]
-    D --- G["40"]
-    E --- H["50"]
-    E --- I["60"]
-    F --- J["10"]
-    F --- K["35"]
+%%{init: {"block":{"padding":5}}}%%
+block-beta
+    columns 8
+    space:5 A(("395")) space:2
+    space:3 B(("195")) space:3 C(("200"))
+    space:2 D(("85")) space:2 E(("110")) space:2
+    space F(("45")) space G(("40")) H(("50")) space I(("60")) space
+    J(("10")) space K(("35")) space:5
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    D --- F
+    D --- G
+    E --- H
+    E --- I
+    F --- J
+    F --- K
 ```
 
 仔细观察这张图：
@@ -2677,25 +2705,34 @@ $$
 **四路最佳归并树上层**
 
 ```mermaid
-flowchart TD
-    A["280"] --- B["42"]
-    A --- C["49"]
-    A --- D["61"]
-    A --- E["128"]
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 5
+    space:2 A(("280")) space:2
+    B(("42")) space C(("49")) D(("61")) E(("128"))
+    A --- B
+    A --- C
+    A --- D
+    A --- E
 ```
 
 **128 子树展开**
 
 ```mermaid
-flowchart TD
-    E["128"] --- F["25"]
-    E --- G["31"]
-    E --- H["33"]
-    E --- I["39"]
-    G --- J["0 虚段"]
-    G --- K["0 虚段"]
-    G --- L["12"]
-    G --- M["19"]
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 5
+    space:2 E(("128")) space:2
+    F(("25")) space G(("31")) H(("33")) I(("39"))
+    J(("0 虚段")) K(("0 虚段")) L(("12")) M(("19")) space
+    E --- F
+    E --- G
+    E --- H
+    E --- I
+    G --- J
+    G --- K
+    G --- L
+    G --- M
 ```
 
 第一次归并虽然在逻辑上是四路归并，但实际只有两个真实归并段参与，因为另外两个是零长度虚段。
