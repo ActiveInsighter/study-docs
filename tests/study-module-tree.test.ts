@@ -64,6 +64,7 @@ describe('study module metadata structure', () => {
     expect(coursesMeta.root).toBe(true);
     expect(coursesMeta.pages).toEqual([
       'index',
+      'syllabus-frequency',
       'knowledge2',
       'mind-maps',
       '选择题解题方法',
@@ -136,6 +137,17 @@ describe('study module metadata structure', () => {
       expect(readFileSync(join(essayRoot, slug + '.mdx'), 'utf8'))
         .toContain('title: "第' + slug.slice(0, 2) + '题');
     }
+  });
+
+  it('keeps the 408 outline and frequency as separate pages with their tables', () => {
+    const directory = join(docsRoot, '408', 'syllabus-frequency');
+    expect(readJson(join(directory, 'meta.json')).pages).toEqual(['index', 'frequency']);
+    const outline = readFileSync(join(directory, 'index.mdx'), 'utf8');
+    const frequency = readFileSync(join(directory, 'frequency.mdx'), 'utf8');
+    expect(readFileSync(join(docsRoot, '408', 'index.md'), 'utf8')).toContain('./syllabus-frequency/');
+    expect(outline.match(/^### /gmu)).toHaveLength(24);
+    expect(frequency.match(/^\| 20\d{2} \|/gmu)).toHaveLength(432);
+    expect(frequency).not.toMatch(/^\|.*笔记页数.*\|/mu);
   });
 
   it('organizes English vocabulary as a dedicated eight-part study path', () => {
