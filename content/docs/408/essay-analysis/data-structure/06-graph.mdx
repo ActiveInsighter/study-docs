@@ -129,11 +129,18 @@ $$
 后续所有算法，本质上都在对顶点、边、权值进行不同形式的操作。
 
 ```mermaid
-flowchart TD
-    A((A)) -->|3| B((B))
-    A -->|2| C((C))
-    B -->|4| D((D))
-    C -->|1| D
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    A(("A")) space B(("B"))
+    space:3
+    space:3
+    space:3
+    C(("C")) space D(("D"))
+    A -- "3" --> B
+    A -- "2" --> C
+    B -- "4" --> D
+    C -- "1" --> D
 ```
 
 对于上图：
@@ -158,12 +165,17 @@ flowchart TD
 ![2015 年真题 原图](https://exam.any1.tech/img/questions/408/data-structure-p044-01.svg)
 
 ```mermaid
-flowchart TD
-    V0((0)) --- V1((1))
-    V0 --- V2((2))
-    V0 --- V4((4))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    V0(("0")) space V1(("1"))
+    V2(("2")) space V4(("4"))
+    space V3(("3")) space
+    V0 --- V1
+    V0 --- V2
+    V0 --- V4
     V1 --- V4
-    V1 --- V3((3))
+    V1 --- V3
     V2 --- V3
     V3 --- V4
 ```
@@ -203,11 +215,16 @@ $$
 ![2023 年真题 原图](https://exam.any1.tech/img/questions/408/data-structure-p046-02.svg)
 
 ```mermaid
-graph TD
-    A((a)) --> B((b))
-    A --> D((d))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    A(("a")) space B(("b"))
+    space:2 C(("c"))
+    D(("d")) space:2
+    A --> B
+    A --> D
     B --> D
-    B --> C((c))
+    B --> C
     C --> D
 ```
 
@@ -275,10 +292,14 @@ $$
 **连通分量 1**
 
 ```mermaid
-flowchart TD
-        A((0)) --- B((1))
-        B --- C((2))
-        C --- A
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    A(("0")) space B(("1"))
+    space C(("2")) space
+    A --- B
+    B --- C
+    C --- A
 ```
 
 **连通分量 2**
@@ -841,12 +862,17 @@ $$
 DFS 的基本思想是：从当前顶点出发，寻找一个尚未访问的邻接顶点，继续深入访问；没有可以访问的新顶点时，回退到上一个顶点。
 
 ```mermaid
-graph TD
-    A((0)) --- B((1))
-    A --- C((2))
-    B --- D((3))
-    B --- E((4))
-    C --- F((5))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space:2 A(("0")) space
+    space B(("1")) space C(("2"))
+    D(("3")) space E(("4")) F(("5"))
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    C --- F
 ```
 
 假设从 0 出发，按编号从小到大访问邻接顶点。
@@ -967,15 +993,22 @@ BFS 最容易写错的地方是访问标记的时机。
 **分量 1**
 
 ```mermaid
-flowchart TD
-        V0((0)) --- V2((2)) --- V3((3))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    V0(("0")) V2(("2")) V3(("3"))
+    V0 --- V2
+    V2 --- V3
 ```
 
 **分量 2**
 
 ```mermaid
-flowchart TD
-        V1((1)) --- V4((4))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 2
+    V1(("1")) V4(("4"))
+    V1 --- V4
 ```
 
 **分量 3**
@@ -1076,10 +1109,15 @@ $$
 常用于描述任务之间的先后依赖关系。
 
 ```mermaid
-flowchart TD
-    A((A)) --> B((B))
-    A --> C((C))
-    B --> D((D))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space A(("A")) space
+    B(("B")) space C(("C"))
+    space D(("D")) space
+    A --> B
+    A --> C
+    B --> D
     C --> D
 ```
 
@@ -1323,12 +1361,19 @@ $$
 原图如下：
 
 ```mermaid
-flowchart TD
-    V2((2)) --> V0((0))
-    V0 --> V1((1))
-    V1 --> V3((3))
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 5
+    V0(("0")) space:3 V1(("1"))
+    space:5
+    space:5
+    space:5
+    V2(("2")) space:3 V3(("3"))
+    V2 --> V0
+    V0 --> V1
+    V1 --> V3
     V2 --> V3
-    V3 -->|逆序边| V0
+    V3 -- "逆序边" --> V0
 ```
 
 建立位置数组：
@@ -1601,14 +1646,25 @@ $$
 ![2011 年还原后的有向带权图](https://exam.any1.tech/img/2011-q41-graph.svg)
 
 ```mermaid
-flowchart TD
-    V0((0)) -->|4| V1((1))
-    V0 -->|6| V2((2))
-    V1 -->|5| V2
-    V2 -->|4| V3((3))
-    V2 -->|3| V4((4))
-    V3 -->|3| V5((5))
-    V4 -->|3| V5
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 5
+    V0(("0")) space:4
+    space:5
+    space:2 V1(("1")) space:2
+    space:5
+    V2(("2")) space:4
+    space:5
+    V3(("3")) space:3 V4(("4"))
+    space:5
+    space:2 V5(("5")) space:2
+    V0 -- "4" --> V1
+    V0 -- "6" --> V2
+    V1 -- "5" --> V2
+    V2 -- "4" --> V3
+    V2 -- "3" --> V4
+    V3 -- "3" --> V5
+    V4 -- "3" --> V5
 ```
 
 **通用地址计算公式**
@@ -1669,14 +1725,21 @@ $$
 原图中有 5 个顶点、7 条边：
 
 ```mermaid
-graph LR
-    A((A)) ---|6| B((B))
-    A ---|4| D((D))
-    A ---|5| E((E))
-    B ---|4| C((C))
-    C ---|6| D
-    C ---|5| E
-    D ---|4| E
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 5
+    A(("A")) space:3 B(("B"))
+    space:5
+    space:2 E(("E")) space:2
+    space:5
+    D(("D")) space:3 C(("C"))
+    A -- "6" --- B
+    A -- "4" --- D
+    A -- "5" --- E
+    B -- "4" --- C
+    C -- "6" --- D
+    C -- "5" --- E
+    D -- "4" --- E
 ```
 
 Prim 从 A 出发。
@@ -2159,12 +2222,17 @@ $$
 按照解析中的边权关系，可以将反例明确表示为下列无向带权图：
 
 ```mermaid
-flowchart TD
-    V0((0)) ---|1| V2((2))
-    V2 ---|20| V1((1))
-    V0 ---|3| V3((3))
-    V3 ---|1| V1
-    V0 ---|10| V1
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 5
+    V0(("0")) space:3 V2(("2"))
+    space:5
+    V3(("3")) space:3 V1(("1"))
+    V0 -- "1" --- V2
+    V2 -- "20" --- V1
+    V0 -- "3" --- V3
+    V3 -- "1" --- V1
+    V0 -- "10" --- V1
 ```
 
 要求从 0 到 1 的最短路径。
@@ -2670,11 +2738,18 @@ flowchart TD
 AOE（Activity On Edge）网是用边表示活动的有向无环带权图。
 
 ```mermaid
-flowchart TD
-    A((1)) -->|活动 a：3| B((2))
-    A -->|活动 b：5| C((3))
-    B -->|活动 c：4| D((4))
-    C -->|活动 d：3| D
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 5
+    A(("1")) space:3 B(("2"))
+    space:5
+    space:5
+    space:5
+    C(("3")) space:3 D(("4"))
+    A -- "活动 a：3" --> B
+    A -- "活动 b：5" --> C
+    B -- "活动 c：4" --> D
+    C -- "活动 d：3" --> D
 ```
 
 图中：
@@ -2827,14 +2902,25 @@ flowchart TD
 ![2011 年真题图](https://exam.any1.tech/img/2011-q41-graph.svg)
 
 ```mermaid
-flowchart TD
-    A((0)) -->|4| B((1))
-    A -->|6| C((2))
-    B -->|5| C
-    C -->|4| D((3))
-    C -->|3| E((4))
-    D -->|3| F((5))
-    E -->|3| F
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 5
+    A(("0")) space:4
+    space:5
+    space:2 B(("1")) space:2
+    space:5
+    C(("2")) space:4
+    space:5
+    D(("3")) space:3 E(("4"))
+    space:5
+    space:2 F(("5")) space:2
+    A -- "4" --> B
+    A -- "6" --> C
+    B -- "5" --> C
+    C -- "4" --> D
+    C -- "3" --> E
+    D -- "3" --> F
+    E -- "3" --> F
 ```
 
 **正向计算 $ve$**

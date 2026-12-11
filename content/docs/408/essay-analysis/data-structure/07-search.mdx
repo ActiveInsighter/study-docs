@@ -398,13 +398,18 @@ $$
 对应的判定树为：
 
 ```mermaid
-graph TD
-    A[40] --> B[20]
-    A --> C[60]
-    B --> D[10]
-    B --> E[30]
-    C --> F[50]
-    C --> G[70]
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 6
+    space:2 A(("40")) space:3
+    space B(("20")) space:2 C(("60")) space
+    D(("10")) space E(("30")) F(("50")) space G(("70"))
+    A --> B
+    A --> C
+    B --> D
+    B --> E
+    C --> F
+    C --> G
 ```
 
 根结点所在层为第 1 层。
@@ -508,13 +513,18 @@ $$
 例如：
 
 ```mermaid
-graph TD
-    A[40] --> B[20]
-    A --> C[60]
-    B --> D[10]
-    B --> E[30]
-    C --> F[50]
-    C --> G[80]
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 6
+    space:2 A(("40")) space:3
+    space B(("20")) space:2 C(("60")) space
+    D(("10")) space E(("30")) F(("50")) space G(("80"))
+    A --> B
+    A --> C
+    B --> D
+    B --> E
+    C --> F
+    C --> G
 ```
 
 在这棵树中查找 50：
@@ -543,11 +553,16 @@ $$
 考虑下面这棵树：
 
 ```mermaid
-graph TD
-    A[40] --> B[20]
-    A --> C[60]
-    B --> D[10]
-    B --> E[50]
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space:2 A(("40")) space
+    space B(("20")) space C(("60"))
+    D(("10")) space E(("50")) space
+    A --> B
+    A --> C
+    B --> D
+    B --> E
 ```
 
 它不是 BST。
@@ -585,10 +600,15 @@ $$
 插入 30 时，先与 40 比较，再与 20 比较，最终成为 20 的右孩子。
 
 ```mermaid
-graph TD
-    A[40] --> B[20]
-    A --> C[60]
-    B -->|右孩子| D[30]
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space A(("40")) space
+    B(("20")) space C(("60"))
+    space D(("30")) space
+    A --> B
+    A --> C
+    B --> D
 ```
 
 普通 BST 插入之后不需要进行旋转调整。
@@ -633,16 +653,16 @@ BSTNode* insert(BSTNode* root, int key) {
 例如：
 
 ```mermaid
-flowchart TD
-    n0["40"]
-    n1["20"]
-    n2["60"]
-    n3["50"]
-    n4["80"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n2 -->|左| n3
-    n2 -->|右| n4
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space n0(("40")) space:2
+    n1(("20")) space n2(("60")) space
+    space n3(("50")) space n4(("80"))
+    n0 --> n1
+    n0 --> n2
+    n2 --> n3
+    n2 --> n4
 ```
 
 如果要删除 40，并且题目要求使用中序后继，则找到右子树中的最小值 50。
@@ -650,14 +670,15 @@ flowchart TD
 将 50 替代原来的 40，再删除原位置的 50。
 
 ```mermaid
-flowchart TD
-    n0["50"]
-    n1["20"]
-    n2["60"]
-    n3["80"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n2 -->|右| n3
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space n0(("50")) space:2
+    n1(("20")) space n2(("60")) space
+    space:3 n3(("80"))
+    n0 --> n1
+    n0 --> n2
+    n2 --> n3
 ```
 
 为什么可以使用中序后继？
@@ -687,11 +708,18 @@ $$
 则可能退化为单链表：
 
 ```mermaid
-graph TD
-    A[10] -->|右| B[20]
-    B -->|右| C[30]
-    C -->|右| D[40]
-    D -->|右| E[50]
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 5
+    A(("10")) space:4
+    space B(("20")) space:3
+    space:2 C(("30")) space:2
+    space:3 D(("40")) space
+    space:4 E(("50"))
+    A --> B
+    B --> C
+    C --> D
+    D --> E
 ```
 
 此时：
@@ -821,12 +849,14 @@ $$
 例如：
 
 ```mermaid
-flowchart TD
-    n0["30"]
-    n1["20"]
-    n2["10"]
-    n0 -->|左| n1
-    n1 -->|左| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space:2 n0(("30"))
+    space n1(("20")) space
+    n2(("10")) space:2
+    n0 --> n1
+    n1 --> n2
 ```
 
 结点 10：
@@ -868,23 +898,26 @@ LL、RR、LR、RL 描述的是从失衡结点向较高子树继续走的方向�
 **旋转前**
 
 ```mermaid
-flowchart TD
-    n0["C"]
-    n1["B"]
-    n2["A"]
-    n0 -->|左| n1
-    n1 -->|左| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space:2 n0(("C"))
+    space n1(("B")) space
+    n2(("A")) space:2
+    n0 --> n1
+    n1 --> n2
 ```
 
 **右旋后**
 
 ```mermaid
-flowchart TD
-    n0["B"]
-    n1["A"]
-    n2["C"]
-    n0 -->|左| n1
-    n0 -->|右| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space n0(("B")) space
+    n1(("A")) space n2(("C"))
+    n0 --> n1
+    n0 --> n2
 ```
 
 路径是左、左，所以叫 LL。
@@ -896,23 +929,26 @@ flowchart TD
 **旋转前**
 
 ```mermaid
-flowchart TD
-    n0["A"]
-    n1["B"]
-    n2["C"]
-    n0 -->|右| n1
-    n1 -->|右| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    n0(("A")) space:2
+    space n1(("B")) space
+    space:2 n2(("C"))
+    n0 --> n1
+    n1 --> n2
 ```
 
 **左旋后**
 
 ```mermaid
-flowchart TD
-    n0["B"]
-    n1["A"]
-    n2["C"]
-    n0 -->|左| n1
-    n0 -->|右| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space n0(("B")) space
+    n1(("A")) space n2(("C"))
+    n0 --> n1
+    n0 --> n2
 ```
 
 #### **LR 型：先左旋，再右旋**
@@ -920,34 +956,39 @@ flowchart TD
 **LR：旋转前**
 
 ```mermaid
-flowchart TD
-    n0["C"]
-    n1["A"]
-    n2["B"]
-    n0 -->|左| n1
-    n1 -->|右| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 2
+    space n0(("C"))
+    n1(("A")) space
+    space n2(("B"))
+    n0 --> n1
+    n1 --> n2
 ```
 
 **先左旋**
 
 ```mermaid
-flowchart TD
-    n0["C"]
-    n1["B"]
-    n2["A"]
-    n0 -->|左| n1
-    n1 -->|左| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space:2 n0(("C"))
+    space n1(("B")) space
+    n2(("A")) space:2
+    n0 --> n1
+    n1 --> n2
 ```
 
 **再右旋**
 
 ```mermaid
-flowchart TD
-    n0["B"]
-    n1["A"]
-    n2["C"]
-    n0 -->|左| n1
-    n0 -->|右| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space n0(("B")) space
+    n1(("A")) space n2(("C"))
+    n0 --> n1
+    n0 --> n2
 ```
 
 先对失衡结点的左孩子左旋，再对失衡结点右旋。
@@ -957,34 +998,39 @@ flowchart TD
 **RL：旋转前**
 
 ```mermaid
-flowchart TD
-    n0["A"]
-    n1["C"]
-    n2["B"]
-    n0 -->|右| n1
-    n1 -->|左| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 2
+    n0(("A")) space
+    space n1(("C"))
+    n2(("B")) space
+    n0 --> n1
+    n1 --> n2
 ```
 
 **先右旋**
 
 ```mermaid
-flowchart TD
-    n0["A"]
-    n1["B"]
-    n2["C"]
-    n0 -->|右| n1
-    n1 -->|右| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    n0(("A")) space:2
+    space n1(("B")) space
+    space:2 n2(("C"))
+    n0 --> n1
+    n1 --> n2
 ```
 
 **再左旋**
 
 ```mermaid
-flowchart TD
-    n0["B"]
-    n1["A"]
-    n2["C"]
-    n0 -->|左| n1
-    n0 -->|右| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space n0(("B")) space
+    n1(("A")) space n2(("C"))
+    n0 --> n1
+    n0 --> n2
 ```
 
 先对失衡结点的右孩子右旋，再对失衡结点左旋。
@@ -1009,31 +1055,31 @@ flowchart TD
 **右旋前**
 
 ```mermaid
-flowchart TD
-    n0["z"]
-    n1["y"]
-    n2["T3"]
-    n3["T1"]
-    n4["T2"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n1 -->|左| n3
-    n1 -->|右| n4
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space:2 n0(("z")) space
+    space n1(("y")) space n2(("T3"))
+    n3(("T1")) space n4(("T2")) space
+    n0 --> n1
+    n0 --> n2
+    n1 --> n3
+    n1 --> n4
 ```
 
 **右旋后**
 
 ```mermaid
-flowchart TD
-    n0["y"]
-    n1["T1"]
-    n2["z"]
-    n3["T2"]
-    n4["T3"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n2 -->|左| n3
-    n2 -->|右| n4
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space n0(("y")) space:2
+    n1(("T1")) space n2(("z")) space
+    space n3(("T2")) space n4(("T3"))
+    n0 --> n1
+    n0 --> n2
+    n2 --> n3
+    n2 --> n4
 ```
 
 旋转前后的中序访问顺序均为：
@@ -1577,10 +1623,15 @@ $$
 第一棵：
 
 ```mermaid
-graph TD
-    A[for] --> B[do]
-    A --> C[while]
-    C -->|左孩子| D[repeat]
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space A(("for")) space
+    B(("do")) space C(("while"))
+    space D(("repeat")) space
+    A --> B
+    A --> C
+    C --> D
 ```
 
 这棵树中，概率较大的 `do` 与 `while` 都位于第 2 层。
@@ -1602,10 +1653,15 @@ $$
 第二棵：
 
 ```mermaid
-graph TD
-    A[repeat] --> B[do]
-    A --> C[while]
-    B -->|右孩子| D[for]
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space A(("repeat")) space
+    B(("do")) space C(("while"))
+    space D(("for")) space
+    A --> B
+    A --> C
+    B --> D
 ```
 
 其加权查找长度也为 2.0。
@@ -2315,33 +2371,34 @@ typedef struct {
 **T1**
 
 ```mermaid
-flowchart TD
-    n0["40"]
-    n1["25"]
-    n2["60"]
-    n3["30"]
-    n4["27"]
-    n5["80"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n1 -->|右| n3
-    n3 -->|左| n4
-    n2 -->|右| n5
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space n0(("40")) space:2
+    n1(("25")) space n2(("60")) space
+    space n3(("30")) space n5(("80"))
+    n4(("27")) space:3
+    n0 --> n1
+    n0 --> n2
+    n1 --> n3
+    n3 --> n4
+    n2 --> n5
 ```
 
 **T2**
 
 ```mermaid
-flowchart TD
-    n0["40"]
-    n1["50"]
-    n2["60"]
-    n3["30"]
-    n4["35"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n1 -->|右| n3
-    n3 -->|右| n4
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space n0(("40")) space:2
+    n1(("50")) space:2 n2(("60"))
+    space n3(("30")) space:2
+    space:2 n4(("35")) space
+    n0 --> n1
+    n0 --> n2
+    n1 --> n3
+    n3 --> n4
 ```
 
 **首先彻底看懂题目中的顺序存储**
@@ -2668,16 +2725,16 @@ $$
 例如：
 
 ```mermaid
-flowchart TD
-    n0["40"]
-    n1["20"]
-    n2["60"]
-    n3["10"]
-    n4["50"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n1 -->|左| n3
-    n1 -->|右| n4
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space:2 n0(("40")) space
+    space n1(("20")) space n2(("60"))
+    n3(("10")) space n4(("50")) space
+    n0 --> n1
+    n0 --> n2
+    n1 --> n3
+    n1 --> n4
 ```
 
 - 40 的允许范围为全体实数。
@@ -2746,11 +2803,16 @@ bool isBST(TreeNode* root) {
 原图为：
 
 ```mermaid
-graph TD
-    A[4] --> B[2]
-    A --> C[6]
-    B --> D[1]
-    B --> E[3]
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space:2 A(("4")) space
+    space B(("2")) space C(("6"))
+    D(("1")) space E(("3")) space
+    A --> B
+    A --> C
+    B --> D
+    B --> E
 ```
 
 题目中的距离不是树中两个结点之间经过多少条边，而是两个结点值之差的绝对值。
@@ -2962,16 +3024,16 @@ int countNodes(TreeNode* root) {
 对于题目中的 BST：
 
 ```mermaid
-flowchart TD
-    n0["4"]
-    n1["2"]
-    n2["6"]
-    n3["1"]
-    n4["3"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n1 -->|左| n3
-    n1 -->|右| n4
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space:2 n0(("4")) space
+    space n1(("2")) space n2(("6"))
+    n3(("1")) space n4(("3")) space
+    n0 --> n1
+    n0 --> n2
+    n1 --> n3
+    n1 --> n4
 ```
 
 后序遍历顺序为：
@@ -3213,10 +3275,12 @@ flowchart TD
 **第一步：插入 30、20**
 
 ```mermaid
-flowchart TD
-    n0["30"]
-    n1["20"]
-    n0 -->|左| n1
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 2
+    space n0(("30"))
+    n1(("20")) space
+    n0 --> n1
 ```
 
 此时：
@@ -3230,12 +3294,14 @@ $$
 **第二步：插入 10**
 
 ```mermaid
-flowchart TD
-    n0["30"]
-    n1["20"]
-    n2["10"]
-    n0 -->|左| n1
-    n1 -->|左| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space:2 n0(("30"))
+    space n1(("20")) space
+    n2(("10")) space:2
+    n0 --> n1
+    n1 --> n2
 ```
 
 平衡因子：
@@ -3259,12 +3325,13 @@ $$
 对 30 进行右旋：
 
 ```mermaid
-flowchart TD
-    n0["20"]
-    n1["10"]
-    n2["30"]
-    n0 -->|左| n1
-    n0 -->|右| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space n0(("20")) space
+    n1(("10")) space n2(("30"))
+    n0 --> n1
+    n0 --> n2
 ```
 
 调整后所有结点重新满足 AVL 条件。
@@ -3280,14 +3347,15 @@ $$
 25 成为 30 的左孩子。
 
 ```mermaid
-flowchart TD
-    n0["20"]
-    n1["10"]
-    n2["30"]
-    n3["25"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n2 -->|左| n3
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space n0(("20")) space
+    n1(("10")) space n2(("30"))
+    space n3(("25")) space
+    n0 --> n1
+    n0 --> n2
+    n2 --> n3
 ```
 
 结点 30：
@@ -3315,16 +3383,17 @@ $$
 28 大于 25，因此成为 25 的右孩子。
 
 ```mermaid
-flowchart TD
-    n0["20"]
-    n1["10"]
-    n2["30"]
-    n3["25"]
-    n4["28"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n2 -->|左| n3
-    n3 -->|右| n4
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space n0(("20")) space
+    n1(("10")) space n2(("30"))
+    space n3(("25")) space
+    space:2 n4(("28"))
+    n0 --> n1
+    n0 --> n2
+    n2 --> n3
+    n3 --> n4
 ```
 
 从新结点向上检查。
@@ -3348,38 +3417,41 @@ $$
 首先对 25 左旋：
 
 ```mermaid
-flowchart TD
-    n0["30"]
-    n1["28"]
-    n2["25"]
-    n0 -->|左| n1
-    n1 -->|左| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space:2 n0(("30"))
+    space n1(("28")) space
+    n2(("25")) space:2
+    n0 --> n1
+    n1 --> n2
 ```
 
 再对 30 右旋：
 
 ```mermaid
-flowchart TD
-    n0["28"]
-    n1["25"]
-    n2["30"]
-    n0 -->|左| n1
-    n0 -->|右| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space n0(("28")) space
+    n1(("25")) space n2(("30"))
+    n0 --> n1
+    n0 --> n2
 ```
 
 将调整后的子树接回整棵树：
 
 ```mermaid
-flowchart TD
-    n0["20"]
-    n1["10"]
-    n2["28"]
-    n3["25"]
-    n4["30"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n2 -->|左| n3
-    n2 -->|右| n4
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space n0(("20")) space:2
+    n1(("10")) space n2(("28")) space
+    space n3(("25")) space n4(("30"))
+    n0 --> n1
+    n0 --> n2
+    n2 --> n3
+    n2 --> n4
 ```
 
 **第五步：插入 27**
@@ -3393,18 +3465,18 @@ $$
 得到：
 
 ```mermaid
-flowchart TD
-    n0["20"]
-    n1["10"]
-    n2["28"]
-    n3["25"]
-    n4["30"]
-    n5["27"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n2 -->|左| n3
-    n2 -->|右| n4
-    n3 -->|右| n5
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space n0(("20")) space:2
+    n1(("10")) space n2(("28")) space
+    space n3(("25")) space n4(("30"))
+    space:2 n5(("27")) space
+    n0 --> n1
+    n0 --> n2
+    n2 --> n3
+    n2 --> n4
+    n3 --> n5
 ```
 
 从下向上检查：
@@ -3428,46 +3500,50 @@ $$
 先对 28 右旋：
 
 ```mermaid
-flowchart TD
-    n0["20"]
-    n1["10"]
-    n2["25"]
-    n3["28"]
-    n4["27"]
-    n5["30"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n2 -->|右| n3
-    n3 -->|左| n4
-    n3 -->|右| n5
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 5
+    space n0(("20")) space:3
+    n1(("10")) space n2(("25")) space:2
+    space:3 n3(("28")) space
+    space:2 n4(("27")) space n5(("30"))
+    n0 --> n1
+    n0 --> n2
+    n2 --> n3
+    n3 --> n4
+    n3 --> n5
 ```
 
 再对 20 左旋：
 
 ```mermaid
-graph TD
-    A[25] --> B[20]
-    A --> C[28]
-    B -->|左| D[10]
-    C --> E[27]
-    C --> F[30]
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 5
+    space:2 A(("25")) space:2
+    space B(("20")) space C(("28")) space
+    D(("10")) space E(("27")) space F(("30"))
+    A --> B
+    A --> C
+    B --> D
+    C --> E
+    C --> F
 ```
 
 最终结果：
 
 ```mermaid
-flowchart TD
-    n0["25"]
-    n1["20"]
-    n2["28"]
-    n3["10"]
-    n4["27"]
-    n5["30"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n1 -->|左| n3
-    n2 -->|左| n4
-    n2 -->|右| n5
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 5
+    space:2 n0(("25")) space:2
+    space n1(("20")) space n2(("28")) space
+    n3(("10")) space n4(("27")) space n5(("30"))
+    n0 --> n1
+    n0 --> n2
+    n1 --> n3
+    n2 --> n4
+    n2 --> n5
 ```
 
 **插入过程汇总**
@@ -3500,16 +3576,16 @@ AVL 删除操作先按照普通 BST 删除，再检查删除是否导致子树�
 10 是叶结点，直接删除。
 
 ```mermaid
-flowchart TD
-    n0["25"]
-    n1["20"]
-    n2["28"]
-    n3["27"]
-    n4["30"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n2 -->|左| n3
-    n2 -->|右| n4
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space n0(("25")) space:2
+    n1(("20")) space n2(("28")) space
+    space n3(("27")) space n4(("30"))
+    n0 --> n1
+    n0 --> n2
+    n2 --> n3
+    n2 --> n4
 ```
 
 结点 20 从高度为 2 的子树变成高度为 1 的叶结点。
@@ -3531,10 +3607,15 @@ $$
 28 的右子树中最小的关键字为 30，因此用 30 替换 28，再删除原来的 30。
 
 ```mermaid
-graph TD
-    A[25] --> B[20]
-    A --> C[30]
-    C -->|左孩子| D[27]
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space A(("25")) space
+    B(("20")) space C(("30"))
+    space D(("27")) space
+    A --> B
+    A --> C
+    C --> D
 ```
 
 检查平衡因子：
@@ -3570,33 +3651,32 @@ $$
 假设原 AVL 树为：
 
 ```mermaid
-flowchart TD
-    n0["30"]
-    n1["20"]
-    n2["40"]
-    n3["10"]
-    n4["25"]
-    n5["50"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n1 -->|左| n3
-    n1 -->|右| n4
-    n2 -->|右| n5
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 5
+    space:2 n0(("30")) space:2
+    space n1(("20")) space n2(("40")) space
+    n3(("10")) space n4(("25")) space n5(("50"))
+    n0 --> n1
+    n0 --> n2
+    n1 --> n3
+    n1 --> n4
+    n2 --> n5
 ```
 
 删除 50 后：
 
 ```mermaid
-flowchart TD
-    n0["30"]
-    n1["20"]
-    n2["40"]
-    n3["10"]
-    n4["25"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n1 -->|左| n3
-    n1 -->|右| n4
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space:2 n0(("30")) space
+    space n1(("20")) space n2(("40"))
+    n3(("10")) space n4(("25")) space
+    n0 --> n1
+    n0 --> n2
+    n1 --> n3
+    n1 --> n4
 ```
 
 此时：
@@ -3610,14 +3690,15 @@ $$
 继续删除 40：
 
 ```mermaid
-flowchart TD
-    n0["30"]
-    n1["20"]
-    n2["10"]
-    n3["25"]
-    n0 -->|左| n1
-    n1 -->|左| n2
-    n1 -->|右| n3
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space:2 n0(("30"))
+    space n1(("20")) space
+    n2(("10")) space n3(("25"))
+    n0 --> n1
+    n1 --> n2
+    n1 --> n3
 ```
 
 此时：
@@ -3637,14 +3718,15 @@ $$
 调整后：
 
 ```mermaid
-flowchart TD
-    n0["20"]
-    n1["10"]
-    n2["30"]
-    n3["25"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n2 -->|左| n3
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space n0(("20")) space
+    n1(("10")) space n2(("30"))
+    space n3(("25")) space
+    n0 --> n1
+    n0 --> n2
+    n2 --> n3
 ```
 
 这就是 AVL 删除中较高孩子平衡因子为 0 的特殊情况。
@@ -3705,22 +3787,20 @@ $$
 最终：
 
 ```mermaid
-flowchart TD
-    n0["24"]
-    n1["15"]
-    n2["39"]
-    n3["05"]
-    n4["18"]
-    n5["22"]
-    n6["26"]
-    n7["31"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n1 -->|左| n3
-    n1 -->|右| n4
-    n4 -->|右| n5
-    n2 -->|左| n6
-    n6 -->|右| n7
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 6
+    space:3 n0(("24")) space:2
+    space n1(("15")) space:3 n2(("39"))
+    n3(("05")) space n4(("18")) space n6(("26")) space
+    space:3 n5(("22")) space n7(("31"))
+    n0 --> n1
+    n0 --> n2
+    n1 --> n3
+    n1 --> n4
+    n4 --> n5
+    n2 --> n6
+    n6 --> n7
 ```
 
 前序遍历：
@@ -3773,22 +3853,20 @@ $$
 初始序列按照完全二叉树的层序存放：
 
 ```mermaid
-flowchart TD
-    n0["24"]
-    n1["15"]
-    n2["39"]
-    n3["26"]
-    n4["18"]
-    n5["31"]
-    n6["05"]
-    n7["22"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n1 -->|左| n3
-    n1 -->|右| n4
-    n2 -->|左| n5
-    n2 -->|右| n6
-    n3 -->|左| n7
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 7
+    space:3 n0(("24")) space:3
+    space:2 n1(("15")) space:2 n2(("39")) space
+    space n3(("26")) space n4(("18")) n5(("31")) space n6(("05"))
+    n7(("22")) space:6
+    n0 --> n1
+    n0 --> n2
+    n1 --> n3
+    n1 --> n4
+    n2 --> n5
+    n2 --> n6
+    n3 --> n7
 ```
 
 数组下标从 1 开始。
@@ -3848,14 +3926,20 @@ $$
 最终大根堆：
 
 ```mermaid
-graph TD
-    A[39] --> B[26]
-    A --> C[31]
-    B --> D[22]
-    B --> E[18]
-    C --> F[24]
-    C --> G[05]
-    D -->|左孩子| H[15]
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 7
+    space:3 A(("39")) space:3
+    space:2 B(("26")) space:2 C(("31")) space
+    space D(("22")) space E(("18")) F(("24")) space G(("05"))
+    H(("15")) space:6
+    A --> B
+    A --> C
+    B --> D
+    B --> E
+    C --> F
+    C --> G
+    D --> H
 ```
 
 构造时间复杂度：
@@ -3987,31 +4071,37 @@ block-beta
 将中间关键字 20 上移：
 
 ```mermaid
-graph TD
-    A[20] --> B[10]
-    A --> C[30]
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space A["20"] space
+    B["10"] space C["30"]
+    A --> B
+    A --> C
 ```
 
 插入 40：
 
 ```mermaid
-flowchart TD
-    n0["20"]
-    n1["10"]
-    n2["30 | 40"]
-    n0 -->|左| n1
-    n0 -->|右| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space n0["20"] space
+    n1["10"] space n2["30 | 40"]
+    n0 --> n1
+    n0 --> n2
 ```
 
 插入 50：
 
 ```mermaid
-flowchart TD
-    n0["20"]
-    n1["10"]
-    n2["30 | 40 | 50"]
-    n0 -->|左| n1
-    n0 -->|右| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space n0["20"] space
+    n1["10"] space n2["30 | 40 | 50"]
+    n0 --> n1
+    n0 --> n2
 ```
 
 右孩子再次溢出，将中间关键字 40 上移至父结点。
@@ -4019,10 +4109,14 @@ flowchart TD
 最终：
 
 ```mermaid
-graph TD
-    A["20 | 40"] --> B[10]
-    A --> C[30]
-    A --> D[50]
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 4
+    space A["20 | 40"] space:2
+    B["10"] space C["30"] D["50"]
+    A --> B
+    A --> C
+    A --> D
 ```
 
 B 树插入的核心规律是：
@@ -4048,12 +4142,13 @@ B 树删除主要涉及三个问题：
 例如以下 3 阶 B 树：
 
 ```mermaid
-flowchart TD
-    n0["30"]
-    n1["10 | 20"]
-    n2["40"]
-    n0 -->|左| n1
-    n0 -->|右| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space n0["30"] space
+    n1["10 | 20"] space n2["40"]
+    n0 --> n1
+    n0 --> n2
 ```
 
 删除 40 后，右孩子为空，不满足最少关键字数量要求。
@@ -4067,12 +4162,13 @@ flowchart TD
 最终：
 
 ```mermaid
-flowchart TD
-    n0["20"]
-    n1["10"]
-    n2["30"]
-    n0 -->|左| n1
-    n0 -->|右| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space n0["20"] space
+    n1["10"] space n2["30"]
+    n0 --> n1
+    n0 --> n2
 ```
 
 **情况三：兄弟也无法提供关键字**
@@ -4080,12 +4176,13 @@ flowchart TD
 例如：
 
 ```mermaid
-flowchart TD
-    n0["20"]
-    n1["10"]
-    n2["30"]
-    n0 -->|左| n1
-    n0 -->|右| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space n0["20"] space
+    n1["10"] space n2["30"]
+    n0 --> n1
+    n0 --> n2
 ```
 
 删除 30 后，右孩子为空。
@@ -4528,18 +4625,17 @@ $$
 给定二叉树：
 
 ```mermaid
-flowchart TD
-    n0["50"]
-    n1["30"]
-    n2["70"]
-    n3["20"]
-    n4["60"]
-    n5["65"]
-    n0 -->|左| n1
-    n0 -->|右| n2
-    n1 -->|左| n3
-    n1 -->|右| n4
-    n2 -->|左| n5
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 5
+    space:2 n0(("50")) space:2
+    space n1(("30")) space:2 n2(("70"))
+    n3(("20")) space n4(("60")) n5(("65")) space
+    n0 --> n1
+    n0 --> n2
+    n1 --> n3
+    n1 --> n4
+    n2 --> n5
 ```
 
 判断是否为 BST，并说明原因。
@@ -4583,12 +4679,14 @@ $$
 插入后：
 
 ```mermaid
-flowchart TD
-    n0["50"]
-    n1["30"]
-    n2["40"]
-    n0 -->|左| n1
-    n1 -->|右| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 2
+    space n0(("50"))
+    n1(("30")) space
+    space n2(("40"))
+    n0 --> n1
+    n1 --> n2
 ```
 
 最低失衡结点为 50。
@@ -4598,12 +4696,13 @@ flowchart TD
 先对 30 左旋，再对 50 右旋：
 
 ```mermaid
-flowchart TD
-    n0["40"]
-    n1["30"]
-    n2["50"]
-    n0 -->|左| n1
-    n0 -->|右| n2
+%%{init: {"block":{"padding":8}}}%%
+block-beta
+    columns 3
+    space n0(("40")) space
+    n1(("30")) space n2(("50"))
+    n0 --> n1
+    n0 --> n2
 ```
 
 </Accordion>
