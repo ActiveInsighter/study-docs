@@ -151,6 +151,7 @@ describe('study module metadata structure', () => {
       'knowledge-points',
       'translation-summary-1210',
       'essay-vocabulary',
+      'essay-topic-words',
     ]);
     expect(englishVocabularyMeta.pages).toEqual([
       'index',
@@ -163,6 +164,17 @@ describe('study module metadata structure', () => {
       'module-07',
       'module-08',
     ]);
+  });
+
+  it('publishes the essay topic glossary as a single page without tables', () => {
+    const englishRoot = join(docsRoot, 'english');
+    const glossary = join(englishRoot, 'essay-topic-words');
+    expect(readJson(join(glossary, 'meta.json')).pages).toEqual(['index']);
+    expect(readFileSync(join(englishRoot, 'index.mdx'), 'utf8'))
+      .toContain('href="/docs/english/essay-topic-words/"');
+    const page = readFileSync(join(glossary, 'index.mdx'), 'utf8');
+    expect(page).not.toMatch(/^\s*\|.*\|/mu);
+    expect(page.match(/^\d+\. \*\*/gmu)).toHaveLength(30);
   });
 
   it('publishes the remaining junior vocabulary as compact, non-duplicated tables', () => {
