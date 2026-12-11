@@ -91,20 +91,22 @@ description: 递归遍历、树的性质、哈夫曼树、前缀编码、并查�
 ### 树的基本结构与数学关系
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 5
-    space:2 A(("A")) space:2
-    space B(("B")) space C(("C")) D(("D"))
-    E(("E")) space F(("F")) space G(("G"))
-    space:4 H(("H"))
-    A --> B
-    A --> C
-    A --> D
-    B --> E
-    B --> F
-    D --> G
-    G --> H
+    columns 6
+    space:3 A(("A")) space:2
+    space:6
+    space B(("B")) space C(("C")) space D(("D"))
+    space:6
+    E(("E")) space F(("F")) space:2 G(("G"))
+    space:6
+    space:5 H(("H"))
+    A --- B
+    A --- C
+    A --- D
+    B --- E
+    B --- F
+    D --- G
+    G --- H
 ```
 
 结合这棵树理解以下概念。
@@ -186,49 +188,52 @@ $$
 **满二叉树**
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 6
-    space:2 A(("1")) space:3
-    space B(("2")) space:2 C(("3")) space
-    D(("4")) space E(("5")) F(("6")) space G(("7"))
-    A --> B
-    A --> C
-    B --> D
-    B --> E
-    C --> F
-    C --> G
+    columns 7
+    space:3 A(("1")) space:3
+    space:7
+    space B(("2")) space:3 C(("3")) space
+    space:7
+    D(("4")) space E(("5")) space F(("6")) space G(("7"))
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    C --- F
+    C --- G
 ```
 
 **完全二叉树**
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 5
-    space:2 H(("1")) space:2
-    space I(("2")) space:2 J(("3"))
-    K(("4")) space L(("5")) M(("6")) space
-    H --> I
-    H --> J
-    I --> K
-    I --> L
-    J --> M
+    columns 6
+    space:3 H(("1")) space:2
+    space:6
+    space I(("2")) space:3 J(("3"))
+    space:6
+    K(("4")) space L(("5")) space M(("6")) space
+    H --- I
+    H --- J
+    I --- K
+    I --- L
+    J --- M
 ```
 
 **正则二叉树**
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 4
     space:2 N(("1")) space
+    space:4
     space O(("2")) space P(("3"))
+    space:4
     Q(("4")) space R(("5")) space
-    N --> O
-    N --> P
-    O --> Q
-    O --> R
+    N --- O
+    N --- P
+    O --- Q
+    O --- R
 ```
 
 | 类型 | 核心特点 |
@@ -455,17 +460,18 @@ void Traverse(BiTree T) {
 **先序、中序、后序遍历的区别**
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 5
-    space:2 A(("A")) space:2
-    space B(("B")) space:2 C(("C"))
-    D(("D")) space E(("E")) F(("F")) space
-    A --> B
-    A --> C
-    B --> D
-    B --> E
-    C --> F
+    columns 6
+    space:3 A(("A")) space:2
+    space:6
+    space B(("B")) space:3 C(("C"))
+    space:6
+    D(("D")) space E(("E")) space F(("F")) space
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    C --- F
 ```
 
 **先序遍历：根、左、右**
@@ -745,18 +751,19 @@ $$
 例如正则三叉树：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 6
-    space:3 A(("A")) space:2
-    space B(("B")) space:2 C(("C")) D(("D"))
-    E(("E")) space F(("F")) G(("G")) space:2
-    A --> B
-    A --> C
-    A --> D
-    B --> E
-    B --> F
-    B --> G
+    columns 7
+    space:4 A(("A")) space:2
+    space:7
+    space:2 B(("B")) space C(("C")) space D(("D"))
+    space:7
+    E(("E")) space F(("F")) space G(("G")) space:2
+    A --- B
+    A --- C
+    A --- D
+    B --- E
+    B --- F
+    B --- G
 ```
 
 图中：
@@ -885,22 +892,24 @@ $$
 以 $k=3,h=4$ 为例：
 
 ```mermaid
-%%{init: {"block":{"padding":5}}}%%
 block-beta
-    columns 7
-    space:3 A(("A")) space:3
-    space:2 B(("B")) C(("C")) space D(("D")) space
-    space E(("E")) F(("F")) G(("G")) space:3
-    H(("H")) I(("I")) J(("J")) space:4
-    A --> B
-    A --> C
-    A --> D
-    B --> E
-    B --> F
-    B --> G
-    E --> H
-    E --> I
-    E --> J
+    columns 9
+    space:6 A(("A")) space:2
+    space:9
+    space:4 B(("B")) space C(("C")) space D(("D"))
+    space:9
+    space:2 E(("E")) space F(("F")) space G(("G")) space:2
+    space:9
+    H(("H")) space I(("I")) space J(("J")) space:4
+    A --- B
+    A --- C
+    A --- D
+    B --- E
+    B --- F
+    B --- G
+    E --- H
+    E --- I
+    E --- J
 ```
 
 每一层的结点数分别为：
@@ -974,16 +983,17 @@ $$
 $$
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 4
     space:2 A(("根")) space
+    space:4
     space B(("内部结点")) space C(("权值 8"))
+    space:4
     D(("权值 2")) space E(("权值 3")) space
-    A --> B
-    A --> C
-    B --> D
-    B --> E
+    A --- B
+    A --- C
+    B --- D
+    B --- E
 ```
 
 | 叶结点权值 | 路径长度 | 带权路径长度 |
@@ -1146,19 +1156,21 @@ $$
 注意题目的关键词是**任意一个结点**，并不是只要求根结点满足。
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 3
     space A(("A")) space
+    space:3
     B(("B")) space E(("E"))
+    space:3
     C(("C")) space F(("F"))
+    space:3
     D(("D")) space G(("G"))
-    A --> B
-    A --> E
-    B --> C
-    C --> D
-    E --> F
-    F --> G
+    A --- B
+    A --- E
+    B --- C
+    C --- D
+    E --- F
+    F --- G
 ```
 
 上图中，A 的左右子树高度都是 3。
@@ -1306,20 +1318,22 @@ $$
 左图的结构如下：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 7
-    space:2 A(("*")) space:4
-    space B(("+")) space:2 C(("*")) space:2
-    D(("a")) space E(("b")) F(("c")) space G(("-")) space
-    space:6 H(("d"))
-    A --> B
-    A --> C
-    B --> D
-    B --> E
-    C --> F
-    C --> G
-    G --> H
+    columns 8
+    space:3 A(("*")) space:4
+    space:8
+    space B(("+")) space:3 C(("*")) space:2
+    space:8
+    D(("a")) space E(("b")) space F(("c")) space G(("-")) space
+    space:8
+    space:7 H(("d"))
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    C --- F
+    C --- G
+    G --- H
 ```
 
 这棵树表达的是：
@@ -1331,20 +1345,22 @@ $$
 原题右图的结构是：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 6
     space:2 A(("+")) space:3
+    space:6
     space B(("*")) space C(("-")) space:2
+    space:6
     D(("a")) space E(("b")) space F(("-")) space
+    space:6
     space:3 G(("c")) space H(("d"))
-    A --> B
-    A --> C
-    B --> D
-    B --> E
-    C --> F
-    F --> G
-    F --> H
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    C --- F
+    F --- G
+    F --- H
 ```
 
 它表达的是：
@@ -1368,16 +1384,17 @@ $$
 为例。
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 4
     space:2 A(("*")) space
+    space:4
     space B(("+")) space C(("c"))
+    space:4
     D(("a")) space E(("b")) space
-    A --> B
-    A --> C
-    B --> D
-    B --> E
+    A --- B
+    A --- C
+    B --- D
+    B --- E
 ```
 
 | 遍历方式 | 对应表达式 | 输出 |
@@ -1569,19 +1586,21 @@ $$
 对应哈夫曼树：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 5
-    space A(("21")) space:3
-    B(("9")) space:2 C(("12")) space
-    space:2 D(("5")) space E(("7"))
-    space F(("2")) space G(("3")) space
-    A --> B
-    A --> C
-    C --> D
-    C --> E
-    D --> F
-    D --> G
+    columns 4
+    space A(("21")) space:2
+    space:4
+    B(("9")) space C(("12")) space
+    space:4
+    space D(("5")) space E(("7"))
+    space:4
+    F(("2")) space G(("3")) space
+    A --- B
+    A --- C
+    C --- D
+    C --- E
+    D --- F
+    D --- G
 ```
 
 根据叶结点计算：
@@ -1909,7 +1928,6 @@ $$
 左分支表示 0，右分支表示 1，字符存储在叶结点。
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 5
     space R(("根")) space:3
@@ -2181,29 +2199,31 @@ $$
 **二叉树 A**
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 3
     space A1(("1")) space
+    space:3
     A2(("2")) space A3(("3"))
+    space:3
     space A4(("4")) space
-    A1 --> A2
-    A1 --> A3
-    A2 --> A4
+    A1 --- A2
+    A1 --- A3
+    A2 --- A4
 ```
 
 **二叉树 B**
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 3
     space B1(("1")) space
+    space:3
     B2(("2")) space B3(("3"))
+    space:3
     space B4(("4")) space
-    B1 --> B2
-    B1 --> B3
-    B3 --> B4
+    B1 --- B2
+    B1 --- B3
+    B3 --- B4
 ```
 
 镜像对应关系不是相同编号之间进行比较，而是：
@@ -2288,16 +2308,17 @@ bool IsSymmetric(BiTree T) {
 **什么是中序后继？**
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 4
-    space A(("A")) space:2
-    B(("B")) space:2 C(("C"))
-    space D(("D")) E(("E")) space
-    A --> B
-    A --> C
-    B --> D
-    C --> E
+    columns 5
+    space:2 A(("A")) space:2
+    space:5
+    B(("B")) space:3 C(("C"))
+    space:5
+    space D(("D")) space E(("E")) space
+    A --- B
+    A --- C
+    B --- D
+    C --- E
 ```
 
 该树的中序遍历序列为：
@@ -2543,30 +2564,32 @@ typedef struct CSNode {
 例如原树：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 7
     space:3 A(("A")) space:3
+    space:7
     B(("B")) space:2 C(("C")) space:2 D(("D"))
-    space E(("E")) F(("F")) space G(("G")) H(("H")) space
-    A --> B
-    A --> C
-    A --> D
-    C --> E
-    C --> F
-    C --> G
-    C --> H
+    space:7
+    E(("E")) space F(("F")) space G(("G")) space H(("H"))
+    A --- B
+    A --- C
+    A --- D
+    C --- E
+    C --- F
+    C --- G
+    C --- H
 ```
 
 转换为孩子兄弟表示：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 6
-    a(("A")) space:5
-    b(("B")) space c(("C")) space d(("D")) space
-    space:2 e(("E")) f(("F")) g(("G")) h(("H"))
+    columns 9
+    a(("A")) space:8
+    space:9
+    b(("B")) space c(("C")) space d(("D")) space:4
+    space:9
+    space:2 e(("E")) space f(("F")) space g(("G")) space h(("H"))
     a --> b
     b --> c
     c --> d
@@ -2777,11 +2800,11 @@ int Solve(CSTree T) {
 例如：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 7
-    space v0(("0")) space:2 v3(("3")) space v5(("5"))
-    v1(("1")) space v2(("2")) space v4(("4")) space:2
+    columns 9
+    space v0(("0")) space:3 v3(("3")) space v5(("5")) space
+    space:9
+    v1(("1")) space v2(("2")) space:2 v4(("4")) space:3
     v0 --- v1
     v0 --- v2
     v3 --- v4
@@ -3106,18 +3129,20 @@ $$
 第一棵树：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 4
     space A(("40")) space:2
+    space:4
     B(("25")) space C(("60")) space
+    space:4
     space D(("30")) space E(("80"))
+    space:4
     F(("27")) space:3
-    A --> B
-    A --> C
-    B --> D
-    C --> E
-    D --> F
+    A --- B
+    A --- C
+    B --- D
+    C --- E
+    D --- F
 ```
 
 对应数组：
@@ -3137,17 +3162,19 @@ block-beta
 第二棵树：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 4
-    space A(("40")) space:2
-    B(("50")) space:2 C(("60"))
-    space D(("30")) space:2
-    space:2 E(("35")) space
-    A --> B
-    A --> C
-    B --> D
-    D --> E
+    columns 3
+    space A(("40")) space
+    space:3
+    B(("50")) space C(("60"))
+    space:3
+    space D(("30")) space
+    space:3
+    space:2 E(("35"))
+    A --- B
+    A --- C
+    B --- D
+    D --- E
 ```
 
 中序遍历结果：
@@ -3416,17 +3443,18 @@ BiTree LCA(BiTree T, BiTree p, BiTree q) {
 最终得到：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 5
-    space:2 A(("A")) space:2
-    space B(("B")) space:2 C(("C"))
-    D(("D")) space E(("E")) F(("F")) space
-    A --> B
-    A --> C
-    B --> D
-    B --> E
-    C --> F
+    columns 6
+    space:3 A(("A")) space:2
+    space:6
+    space B(("B")) space:3 C(("C"))
+    space:6
+    D(("D")) space E(("E")) space F(("F")) space
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    C --- F
 ```
 
 这是典型的递归分治问题。
@@ -3457,18 +3485,19 @@ A[parent]\leq A[child]
 $$
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 6
-    space:2 A(("90")) space:3
-    space B(("70")) space:2 C(("80")) space
-    D(("30")) space E(("50")) F(("60")) space G(("40"))
-    A --> B
-    A --> C
-    B --> D
-    B --> E
-    C --> F
-    C --> G
+    columns 7
+    space:3 A(("90")) space:3
+    space:7
+    space B(("70")) space:3 C(("80")) space
+    space:7
+    D(("30")) space E(("50")) space F(("60")) space G(("40"))
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    C --- F
+    C --- G
 ```
 
 这是一棵大根堆。

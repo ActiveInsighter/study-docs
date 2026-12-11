@@ -209,12 +209,14 @@ $$
 每次向下取整选择中间元素，可以得到如下判定树：
 
 ```mermaid
-%%{init: {"block":{"padding":5}}}%%
 block-beta
     columns 7
     space:3 A(("5")) space:3
+    space:7
     space B(("2")) space:3 C(("8")) space
+    space:7
     D(("1")) space E(("3")) space G(("6")) space H(("9"))
+    space:7
     space:2 F(("4")) space I(("7")) space J(("10"))
     A --- B
     A --- C
@@ -362,11 +364,12 @@ $$
 例如下面这棵树：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 4
     space:2 A(("50")) space
+    space:4
     space B(("30")) space C(("70"))
+    space:4
     D(("20")) space E(("60")) space
     A --- B
     A --- C
@@ -672,10 +675,10 @@ $$
 插入 20 后发生 LR 型失衡，调整后：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 3
     space A(("20")) space
+    space:3
     B(("10")) space C(("30"))
     A --- B
     A --- C
@@ -1691,12 +1694,13 @@ $$
 例如：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 5
-    space:2 A(("40")) space:2
-    space B(("20")) space:2 C(("60"))
-    D(("10")) space E(("30")) F(("50")) space
+    columns 6
+    space:3 A(("40")) space:2
+    space:6
+    space B(("20")) space:3 C(("60"))
+    space:6
+    D(("10")) space E(("30")) space F(("50")) space
     A --- B
     A --- C
     B --- D
@@ -1741,12 +1745,13 @@ $$
 由于高度为 3 的二叉树最多只有 7 个结点，所以必须形成满二叉搜索树。
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 6
-    space:2 A(("4")) space:3
-    space B(("2")) space:2 C(("6")) space
-    D(("1")) space E(("3")) F(("5")) space G(("7"))
+    columns 7
+    space:3 A(("4")) space:3
+    space:7
+    space B(("2")) space:3 C(("6")) space
+    space:7
+    D(("1")) space E(("3")) space F(("5")) space G(("7"))
     A --- B
     A --- C
     B --- D
@@ -2837,11 +2842,12 @@ $$
 目标树可以表示为：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 4
     space:2 A(("4")) space
+    space:4
     space B(("2")) space C(("5"))
+    space:4
     D(("1")) space E(("3")) space
     A --- B
     A --- C
@@ -3127,12 +3133,13 @@ $$
 2013 年真题依次插入 1～7，经过多次 RR 型调整，最终得到：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 6
-    space:2 A(("4")) space:3
-    space B(("2")) space:2 C(("6")) space
-    D(("1")) space E(("3")) F(("5")) space G(("7"))
+    columns 7
+    space:3 A(("4")) space:3
+    space:7
+    space B(("2")) space:3 C(("6")) space
+    space:7
+    D(("1")) space E(("3")) space F(("5")) space G(("7"))
     A --- B
     A --- C
     B --- D
@@ -3156,11 +3163,12 @@ block-beta
 例如原 AVL：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 4
     space A(("2")) space:2
+    space:4
     B(("1")) space C(("4")) space
+    space:4
     space D(("3")) space E(("5"))
     A --- B
     A --- C
@@ -3173,11 +3181,12 @@ block-beta
 调整后再插入 1：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 4
     space:2 A(("4")) space
+    space:4
     space B(("2")) space C(("5"))
+    space:4
     D(("1")) space E(("3")) space
     A --- B
     A --- C
@@ -3194,10 +3203,10 @@ block-beta
 例如原 AVL 为：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 3
     space A(("2")) space
+    space:3
     B(("1")) space C(("3"))
     A --- B
     A --- C

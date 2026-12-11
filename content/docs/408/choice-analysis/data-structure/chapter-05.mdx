@@ -336,15 +336,16 @@ $$
 **让每个结点占据其在对应满二叉树中的位置，通过数组下标表达父子关系。**
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 3
     space A(("A")) space
+    space:3
     B(("B")) space C(("C"))
+    space:3
     space D(("D")) space
-    A --> B
-    A --> C
-    B --> D
+    A --- B
+    A --- C
+    B --- D
 ```
 
 该二叉树采用从1开始编号的顺序存储时：
@@ -450,18 +451,19 @@ $$
 | 层序遍历 | 逐层从左到右 | 队列     |
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 6
-    space:2 A(("A")) space:3
-    space B(("B")) space:2 C(("C")) space
-    D(("D")) space E(("E")) F(("F")) space G(("G"))
-    A --> B
-    A --> C
-    B --> D
-    B --> E
-    C --> F
-    C --> G
+    columns 7
+    space:3 A(("A")) space:3
+    space:7
+    space B(("B")) space:3 C(("C")) space
+    space:7
+    D(("D")) space E(("E")) space F(("F")) space G(("G"))
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    C --- F
+    C --- G
 ```
 
 | 遍历方式 | 结果            |
@@ -867,26 +869,28 @@ $$
 例如原树（补画示意）：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 4
-    space A(("A")) space:2
-    B(("B")) space C(("C")) D(("D"))
-    E(("E")) space:3
-    A --> B
-    A --> C
-    A --> D
-    B --> E
+    columns 5
+    space:2 A(("A")) space:2
+    space:5
+    B(("B")) space C(("C")) space D(("D"))
+    space:5
+    E(("E")) space:4
+    A --- B
+    A --- C
+    A --- D
+    B --- E
 ```
 
 转换后的二叉树：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 6
     space:2 A(("A")) space:3
+    space:6
     space B(("B")) space C(("C")) space D(("D"))
+    space:6
     E(("E")) space:5
     A --> B
     B --> C
@@ -1164,18 +1168,19 @@ $$
 对应表达式树：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 6
-    space:2 M(("×")) space:3
-    space P(("+")) space:2 S(("−")) space
-    A(("A")) space B(("B")) C(("C")) space D(("D"))
-    M --> P
-    M --> S
-    P --> A
-    P --> B
-    S --> C
-    S --> D
+    columns 7
+    space:3 M(("×")) space:3
+    space:7
+    space P(("+")) space:3 S(("−")) space
+    space:7
+    A(("A")) space B(("B")) space C(("C")) space D(("D"))
+    M --- P
+    M --- S
+    P --- A
+    P --- B
+    S --- C
+    S --- D
 ```
 
 | 遍历方式     | 对应表达式               |
@@ -2391,19 +2396,21 @@ a | b d | c e g f
 继续递归处理，得到：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 5
-    space a(("a")) space:3
-    b(("b")) space:2 c(("c")) space
-    space d(("d")) e(("e")) space f(("f"))
-    space:3 g(("g")) space
-    a --> b
-    a --> c
-    b --> d
-    c --> e
-    c --> f
-    e --> g
+    columns 6
+    space:2 a(("a")) space:3
+    space:6
+    b(("b")) space:3 c(("c")) space
+    space:6
+    space d(("d")) space e(("e")) space f(("f"))
+    space:6
+    space:4 g(("g")) space
+    a --- b
+    a --- c
+    b --- d
+    c --- e
+    c --- f
+    e --- g
 ```
 
 第三步，根据森林转换规则：
@@ -2540,18 +2547,20 @@ $$
 给出如下空白树形，其后序遍历序列为：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 4
     space:2 A(("空")) space
+    space:4
     space B(("空")) space C(("空"))
+    space:4
     D(("空")) space E(("空")) space
+    space:4
     space F(("空")) space:2
-    A --> B
-    A --> C
-    B --> D
-    B --> E
-    D --> F
+    A --- B
+    A --- C
+    B --- D
+    B --- E
+    D --- F
 ```
 
 $$
@@ -2585,18 +2594,20 @@ f d | b | e
 最终得到：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 4
     space:2 a(("a")) space
+    space:4
     space e(("e")) space c(("c"))
+    space:4
     d(("d")) space b(("b")) space
+    space:4
     space f(("f")) space:2
-    a --> e
-    a --> c
-    e --> d
-    e --> b
-    d --> f
+    a --- e
+    a --- c
+    e --- d
+    e --- b
+    d --- f
 ```
 
 因此先序遍历为：

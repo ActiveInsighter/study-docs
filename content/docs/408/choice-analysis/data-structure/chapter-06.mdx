@@ -538,7 +538,6 @@ BFS 的本质是将已经发现、但尚未扩展的顶点按照先后顺序保�
 但对于一般带权图，两者就不等价了。
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 5
     A(("A")) space:3 B(("B"))
@@ -681,10 +680,10 @@ $$
 这是 2012 年、2021 年、2025 年真题以及 27 竞成第 3 套第 6 题共同涉及的重点。
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 3
     A(("A")) space B(("B"))
+    space:3
     space C(("C")) space
     A --> C
     B --> C
@@ -699,7 +698,6 @@ $$
 如果变为：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 5
     A(("A")) space B(("B")) space C(("C"))
@@ -810,7 +808,6 @@ $$
 例如：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 5
     A(("A")) space:3 B(("B"))
@@ -934,7 +931,6 @@ Dijkstra 的核心思想是：
 例如：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 5
     A(("A")) space:3 B(("B"))
@@ -1049,7 +1045,6 @@ AOE 网中一个事件能够发生，意味着所有指向该事件的活动都�
 假设一项工程有两条并行的执行路线：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 5
     space:2 S(("S")) space:2
@@ -1491,12 +1486,14 @@ $$
 考虑 2010 年真题的依赖关系，其等价结构可以简化为：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 3
     space A(("a")) space
+    space:3
     B(("b")) space E(("e"))
+    space:3
     C(("c")) space:2
+    space:3
     space D(("d")) space
     A --> B
     A --> E
@@ -1884,10 +1881,10 @@ DFS 不是随便找一个未访问顶点进行访问，也不是简单判断相�
 给定有向图：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 3
     A(("v0")) space C(("v2"))
+    space:3
     B(("v1")) space D(("v3"))
     A --> B
     A --> C
@@ -2012,12 +2009,13 @@ $$
 举例：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 4
-    space:2 S(("S")) space
-    space A(("A")) space B(("B"))
-    C(("C")) space D(("D")) E(("E"))
+    columns 5
+    space:2 S(("S")) space:2
+    space:5
+    space A(("A")) space:2 B(("B"))
+    space:5
+    C(("C")) space D(("D")) space E(("E"))
     S --> A
     S --> B
     A --> C
@@ -2056,12 +2054,13 @@ $$
 27 王道第 8 套第 6 题给出的无向图：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 3
-    B(("B")) A(("A")) C(("C"))
-    space E(("E")) space
-    space D(("D")) F(("F"))
+    columns 5
+    B(("B")) space A(("A")) space C(("C"))
+    space:5
+    space:2 E(("E")) space:2
+    space:5
+    space:2 D(("D")) space F(("F"))
     A --- B
     A --- C
     A --- E
@@ -2248,11 +2247,12 @@ void DFS(int v) {
 **2. 为什么得到逆拓扑序列？**
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 3
     space A(("A")) space
+    space:3
     B(("B")) space C(("C"))
+    space:3
     space D(("D")) space
     A --> B
     A --> C
@@ -2340,7 +2340,6 @@ $$
 例如：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 5
     A(("A")) space:3 B(("B"))
@@ -3039,11 +3038,12 @@ $$
 但 DAG 允许多个结点共享同一个子表达式。
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 5
     space:2 M(("×")) space:2
+    space:5
     P(("+")) space:3 D(("÷"))
+    space:5
     Y(("y")) space X(("x")) space:2
     M --> P
     M --> D

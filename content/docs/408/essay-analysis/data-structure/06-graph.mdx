@@ -129,12 +129,10 @@ $$
 后续所有算法，本质上都在对顶点、边、权值进行不同形式的操作。
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
+%%{init: {"block":{"padding":12}}}%%
 block-beta
     columns 3
     A(("A")) space B(("B"))
-    space:3
-    space:3
     space:3
     C(("C")) space D(("D"))
     A -- "3" --> B
@@ -165,11 +163,12 @@ block-beta
 ![2015 年真题 原图](https://exam.any1.tech/img/questions/408/data-structure-p044-01.svg)
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 3
     V0(("0")) space V1(("1"))
+    space:3
     V2(("2")) space V4(("4"))
+    space:3
     space V3(("3")) space
     V0 --- V1
     V0 --- V2
@@ -215,11 +214,12 @@ $$
 ![2023 年真题 原图](https://exam.any1.tech/img/questions/408/data-structure-p046-02.svg)
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 3
     A(("a")) space B(("b"))
+    space:3
     space:2 C(("c"))
+    space:3
     D(("d")) space:2
     A --> B
     A --> D
@@ -292,10 +292,10 @@ $$
 **连通分量 1**
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 3
     A(("0")) space B(("1"))
+    space:3
     space C(("2")) space
     A --- B
     B --- C
@@ -862,12 +862,13 @@ $$
 DFS 的基本思想是：从当前顶点出发，寻找一个尚未访问的邻接顶点，继续深入访问；没有可以访问的新顶点时，回退到上一个顶点。
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 4
-    space:2 A(("0")) space
-    space B(("1")) space C(("2"))
-    D(("3")) space E(("4")) F(("5"))
+    columns 5
+    space:2 A(("0")) space:2
+    space:5
+    space B(("1")) space:2 C(("2"))
+    space:5
+    D(("3")) space E(("4")) space F(("5"))
     A --- B
     A --- C
     B --- D
@@ -993,10 +994,9 @@ BFS 最容易写错的地方是访问标记的时机。
 **分量 1**
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 3
-    V0(("0")) V2(("2")) V3(("3"))
+    columns 5
+    V0(("0")) space V2(("2")) space V3(("3"))
     V0 --- V2
     V2 --- V3
 ```
@@ -1004,10 +1004,9 @@ block-beta
 **分量 2**
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
-    columns 2
-    V1(("1")) V4(("4"))
+    columns 3
+    V1(("1")) space V4(("4"))
     V1 --- V4
 ```
 
@@ -1109,11 +1108,12 @@ $$
 常用于描述任务之间的先后依赖关系。
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 3
     space A(("A")) space
+    space:3
     B(("B")) space C(("C"))
+    space:3
     space D(("D")) space
     A --> B
     A --> C
@@ -1361,12 +1361,10 @@ $$
 原图如下：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
+%%{init: {"block":{"padding":12}}}%%
 block-beta
     columns 5
     V0(("0")) space:3 V1(("1"))
-    space:5
-    space:5
     space:5
     V2(("2")) space:3 V3(("3"))
     V2 --> V0
@@ -1646,7 +1644,6 @@ $$
 ![2011 年还原后的有向带权图](https://exam.any1.tech/img/2011-q41-graph.svg)
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 5
     V0(("0")) space:4
@@ -1725,7 +1722,6 @@ $$
 原图中有 5 个顶点、7 条边：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 5
     A(("A")) space:3 B(("B"))
@@ -2222,10 +2218,11 @@ $$
 按照解析中的边权关系，可以将反例明确表示为下列无向带权图：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
+%%{init: {"block":{"padding":11}}}%%
 block-beta
     columns 5
     V0(("0")) space:3 V2(("2"))
+    space:5
     space:5
     V3(("3")) space:3 V1(("1"))
     V0 -- "1" --- V2
@@ -2738,12 +2735,10 @@ flowchart TD
 AOE（Activity On Edge）网是用边表示活动的有向无环带权图。
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
+%%{init: {"block":{"padding":12}}}%%
 block-beta
     columns 5
     A(("1")) space:3 B(("2"))
-    space:5
-    space:5
     space:5
     C(("3")) space:3 D(("4"))
     A -- "活动 a：3" --> B
@@ -2902,7 +2897,6 @@ flowchart TD
 ![2011 年真题图](https://exam.any1.tech/img/2011-q41-graph.svg)
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 5
     A(("0")) space:4
