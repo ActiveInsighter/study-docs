@@ -1857,22 +1857,25 @@ $$
 对于上述表达式，其表达式树为：
 
 ```mermaid
-%%{init: {"block":{"padding":8}}}%%
 block-beta
     columns 6
     space A(("+")) space:4
+    space:6
     X(("x")) space:2 D(("/")) space:2
+    space:6
     space:2 M(("*")) space:2 V(("v"))
+    space:6
     space Y(("y")) space S(("-")) space:2
+    space:6
     space:2 Z(("z")) space U(("u")) space
-    A --> X
-    A --> D
-    D --> M
-    D --> V
-    M --> Y
-    M --> S
-    S --> Z
-    S --> U
+    A --- X
+    A --- D
+    D --- M
+    D --- V
+    M --- Y
+    M --- S
+    S --- Z
+    S --- U
 ```
 
 后序遍历：
