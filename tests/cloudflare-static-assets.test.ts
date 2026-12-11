@@ -31,14 +31,21 @@ describe('Cloudflare Workers Static Assets deployment', () => {
   });
 
   it('takes old choice-analysis entry links to the new first article', () => {
-    const target = '/docs/408/choice-analysis/data-structure/chapter-01/concepts';
+    const target = '/docs/408/choice-analysis/data-structure/chapter-01';
     expect(existsSync(resolve('content', target.slice(1) + '.mdx'))).toBe(true);
-    expect(buildChoiceAnalysisLegacyRedirects()).toEqual([
+    const redirects = buildChoiceAnalysisLegacyRedirects();
+    expect(redirects.slice(0, 4)).toEqual([
       { source: '/docs/408/choice-analysis', destination: target + '/' },
       { source: '/docs/408/choice-analysis/', destination: target + '/' },
       { source: '/docs/408/choice-analysis.md', destination: target + '.md' },
       { source: '/android/docs/408/choice-analysis.md', destination: '/android' + target + '.md' },
     ]);
+    expect(redirects).toHaveLength(304);
+    expect(new Set(redirects.map((rule) => rule.source)).size).toBe(304);
+    for (const { destination } of redirects) {
+      const page = destination.replace(/^\/android(?=\/)/, '').replace(/(?:\.md|\/)$/, '');
+      expect(existsSync(resolve('content', page.slice(1) + '.mdx'))).toBe(true);
+    }
   });
 
   it('rejects redirect chains, loops, wildcard aliases and oversized static lists', () => {
