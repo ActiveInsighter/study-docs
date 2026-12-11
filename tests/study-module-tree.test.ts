@@ -67,11 +67,17 @@ describe('study module metadata structure', () => {
       'syllabus-frequency',
       'knowledge2',
       'mind-maps',
-      '选择题解题方法',
       'choice-analysis',
-      '大题解题方法',
+      'essay-analysis',
       'exam',
     ]);
+    const essayRoot = join(docsRoot, '408', 'essay-analysis');
+    expect(readJson(join(essayRoot, 'meta.json')).pages).toEqual([
+      'index', 'data-structure', 'computer-organization', 'operating_system', 'computer_network',
+    ]);
+    const retired = readdirSync(join(docsRoot, '408'));
+    expect(retired).not.toContain('选择题解题方法');
+    expect(retired).not.toContain('大题解题方法');
     expect(coursesSummaryMeta.pages).toEqual([
       'index',
       'data-structure',
