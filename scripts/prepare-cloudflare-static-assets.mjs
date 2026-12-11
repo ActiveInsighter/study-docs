@@ -30,16 +30,32 @@ export function buildMindMapLegacyRedirects(routes) {
   return redirects;
 }
 
-// The replacement archive has no overview MDX. Keep previously shared entry links alive.
+// Each chapter now has one article. Old bookmarks and Android exports still resolve.
 export function buildChoiceAnalysisLegacyRedirects() {
   const source = '/docs/408/choice-analysis';
-  const target = `${source}/data-structure/chapter-01/concepts`;
-  return [
-    { source, destination: `${target}/` },
-    { source: `${source}/`, destination: `${target}/` },
-    { source: `${source}.md`, destination: `${target}.md` },
-    { source: `/android${source}.md`, destination: `/android${target}.md` },
-  ];
+  const target = `${source}/data-structure/chapter-01`;
+  const redirects = [];
+  const add = (from, to) => redirects.push(
+    { source: from, destination: `${to}/` },
+    { source: `${from}/`, destination: `${to}/` },
+    { source: `${from}.md`, destination: `${to}.md` },
+    { source: `/android${from}.md`, destination: `/android${to}.md` },
+  );
+  add(source, target);
+  for (const [subject, chapters] of [
+    ['data-structure', 8],
+    ['computer-organization', 6],
+    ['operating-system', 5],
+    ['computer-network', 6],
+  ]) {
+    for (let chapter = 1; chapter <= chapters; chapter++) {
+      const chapterUrl = `${source}/${subject}/chapter-${String(chapter).padStart(2, '0')}`;
+      for (const oldPage of ['concepts', 'calculations', 'analysis']) {
+        add(`${chapterUrl}/${oldPage}`, chapterUrl);
+      }
+    }
+  }
+  return redirects;
 }
 
 export function buildCloudflareRedirects(rewrites, staticRedirects = []) {
