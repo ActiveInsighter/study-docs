@@ -9,7 +9,7 @@ type MathSegment = {
   offset: number;
 };
 
-const mathRoot = path.join(process.cwd(), 'content', 'docs', 'math');
+const contentRoot = path.join(process.cwd(), 'content');
 
 const latexCommandNames = [
   "Longleftrightarrow",
@@ -300,9 +300,9 @@ function findForbiddenControlCharacters(source: string): Array<{
   return failures;
 }
 
-describe('math document formulas', () => {
+describe('Study Docs formulas', () => {
   it('renders every formula with KaTeX without parse errors or warnings', () => {
-    const files = walkMarkdownFiles(mathRoot);
+    const files = walkMarkdownFiles(contentRoot);
     const failures: string[] = [];
     let formulaCount = 0;
     const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
@@ -382,7 +382,7 @@ describe('math document formulas', () => {
 
     expect(formulaCount).toBeGreaterThan(0);
     console.log(
-      `Validated ${formulaCount} formulas across ${files.length} math documents.`,
+      `Validated ${formulaCount} formulas across ${files.length} content documents.`,
     );
   }, 60_000);
 });
