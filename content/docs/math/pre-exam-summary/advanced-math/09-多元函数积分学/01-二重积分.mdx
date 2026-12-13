@@ -1,0 +1,2072 @@
+---
+title: 二重积分
+description: 积分换序、对称性、极坐标、分区积分、雅可比及综合真题
+---
+
+<Callout type="info" title="复习重点">
+
+**本节的复习优先级：极高。**
+
+本节共收录 **69 道历年真题，划分为 9 个考点**，其中包括2025年数一积分换序、2024年数一圆外区域极坐标、2022年数一分段极坐标等重要真题。
+
+二重积分真正的难点，通常不是最后的一元积分计算，而是计算之前的三个决策：
+
+- 如何正确描述积分区域？
+- 应该先对哪个变量积分，是否需要换坐标？
+- 能否利用对称性、分区或换元大幅简化计算？
+
+这三个问题解决了，本节绝大多数常规计算题就有了明确的求解路径。
+
+依据[核心真题正文](https://exam.any1.tech/docs/math/core-questions/01-b69fd298/09-1c3b8dd1/01-1678de9d)整理。
+
+</Callout>
+
+## 一、考前复习优先级
+
+根据原文真题分布，将相关考点合并为以下几类。优先级综合考虑数一真题、近年考查情况以及方法的通用性，并非对未来试题的预测。
+
+| 核心考点               | 原文题目数量 | 复习优先级 |
+| ------------------ | ------ | ----- |
+| 标准极坐标与复杂区域分段极坐标    | 16     | ★★★★★ |
+| 积分换序、变限求导与直角坐标巧算   | 15     | ★★★★★ |
+| 奇偶对称、交换对称、积分比较与黎曼和 | 17     | ★★★★★ |
+| 绝对值、最大值、分段函数积分     | 6      | ★★★★☆ |
+| 非标准变量代换与雅可比        | 7      | ★★★☆☆ |
+| 广义积分、积分方程及综合应用     | 8      | ★★★☆☆ |
+
+如果时间非常紧张，建议至少安排 **60～90分钟**，重点掌握前三类考点，再补充绝对值分区、椭圆变换和二重积分分部积分。
+
+本节最重要的实战原则是：
+
+**先看区域，再看函数；先找对称，再选坐标；最后才开始计算。**
+
+## 二、核心知识点：必须掌握的公式与结论
+
+### 1. 二重积分的定义与基本性质
+
+二重积分的本质是对平面区域内的函数值进行累积：
+
+$$
+\iint_D f(x,y)\,\mathrm d\sigma =\lim_{\lambda\to0} \sum_{i=1}^n f(\xi_i,\eta_i)\Delta\sigma_i.
+$$
+
+定义本身不需要花时间研究严格证明，但必须掌握以下结论。
+
+**① 面积公式**
+
+$$
+\boxed{\iint_D1\,\mathrm d\sigma=S_D}
+$$
+
+特别地：
+
+$$
+\iint_D C\,\mathrm d\sigma=CS_D.
+$$
+
+遇到复杂被积函数，利用对称性化简后如果只剩常数，直接计算面积。
+
+**② 积分比较性质**
+
+若在同一区域 $D$ 上，
+
+$$
+f(x,y)\leq g(x,y),
+$$
+
+则
+
+$$
+\iint_D f\,\mathrm d\sigma \leq\iint_D g\,\mathrm d\sigma.
+$$
+
+若 $D_1\subseteq D_2$，且 $f\geq0$，则
+
+$$
+\iint_{D_1}f\,\mathrm d\sigma \leq\iint_{D_2}f\,\mathrm d\sigma.
+$$
+
+注意：第二个结论必须关注被积函数的非负性。
+
+**③ 积分估值与中值定理**
+
+若 $m\leq f(x,y)\leq M$，则
+
+$$
+mS_D\leq\iint_D f\,\mathrm d\sigma \leq MS_D.
+$$
+
+若 $f$ 在有界闭连通区域 $D$ 上连续，且 $S_D>0$，则存在一点 $(\xi,\eta)\in D$，使得
+
+$$
+\iint_D f\,\mathrm d\sigma=f(\xi,\eta)S_D.
+$$
+
+**复习要求：** 掌握公式及适用条件即可，证明可以跳过。
+
+### 2. 直角坐标下的二重积分
+
+这是本节最基本、最必须熟练掌握的内容。
+
+**X 型区域：先积 y，后积 x**
+
+若
+
+$$
+D=\left\{ \begin{aligned} &a\leq x\leq b,\\ &\varphi_1(x)\leq y\leq\varphi_2(x) \end{aligned} \right\},
+$$
+
+则
+
+$$
+\boxed{ \iint_D f\,\mathrm d\sigma =\int_a^b\mathrm dx \int_{\varphi_1(x)}^{\varphi_2(x)} f(x,y)\,\mathrm dy }
+$$
+
+用竖直线从左向右扫描积分区域。
+
+**Y 型区域：先积 x，后积 y**
+
+若
+
+$$
+D=\left\{ \begin{aligned} &c\leq y\leq d,\\ &\psi_1(y)\leq x\leq\psi_2(y) \end{aligned} \right\},
+$$
+
+则
+
+$$
+\boxed{ \iint_D f\,\mathrm d\sigma =\int_c^d\mathrm dy \int_{\psi_1(y)}^{\psi_2(y)} f(x,y)\,\mathrm dx }
+$$
+
+用水平线从下向上扫描积分区域。
+
+**考场记忆口诀**
+
+| 积分形式    | 外层积分限   | 内层积分限   |
+| ------- | ------- | ------- |
+| 先 y 后 x | x 的整体范围 | 下边界到上边界 |
+| 先 x 后 y | y 的整体范围 | 左边界到右边界 |
+| 先 r 后 θ | 极角的整体范围 | 近边界到远边界 |
+
+<Callout type="idea" title="解题要领">
+
+**外层积分限是常数，内层积分限可以是外层变量的函数。**
+
+</Callout>
+
+**矩形区域的分离变量公式**
+
+如果
+
+$$
+D=[a,b]\times[c,d],
+$$
+
+且被积函数可以写成 $g(x)h(y)$，那么
+
+$$
+\boxed{ \iint_D g(x)h(y)\,\mathrm dx\mathrm dy = \int_a^b g(x)\,\mathrm dx \int_c^d h(y)\,\mathrm dy }
+$$
+
+必须同时满足两个条件：区域为矩形，被积函数可分离。
+
+三角形、圆形区域不能直接使用该公式。
+
+### 3. 极坐标变换——本节第一核心公式
+
+$$
+\boxed{ \begin{cases} x=r\cos\theta,\\ y=r\sin\theta,\\ x^2+y^2=r^2, \end{cases} }
+$$
+
+面积元变换：
+
+$$
+\boxed{\mathrm dx\mathrm dy=r\,\mathrm dr\mathrm d\theta}
+$$
+
+因此，
+
+$$
+\boxed{ \iint_D f(x,y)\,\mathrm d\sigma =\int_\alpha^\beta\mathrm d\theta \int_{r_1(\theta)}^{r_2(\theta)} f(r\cos\theta,r\sin\theta)r\,\mathrm dr }
+$$
+
+最容易失分的地方，是只进行了 $x,y$ 的替换，却忘记面积元中的 $r$。
+
+**必须熟记的常见边界转换**
+
+| 直角坐标边界            | 极坐标边界                            |
+| ----------------- | -------------------------------- |
+| $x^2+y^2=R^2$ | $r=R$                        |
+| $x^2+y^2=2ax$ | $r=2a\cos\theta$             |
+| $x^2+y^2=2ay$ | $r=2a\sin\theta$             |
+| $y=kx$        | $\tan\theta=k$，注意象限          |
+| $x=a$         | $r=a\sec\theta$              |
+| $y=b$         | $r=b\csc\theta$              |
+| $xy=c$        | $r^2\sin2\theta=2c$          |
+| $x+y=a$       | $r(\cos\theta+\sin\theta)=a$ |
+| $y-x=a$       | $r(\sin\theta-\cos\theta)=a$ |
+
+尤其是两个过原点的偏心圆：
+
+$$
+(x-a)^2+y^2=a^2
+$$
+
+对应
+
+$$
+r=2a\cos\theta.
+$$
+
+而
+
+$$
+x^2+(y-a)^2=a^2
+$$
+
+对应
+
+$$
+r=2a\sin\theta.
+$$
+
+这两个转换必须达到看到就能写出的程度。
+
+**常见被积函数转换**
+
+| 原函数                            | 极坐标形式                       |
+| ------------------------------ | --------------------------- |
+| $\sqrt{x^2+y^2}$           | $r$                     |
+| $xy$                       | $\frac12r^2\sin2\theta$ |
+| $x^2-y^2$                  | $r^2\cos2\theta$        |
+| $\frac{x}{\sqrt{x^2+y^2}}$ | $\cos\theta$            |
+| $\frac{xy}{x^2+y^2}$       | $\frac12\sin2\theta$    |
+| $\frac{(x-y)^2}{x^2+y^2}$  | $1-\sin2\theta$         |
+
+以上只是被积函数的转换，正式积分时还要乘面积元中的 $r$。
+
+### 4. 二重积分的对称性——最高效的计算技巧
+
+对称性是本节最值得优先检查的性质，因为它经常能够直接消去复杂的积分项。
+
+**关于坐标轴的对称性**
+
+| 区域对称情况            | 函数满足的性质                | 结论        |
+| ----------------- | ---------------------- | --------- |
+| 关于 y 轴对称          | $f(-x,y)=-f(x,y)$  | 积分为零      |
+| 关于 x 轴对称          | $f(x,-y)=-f(x,y)$  | 积分为零      |
+| 关于 y 轴对称          | $f(-x,y)=f(x,y)$   | 右半区域积分乘 2 |
+| 关于 x 轴对称          | $f(x,-y)=f(x,y)$   | 上半区域积分乘 2 |
+| 关于原点对称            | $f(-x,-y)=-f(x,y)$ | 积分为零      |
+| 关于直线 $y=x$ 对称 | $f(y,x)=-f(x,y)$   | 积分为零      |
+
+最重要的原则：
+
+**积分区域和被积函数必须同时满足对应的对称条件。**
+
+例如 $xy$ 关于 $x$ 和 $y$ 分别为奇函数，但在中心反射下，
+
+$$
+(-x)(-y)=xy.
+$$
+
+因此它关于原点反射并不变号。仅凭区域关于原点对称，不能断定其积分为零。
+
+**交换变量对称性（重点）**
+
+若区域 $D$ 关于 $y=x$ 对称，则
+
+$$
+\boxed{ \iint_D f(x,y)\,\mathrm d\sigma = \iint_D f(y,x)\,\mathrm d\sigma }
+$$
+
+进一步得到非常有价值的公式：
+
+$$
+\boxed{ \iint_D f(x,y)\,\mathrm d\sigma = \frac12\iint_D [f(x,y)+f(y,x)]\,\mathrm d\sigma }
+$$
+
+这可以处理很多含未知函数、分式、最大值的题目。
+
+特别地，
+
+$$
+\iint_D x^2\,\mathrm d\sigma =\iint_D y^2\,\mathrm d\sigma =\frac12\iint_D(x^2+y^2)\,\mathrm d\sigma.
+$$
+
+若 $g(x)+g(y)\neq0$，则
+
+$$
+\boxed{ \iint_D\frac{g(x)}{g(x)+g(y)}\,\mathrm d\sigma =\frac{S_D}{2} }
+$$
+
+更一般地，若 $h(x,y)=h(y,x)$，则
+
+$$
+\iint_D\frac{g(x)}{g(x)+g(y)}h(x,y)\,\mathrm d\sigma =\frac12\iint_D h(x,y)\,\mathrm d\sigma.
+$$
+
+遇到分子分母存在交换互补关系的题目，必须优先想到这个技巧。
+
+### 5. 圆形区域上的常用积分结论
+
+设
+
+$$
+D:x^2+y^2\leq R^2.
+$$
+
+对于只与半径有关的函数，
+
+$$
+\boxed{ \iint_D F(x^2+y^2)\,\mathrm d\sigma =2\pi\int_0^R F(r^2)r\,\mathrm dr }
+$$
+
+令 $u=r^2$，还可进一步化简为
+
+$$
+\boxed{ \iint_D F(x^2+y^2)\,\mathrm d\sigma =\pi\int_0^{R^2}F(u)\,\mathrm du }
+$$
+
+对于圆环区域，
+
+$$
+D:a^2\leq x^2+y^2\leq b^2,
+$$
+
+有
+
+$$
+\boxed{ \iint_D F(x^2+y^2)\,\mathrm d\sigma =\pi\int_{a^2}^{b^2}F(u)\,\mathrm du }
+$$
+
+以下结果建议直接记忆：
+
+$$
+\iint_D1\,\mathrm d\sigma=\pi R^2,
+$$
+
+$$
+\boxed{ \iint_D x^2\,\mathrm d\sigma =\iint_D y^2\,\mathrm d\sigma =\frac{\pi R^4}{4} }
+$$
+
+$$
+\iint_D(x^2+y^2)\,\mathrm d\sigma =\frac{\pi R^4}{2},
+$$
+
+$$
+\iint_Dxy\,\mathrm d\sigma=0.
+$$
+
+这些结论在后续三重积分、曲面积分、格林公式及高斯公式的综合计算中也有用。
+
+### 6. 非标准坐标变换与雅可比
+
+优先级略低于极坐标，但基本公式必须掌握。
+
+设
+
+$$
+\begin{cases} x=x(u,v),\\ y=y(u,v), \end{cases}
+$$
+
+在满足适当光滑性、一一对应等换元条件时，
+
+$$
+\boxed{ \mathrm dx\mathrm dy = \left| \frac{\partial(x,y)}{\partial(u,v)} \right| \mathrm du\mathrm dv }
+$$
+
+其中
+
+$$
+\frac{\partial(x,y)}{\partial(u,v)} = \begin{vmatrix} x_u&x_v\\ y_u&y_v \end{vmatrix}.
+$$
+
+特别注意：
+
+如果先求的是
+
+$$
+\frac{\partial(u,v)}{\partial(x,y)},
+$$
+
+那么真正需要乘的是其绝对值的倒数。
+
+**椭圆区域：必须掌握**
+
+$$
+D:\frac{x^2}{a^2}+\frac{y^2}{b^2}\leq1, \qquad a,b>0.
+$$
+
+令
+
+$$
+\boxed{ x=ar\cos\theta,\qquad y=br\sin\theta }
+$$
+
+则
+
+$$
+\boxed{\mathrm dx\mathrm dy=abr\,\mathrm dr\mathrm d\theta}
+$$
+
+其中
+
+$$
+0\leq r\leq1,\qquad0\leq\theta\leq2\pi.
+$$
+
+**其他常见换元识别**
+
+| 题目结构                                  | 优先考虑的换元               |
+| ------------------------------------- | --------------------- |
+| $(x-a)^2+(y-b)^2$                 | 平移圆心                  |
+| $\frac{x^2}{a^2}+\frac{y^2}{b^2}$ | 椭圆伸缩                  |
+| $x+y,\ x-y$                       | 线性变换或旋转               |
+| $xy=c,\ y=kx$                     | $u=xy,\ v=y/x$    |
+| $x^2+y^4$                         | 先令 $t=y^2$，再考虑极坐标 |
+
+最后两种属于次重点，了解识别方法即可，不需要大量刷偏难题。
+
+## 三、题型识别：看到什么，就想到什么
+
+这是考前最值得反复阅读的一张表。
+
+| 题目中的信号                                 | 第一反应                 |
+| -------------------------------------- | -------------------- |
+| 要求交换积分次序                               | 还原区域，重新确定投影与边界       |
+| $e^{-x^2}$、$\sin x^2$ 等难以直接积分  | 换序，先积另一个变量           |
+| 被积函数只含一个变量                             | 先积不出现的变量，产生长度因子      |
+| 出现 $x^2+y^2$、$\sqrt{x^2+y^2}$  | 优先考虑极坐标              |
+| 圆、圆环、扇形、过原点的射线                         | 优先考虑极坐标              |
+| 两条曲线共同限制径向范围                           | 比较径向上下界，必要时分段        |
+| 分子分母关于 x、y 同次齐次                        | 极坐标可能消去所有径向变量        |
+| 区域关于坐标轴对称，函数含奇次项                       | 检查能否消项               |
+| 区域关于 $y=x$ 对称                      | 交换 x、y，求和或作差         |
+| $\max,\min,\vert f\vert ,\lfloor f\rfloor$ | 找分界线，分区积分            |
+| 已知积分为常数，要求未知函数                         | 设整体积分为常数并列方程         |
+| 双重求和取极限                                | 凑出 $1/n^2$，识别黎曼和 |
+| 含 $f_{xy}$ 及边界条件                  | 考虑二重积分分部积分           |
+
+**方法选择顺序：**
+
+````
+```mermaid
+flowchart TD
+    A[看到二重积分] --> B[检查区域和函数对称性]
+    B --> C[消去奇函数或进行交换变量化简]
+    C --> D\{是否有绝对值或分段函数\}
+    D -->|有| E[找到分界曲线]
+    D -->|无| F\{哪种坐标计算最简单\}
+    E --> F
+    F -->|圆域或径向函数| G[极坐标]
+    F -->|直线抛物线或单变量函数| H[直角坐标与换序]
+    F -->|椭圆特殊组合| I[非标准变量代换]
+    G --> J[确定范围并检查是否分段]
+    H --> J
+    I --> J
+    J --> K[计算一元积分]
+```
+````
+
+不是所有圆形区域都必须使用极坐标，也不是所有矩形区域都必须使用直角坐标。最终标准是：**哪种方法能让区域和被积函数同时简单化。**
+
+## 四、高频考点一：交换积分次序与直角坐标巧算
+
+原文考点2、考点3共15道真题。这类题属于必须拿分的题型。
+
+**真题1：2025年数学一、数学二（原文第11题）**
+
+<Question id="math-method-1213-double-integral-01" type="essay" number={false} tags="来源:2025年考研, 科目:高等数学, 考点:二重积分">
+
+设 $f(x,y)$ 连续，交换积分次序：
+
+$$
+I=\int_{-2}^{2}\mathrm dx \int_{4-x^2}^{4}f(x,y)\,\mathrm dy.
+$$
+
+<Solution>
+
+**题库出处：** 原文第11题。
+
+**考查核心：换序后出现两个不连续的积分区间。**
+
+**第一步：写出积分区域**
+
+$$
+-2\leq x\leq2,\qquad 4-x^2\leq y\leq4.
+$$
+
+区域位于抛物线 $y=4-x^2$ 上方、直线 $y=4$ 下方。
+
+**第二步：确定 y 的整体范围**
+
+$$
+0\leq y\leq4.
+$$
+
+**第三步：固定 y，求 x 的取值范围**
+
+$$
+y\geq4-x^2
+$$
+
+等价于
+
+$$
+x^2\geq4-y.
+$$
+
+因此必须分成左右两段：
+
+$$
+-2\leq x\leq-\sqrt{4-y}
+$$
+
+或者
+
+$$
+\sqrt{4-y}\leq x\leq2.
+$$
+
+所以
+
+$$
+\boxed{ \begin{aligned} I={}&\int_0^4\mathrm dy \int_{-2}^{-\sqrt{4-y}}f(x,y)\,\mathrm dx\\ &+\int_0^4\mathrm dy \int_{\sqrt{4-y}}^2f(x,y)\,\mathrm dx. \end{aligned} }
+$$
+
+原题选择 A。
+
+**易错点：**
+
+虽然区域关于 $y$ 轴对称，但题目没有说明 $f$ 关于 $x$ 为偶函数，因此不能只积分右半部分再乘2。
+
+**母题规律**
+
+看到
+
+$$
+x^2\leq A
+$$
+
+联想到中间区间：
+
+$$
+-\sqrt A\leq x\leq\sqrt A.
+$$
+
+看到
+
+$$
+x^2\geq A
+$$
+
+联想到左右两个区间：
+
+$$
+x\leq-\sqrt A \quad\text{或}\quad x\geq\sqrt A.
+$$
+
+这正是2025年真题的关键陷阱。
+
+</Solution>
+
+</Question>
+
+**真题2：1990年数学一（原文第15题）**
+
+<Question id="math-method-1213-double-integral-02" type="essay" number={false} tags="来源:1990年考研, 科目:高等数学, 考点:二重积分">
+
+计算
+
+$$
+I=\int_0^2\mathrm dx\int_x^2e^{-y^2}\,\mathrm dy.
+$$
+
+<Solution>
+
+**题库出处：** 原文第15题。
+
+**题型识别**
+
+直接对 $y$ 积分会遇到
+
+$$
+\int e^{-y^2}\,\mathrm dy,
+$$
+
+它没有初等原函数。
+
+因此不要硬算，立刻换序。
+
+原区域为
+
+$$
+0\leq x\leq y\leq2.
+$$
+
+换序后：
+
+$$
+0\leq y\leq2,\qquad0\leq x\leq y.
+$$
+
+于是
+
+$$
+\begin{aligned} I &=\int_0^2\mathrm dy\int_0^ye^{-y^2}\,\mathrm dx\\ &=\int_0^2ye^{-y^2}\,\mathrm dy\\ &=-\frac12e^{-y^2}\bigg|_0^2. \end{aligned}
+$$
+
+最终得到
+
+$$
+\boxed{I=\frac{1-e^{-4}}2}.
+$$
+
+**必须掌握的通用母题**
+
+对于三角形区域，
+
+$$
+\boxed{ \int_0^a\mathrm dx\int_x^a f(y)\,\mathrm dy =\int_0^a yf(y)\,\mathrm dy }
+$$
+
+同理，
+
+$$
+\boxed{ \int_0^a\mathrm dx\int_0^x f(y)\,\mathrm dy =\int_0^a(a-y)f(y)\,\mathrm dy }
+$$
+
+这两个结论经常用于非初等函数积分、变限积分求导及积分方程。
+
+</Solution>
+
+</Question>
+
+**真题变式：2022年数学二（原文第17题）**
+
+<Question id="math-method-1213-double-integral-03" type="essay" number={false} tags="来源:2022年考研, 科目:高等数学, 考点:二重积分">
+
+计算下列积分：
+
+$$
+I=\int_0^2\mathrm dy \int_y^2\frac{y}{\sqrt{1+x^3}}\,\mathrm dx.
+$$
+
+<Solution>
+
+**题库出处：** 原文第17题。
+
+直接对 $x$ 积分很困难，换序：
+
+$$
+\begin{aligned} I &=\int_0^2\mathrm dx \int_0^x\frac{y}{\sqrt{1+x^3}}\,\mathrm dy\\ &=\frac12\int_0^2 \frac{x^2}{\sqrt{1+x^3}}\,\mathrm dx\\ &=\frac13\sqrt{1+x^3}\bigg|_0^2\\ &=\boxed{\frac23}. \end{aligned}
+$$
+
+这类题换序的真正目的，是通过内层积分产生恰好匹配外层复合函数导数的因子。
+
+</Solution>
+
+</Question>
+
+**真题3：2001年数学一（原文第10题）**
+
+<Question id="math-method-1213-double-integral-04" type="essay" number={false} tags="来源:2001年考研, 科目:高等数学, 考点:二重积分">
+
+交换积分次序：
+
+$$
+I=\int_{-1}^0\mathrm dy \int_2^{1-y}f(x,y)\,\mathrm dx.
+$$
+
+<Solution>
+
+**题库出处：** 原文第10题。
+
+这是经典的反向积分限陷阱。
+
+因为
+
+$$
+-1\leq y\leq0,
+$$
+
+所以
+
+$$
+1-y\leq2.
+$$
+
+原内层积分是反向的，应先提取负号：
+
+$$
+I=-\int_{-1}^0\mathrm dy \int_{1-y}^2 f(x,y)\,\mathrm dx.
+$$
+
+正常积分区域为
+
+$$
+-1\leq y\leq0,\qquad1-y\leq x\leq2.
+$$
+
+换序得
+
+$$
+1\leq x\leq2,\qquad1-x\leq y\leq0.
+$$
+
+于是
+
+$$
+I=-\int_1^2\mathrm dx \int_{1-x}^0 f(x,y)\,\mathrm dy.
+$$
+
+也可以写成
+
+$$
+\boxed{ I=\int_1^2\mathrm dx \int_0^{1-x}f(x,y)\,\mathrm dy }
+$$
+
+**考场提醒：换序前先检查积分上限是否真的大于下限。**
+
+</Solution>
+
+</Question>
+
+**真题4：2004年数学一（原文第13题）**
+
+<Question id="math-method-1213-double-integral-05" type="essay" number={false} tags="来源:2004年考研, 科目:高等数学, 考点:二重积分">
+
+设 $f(x)$ 连续，
+
+$$
+F(t)=\int_1^t\mathrm dy\int_y^t f(x)\,\mathrm dx,
+$$
+
+求 $F'(2)$。
+
+<Solution>
+
+**题库出处：** 原文第13题。
+
+看到两层变限积分，不要急着连续使用复杂的求导公式。
+
+在 $t>1$ 时，
+
+$$
+1\leq y\leq x\leq t.
+$$
+
+换序得
+
+$$
+\begin{aligned} F(t) &=\int_1^t\mathrm dx\int_1^xf(x)\,\mathrm dy\\ &=\int_1^t(x-1)f(x)\,\mathrm dx. \end{aligned}
+$$
+
+然后使用变上限积分求导：
+
+$$
+F'(t)=(t-1)f(t).
+$$
+
+故
+
+$$
+\boxed{F'(2)=f(2)}.
+$$
+
+**方法总结：** 变限二重积分求导时，优先考虑能否换序降成一元积分，再求导。
+
+</Solution>
+
+</Question>
+
+## 五、高频考点二：对称性与积分性质
+
+**真题5：2006年数学一、数学二（原文第24题）**
+
+<Question id="math-method-1213-double-integral-06" type="essay" number={false} tags="来源:2006年考研, 科目:高等数学, 考点:二重积分">
+
+设
+
+$$
+D=\{(x,y):x^2+y^2\leq1,\ x\geq0\},
+$$
+
+计算
+
+$$
+I=\iint_D\frac{1+xy}{1+x^2+y^2}\,\mathrm dx\mathrm dy.
+$$
+
+<Solution>
+
+**题库出处：** 原文第24题。
+
+这是对称性与极坐标结合的标准母题。
+
+**第一步：拆分被积函数**
+
+$$
+\frac{1+xy}{1+x^2+y^2} = \frac1{1+x^2+y^2} +\frac{xy}{1+x^2+y^2}.
+$$
+
+区域为右半单位圆，关于 $x$ 轴对称。
+
+第二项关于 $y$ 为奇函数，因此
+
+$$
+\iint_D\frac{xy}{1+x^2+y^2}\,\mathrm d\sigma=0.
+$$
+
+**第二步：剩余部分用极坐标**
+
+$$
+-\frac\pi2\leq\theta\leq\frac\pi2, \qquad0\leq r\leq1.
+$$
+
+所以
+
+$$
+\begin{aligned} I &=\int_{-\pi/2}^{\pi/2}\mathrm d\theta \int_0^1\frac{r}{1+r^2}\,\mathrm dr\\ &=\pi\left[\frac12\ln(1+r^2)\right]_0^1. \end{aligned}
+$$
+
+最终得到
+
+$$
+\boxed{I=\frac\pi2\ln2}.
+$$
+
+**迁移规律：** 圆形区域上的有理函数积分，先消去分子中的奇函数项，再处理剩下的径向函数。
+
+</Solution>
+
+</Question>
+
+**真题6：1995年数学一（原文第3题）**
+
+<Question id="math-method-1213-double-integral-07" type="essay" number={false} tags="来源:1995年考研, 科目:高等数学, 考点:二重积分">
+
+设 $f(x)$ 在 $[0,1]$ 上连续，且
+
+$$
+\int_0^1f(x)\,\mathrm dx=A.
+$$
+
+求
+
+$$
+I=\int_0^1\mathrm dx\int_x^1f(x)f(y)\,\mathrm dy.
+$$
+
+<Solution>
+
+**题库出处：** 原文第3题。
+
+**最快方法：补成正方形**
+
+原积分区域为
+
+$$
+0\leq x\leq y\leq1.
+$$
+
+这是单位正方形被直线 $y=x$ 分成的其中一半。
+
+由于
+
+$$
+f(x)f(y)=f(y)f(x),
+$$
+
+两部分积分相等。
+
+所以
+
+$$
+\begin{aligned} 2I &=\int_0^1\mathrm dx\int_0^1f(x)f(y)\,\mathrm dy\\ &=\left(\int_0^1f(x)\,\mathrm dx\right)^2\\ &=A^2. \end{aligned}
+$$
+
+因此
+
+$$
+\boxed{I=\frac{A^2}{2}}.
+$$
+
+**推广：必须记住的结论**
+
+若 $g(x,y)=g(y,x)$，则
+
+$$
+\boxed{ \int_a^b\mathrm dx\int_x^b g(x,y)\,\mathrm dy =\frac12\int_a^b\mathrm dx\int_a^b g(x,y)\,\mathrm dy }
+$$
+
+2026年数学二（原文第2题）又考查了这一三角形与正方形之间的交换对称关系，并与黎曼和结合，说明这种方法仍然值得重点掌握。
+
+</Solution>
+
+</Question>
+
+**真题7：2005年数学二（原文第4题）**
+
+<Question id="math-method-1213-double-integral-08" type="essay" number={false} tags="来源:2005年考研, 科目:高等数学, 考点:二重积分">
+
+设
+
+$$
+D=\{(x,y):x^2+y^2\leq4,\ x,y\geq0\},
+$$
+
+$f$ 为正值连续函数，求
+
+$$
+I=\iint_D \frac{a\sqrt{f(x)}+b\sqrt{f(y)}} {\sqrt{f(x)}+\sqrt{f(y)}}\,\mathrm d\sigma.
+$$
+
+<Solution>
+
+**题库出处：** 原文第4题。
+
+虽然不是数一真题，但它是交换变量法非常有价值的母题。
+
+记被积函数为 $g(x,y)$。
+
+由于区域关于 $y=x$ 对称，
+
+$$
+I=\iint_D g(y,x)\,\mathrm d\sigma.
+$$
+
+两式相加：
+
+$$
+\begin{aligned} 2I &=\iint_D[g(x,y)+g(y,x)]\,\mathrm d\sigma\\ &=\iint_D(a+b)\,\mathrm d\sigma\\ &=(a+b)S_D. \end{aligned}
+$$
+
+而 $D$ 为半径2的四分之一圆盘，
+
+$$
+S_D=\pi.
+$$
+
+因此
+
+$$
+\boxed{I=\frac{a+b}{2}\pi}.
+$$
+
+**核心技巧：** 未知函数无法直接积分时，观察交换 $x,y$ 后能否相加得到常数。这比尝试求原函数有效得多。
+
+</Solution>
+
+</Question>
+
+## 六、高频考点三：极坐标与复杂区域分段
+
+这是本节最重要的计算题考点。特别是2015年、2016年、2022年、2024年数一真题，都值得重点复习。
+
+**极坐标的标准四步法**
+
+1. 根据区域确定极角 $\theta$ 的范围。
+2. 将所有边界方程转换为极坐标。
+3. 固定角度，从原点沿射线寻找进入区域和离开区域的位置。
+4. 转换被积函数，乘面积元 $r$，完成积分。
+
+复杂极坐标题的主要难点就是第三步。
+
+**径向上下限的选择原则**
+
+若区域同时满足
+
+$$
+r\leq R_1(\theta),\qquad r\leq R_2(\theta),
+$$
+
+则上界为
+
+$$
+\boxed{r_{\max}=\min\{R_1,R_2\}}.
+$$
+
+若同时满足
+
+$$
+r\geq R_1(\theta),\qquad r\geq R_2(\theta),
+$$
+
+则下界为
+
+$$
+\boxed{r_{\min}=\max\{R_1,R_2\}}.
+$$
+
+若随着角度变化，控制边界发生改变，则必须找到分界角并分段。
+
+**真题8：2015年数学一、数学二（原文第42题）**
+
+<Question id="math-method-1213-double-integral-09" type="essay" number={false} tags="来源:2015年考研, 科目:高等数学, 考点:二重积分">
+
+设 $D$ 为第一象限中曲线
+
+$$
+2xy=1,\qquad4xy=1
+$$
+
+与直线
+
+$$
+y=x,\qquad y=\sqrt3x
+$$
+
+围成的区域，将
+
+$$
+\iint_Df(x,y)\,\mathrm dx\mathrm dy
+$$
+
+化为极坐标累次积分。
+
+<Solution>
+
+**题库出处：** 原文第42题。
+
+**第一步：由射线确定角度**
+
+$$
+\frac\pi4\leq\theta\leq\frac\pi3.
+$$
+
+**第二步：由双曲线确定径向范围**
+
+因为
+
+$$
+xy=r^2\cos\theta\sin\theta =\frac12r^2\sin2\theta,
+$$
+
+所以 $4xy=1$ 对应
+
+$$
+r=\frac1{\sqrt{2\sin2\theta}},
+$$
+
+而 $2xy=1$ 对应
+
+$$
+r=\frac1{\sqrt{\sin2\theta}}.
+$$
+
+在给定角度范围内，$\sin2\theta>0$。
+
+因此
+
+$$
+\boxed{ \begin{aligned} I={}&\int_{\pi/4}^{\pi/3}\mathrm d\theta\\ &\int_{\frac1{\sqrt{2\sin2\theta}}}^{\frac1{\sqrt{\sin2\theta}}} f(r\cos\theta,r\sin\theta)r\,\mathrm dr. \end{aligned} }
+$$
+
+原题选择 B。
+
+**易错点：** 解出 $r^2$ 后必须开平方；另外，$4xy=1$ 对应 $xy=1/4$，是内边界，而不是外边界。
+
+</Solution>
+
+</Question>
+
+**真题9：2022年数学一、二、三（原文第46题）**
+
+<Question id="math-method-1213-double-integral-10" type="essay" number={false} tags="来源:2022年考研, 科目:高等数学, 考点:二重积分">
+
+已知
+
+$$
+D=\left\{ \begin{aligned} &y-2\leq x\leq\sqrt{4-y^2},\\ &0\leq y\leq2 \end{aligned} \right\},
+$$
+
+计算
+
+$$
+I=\iint_D\frac{(x-y)^2}{x^2+y^2}\,\mathrm dx\mathrm dy.
+$$
+
+<Solution>
+
+**题库出处：** 原文第46题。
+
+**本节必做真题，优先级最高。**
+
+**第一步：识别使用极坐标的信号**
+
+被积函数分子、分母均为二次齐次式。
+
+转换后：
+
+$$
+\frac{(x-y)^2}{x^2+y^2} =(\cos\theta-\sin\theta)^2 =1-\sin2\theta.
+$$
+
+径向变量完全消去，因此极坐标非常合适。
+
+**第二步：分析区域**
+
+区域可以分成两部分：
+
+| 区域   | 外边界               |
+| ---- | ----------------- |
+| 第一象限 | 圆 $x^2+y^2=4$ |
+| 第二象限 | 直线 $y-x=2$    |
+
+整个区域位于上半平面，因此
+
+$$
+0\leq\theta\leq\pi.
+$$
+
+第一象限：
+
+$$
+0\leq\theta\leq\frac\pi2, \qquad0\leq r\leq2.
+$$
+
+第二象限：
+
+$$
+\frac\pi2\leq\theta\leq\pi.
+$$
+
+将直线 $y-x=2$ 转换为
+
+$$
+r(\sin\theta-\cos\theta)=2,
+$$
+
+故
+
+$$
+0\leq r\leq \frac2{\sin\theta-\cos\theta}.
+$$
+
+**第三步：分段积分**
+
+第一部分：
+
+$$
+\begin{aligned} I_1 &=\int_0^{\pi/2}\mathrm d\theta \int_0^2(1-\sin2\theta)r\,\mathrm dr\\ &=2\int_0^{\pi/2}(1-\sin2\theta)\,\mathrm d\theta\\ &=\pi-2. \end{aligned}
+$$
+
+第二部分：
+
+$$
+\begin{aligned} I_2 &=\int_{\pi/2}^{\pi} (\sin\theta-\cos\theta)^2\\ &\qquad\cdot \int_0^{\frac2{\sin\theta-\cos\theta}} r\,\mathrm dr\mathrm d\theta\\ &=\int_{\pi/2}^{\pi} (\sin\theta-\cos\theta)^2 \frac2{(\sin\theta-\cos\theta)^2} \,\mathrm d\theta\\ &=\int_{\pi/2}^{\pi}2\,\mathrm d\theta\\ &=\pi. \end{aligned}
+$$
+
+因此
+
+$$
+\boxed{I=2\pi-2}.
+$$
+
+**这道题最值得学习的技巧**
+
+被积函数中的
+
+$$
+(\sin\theta-\cos\theta)^2
+$$
+
+恰好与径向积分产生的
+
+$$
+\frac1{(\sin\theta-\cos\theta)^2}
+$$
+
+抵消。
+
+这是一种非常典型的真题设计。
+
+对于零次齐次函数 $f(x,y)$，即
+
+$$
+f(tx,ty)=f(x,y),\qquad t>0,
+$$
+
+可以记住径向积分简化公式：
+
+$$
+\boxed{ I=\frac12\int_\alpha^\beta f(\cos\theta,\sin\theta) [r_2^2(\theta)-r_1^2(\theta)] \,\mathrm d\theta }
+$$
+
+只要区域具有相应的极坐标表达，就可以直接先积掉 $r$。
+
+</Solution>
+
+</Question>
+
+**真题10：2024年数学一（原文第47题）**
+
+<Question id="math-method-1213-double-integral-11" type="essay" number={false} tags="来源:2024年考研, 科目:高等数学, 考点:二重积分">
+
+已知
+
+$$
+D=\left\{ \begin{aligned} &\sqrt{1-y^2}\leq x\leq1,\\ &-1\leq y\leq1 \end{aligned} \right\},
+$$
+
+计算
+
+$$
+I=\iint_D\frac{x}{\sqrt{x^2+y^2}}\,\mathrm dx\mathrm dy.
+$$
+
+<Solution>
+
+**题库出处：** 原文第47题。
+
+**本节另一道必须掌握的近年数一大题。**
+
+**第一步：准确识别区域**
+
+由
+
+$$
+x\geq\sqrt{1-y^2}
+$$
+
+可知
+
+$$
+x\geq0,\qquad x^2+y^2\geq1.
+$$
+
+所以区域是右半矩形
+
+$$
+0\leq x\leq1,\qquad-1\leq y\leq1
+$$
+
+内部、单位圆外部的部分。
+
+区域关于 $x$ 轴对称，被积函数关于 $y$ 为偶函数。
+
+因此只需要计算第一象限的部分，再乘2。
+
+**第二步：确定极坐标边界**
+
+内边界是单位圆：
+
+$$
+r_{\min}=1.
+$$
+
+外边界同时受
+
+$$
+x\leq1,\qquad y\leq1
+$$
+
+约束。
+
+因此
+
+$$
+r\leq\sec\theta,\qquad r\leq\csc\theta.
+$$
+
+取较小值作为上界。
+
+两条边界在 $(1,1)$ 相交，分界角为
+
+$$
+\theta=\frac\pi4.
+$$
+
+于是
+
+$$
+\begin{cases} 0\leq\theta\leq\frac\pi4,\\ 1\leq r\leq\sec\theta, \end{cases}
+$$
+
+以及
+
+$$
+\begin{cases} \frac\pi4\leq\theta\leq\frac\pi2,\\ 1\leq r\leq\csc\theta. \end{cases}
+$$
+
+**第三步：建立积分**
+
+由于
+
+$$
+\frac{x}{\sqrt{x^2+y^2}}=\cos\theta,
+$$
+
+所以
+
+$$
+\begin{aligned} I={}&2\int_0^{\pi/4}\mathrm d\theta \int_1^{\sec\theta}r\cos\theta\,\mathrm dr\\ &+2\int_{\pi/4}^{\pi/2}\mathrm d\theta \int_1^{\csc\theta}r\cos\theta\,\mathrm dr. \end{aligned}
+$$
+
+先积分 $r$：
+
+$$
+\begin{aligned} I={}&\int_0^{\pi/4} (\sec\theta-\cos\theta)\,\mathrm d\theta\\ &+\int_{\pi/4}^{\pi/2} \left(\frac{\cos\theta}{\sin^2\theta} -\cos\theta\right)\mathrm d\theta. \end{aligned}
+$$
+
+**第四步：完成计算**
+
+利用
+
+$$
+\int\sec\theta\,\mathrm d\theta =\ln|\sec\theta+\tan\theta|+C,
+$$
+
+得到
+
+$$
+I_1=\ln(1+\sqrt2)-\frac{\sqrt2}{2}.
+$$
+
+另一部分：
+
+$$
+\begin{aligned} I_2 &=\left[-\frac1{\sin\theta}-\sin\theta\right]_{\pi/4}^{\pi/2}\\ &=\frac{3\sqrt2}{2}-2. \end{aligned}
+$$
+
+所以
+
+$$
+\boxed{ I=\sqrt2+\ln(1+\sqrt2)-2 }
+$$
+
+**母题总结**
+
+以后看到第一象限内的正方形
+
+$$
+0\leq x,y\leq a,
+$$
+
+就应该知道其极坐标范围为
+
+$$
+\boxed{ \begin{cases} 0\leq r\leq a\sec\theta, &0\leq\theta\leq\frac\pi4,\\[2mm] 0\leq r\leq a\csc\theta, &\frac\pi4\leq\theta\leq\frac\pi2. \end{cases} }
+$$
+
+若再挖去一个圆盘，只需要相应提高径向下限，并检查区间是否非空。
+
+这是非常值得记忆的几何模板。
+
+</Solution>
+
+</Question>
+
+### 补充母题：两圆相交区域
+
+2015年数学三（原文第43题）考查了
+
+$$
+D=\{(x,y):x^2+y^2\leq2x,\  x^2+y^2\leq2y\}.
+$$
+
+极坐标下：
+
+$$
+r\leq2\cos\theta,\qquad r\leq2\sin\theta.
+$$
+
+因为是两圆的交集，所以应当取较小值：
+
+$$
+\boxed{ \begin{cases} 0\leq r\leq2\sin\theta, &0\leq\theta\leq\frac\pi4,\\ 0\leq r\leq2\cos\theta, &\frac\pi4\leq\theta\leq\frac\pi2. \end{cases} }
+$$
+
+注意这个模板与2024年数一真题在本质上完全一致：**多个边界共同约束，必须比较哪个边界先被射线遇到。**
+
+## 七、高频考点四：绝对值、最大值与分段函数积分
+
+这类题考查的不是新积分公式，而是对区域的二次划分。
+
+一般来说，绝对值的零点、最大值发生改变的边界、取整函数发生跳变的曲线，都会成为新的积分边界。
+
+**真题11：2002年数学一（原文第49题）**
+
+<Question id="math-method-1213-double-integral-12" type="essay" number={false} tags="来源:2002年考研, 科目:高等数学, 考点:二重积分">
+
+计算
+
+$$
+I=\iint_D e^{\max(x^2,y^2)}\,\mathrm dx\mathrm dy,
+$$
+
+其中
+
+$$
+D=\{(x,y):0\leq x\leq1,\ 0\leq y\leq1\}.
+$$
+
+<Solution>
+
+**题库出处：** 原文第49题。
+
+**第一步：确定最大值的分界线**
+
+在第一象限，
+
+$$
+x^2\geq y^2\iff x\geq y.
+$$
+
+所以分界线为
+
+$$
+y=x.
+$$
+
+当 $x\geq y$ 时，被积函数为 $e^{x^2}$；
+
+当 $x\leq y$ 时，被积函数为 $e^{y^2}$。
+
+**第二步：利用交换对称性**
+
+区域和被积函数均关于 $y=x$ 对称。
+
+因此
+
+$$
+\begin{aligned} I &=2\int_0^1\mathrm dx\int_0^x e^{x^2}\,\mathrm dy\\ &=2\int_0^1 xe^{x^2}\,\mathrm dx\\ &=\boxed{e-1}. \end{aligned}
+$$
+
+**推广结论**
+
+对于单位正方形，
+
+$$
+\boxed{ \iint_{[0,1]^2}F(\max\{x,y\})\,\mathrm d\sigma =2\int_0^1xF(x)\,\mathrm dx }
+$$
+
+同理，
+
+$$
+\boxed{ \iint_{[0,1]^2}F(\min\{x,y\})\,\mathrm d\sigma =2\int_0^1(1-x)F(x)\,\mathrm dx }
+$$
+
+不需要死记，能够通过对角线分区快速推出即可。
+
+</Solution>
+
+</Question>
+
+**真题12：2005年数学一（原文第52题）**
+
+<Question id="math-method-1213-double-integral-13" type="essay" number={false} tags="来源:2005年考研, 科目:高等数学, 考点:二重积分">
+
+设
+
+$$
+D=\{(x,y):x^2+y^2\leq\sqrt2,\ x,y\geq0\},
+$$
+
+计算
+
+$$
+I=\iint_Dxy\lfloor1+x^2+y^2\rfloor \,\mathrm dx\mathrm dy.
+$$
+
+<Solution>
+
+**题库出处：** 原文第52题。
+
+**第一步：极坐标**
+
+$$
+0\leq\theta\leq\frac\pi2, \qquad0\leq r\leq2^{1/4}.
+$$
+
+注意最大半径是 $2^{1/4}$，不是 $\sqrt2$。
+
+**第二步：确定取整函数的分界**
+
+由于
+
+$$
+1\leq1+r^2\leq1+\sqrt2<3,
+$$
+
+所以
+
+$$
+\lfloor1+r^2\rfloor= \begin{cases} 1,&0\leq r<1,\\ 2,&1\leq r\leq2^{1/4}. \end{cases}
+$$
+
+**第三步：分别积分**
+
+$$
+\begin{aligned} I={}& \left(\int_0^{\pi/2} \sin\theta\cos\theta\,\mathrm d\theta\right)\\ &\cdot\left( \int_0^1r^3\,\mathrm dr+ 2\int_1^{2^{1/4}}r^3\,\mathrm dr \right). \end{aligned}
+$$
+
+因此
+
+$$
+I=\frac12\left(\frac14+2\cdot\frac14\right) =\boxed{\frac38}.
+$$
+
+这道题说明：即使积分区域不需要分段，被积函数也可能迫使你分段。
+
+</Solution>
+
+</Question>
+
+**真题13：2005年数学二、数学三（原文第51题）**
+
+<Question id="math-method-1213-double-integral-14" type="essay" number={false} tags="来源:2005年考研, 科目:高等数学, 考点:二重积分">
+
+计算
+
+$$
+I=\iint_D|x^2+y^2-1|\,\mathrm d\sigma,
+$$
+
+其中
+
+$$
+D=[0,1]\times[0,1].
+$$
+
+<Solution>
+
+**题库出处：** 原文第51题。
+
+这道题重点学习一种非常实用的绝对值快速计算法。
+
+一般地，
+
+$$
+\boxed{ \iint_D|g|\,\mathrm d\sigma =\iint_Dg\,\mathrm d\sigma -2\iint_{D\cap\{g<0\}}g\,\mathrm d\sigma }
+$$
+
+它的本质是：先不考虑绝对值，再把负值区域的贡献翻转。
+
+本题令
+
+$$
+g(x,y)=x^2+y^2-1.
+$$
+
+先计算整个正方形上的积分：
+
+$$
+\begin{aligned} J &=\iint_D(x^2+y^2-1)\,\mathrm d\sigma\\ &=\frac13+\frac13-1\\ &=-\frac13. \end{aligned}
+$$
+
+而 $g<0$ 的部分恰好为四分之一单位圆。
+
+利用极坐标：
+
+$$
+\begin{aligned} K &=\int_0^{\pi/2}\mathrm d\theta \int_0^1(r^2-1)r\,\mathrm dr\\ &=-\frac\pi8. \end{aligned}
+$$
+
+因此
+
+$$
+I=J-2K =\boxed{\frac\pi4-\frac13}.
+$$
+
+**方法选择：** 如果绝对值的一侧区域很简单，另一侧区域很复杂，就优先考虑“整体积分＋局部修正”，而不是分别硬算两个复杂区域。
+
+</Solution>
+
+</Question>
+
+## 八、次重点：特殊变换、黎曼和与综合应用
+
+**1. 黎曼和——2010年数学一、数学二（原文第1题）**
+
+<Question id="math-method-1213-double-integral-15" type="essay" number={false} tags="来源:2010年考研, 科目:高等数学, 考点:二重积分">
+
+求极限
+
+$$
+I=\lim_{n\to\infty} \sum_{i=1}^n\sum_{j=1}^n \frac{n}{(n+i)(n^2+j^2)}.
+$$
+
+<Solution>
+
+**题库出处：** 原文第1题。
+
+看到双重求和，首先凑出面积元：
+
+$$
+\begin{aligned} \frac{n}{(n+i)(n^2+j^2)} &=\frac1{n^2} \frac1{(1+i/n)(1+j^2/n^2)}. \end{aligned}
+$$
+
+令
+
+$$
+x_i=\frac in,\qquad y_j=\frac jn.
+$$
+
+由于两个指标独立地从1取到 $n$，对应单位正方形。
+
+所以
+
+$$
+\begin{aligned} I &=\int_0^1\mathrm dx \int_0^1\frac1{(1+x)(1+y^2)}\,\mathrm dy\\ &=\int_0^1\frac{\mathrm dx}{1+x} \int_0^1\frac{\mathrm dy}{1+y^2}\\ &=\boxed{\frac\pi4\ln2}. \end{aligned}
+$$
+
+**必记的三种求和结构**
+
+$$
+\sum_{i=1}^n\sum_{j=1}^n
+$$
+
+对应单位正方形；
+
+$$
+\sum_{i=1}^n\sum_{j=1}^i
+$$
+
+对应下三角形 $0\leq y\leq x\leq1$；
+
+$$
+\sum_{i=1}^n\sum_{j=i}^n
+$$
+
+对应上三角形 $0\leq x\leq y\leq1$。
+
+标准公式：
+
+$$
+\boxed{ \lim_{n\to\infty}\frac1{n^2} \sum_{i=1}^n\sum_{j=1}^n f\left(\frac in,\frac jn\right) =\iint_{[0,1]^2}f\,\mathrm d\sigma }
+$$
+
+在函数连续等保证黎曼和收敛的常规考研条件下成立。
+
+</Solution>
+
+</Question>
+
+**2. 特殊变量代换——2024年数学二、数学三（原文第58题）**
+
+<Question id="math-method-1213-double-integral-16" type="essay" number={false} tags="来源:2024年考研, 科目:高等数学, 考点:二重积分">
+
+设 $D$ 位于第一象限，由
+
+$$
+xy=\frac13,\qquad xy=3
+$$
+
+与
+
+$$
+y=\frac13x,\qquad y=3x
+$$
+
+围成，计算
+
+$$
+I=\iint_D(1+x-y)\,\mathrm dx\mathrm dy.
+$$
+
+<Solution>
+
+**题库出处：** 原文第58题。
+
+**第一步：消去对称项**
+
+区域关于 $y=x$ 对称，所以
+
+$$
+\iint_D(x-y)\,\mathrm d\sigma=0.
+$$
+
+因此只需求面积。
+
+**第二步：匹配边界换元**
+
+观察到边界只与 $xy$ 和 $y/x$ 有关，令
+
+$$
+u=xy,\qquad v=\frac yx.
+$$
+
+则新区域变为矩形：
+
+$$
+\frac13\leq u\leq3,\qquad \frac13\leq v\leq3.
+$$
+
+计算雅可比：
+
+$$
+\frac{\partial(u,v)}{\partial(x,y)} = \begin{vmatrix} y&x\\ -\frac{y}{x^2}&\frac1x \end{vmatrix} =\frac{2y}{x}=2v.
+$$
+
+所以
+
+$$
+\mathrm dx\mathrm dy=\frac1{2v}\,\mathrm du\mathrm dv.
+$$
+
+因此
+
+$$
+\begin{aligned} I &=\int_{1/3}^3\mathrm du \int_{1/3}^3\frac1{2v}\,\mathrm dv\\ &=\boxed{\frac83\ln3}. \end{aligned}
+$$
+
+这种方法的关键，是直接将两组边界中的公共表达式取为新变量。
+
+时间不足时，掌握思路即可，不需要大量练习类似复杂变换。
+
+</Solution>
+
+</Question>
+
+**3. 二重积分分部积分——2011年数学一、数学二（原文第69题）**
+
+<Question id="math-method-1213-double-integral-17" type="essay" number={false} tags="来源:2011年考研, 科目:高等数学, 考点:二重积分">
+
+已知 $f(x,y)$ 具有二阶连续偏导数，且
+
+$$
+f(1,y)=0,\qquad f(x,1)=0,
+$$
+
+$$
+\iint_Df(x,y)\,\mathrm dx\mathrm dy=a,
+$$
+
+其中
+
+$$
+D=[0,1]^2.
+$$
+
+求
+
+$$
+I=\iint_Dxyf_{xy}(x,y)\,\mathrm dx\mathrm dy.
+$$
+
+<Solution>
+
+**题库出处：** 原文第69题。
+
+这是一道非常值得数一考生掌握的综合题。
+
+**第一步：识别分部积分**
+
+看到 $xyf_{xy}$，同时给出边界上的函数值条件，应立即联想到对 $x$、$y$ 分别分部积分。
+
+先对 $x$ 积分：
+
+$$
+\int_0^1xf_{xy}(x,y)\,\mathrm dx = [xf_y(x,y)]_0^1 -\int_0^1f_y(x,y)\,\mathrm dx.
+$$
+
+因为
+
+$$
+f(1,y)\equiv0,
+$$
+
+对 $y$ 求导得到
+
+$$
+f_y(1,y)=0.
+$$
+
+所以边界项消失：
+
+$$
+I=-\int_0^1\mathrm dy \int_0^1yf_y(x,y)\,\mathrm dx.
+$$
+
+**第二步：交换次序，再对 y 分部积分**
+
+$$
+I=-\int_0^1\mathrm dx \int_0^1yf_y(x,y)\,\mathrm dy.
+$$
+
+而
+
+$$
+\int_0^1yf_y(x,y)\,\mathrm dy =[yf(x,y)]_0^1-\int_0^1f(x,y)\,\mathrm dy.
+$$
+
+利用 $f(x,1)=0$，边界项再次消失。
+
+因此
+
+$$
+\begin{aligned} I &=\int_0^1\mathrm dx\int_0^1f(x,y)\,\mathrm dy\\ &=\boxed{a}. \end{aligned}
+$$
+
+**易错提醒**
+
+$$
+f(1,y)\equiv0
+$$
+
+可以推出
+
+$$
+f_y(1,y)=0,
+$$
+
+但不能一般地推出
+
+$$
+f_x(1,y)=0.
+$$
+
+这是多元函数偏导数与边界条件结合时的重要陷阱。
+
+</Solution>
+
+</Question>
+
+### 4. 积分方程与广义二重积分
+
+这两类在原文中主要以数三真题为主，考前不必投入过多时间。
+
+**积分方程：** 若题目出现
+
+$$
+f(x,y)=g(x,y)+h(x,y) \iint_Df(u,v)\,\mathrm du\mathrm dv,
+$$
+
+且 $D$ 为固定区域，直接设
+
+$$
+A=\iint_Df(u,v)\,\mathrm du\mathrm dv.
+$$
+
+则
+
+$$
+f(x,y)=g(x,y)+Ah(x,y).
+$$
+
+两边积分：
+
+$$
+A=\iint_Dg\,\mathrm d\sigma +A\iint_Dh\,\mathrm d\sigma.
+$$
+
+当分母非零时，
+
+$$
+\boxed{ A=\frac{\iint_Dg\,\mathrm d\sigma} {1-\iint_Dh\,\mathrm d\sigma} }
+$$
+
+**广义二重积分：** 无界区域并不意味着积分一定发散。如果是非负函数，可通过适当截断和累次积分判断收敛性；对于一般变号函数，不能不检查条件就任意交换无穷积分次序。
+
+顺便记住高斯积分：
+
+$$
+\boxed{ \int_{-\infty}^{+\infty}e^{-x^2}\,\mathrm dx=\sqrt\pi }
+$$
+
+其经典证明正是平方后使用二重积分的极坐标变换。
+
+## 九、考场常用计算技巧补充
+
+二重积分的后半部分通常归结为一元三角积分。以下公式值得提前记住，避免最后计算卡壳。
+
+### 1. 华里士公式的常用结果
+
+记
+
+$$
+W_n=\int_0^{\pi/2}\sin^n x\,\mathrm dx =\int_0^{\pi/2}\cos^n x\,\mathrm dx.
+$$
+
+则
+
+$$
+W_n=\frac{n-1}{n}W_{n-2}.
+$$
+
+常用数值：
+
+| n | $W_n$             |
+| - | --------------------- |
+| 0 | $\frac\pi2$       |
+| 1 | $1$               |
+| 2 | $\frac\pi4$       |
+| 3 | $\frac23$         |
+| 4 | $\frac{3\pi}{16}$ |
+| 5 | $\frac8{15}$      |
+| 6 | $\frac{5\pi}{32}$ |
+
+2016年数一真题（原文第38题）就需要展开三角幂并使用这些积分结论。
+
+### 2. 常见三角积分
+
+$$
+\int\sec x\,\mathrm dx =\ln|\sec x+\tan x|+C,
+$$
+
+$$
+\int\csc x\,\mathrm dx =\ln|\csc x-\cot x|+C,
+$$
+
+$$
+\int\sec^2x\,\mathrm dx=\tan x+C,
+$$
+
+$$
+\int\csc^2x\,\mathrm dx=-\cot x+C.
+$$
+
+尤其是 $\sec x$ 的积分，在2024年数一真题中直接用到了。
+
+### 3. 极坐标面积公式
+
+若
+
+$$
+D:\alpha\leq\theta\leq\beta,\qquad r_1(\theta)\leq r\leq r_2(\theta),
+$$
+
+则
+
+$$
+\boxed{ S_D=\frac12\int_\alpha^\beta [r_2^2(\theta)-r_1^2(\theta)]\,\mathrm d\theta }
+$$
+
+如果对称性已经把原积分化为常数乘面积，直接使用此公式。
+
+## 十、本节最容易失分的十大陷阱
+
+| 错误思路                    | 正确处理                                       |
+| ----------------------- | ------------------------------------------ |
+| 换序时只交换积分符号              | 必须重新确定整个积分区域                               |
+| 忘记积分上下限可能反向             | 先检查上下限，必要时提负号                              |
+| 固定变量后默认只有一个区间           | 检查是否出现两个或多个不连续区间                           |
+| 极坐标忘记乘 r                | 面积元始终为 $r\,\mathrm dr\mathrm d\theta$ |
+| 把 $r^2$ 的上限当作 r 的上限 | 解径向范围时注意开平方                                |
+| 默认径向下限为0                | 圆外、圆环、双曲线夹域要检查内边界                          |
+| 两条边界中随意选择一条             | 交集的径向上界取最小值，下界取最大值                         |
+| 区域对称就直接乘2或积分为零          | 必须同时验证被积函数的性质                              |
+| 忽略绝对值、取整函数的分界           | 找零点或跳变边界，重新分区                              |
+| 雅可比使用方向错误               | 确认所求的是正向还是反向雅可比                            |
+
+另外，如果积分结果为负，而原被积函数处处非负，就说明计算一定存在问题。可以利用这一性质快速验算。
+
+## 十一、原文69道真题的考前刷题安排
+
+不建议现在把69道题全部重新做一遍。按原文题号，优先完成下面这些题目。
+
+**第一梯队：必做12题**
+
+| 原文题号 | 真题来源       | 必须掌握的方法    |
+| ---- | ---------- | ---------- |
+| 11   | 2025数一、数二  | 抛物线外侧区域换序  |
+| 47   | 2024数一     | 圆外区域分段极坐标  |
+| 46   | 2022数一、二、三 | 复合区域与齐次函数  |
+| 38   | 2016数一     | 极坐标与三角幂积分  |
+| 42   | 2015数一、数二  | 双曲线区域极坐标   |
+| 69   | 2011数一、数二  | 二重积分分部积分   |
+| 24   | 2006数一、数二  | 奇偶对称与极坐标   |
+| 52   | 2005数一     | 取整函数分段     |
+| 13   | 2004数一     | 变限二重积分求导   |
+| 49   | 2002数一     | 最大值函数与交换对称 |
+| 3    | 1995数一     | 三角区域补全     |
+| 15   | 1990数一     | 非初等函数换序    |
+
+**第二梯队：有时间再做**
+
+| 原文题号 | 真题来源      | 核心价值       |
+| ---- | --------- | ---------- |
+| 1    | 2010数一、数二 | 黎曼和        |
+| 2    | 2026数二    | 黎曼和与交换对称   |
+| 6    | 2025数三    | 对称区域与二次型   |
+| 10   | 2001数一    | 反向积分限      |
+| 27   | 1991数一    | 先积一层再利用奇偶性 |
+| 4    | 2005数二    | 分式交换互补     |
+| 43   | 2015数三    | 两圆交集       |
+| 51   | 2005数二、数三 | 绝对值积分局部修正  |
+| 56   | 2018数三    | 椭圆伸缩       |
+| 58   | 2024数二、数三 | 特殊变量代换     |
+
+**第三梯队：时间不足可以暂时跳过**
+
+摆线围成区域的积分、特殊高斯积分、复杂无界区域换元、卷积型积分以及难度较高的二重积分方程。
+
+不是这些题完全不重要，而是考前继续投入大量时间的收益，通常不如熟练掌握标准极坐标、分段极坐标与积分换序。
+
+## 十二、考前最后5分钟速记清单
+
+**必背公式**
+
+**直角坐标：**
+
+$$
+\iint_D f\,\mathrm d\sigma =\int_a^b\mathrm dx \int_{y_1(x)}^{y_2(x)}f\,\mathrm dy.
+$$
+
+**极坐标：**
+
+$$
+x=r\cos\theta,\quad y=r\sin\theta, \quad\boxed{\mathrm d\sigma=r\,\mathrm dr\mathrm d\theta}.
+$$
+
+**交换对称：**
+
+$$
+\iint_D f(x,y)\,\mathrm d\sigma =\frac12\iint_D[f(x,y)+f(y,x)]\,\mathrm d\sigma.
+$$
+
+**圆域径向函数：**
+
+$$
+\iint_D F(x^2+y^2)\,\mathrm d\sigma =\pi\int_0^{R^2}F(u)\,\mathrm du.
+$$
+
+**圆域二次矩：**
+
+$$
+\iint_Dx^2\,\mathrm d\sigma =\iint_Dy^2\,\mathrm d\sigma =\frac{\pi R^4}{4}.
+$$
+
+**椭圆变换：**
+
+$$
+x=ar\cos\theta,\quad y=br\sin\theta, \quad\mathrm d\sigma=abr\,\mathrm dr\mathrm d\theta.
+$$
+
+**绝对值修正：**
+
+$$
+\iint_D|g|=\iint_Dg-2\iint_{D\cap\{g<0\}}g.
+$$
+
+**必须形成条件反射的题型**
+
+| 看到                    | 立刻想到        |
+| --------------------- | ----------- |
+| 非初等函数难以积分             | 换序          |
+| $x^2+y^2$         | 极坐标         |
+| 圆与直线共同围域              | 计算径向上界，检查分段 |
+| 奇函数与对称区域              | 积分为零        |
+| 交换 $x,y$ 后互补      | 两式相加除以2     |
+| 最大值、最小值               | 分界线与交换对称    |
+| 绝对值                   | 分区或整体修正     |
+| 齐次分式                  | 极坐标消去 r     |
+| 两层变限积分                | 换序降维再求导     |
+| $xyf_{xy}$ 与边界条件 | 连续两次分部积分    |
+
+## 最终总结
+
+对于考研数学一的二重积分，最后几天应集中力量训练三个核心能力：
+
+**第一，准确确定积分区域。** 包括换序、分段、多个不连续区间和径向上下限。
+
+**第二，快速选择计算方法。** 能够判断直角坐标、极坐标、对称性和特殊换元，哪一种最适合当前题目。
+
+**第三，主动寻找化简机会。** 尤其是交换变量、奇函数消项、齐次函数抵消以及绝对值的局部修正。
+
+如果只能复习五道题，就优先复习原文第 **11、46、47、24、49题**，分别对应2025年数一换序、2022年数一分段极坐标、2024年数一复杂极坐标、2006年数一对称积分、2002年数一最大值积分。
+
+这五道题覆盖了本节最核心的实战能力。

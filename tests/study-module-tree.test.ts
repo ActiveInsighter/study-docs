@@ -57,6 +57,7 @@ describe('study module metadata structure', () => {
       '题目分析',
       '解题方法',
       '考前21记',
+      'pre-exam-summary',
     ]);
   });
 

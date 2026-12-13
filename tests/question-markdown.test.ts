@@ -8,6 +8,26 @@ import { getLLMText } from '../lib/get-llm-text';
 const metadata = { title: '练习', url: '/docs/practice' };
 
 describe('question Markdown export', () => {
+  it('keeps a display-math option on its own lines in plain Markdown', async () => {
+    const result = await renderStaticMarkdown([
+      '<Question id="display-option" type="single">',
+      '',
+      '<Option correct>',
+      '',
+      '$$',
+      'x^2',
+      '$$',
+      '',
+      '</Option>',
+      '',
+      '<Option>2</Option>',
+      '',
+      '</Question>',
+    ].join('\n'), { title: '练习', url: '/docs/test/' });
+    expect(result).toContain('**A.**\n\n$$\nx^2\n$$');
+    expect(result).toContain('B. 2');
+  });
+
   it('keeps question identity, type, categorized tags, points and inline answer markers', async () => {
     const result = await renderStaticMarkdown([
       '<Question id="stack-1" type="single" number={15} points={5} tags="来源:408 统考 2019，章节:栈与队列、易错">',
