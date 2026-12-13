@@ -41,6 +41,17 @@ describe('Mermaid fence formatting', () => {
     expect(problems).toEqual([]);
   });
 
+  it('keeps the double-integral decision labels attached to their nodes', () => {
+    const file = join(process.cwd(), 'content/docs/math/pre-exam-summary/advanced-math/09-多元函数积分学/01-二重积分.mdx');
+    const charts: string[] = [];
+    visit(parser.parse(splitFrontmatter(readFileSync(file, 'utf8')).body), 'code', (node) => {
+      if (node.lang === 'mermaid' && node.value.includes('看到二重积分')) charts.push(node.value);
+    });
+    expect(charts).toHaveLength(1);
+    expect(charts[0]).toContain('D{"是否有绝对值或分段函数"}');
+    expect(charts[0]).toContain('F{"哪种坐标计算最简单"}');
+  });
+
   it('recognizes the reported chart in the web pipeline and both Markdown exports', async () => {
     const dir = 'math/pre-exam-summary/probability/02-随机变量及其分布';
     const file = `${dir}/04-随机变量函数的分布.mdx`;
