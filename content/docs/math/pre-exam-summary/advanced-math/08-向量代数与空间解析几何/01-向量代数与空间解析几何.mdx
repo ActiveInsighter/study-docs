@@ -1,0 +1,1711 @@
+---
+title: 向量代数与空间解析几何
+description: 空间向量、直线与平面、位置关系、夹角、投影与旋转曲面
+---
+
+<Callout type="info" title="复习重点">
+
+**本节复习目标：看到空间直线、平面、夹角、垂直、投影、旋转曲面等条件，能够立即将几何问题转化为向量运算问题。**
+
+本节题库中的真题全部来自数学一，涉及1991、1993、1995、1996、1998年。虽然独立命题的年份较早，但其中的向量运算、法向量、空间曲面等知识，也是后续多元微分学、三重积分、曲线积分和曲面积分的重要基础。
+
+本节共6道数一真题，不额外引入模拟题。复习优先级依据题库覆盖情况、方法通用性和综合题价值确定，并非对所有年份真题进行完整频率统计。
+
+依据[核心真题正文](https://exam.any1.tech/docs/math/core-questions/01-b69fd298/08-3105ccfd/01-c3b8b262/)整理。
+
+</Callout>
+
+## 一、本节考点与复习优先级
+
+| 核心考点         | 优先级   | 对应数一真题                   |
+| ------------ | ----- | ------------------------ |
+| 空间直线、平面的位置关系 | ★★★★★ | 1991、1995、1996           |
+| 方向向量与法向量的求解  | ★★★★★ | 1991、1993、1995、1996、1998 |
+| 数量积、向量积      | ★★★★★ | 多道真题共同基础                 |
+| 空间直线与平面的夹角   | ★★★★★ | 1993                     |
+| 空间平面方程的建立    | ★★★★★ | 1991、1996                |
+| 旋转曲面方程       | ★★★★☆ | 1998                     |
+| 直线在平面上的投影    | ★★★★☆ | 1998                     |
+| 向量混合积        | ★★★☆☆ | 1995                     |
+| 常见二次曲面的识别    | ★★★★☆ | 后续多元积分基础                 |
+| 空间距离公式       | ★★★☆☆ | 通用基础补充                   |
+
+**建议复习时间：35～45分钟。**
+
+时间特别紧张时，优先掌握方向向量、法向量、数量积、叉积、直线和平面的位置关系，再学习投影与旋转曲面。
+
+本节不需要大量刷题。最重要的是建立统一的解题思维：
+
+> 直线找方向向量，平面找法向量；垂直找数量积，平行找比例或叉积；构造平面找两个方向，构造交线找两个法向量。
+
+## 二、核心知识点：必须掌握的公式与结论
+
+### 1. 向量的数量积（点积）★★★★★
+
+设
+
+$$
+\boldsymbol a=(a_1,a_2,a_3),\qquad \boldsymbol b=(b_1,b_2,b_3).
+$$
+
+则
+
+$$
+\boxed{ \boldsymbol a\cdot\boldsymbol b =a_1b_1+a_2b_2+a_3b_3 }
+$$
+
+几何意义：
+
+$$
+\boldsymbol a\cdot\boldsymbol b =|\boldsymbol a||\boldsymbol b|\cos\theta.
+$$
+
+因此，对于两个非零向量，
+
+$$
+\boxed{ \cos\theta= \frac{\boldsymbol a\cdot\boldsymbol b} {|\boldsymbol a||\boldsymbol b|} }
+$$
+
+最重要的结论：
+
+$$
+\boxed{ \boldsymbol a\perp\boldsymbol b \iff\boldsymbol a\cdot\boldsymbol b=0 }
+$$
+
+向量的模：
+
+$$
+|\boldsymbol a| =\sqrt{a_1^2+a_2^2+a_3^2}.
+$$
+
+**题型识别：** 看到夹角、垂直、正交、投影长度，首先考虑数量积。
+
+注意：数量积的计算结果是一个数，而不是向量。
+
+### 2. 向量积（叉积）★★★★★
+
+$$
+\boxed{ \boldsymbol a\times\boldsymbol b= \begin{vmatrix} \boldsymbol i&\boldsymbol j&\boldsymbol k\\ a_1&a_2&a_3\\ b_1&b_2&b_3 \end{vmatrix} }
+$$
+
+具体展开为
+
+$$
+\begin{aligned} \boldsymbol a\times\boldsymbol b =\big(&a_2b_3-a_3b_2,\\ &a_3b_1-a_1b_3,\\ &a_1b_2-a_2b_1\big). \end{aligned}
+$$
+
+叉积的几何意义：
+
+$$
+|\boldsymbol a\times\boldsymbol b| =|\boldsymbol a||\boldsymbol b|\sin\theta.
+$$
+
+最核心的三个性质：
+
+$$
+\boxed{ \begin{aligned} (\boldsymbol a\times\boldsymbol b) \cdot\boldsymbol a&=0,\\ (\boldsymbol a\times\boldsymbol b) \cdot\boldsymbol b&=0,\\ \boldsymbol a\times\boldsymbol b &=-\boldsymbol b\times\boldsymbol a. \end{aligned} }
+$$
+
+也就是说，叉积得到的向量同时垂直于原来的两个向量。
+
+对于两个非零向量，
+
+$$
+\boxed{ \boldsymbol a\parallel\boldsymbol b \iff\boldsymbol a\times\boldsymbol b=\boldsymbol0 }
+$$
+
+这是整个空间解析几何中最有用的构造工具。
+
+| 题目要求              | 叉积的使用方法   |
+| ----------------- | --------- |
+| 求同时垂直于两个向量的向量     | 两个向量作叉积   |
+| 已知平面内两个不共线方向，求法向量 | 两个方向向量作叉积 |
+| 已知两个相交平面，求交线方向    | 两个法向量作叉积  |
+| 求三角形面积            | 叉积模长除以2   |
+| 判断两个非零向量是否平行      | 判断叉积是否为零  |
+
+<Callout type="idea" title="解题要领">
+
+**考场记忆：点积判垂直，叉积造垂直。**
+
+</Callout>
+
+补充一个实用结论：
+
+$$
+S_{\triangle ABC} =\frac12 \left| \overrightarrow{AB}\times\overrightarrow{AC} \right|.
+$$
+
+### 3. 向量混合积 ★★★☆☆
+
+定义：
+
+$$
+[\boldsymbol a,\boldsymbol b,\boldsymbol c] =(\boldsymbol a\times\boldsymbol b)\cdot\boldsymbol c.
+$$
+
+可以写成三阶行列式：
+
+$$
+[\boldsymbol a,\boldsymbol b,\boldsymbol c] = \begin{vmatrix} a_1&a_2&a_3\\ b_1&b_2&b_3\\ c_1&c_2&c_3 \end{vmatrix}.
+$$
+
+必须记住三条性质。
+
+**性质一：循环换位不变。**
+
+$$
+\boxed{ [\boldsymbol a,\boldsymbol b,\boldsymbol c] =[\boldsymbol b,\boldsymbol c,\boldsymbol a] =[\boldsymbol c,\boldsymbol a,\boldsymbol b] }
+$$
+
+**性质二：任意交换两个向量，混合积变号。**
+
+$$
+[\boldsymbol a,\boldsymbol b,\boldsymbol c] =-[\boldsymbol b,\boldsymbol a,\boldsymbol c].
+$$
+
+**性质三：出现两个相同向量，混合积为零。**
+
+$$
+[\boldsymbol a,\boldsymbol b,\boldsymbol a]=0.
+$$
+
+此外：
+
+$$
+\boxed{ [\boldsymbol a,\boldsymbol b,\boldsymbol c]=0 \iff \boldsymbol a,\boldsymbol b,\boldsymbol c\text{ 共面} }
+$$
+
+混合积绝对值等于三个向量构成的平行六面体的体积。
+
+本部分不需要研究复杂的向量恒等式，掌握行列式性质即可解决题库中的真题。
+
+### 4. 空间直线方程 ★★★★★
+
+确定一条空间直线，只需要：
+
+- 直线上一个点 $P_0(x_0,y_0,z_0)$；
+- 一个非零方向向量 $\boldsymbol d=(l,m,n)$。
+
+**（1）对称式**
+
+$$
+\boxed{ \frac{x-x_0}{l} =\frac{y-y_0}{m} =\frac{z-z_0}{n} }
+$$
+
+**分母就是方向向量的三个分量。**
+
+例如：
+
+$$
+\frac{x-1}{2} =\frac{y+3}{-1} =\frac{z-4}{5}
+$$
+
+立即得到
+
+$$
+P_0=(1,-3,4),\qquad \boldsymbol d=(2,-1,5).
+$$
+
+如果某个方向分量为零，例如 $m=0$，表示 $y=y_0$，不是真的进行除以零的运算。
+
+**（2）参数式**
+
+$$
+\boxed{ \begin{cases} x=x_0+lt,\\ y=y_0+mt,\\ z=z_0+nt. \end{cases} }
+$$
+
+参数式尤其适合求直线与平面的交点、投影、旋转曲面等问题。
+
+**（3）一般式：两个平面的交线**
+
+$$
+L: \begin{cases} A_1x+B_1y+C_1z+D_1=0,\\ A_2x+B_2y+C_2z+D_2=0. \end{cases}
+$$
+
+两个平面的法向量为
+
+$$
+\boldsymbol n_1=(A_1,B_1,C_1),
+$$
+
+$$
+\boldsymbol n_2=(A_2,B_2,C_2).
+$$
+
+若两个法向量不平行，则交线的方向向量为
+
+$$
+\boxed{ \boldsymbol d=\boldsymbol n_1\times\boldsymbol n_2 }
+$$
+
+这是本节反复出现的真题考点。
+
+为什么可以这样做？因为交线同时位于两个平面之内，所以其方向向量同时垂直于两个平面的法向量。
+
+### 5. 空间平面方程 ★★★★★
+
+确定一个平面，需要：
+
+- 平面上一点 $P_0(x_0,y_0,z_0)$；
+- 一个非零法向量 $\boldsymbol n=(A,B,C)$。
+
+**（1）点法式**
+
+$$
+\boxed{ A(x-x_0)+B(y-y_0)+C(z-z_0)=0 }
+$$
+
+**（2）一般式**
+
+$$
+\boxed{Ax+By+Cz+D=0}
+$$
+
+其中
+
+$$
+\boxed{\boldsymbol n=(A,B,C)}
+$$
+
+就是法向量。
+
+常数项 $D$ 决定平面的位置，不决定平面的方向。
+
+**（3）已知平面内两个不共线方向向量**
+
+若 $\boldsymbol u,\boldsymbol v$ 是平面内两个不共线向量，那么
+
+$$
+\boxed{ \boldsymbol n=\boldsymbol u\times\boldsymbol v }
+$$
+
+然后使用点法式建立平面方程。
+
+如果题目给出三个不共线点 $A,B,C$，那么
+
+$$
+\boldsymbol n= \overrightarrow{AB}\times\overrightarrow{AC}.
+$$
+
+**求平面方程的本质始终是：找一点、找法向量。**
+
+**（4）平面束方程**
+
+已知直线是两个平面 $F_1=0$、$F_2=0$ 的交线，则所有经过该直线的平面可以表示为
+
+$$
+\boxed{ \lambda F_1+\mu F_2=0 }
+$$
+
+其中 $\lambda,\mu$ 不同时为零。
+
+常用形式为
+
+$$
+F_1+kF_2=0.
+$$
+
+但该形式会漏掉单独的平面 $F_2=0$，必要时需要补充检查。
+
+看到“过两个平面的交线，并且满足某个额外条件”，可以优先考虑平面束方程，避免重新求交线上一点。
+
+## 三、空间位置关系与夹角：本节最重要的公式体系
+
+### 1. 三类位置关系对照表
+
+设两条直线的方向向量为 $\boldsymbol d_1,\boldsymbol d_2$，两个平面的法向量为 $\boldsymbol n_1,\boldsymbol n_2$。
+
+| 对象    | 平行方向的判定                                                 | 垂直的判定                                               |
+| ----- | ------------------------------------------------------- | --------------------------------------------------- |
+| 直线与直线 | $\boldsymbol d_1\times\boldsymbol d_2=\boldsymbol0$ | $\boldsymbol d_1\cdot\boldsymbol d_2=0$         |
+| 平面与平面 | $\boldsymbol n_1\times\boldsymbol n_2=\boldsymbol0$ | $\boldsymbol n_1\cdot\boldsymbol n_2=0$         |
+| 直线与平面 | $\boldsymbol d\cdot\boldsymbol n=0$                 | $\boldsymbol d\times\boldsymbol n=\boldsymbol0$ |
+
+特别注意最后一行。
+
+**直线与平面的平行、垂直关系，恰好与方向向量、法向量之间的关系相反。**
+
+$$
+\boxed{ L\perp\Pi \iff \boldsymbol d\parallel\boldsymbol n }
+$$
+
+而
+
+$$
+\boxed{ \boldsymbol d\perp\boldsymbol n \iff L\parallel\Pi\text{ 或 }L\subset\Pi }
+$$
+
+若要进一步区分直线严格平行于平面，还是直线在平面内，只需把直线上的任意一点代入平面方程。
+
+同理，两个平面的法向量平行时，还需要检查它们是否重合；两条直线方向平行时，也可能是同一条直线。
+
+### 2. 三类夹角公式
+
+**两条直线的夹角**
+
+$$
+\boxed{ \cos\theta= \frac{|\boldsymbol d_1\cdot\boldsymbol d_2|} {|\boldsymbol d_1||\boldsymbol d_2|} }
+$$
+
+**两个平面的较小夹角**
+
+$$
+\boxed{ \cos\theta= \frac{|\boldsymbol n_1\cdot\boldsymbol n_2|} {|\boldsymbol n_1||\boldsymbol n_2|} }
+$$
+
+**直线与平面的夹角**
+
+$$
+\boxed{ \sin\theta= \frac{|\boldsymbol d\cdot\boldsymbol n|} {|\boldsymbol d||\boldsymbol n|} }
+$$
+
+上述三种无向夹角均取
+
+$$
+0\leq\theta\leq\frac{\pi}{2}.
+$$
+
+为什么直线和平面的夹角要用正弦？
+
+因为平面的法向量与平面垂直，直线与平面的夹角是直线方向与法向量之间较小夹角的余角。
+
+**速记口诀：线线、面面用余弦；线面用正弦；无向夹角取绝对值。**
+
+### 3. 距离公式：次重点
+
+点 $P(x_0,y_0,z_0)$ 到平面 $Ax+By+Cz+D=0$ 的距离：
+
+$$
+\boxed{ d=\frac{|Ax_0+By_0+Cz_0+D|} {\sqrt{A^2+B^2+C^2}} }
+$$
+
+点 $P$ 到经过点 $A$、方向向量为 $\boldsymbol d$ 的直线的距离：
+
+$$
+\boxed{ d=\frac{|\overrightarrow{AP}\times\boldsymbol d|} {|\boldsymbol d|} }
+$$
+
+后者可以通过平行四边形面积等于底乘高来记忆。
+
+两条不平行空间直线之间的最短距离：
+
+$$
+d= \frac{ |\overrightarrow{P_1P_2}\cdot (\boldsymbol d_1\times\boldsymbol d_2)| }{ |\boldsymbol d_1\times\boldsymbol d_2| }.
+$$
+
+最后一个公式优先级较低，理解即可，不必在考前投入过多时间。
+
+## 四、高频题型一：空间直线的夹角与位置关系
+
+这类题一般没有复杂计算，真正考查的是能否正确提取方向向量与法向量。
+
+**真题1：1993年数学一（选择题）**
+
+<Question id="math-method-1213-space-01" type="single" number={false} tags="来源:1993年考研, 科目:高等数学, 考点:向量代数与空间解析几何">
+
+设直线
+
+$$
+L_1:\frac{x-1}{1} =\frac{y-5}{-2} =\frac{z+8}{1}
+$$
+
+与
+
+$$
+L_2: \begin{cases} x-y=6,\\ 2y+z=3. \end{cases}
+$$
+
+求两直线的夹角。
+
+<Option>$\dfrac{\pi}{6}$</Option>
+<Option>$\dfrac{\pi}{4}$</Option>
+<Option correct>$\dfrac{\pi}{3}$</Option>
+<Option>$\dfrac{\pi}{2}$</Option>
+
+<Solution>
+
+**重要程度：★★★★★**
+
+**第一步：识别题型**
+
+一条直线是对称式，另一条是一般式。
+
+看到这种结构，立即想到：
+
+对称式直接读方向向量，一般式通过两个法向量叉积求方向向量。
+
+**第二步：求两个方向向量**
+
+由 $L_1$ 得
+
+$$
+\boldsymbol d_1=(1,-2,1).
+$$
+
+由 $L_2$ 得两个法向量
+
+$$
+\boldsymbol n_1=(1,-1,0),
+$$
+
+$$
+\boldsymbol n_2=(0,2,1).
+$$
+
+所以
+
+$$
+\begin{aligned} \boldsymbol d_2 &=\boldsymbol n_1\times\boldsymbol n_2\\ &= \begin{vmatrix} \boldsymbol i&\boldsymbol j&\boldsymbol k\\ 1&-1&0\\ 0&2&1 \end{vmatrix}\\ &=(-1,-1,2). \end{aligned}
+$$
+
+**第三步：代入夹角公式**
+
+$$
+\boldsymbol d_1\cdot\boldsymbol d_2 =-1+2+2=3.
+$$
+
+$$
+|\boldsymbol d_1| =|\boldsymbol d_2|=\sqrt6.
+$$
+
+于是
+
+$$
+\cos\theta =\frac{3}{\sqrt6\cdot\sqrt6} =\frac12.
+$$
+
+因此
+
+$$
+\boxed{\theta=\frac{\pi}{3}}
+$$
+
+**本题必须掌握的迁移方法**
+
+如果题目改为求直线与某平面的夹角，方向向量的求解过程完全不变，最后将余弦公式换成线面夹角的正弦公式即可。
+
+不需要求直线上的点，也不需要把一般式完整地化成对称式。
+
+</Solution>
+
+</Question>
+
+**真题2：1995年数学一（选择题）**
+
+<Question id="math-method-1213-space-02" type="single" number={false} tags="来源:1995年考研, 科目:高等数学, 考点:向量代数与空间解析几何">
+
+设直线
+
+$$
+L: \begin{cases} x+3y+2z+1=0,\\ 2x-y-10z+3=0 \end{cases}
+$$
+
+及平面
+
+$$
+\Pi:4x-2y+z-3=0.
+$$
+
+判断直线与平面的位置关系。
+
+<Option>平行</Option>
+<Option>直线在平面上</Option>
+<Option correct>垂直</Option>
+<Option>斜交</Option>
+
+<Solution>
+
+**重要程度：★★★★★**
+
+**常规解法**
+
+直线的方向向量为
+
+$$
+\begin{aligned} \boldsymbol d &=(1,3,2)\times(2,-1,-10)\\ &=(-28,14,-7)\\ &=-7(4,-2,1). \end{aligned}
+$$
+
+而目标平面的法向量为
+
+$$
+\boldsymbol n=(4,-2,1).
+$$
+
+显然
+
+$$
+\boldsymbol d\parallel\boldsymbol n.
+$$
+
+因此
+
+$$
+\boxed{L\perp\Pi}
+$$
+
+**考场快速解法：不计算叉积**
+
+本题还可以进一步简化。
+
+因为直线的方向向量同时垂直于
+
+$$
+\boldsymbol n_1=(1,3,2), \quad \boldsymbol n_2=(2,-1,-10),
+$$
+
+所以直接检查目标平面的法向量：
+
+$$
+(4,-2,1)\cdot(1,3,2) =4-6+2=0,
+$$
+
+$$
+(4,-2,1)\cdot(2,-1,-10) =8+2-10=0.
+$$
+
+这说明目标平面的法向量同时垂直于两个不平行的已知法向量，因而一定与交线的方向向量平行。
+
+直接得出直线垂直于平面。
+
+**什么时候使用这种快速解法？**
+
+当选择题问两个平面的交线是否垂直于第三个平面时，直接检验第三个平面的法向量是否与前两个法向量都垂直，比计算叉积更快。
+
+</Solution>
+
+</Question>
+
+## 五、高频题型二：根据几何条件建立平面方程
+
+这是本节最值得掌握的构造类题型。
+
+### 1. 统一解题模板
+
+不管题目条件如何变化，最终都归结为
+
+$$
+\boxed{ \text{求平面方程} =\text{找法向量}+\text{找平面上一点} }
+$$
+
+以下几种条件需要形成条件反射：
+
+| 题目条件             | 转化为向量条件                          |
+| ---------------- | -------------------------------- |
+| 平面经过直线 $L$   | 法向量垂直于 $L$ 的方向向量             |
+| 平面平行于直线 $L$  | 法向量垂直于 $L$ 的方向向量             |
+| 平面垂直于直线 $L$  | 法向量平行于 $L$ 的方向向量             |
+| 平面平行于另一平面        | 两个法向量平行                          |
+| 平面垂直于另一平面        | 两个法向量垂直                          |
+| 平面经过两点 $A,B$ | 法向量垂直于 $\overrightarrow{AB}$ |
+
+当题目提供了两个与待求法向量垂直的不共线向量时，立即使用叉积。
+
+**真题3：1991年数学一（填空题）**
+
+<Question id="math-method-1213-space-03" type="essay" number={false} tags="来源:1991年考研, 科目:高等数学, 考点:向量代数与空间解析几何">
+
+已知两条直线
+
+$$
+L_1:\frac{x-1}{1} =\frac{y-2}{0} =\frac{z-3}{-1},
+$$
+
+$$
+L_2:\frac{x+2}{2} =\frac{y-1}{1} =\frac{z}{1}.
+$$
+
+求过 $L_1$ 且平行于 $L_2$ 的平面方程。
+
+<Solution>
+
+**重要程度：★★★★★，平面构造核心母题。**
+
+**第一步：翻译题目条件**
+
+待求平面经过 $L_1$，所以 $L_1$ 的方向向量平行于待求平面。
+
+待求平面平行于 $L_2$，所以 $L_2$ 的方向向量也平行于待求平面。
+
+因此，需要找一个同时垂直于这两个方向向量的法向量。
+
+**第二步：叉积求法向量**
+
+$$
+\boldsymbol d_1=(1,0,-1),
+$$
+
+$$
+\boldsymbol d_2=(2,1,1).
+$$
+
+于是
+
+$$
+\begin{aligned} \boldsymbol n &=\boldsymbol d_1\times\boldsymbol d_2\\ &= \begin{vmatrix} \boldsymbol i&\boldsymbol j&\boldsymbol k\\ 1&0&-1\\ 2&1&1 \end{vmatrix}\\ &=(1,-3,1). \end{aligned}
+$$
+
+**第三步：找点并写出平面方程**
+
+由于平面经过 $L_1$，所以可以取
+
+$$
+P=(1,2,3).
+$$
+
+代入点法式：
+
+$$
+(x-1)-3(y-2)+(z-3)=0.
+$$
+
+化简：
+
+$$
+\boxed{x-3y+z+2=0}
+$$
+
+如果严格检查 $L_2$ 与该平面是否平行，可将 $L_2$ 上一点 $(-2,1,0)$ 代入，得到 $-3\neq0$，说明 $L_2$ 确实不在平面内。
+
+**母题结论**
+
+过直线 $L_1$，且平行于另一条直线 $L_2$ 的候选平面：
+
+$$
+\boxed{ (\boldsymbol d_1\times\boldsymbol d_2) \cdot\overrightarrow{P_0P}=0 }
+$$
+
+其中 $P_0$ 是 $L_1$ 上一点。
+
+适用条件是两个方向向量不共线；若要求严格平行，还需检查 $L_2$ 不在所得平面内。
+
+</Solution>
+
+</Question>
+
+**真题4：1996年数学一（填空题）**
+
+<Question id="math-method-1213-space-04" type="essay" number={false} tags="来源:1996年考研, 科目:高等数学, 考点:向量代数与空间解析几何">
+
+设平面经过原点及点 $(6,-3,2)$，且与平面
+
+$$
+4x-y+2z=8
+$$
+
+垂直，求该平面方程。
+
+<Solution>
+
+**重要程度：★★★★★**
+
+**第一步：翻译几何条件**
+
+由于待求平面经过原点 $O$ 和点 $A(6,-3,2)$，所以向量
+
+$$
+\boldsymbol u=\overrightarrow{OA}=(6,-3,2)
+$$
+
+位于待求平面内。
+
+因此，待求法向量满足
+
+$$
+\boldsymbol n\cdot\boldsymbol u=0.
+$$
+
+又因为两个平面垂直，待求法向量还必须垂直于已知平面的法向量
+
+$$
+\boldsymbol m=(4,-1,2).
+$$
+
+因此
+
+$$
+\boldsymbol n\cdot\boldsymbol m=0.
+$$
+
+**第二步：用叉积一次解决两个条件**
+
+$$
+\begin{aligned} \boldsymbol n &=\boldsymbol u\times\boldsymbol m\\ &= \begin{vmatrix} \boldsymbol i&\boldsymbol j&\boldsymbol k\\ 6&-3&2\\ 4&-1&2 \end{vmatrix}\\ &=(-4,-4,6). \end{aligned}
+$$
+
+约去公因子，可以取
+
+$$
+\boldsymbol n=(2,2,-3).
+$$
+
+**第三步：写平面方程**
+
+由于经过原点，所以常数项为零。
+
+$$
+\boxed{2x+2y-3z=0}
+$$
+
+**另一种快速解法：待定系数法**
+
+设待求平面为
+
+$$
+Ax+By+Cz=0.
+$$
+
+根据过点条件：
+
+$$
+6A-3B+2C=0.
+$$
+
+根据两平面垂直：
+
+$$
+4A-B+2C=0.
+$$
+
+两式相减：
+
+$$
+2A-2B=0 \Rightarrow A=B.
+$$
+
+代入得到
+
+$$
+3A+2C=0.
+$$
+
+取 $A=B=2,C=-3$，即可得到答案。
+
+**两种方法如何选择？**
+
+当题目已经给出两个明确的向量时，叉积最通用；当平面经过原点，且系数比较容易消元时，待定系数法可能更快。
+
+**1991年与1996年真题的本质完全相同：都是找到两个与待求法向量垂直的向量，再建立平面方程。**
+
+</Solution>
+
+</Question>
+
+## 六、高频题型三：向量运算与混合积
+
+**真题5：1995年数学一（填空题）**
+
+<Question id="math-method-1213-space-05" type="blank" number={false} tags="来源:1995年考研, 科目:高等数学, 考点:向量代数与空间解析几何">
+
+设
+
+$$
+(\boldsymbol a\times\boldsymbol b) \cdot\boldsymbol c=2,
+$$
+
+求
+
+$$
+[(\boldsymbol a+\boldsymbol b) \times(\boldsymbol b+\boldsymbol c)] \cdot(\boldsymbol c+\boldsymbol a).
+$$
+
+结果为 <Blank answer="4" kind="math" />。
+
+<Solution>
+
+**重要程度：★★★☆☆，掌握后属于快速得分题。**
+
+**方法一：利用混合积性质**
+
+首先展开叉积：
+
+$$
+\begin{aligned} &(\boldsymbol a+\boldsymbol b) \times(\boldsymbol b+\boldsymbol c)\\ ={}&\boldsymbol a\times\boldsymbol b +\boldsymbol a\times\boldsymbol c +\boldsymbol b\times\boldsymbol c. \end{aligned}
+$$
+
+这里已经利用了
+
+$$
+\boldsymbol b\times\boldsymbol b=\boldsymbol0.
+$$
+
+接着与 $\boldsymbol c+\boldsymbol a$ 作数量积。
+
+只要出现重复向量，就直接删除该项。例如：
+
+$$
+(\boldsymbol a\times\boldsymbol b)\cdot\boldsymbol a=0,
+$$
+
+$$
+(\boldsymbol a\times\boldsymbol c)\cdot\boldsymbol c=0.
+$$
+
+最终只有两项不为零：
+
+$$
+\begin{aligned} &(\boldsymbol a\times\boldsymbol b)\cdot\boldsymbol c\\ &+(\boldsymbol b\times\boldsymbol c)\cdot\boldsymbol a. \end{aligned}
+$$
+
+由混合积循环不变性：
+
+$$
+(\boldsymbol b\times\boldsymbol c)\cdot\boldsymbol a =(\boldsymbol a\times\boldsymbol b)\cdot\boldsymbol c =2.
+$$
+
+所以
+
+$$
+\boxed{2+2=4}
+$$
+
+**方法二：利用线性代数中的行列式性质**
+
+这是更具有迁移价值的一种方法。
+
+令矩阵
+
+$$
+M= \begin{pmatrix} \boldsymbol a\\ \boldsymbol b\\ \boldsymbol c \end{pmatrix},
+$$
+
+将三个向量视为行向量，则
+
+$$
+|M|=2.
+$$
+
+题目所求为
+
+$$
+\begin{vmatrix} \boldsymbol a+\boldsymbol b\\ \boldsymbol b+\boldsymbol c\\ \boldsymbol c+\boldsymbol a \end{vmatrix}.
+$$
+
+可以写成
+
+$$
+\begin{vmatrix} 1&1&0\\ 0&1&1\\ 1&0&1 \end{vmatrix} |M|.
+$$
+
+前面的行列式等于2，因此
+
+$$
+\boxed{2\times2=4}.
+$$
+
+**题型识别与方法选择**
+
+看到抽象向量与叉积、点积混合出现，而且没有给出具体坐标时，不要尝试设九个未知坐标计算。
+
+对于项数较少的问题，利用混合积的循环性质和重复向量为零即可；对于复杂线性组合，则可以把混合积直接看成行列式，使用行列式乘法和线性性质。
+
+</Solution>
+
+</Question>
+
+## 七、高频题型四：正交投影与旋转曲面
+
+这是本节最综合、最值得精讲的一类题型。它可以把空间直线、平面、向量投影和曲面方程全部串联起来。
+
+### 1. 向量在平面上的正交投影
+
+设平面的法向量为 $\boldsymbol n$，待投影向量为 $\boldsymbol d$。
+
+向量在法向量上的投影为
+
+$$
+\operatorname{proj}_{\boldsymbol n}\boldsymbol d = \frac{\boldsymbol d\cdot\boldsymbol n} {|\boldsymbol n|^2}\boldsymbol n.
+$$
+
+因此，从原向量中减去垂直于平面的分量，就得到平面内的投影向量：
+
+$$
+\boxed{ \boldsymbol d_0 =\boldsymbol d- \frac{\boldsymbol d\cdot\boldsymbol n} {|\boldsymbol n|^2}\boldsymbol n }
+$$
+
+可以直接验证
+
+$$
+\boldsymbol d_0\cdot\boldsymbol n=0.
+$$
+
+所以它确实平行于目标平面。
+
+注意分母是模长的平方，而不是模长。
+
+### 2. 点在平面上的正交投影
+
+设点
+
+$$
+P=(x_0,y_0,z_0),
+$$
+
+平面为
+
+$$
+\Pi:Ax+By+Cz+D=0.
+$$
+
+其法向量为
+
+$$
+\boldsymbol n=(A,B,C).
+$$
+
+则点 $P$ 在平面上的投影点 $P'$ 为
+
+$$
+\boxed{ P'=P- \frac{Ax_0+By_0+Cz_0+D} {A^2+B^2+C^2}(A,B,C) }
+$$
+
+这也是求垂足的通用公式。
+
+它的原理十分简单：垂足一定位于经过 $P$、方向为 $\boldsymbol n$ 的直线上，同时又必须位于目标平面内。
+
+如果记不住公式，就设
+
+$$
+P'=P+t\boldsymbol n
+$$
+
+并将其代入平面方程求 $t$。
+
+### 3. 直线在平面上的投影
+
+求投影直线有三种常用方法。
+
+| 方法              | 使用场景         |
+| --------------- | ------------ |
+| 投影方向向量＋投影一点     | 最通用的方法       |
+| 投影方向向量＋线面交点     | 原直线与平面相交时最方便 |
+| 构造投影平面，再与目标平面联立 | 要求直线一般式时特别方便 |
+
+特殊情况：原直线垂直于目标平面时，投影不是一条直线，而是一个点。
+
+### 4. 旋转曲面的核心原理
+
+一条曲线绕某个坐标轴旋转，沿旋转轴方向的坐标保持不变，到旋转轴的距离保持不变。
+
+| 旋转轴       | 保持不变的坐标 | 旋转半径的平方       |
+| --------- | ------- | ------------- |
+| $x$ 轴 | $x$ | $y^2+z^2$ |
+| $y$ 轴 | $y$ | $x^2+z^2$ |
+| $z$ 轴 | $z$ | $x^2+y^2$ |
+
+如果生成曲线的参数方程为
+
+$$
+x=x(t),\quad y=y(t),\quad z=z(t),
+$$
+
+绕 $y$ 轴旋转，则旋转曲面满足
+
+$$
+\begin{cases} y=y(t),\\ x^2+z^2=x(t)^2+z(t)^2. \end{cases}
+$$
+
+消去参数 $t$，即可得到旋转曲面方程，必要时保留参数范围带来的限制条件。
+
+这比机械地使用根号替换更通用。
+
+**真题6：1998年数学一（解答题）**
+
+<Question id="math-method-1213-space-06" type="essay" number={false} tags="来源:1998年考研, 科目:高等数学, 考点:向量代数与空间解析几何">
+
+求直线
+
+$$
+L:\frac{x-1}{1} =\frac{y}{1} =\frac{z-1}{-1}
+$$
+
+在平面
+
+$$
+\Pi:x-y+2z-1=0
+$$
+
+上的投影直线 $L_0$ 的方程，并求 $L_0$ 绕 $y$ 轴旋转一周所成曲面的方程。
+
+<Solution>
+
+**重要程度：★★★★★，本节最重要的综合母题。**
+
+**第一问：求投影直线**
+
+**第一步：提取点、方向向量和法向量。**
+
+原直线的参数方程为
+
+$$
+\begin{cases} x=1+t,\\ y=t,\\ z=1-t. \end{cases}
+$$
+
+因此
+
+$$
+\boldsymbol d=(1,1,-1),
+$$
+
+目标平面的法向量为
+
+$$
+\boldsymbol n=(1,-1,2).
+$$
+
+**第二步：计算投影直线的方向向量。**
+
+先计算
+
+$$
+\boldsymbol d\cdot\boldsymbol n =1-1-2=-2,
+$$
+
+$$
+|\boldsymbol n|^2=1+1+4=6.
+$$
+
+于是
+
+$$
+\begin{aligned} \boldsymbol d_0 &=\boldsymbol d- \frac{\boldsymbol d\cdot\boldsymbol n} {|\boldsymbol n|^2}\boldsymbol n\\ &=(1,1,-1) +\frac13(1,-1,2)\\ &=\left(\frac43,\frac23,-\frac13\right). \end{aligned}
+$$
+
+方向向量可以整体乘以非零常数，故取
+
+$$
+\boxed{\boldsymbol d_0=(4,2,-1)}.
+$$
+
+**第三步：寻找投影直线上的一个点。**
+
+这里没有必要使用复杂的点投影公式。
+
+由于
+
+$$
+\boldsymbol d\cdot\boldsymbol n\neq0,
+$$
+
+原直线与目标平面必然有一个交点。
+
+这个交点本来就在平面上，因此投影之后不会移动。
+
+将原直线参数方程代入平面：
+
+$$
+(1+t)-t+2(1-t)-1=0.
+$$
+
+得到
+
+$$
+2-2t=0 \Rightarrow t=1.
+$$
+
+于是交点为
+
+$$
+P=(2,1,0).
+$$
+
+**第四步：写出投影直线方程。**
+
+已经知道直线上的点和方向向量，所以
+
+$$
+\boxed{ L_0:\frac{x-2}{4} =\frac{y-1}{2} =\frac{z}{-1} }
+$$
+
+第一问完成。
+
+**第一问的替代方法：构造投影平面**
+
+如果不熟悉向量投影公式，可以采用纯几何构造法。
+
+想象一个平面，同时包含原直线 $L$ 及沿目标平面法线方向投影的所有直线。
+
+这个平面内包含两个方向向量：
+
+$$
+\boldsymbol d=(1,1,-1), \quad \boldsymbol n=(1,-1,2).
+$$
+
+因此投影平面的法向量为
+
+$$
+\begin{aligned} \boldsymbol m &=\boldsymbol d\times\boldsymbol n\\ &=(1,-3,-2). \end{aligned}
+$$
+
+原直线上一点为 $(1,0,1)$，故投影平面方程为
+
+$$
+(x-1)-3y-2(z-1)=0.
+$$
+
+即
+
+$$
+x-3y-2z+1=0.
+$$
+
+该平面与目标平面的交线就是所求投影直线：
+
+$$
+\boxed{ L_0: \begin{cases} x-y+2z-1=0,\\ x-3y-2z+1=0. \end{cases} }
+$$
+
+这个方法同样正确，并且只需要使用已经熟悉的叉积和平面方程。
+
+**第二问：求绕 $y$ 轴旋转形成的曲面**
+
+**第一步：将投影直线参数化。**
+
+$$
+\begin{cases} x=2+4s,\\ y=1+2s,\\ z=-s. \end{cases}
+$$
+
+**第二步：抓住绕** $y$ **轴旋转的核心不变量。**
+
+旋转过程中：
+
+$$
+y=1+2s
+$$
+
+保持不变，到 $y$ 轴的距离平方也保持不变。
+
+所以旋转后的曲面满足
+
+$$
+x^2+z^2=(2+4s)^2+s^2.
+$$
+
+**第三步：消去参数。**
+
+由
+
+$$
+y=1+2s
+$$
+
+得
+
+$$
+s=\frac{y-1}{2}.
+$$
+
+因此
+
+$$
+2+4s=2y.
+$$
+
+代入：
+
+$$
+\begin{aligned} x^2+z^2 &=4y^2+\frac{(y-1)^2}{4}\\ &=\frac{17y^2-2y+1}{4}. \end{aligned}
+$$
+
+整理得
+
+$$
+\boxed{ 4x^2+4z^2-17y^2+2y-1=0 }
+$$
+
+第二问完成。
+
+**这道母题真正需要学会什么？**
+
+不是记住它的答案，而是掌握下面两条标准流程：
+
+1998年真题的计算并不复杂，难点只是连续进行两次题型转换。能够识别投影问题和旋转问题，基本就能完成整道题。
+
+</Solution>
+
+</Question>
+
+## 八、常见空间曲面的快速识别
+
+**这部分虽然没有在本节6道真题中单独考查，但对后面的三重积分、曲面积分非常重要。** 因此作为必要基础补充，不进行复杂的理论推导。
+
+### 1. 球面
+
+$$
+\boxed{ x^2+y^2+z^2=R^2 }
+$$
+
+球心为原点，半径为 $R$。
+
+一般球面：
+
+$$
+(x-a)^2+(y-b)^2+(z-c)^2=R^2.
+$$
+
+看到三个变量平方项系数相同，优先想到球面和配方。
+
+### 2. 柱面
+
+$$
+\boxed{x^2+y^2=R^2}
+$$
+
+表示以 $z$ 轴为轴线的圆柱面。
+
+**识别特征：方程中缺少一个变量，曲面沿着该变量对应的坐标轴方向延伸。**
+
+例如：
+
+$$
+y^2+z^2=1
+$$
+
+是以 $x$ 轴为轴线的圆柱面。
+
+$$
+z=x^2
+$$
+
+是沿 $y$ 轴方向延伸的抛物柱面。
+
+### 3. 圆锥面
+
+$$
+\boxed{z^2=x^2+y^2}
+$$
+
+表示以 $z$ 轴为轴线的双叶圆锥面。
+
+特别注意：
+
+$$
+z=\sqrt{x^2+y^2}
+$$
+
+仅表示上半圆锥面，而
+
+$$
+z^2=x^2+y^2
+$$
+
+包含上下两部分。
+
+### 4. 旋转抛物面
+
+$$
+\boxed{z=x^2+y^2}
+$$
+
+表示开口朝 $z$ 轴正方向的旋转抛物面。
+
+对于固定高度 $z=c$，其截面为
+
+$$
+x^2+y^2=c.
+$$
+
+所以随着高度增加，截面圆半径不断增大。
+
+### 5. 椭球面
+
+$$
+\boxed{ \frac{x^2}{a^2} +\frac{y^2}{b^2} +\frac{z^2}{c^2}=1 }
+$$
+
+其中 $a,b,c>0$。
+
+当
+
+$$
+a=b=c
+$$
+
+时，椭球面退化为球面这一特殊情形。
+
+### 6. 双曲面
+
+单叶双曲面：
+
+$$
+\frac{x^2}{a^2} +\frac{y^2}{b^2} -\frac{z^2}{c^2}=1.
+$$
+
+双叶双曲面：
+
+$$
+\frac{z^2}{c^2} -\frac{x^2}{a^2} -\frac{y^2}{b^2}=1.
+$$
+
+考前优先掌握识别特征即可。
+
+**常见曲面的速查表**
+
+| 方程                                                         | 曲面    | 识别特征       |
+| ---------------------------------------------------------- | ----- | ---------- |
+| $x^2+y^2+z^2=R^2$                                      | 球面    | 三个平方项相加    |
+| $x^2+y^2=R^2$                                          | 圆柱面   | 缺少 $z$ |
+| $z^2=x^2+y^2$                                          | 圆锥面   | 平方等于平方和    |
+| $z=x^2+y^2$                                            | 抛物面   | 一次等于平方和    |
+| $\dfrac{x^2}{a^2}+\dfrac{y^2}{b^2}+\dfrac{z^2}{c^2}=1$ | 椭球面   | 三个正平方项     |
+| $x^2+y^2-z^2=1$                                        | 单叶双曲面 | 两正一负       |
+| $z^2-x^2-y^2=1$                                        | 双叶双曲面 | 一正两负       |
+
+其中球面、柱面、锥面、抛物面必须熟练掌握，因为在后续多元积分题中经常用于确定积分区域和积分限。
+
+## 九、考场题型识别：看到什么，就想到什么
+
+这是整个章节最重要的应试总结之一。
+
+| 看到的题目条件或关键词   | 第一反应             |
+| ------------- | ---------------- |
+| 直线的对称式        | 从分母读取方向向量        |
+| 两个平面联立表示直线    | 两个法向量作叉积         |
+| 求两条直线的夹角      | 方向向量点积，使用余弦      |
+| 求两个平面的夹角      | 法向量点积，使用余弦       |
+| 求直线与平面的夹角     | 方向向量与法向量点积，使用正弦  |
+| 直线垂直于平面       | 方向向量平行于法向量       |
+| 直线平行于平面       | 方向向量垂直于法向量，并检查位置 |
+| 过三个不共线点求平面    | 构造两个向量，再作叉积      |
+| 过一条直线且平行于另一条  | 两个方向向量作叉积        |
+| 平面过两点且垂直于另一平面 | 两点连线向量与已知法向量作叉积  |
+| 过两个平面的交线求平面   | 平面束方程            |
+| 抽象向量混合积       | 循环不变、交换变号、重复为零   |
+| 求点在平面上的投影     | 沿法向量建立直线求交点      |
+| 求直线在平面上的投影    | 投影方向＋投影点         |
+| 绕坐标轴旋转        | 轴向坐标不变，旋转半径不变    |
+| 曲面方程缺少一个变量    | 考虑柱面             |
+
+## 十、最容易失分的10个地方
+
+<Accordions>
+
+<Accordion title="易错1：把直线与平面的垂直关系记反">
+
+错误理解：
+
+$$
+\boldsymbol d\cdot\boldsymbol n=0 \Rightarrow L\perp\Pi.
+$$
+
+正确理解：
+
+$$
+\boldsymbol d\cdot\boldsymbol n=0 \Rightarrow L\parallel\Pi\text{ 或 }L\subset\Pi.
+$$
+
+直线垂直于平面，应该是方向向量与法向量平行。
+
+</Accordion>
+
+<Accordion title="易错2：两条直线的夹角不取绝对值">
+
+两条无向直线的夹角应使用
+
+$$
+\cos\theta= \frac{|\boldsymbol d_1\cdot\boldsymbol d_2|} {|\boldsymbol d_1||\boldsymbol d_2|}.
+$$
+
+不要与两个向量本身的夹角混淆。
+
+</Accordion>
+
+<Accordion title="易错3：线面夹角使用余弦">
+
+两条直线和两个平面的夹角使用余弦。
+
+直线与平面的夹角使用正弦。
+
+</Accordion>
+
+<Accordion title="易错4：叉积第二个分量符号错误">
+
+$$
+\boldsymbol a\times\boldsymbol b = \begin{pmatrix} a_2b_3-a_3b_2\\ a_3b_1-a_1b_3\\ a_1b_2-a_2b_1 \end{pmatrix}.
+$$
+
+使用行列式展开时，第二项前面有负号。
+
+</Accordion>
+
+<Accordion title="易错5：将一般式直线中的某个法向量当作方向向量">
+
+一般式直线由两个平面相交得到。
+
+其方向向量应为
+
+$$
+\boldsymbol d=\boldsymbol n_1\times\boldsymbol n_2.
+$$
+
+不是直接取其中任意一个平面的法向量。
+
+</Accordion>
+
+<Accordion title="易错6：对称式分母为零就认为直线不存在">
+
+例如
+
+$$
+\frac{x-1}{1} =\frac{y-2}{0} =\frac{z-3}{-1}
+$$
+
+实际表示
+
+$$
+y=2,\qquad x=1+t,\qquad z=3-t.
+$$
+
+对应方向向量为 $(1,0,-1)$。
+
+</Accordion>
+
+<Accordion title="易错7：用零向量作为法向量">
+
+如果
+
+$$
+\boldsymbol u\times\boldsymbol v=\boldsymbol0,
+$$
+
+说明两个向量线性相关，无法据此唯一确定平面的法向量。
+
+必须重新寻找独立条件。
+
+</Accordion>
+
+<Accordion title="易错8：投影公式分母少写平方">
+
+正确公式是
+
+$$
+\operatorname{proj}_{\boldsymbol n}\boldsymbol d =\frac{\boldsymbol d\cdot\boldsymbol n} {|\boldsymbol n|^2}\boldsymbol n.
+$$
+
+不是除以 $|\boldsymbol n|$。
+
+</Accordion>
+
+<Accordion title="易错9：旋转曲面随意平方或替换根号">
+
+例如平面曲线
+
+$$
+y=1+x,\qquad x\geq0
+$$
+
+绕 $y$ 轴旋转，应得到
+
+$$
+x^2+z^2=(y-1)^2,\qquad y\geq1.
+$$
+
+不能遗漏 $y\geq1$，否则会多出一部分曲面。
+
+</Accordion>
+
+<Accordion title="易错10：求投影直线时只求方向、不求点">
+
+投影后的方向向量并不能唯一确定一条直线。
+
+必须再找到投影直线上的一点，才能建立完整的直线方程。
+
+</Accordion>
+
+</Accordions>
+
+## 十一、考前快速自测
+
+下面是对核心真题方法的小型变式，并非额外选取的模拟试卷题。建议不看答案，限时3分钟完成。
+
+**第1题**
+
+两个平面的法向量分别为
+
+$$
+\boldsymbol n_1=(1,1,0),\quad \boldsymbol n_2=(0,1,1).
+$$
+
+求其交线的一个方向向量。
+
+**第2题**
+
+直线方向向量为
+
+$$
+\boldsymbol d=(1,2,2),
+$$
+
+平面法向量为
+
+$$
+\boldsymbol n=(2,-1,0).
+$$
+
+判断直线与平面可能的位置关系。
+
+**第3题**
+
+求经过原点，且平行于两个向量
+
+$$
+\boldsymbol a=(1,0,1),\quad \boldsymbol b=(0,1,1)
+$$
+
+的平面方程。
+
+**第4题**
+
+曲线
+
+$$
+z=x^2,\quad y=0
+$$
+
+绕 $z$ 轴旋转一周，求旋转曲面方程。
+
+**第5题**
+
+设
+
+$$
+[\boldsymbol a,\boldsymbol b,\boldsymbol c]=3.
+$$
+
+求
+
+$$
+[\boldsymbol b,\boldsymbol a,\boldsymbol c] +[\boldsymbol c,\boldsymbol a,\boldsymbol b].
+$$
+
+<Accordions>
+
+<Accordion title="参考答案与核心方法">
+
+| 题目  | 答案              | 核心方法          |
+| --- | --------------- | ------------- |
+| 第1题 | $(1,-1,1)$  | 两个法向量叉积       |
+| 第2题 | 平行或直线在平面内       | 点积为零          |
+| 第3题 | $x+y-z=0$   | 叉积求法向量        |
+| 第4题 | $z=x^2+y^2$ | 绕 $z$ 轴旋转 |
+| 第5题 | $0$         | 交换变号，循环不变     |
+
+如果能够在3分钟左右独立正确完成，说明本节的基础题型识别已经比较熟练，可以继续巩固1998年的综合题。
+
+</Accordion>
+
+</Accordions>
+
+## 十二、考前速记清单：最后5分钟背诵版
+
+**第一组：向量运算**
+
+$$
+\boxed{ \boldsymbol a\cdot\boldsymbol b =a_1b_1+a_2b_2+a_3b_3 }
+$$
+
+$$
+\boxed{ \boldsymbol a\perp\boldsymbol b \iff\boldsymbol a\cdot\boldsymbol b=0 }
+$$
+
+$$
+\boxed{ \boldsymbol a\parallel\boldsymbol b \iff\boldsymbol a\times\boldsymbol b=\boldsymbol0 }
+$$
+
+上面两个判定均针对非零向量。
+
+叉积同时垂直于原来的两个向量。
+
+混合积：循环不变、交换变号、重复为零。
+
+**第二组：直线和平面**
+
+直线方程：
+
+$$
+\boxed{ \frac{x-x_0}{l} =\frac{y-y_0}{m} =\frac{z-z_0}{n} }
+$$
+
+平面方程：
+
+$$
+\boxed{ A(x-x_0)+B(y-y_0)+C(z-z_0)=0 }
+$$
+
+两个平面交线的方向：
+
+$$
+\boxed{ \boldsymbol d=\boldsymbol n_1\times\boldsymbol n_2 }
+$$
+
+两个平面内独立方向确定法向量：
+
+$$
+\boxed{ \boldsymbol n=\boldsymbol d_1\times\boldsymbol d_2 }
+$$
+
+**第三组：位置关系与夹角**
+
+$$
+\boxed{ \begin{aligned} L\perp\Pi &\iff\boldsymbol d\parallel\boldsymbol n,\\ L\parallel\Pi\text{ 或 }L\subset\Pi &\iff\boldsymbol d\cdot\boldsymbol n=0. \end{aligned} }
+$$
+
+$$
+\boxed{ \begin{aligned} \cos\theta_{\text{线线}} &=\frac{|\boldsymbol d_1\cdot\boldsymbol d_2|} {|\boldsymbol d_1||\boldsymbol d_2|},\\[4pt] \cos\theta_{\text{面面}} &=\frac{|\boldsymbol n_1\cdot\boldsymbol n_2|} {|\boldsymbol n_1||\boldsymbol n_2|},\\[4pt] \sin\theta_{\text{线面}} &=\frac{|\boldsymbol d\cdot\boldsymbol n|} {|\boldsymbol d||\boldsymbol n|}. \end{aligned} }
+$$
+
+**第四组：距离与投影**
+
+点到平面的距离：
+
+$$
+\boxed{ d=\frac{|Ax_0+By_0+Cz_0+D|} {\sqrt{A^2+B^2+C^2}} }
+$$
+
+向量在平面上的投影：
+
+$$
+\boxed{ \boldsymbol d_0=\boldsymbol d- \frac{\boldsymbol d\cdot\boldsymbol n} {|\boldsymbol n|^2}\boldsymbol n }
+$$
+
+求投影直线：投影方向＋投影点。
+
+**第五组：旋转曲面**
+
+$$
+\boxed{ \begin{array}{c|c} \text{旋转轴}&\text{半径平方}\\ \hline x\text{轴}&y^2+z^2\\ y\text{轴}&x^2+z^2\\ z\text{轴}&x^2+y^2 \end{array} }
+$$
+
+参数化原曲线，保持轴向坐标和旋转半径不变，然后消去参数。
+
+## 十三、最后几天的复习取舍
+
+如果本节只剩下20分钟复习时间，建议这样分配：
+
+| 时间  | 复习内容                |
+| --- | ------------------- |
+| 5分钟 | 点积、叉积、方向向量、法向量、夹角公式 |
+| 3分钟 | 1993、1995年位置关系真题    |
+| 4分钟 | 1991、1996年平面构造真题    |
+| 6分钟 | 1998年投影与旋转曲面综合题     |
+| 2分钟 | 混合积、常见曲面及易错点        |
+
+不必在考前花费大量时间研究复杂的空间距离问题、高阶向量恒等式、复杂二次曲面分类及一般空间几何证明。
+
+本节最重要的价值，不只是解决一道独立的空间解析几何题，还在于为下一模块的三重积分、曲线积分和曲面积分做好准备。
+
+**整节压缩成最后六句话：**
+
+> 直线找方向，平面找法向。
+>
+> 点积判垂直，叉积造垂直。
+>
+> 两面求交线，法向量叉积。
+>
+> 两向构平面，方向向量叉积。
+>
+> 线线面面用余弦，线面夹角用正弦。
+>
+> 投影去法向分量，旋转保持轴向坐标和半径不变。
+
+把这六句话、三类夹角公式以及1998年的综合母题真正掌握，本节就可以结束冲刺复习，将更多时间留给第九模块多元函数积分学。

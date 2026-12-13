@@ -1,0 +1,2231 @@
+---
+title: 线性相关与线性无关
+description: 向量组相关性、秩判据、系数矩阵、矩阵映射与真题证明
+---
+
+**资料来源：** [考研核心题目·第二节 线性相关与线性无关](https://exam.any1.tech/docs/math/core-questions/02-1c0ed78f/s-5a89c4c6/02-ddb6a044/)，包括题目、答案及解析。当前返回的正文包含16道核心真题，涉及1993、1994、1998、2000、2005、2006、2007、2008、2012、2014、2024年数学一等真题。
+
+本节是线性代数中非常重要的基础章节。它不仅能够独立命制选择题，还会贯穿后面的极大线性无关组、基础解系、特征向量、相似对角化等综合大题。
+
+**本节最重要的不是背诵线性相关的定义，而是学会在向量、矩阵的秩、齐次线性方程组、线性组合系数矩阵之间快速转换。复习优先级**
+
+| 核心考点         | 重要程度  | 代表真题          |
+| ------------ | ----- | ------------- |
+| 线性相关与无关的基本判据 | ★★★★★ | 2012、2024数一   |
+| 线性组合与系数矩阵    | ★★★★★ | 1994、2007数一   |
+| 线性表出与向量组扩充   | ★★★★★ | 2010数二、2014数一 |
+| 矩阵乘法对相关性的影响  | ★★★★★ | 1993、2006数一   |
+| 充分必要条件与反例    | ★★★★★ | 2000、2014数一   |
+| 与特征值、矩阵秩的综合  | ★★★★☆ | 2005、2008数一   |
+| 构造型线性无关证明    | ★★★★☆ | 1998数一        |
+| 特殊循环向量组      | ★★★☆☆ | 1988数三、1994数一 |
+
+建议投入 **35～45分钟**。如果时间极其紧张，优先掌握基本判据、系数矩阵法、矩阵映射和2024年数一真题。
+
+## 一、核心知识点：必须掌握的七组结论
+
+### 1. 线性相关与线性无关的本质
+
+设有 $s$ 个 $n$ 维列向量：
+
+$$
+\alpha_1,\alpha_2,\ldots,\alpha_s
+$$
+
+考虑等式：
+
+$$
+k_1\alpha_1+k_2\alpha_2+\cdots+k_s\alpha_s=0
+$$
+
+- **线性相关：** 存在一组不全为零的系数 $k_1,\ldots,k_s$，使等式成立。
+- **线性无关：** 只有当 $k_1=k_2=\cdots=k_s=0$ 时，等式才成立。
+
+这里最重要的是“不全为零”，而不是“全不为零”。
+
+例如：
+
+$$
+\alpha_1+\alpha_2+0\alpha_3=0
+$$
+
+只要存在这样的关系，三个向量就已经线性相关。
+
+**如何证明？**
+
+| 证明目标   | 标准思路                |
+| ------ | ------------------- |
+| 证明线性相关 | 找到一组不全为零的系数，使线性组合为零 |
+| 证明线性无关 | 假设线性组合为零，推出所有系数均为零  |
+
+**相关只需找到一个非平凡关系，无关则必须排除所有非平凡关系。**
+
+### 2. 最重要的等价关系：向量组、秩、方程组、行列式
+
+将向量按列排列：
+
+$$
+A=(\alpha_1,\alpha_2,\ldots,\alpha_s)_{n\times s}
+$$
+
+则必须熟记：
+
+$$
+\boxed{ \begin{aligned} &\alpha_1,\ldots,\alpha_s\text{ 线性无关}\\ \iff{}&r(A)=s\\ \iff{}&Ax=0\text{ 只有零解} \end{aligned} }
+$$
+
+反过来：
+
+$$
+\boxed{ \begin{aligned} &\alpha_1,\ldots,\alpha_s\text{ 线性相关}\\ \iff{}&r(A)<s\\ \iff{}&Ax=0\text{ 存在非零解} \end{aligned} }
+$$
+
+如果恰好是 $n$ 个 $n$ 维向量，即 $A$ 为方阵，则进一步有：
+
+$$
+\boxed{ \text{线性无关} \iff |A|\ne0 \iff A\text{ 可逆} }
+$$
+
+$$
+\boxed{ \text{线性相关} \iff |A|=0 \iff A\text{ 不可逆} }
+$$
+
+**考场上如何选择方法？**
+
+| 向量的形式                            | 首选方法        |
+| -------------------------------- | ----------- |
+| $n$ 个 $n$ 维具体向量          | 行列式         |
+| 少于 $n$ 个 $n$ 维向量         | 行化简、求秩或选取子式 |
+| 多于 $n$ 个 $n$ 维向量         | 直接判断相关      |
+| 抽象向量的线性组合                        | 系数矩阵法       |
+| 含有 $A\alpha$、$A^k\alpha$ | 定义法、矩阵乘法、秩  |
+| 含有参数                             | 行列式或秩，注意特殊值 |
+
+**必须注意：列向量线性无关的条件是秩等于列数，而不一定等于行数。**
+
+### 3. 向量个数、维数与相关性的基本结论
+
+以下结论必须达到直接反应的程度。
+
+| 条件              | 必然结论        |
+| --------------- | ----------- |
+| 向量组含有零向量        | 线性相关        |
+| 向量组含有两个成比例的非零向量 | 线性相关        |
+| 向量个数大于向量维数      | 线性相关        |
+| 向量组线性无关         | 任意非空部分组线性无关 |
+| 部分向量组线性相关       | 整个向量组线性相关   |
+| 两个非零向量不成比例      | 两个向量线性无关    |
+| 单个非零向量          | 线性无关        |
+
+口诀：
+
+**无关向少处传，相关向多处传。**
+
+下面这些逆命题一般不成立：
+
+- 整体相关，不代表每个部分组都相关。
+- 部分组无关，不代表整体无关。
+- 向量个数不超过维数，不代表向量组无关。
+- 两两无关，不代表整体无关。
+
+例如：
+
+$$
+\alpha_1=\begin{pmatrix}1\\0\end{pmatrix}, \quad \alpha_2=\begin{pmatrix}0\\1\end{pmatrix}, \quad \alpha_3=\begin{pmatrix}1\\1\end{pmatrix}
+$$
+
+任意两个向量均线性无关，但是：
+
+$$
+\alpha_1+\alpha_2-\alpha_3=0
+$$
+
+所以整体线性相关。
+
+这个结论直接对应2024年数学一的重要真题。
+
+### 4. 线性表出与线性相关的关系
+
+这是上一节与本节之间最重要的联系。
+
+**结论一：整体相关**
+
+对于至少含有两个向量的向量组，
+
+$$
+\boxed{ \begin{aligned} &\alpha_1,\ldots,\alpha_s\text{ 线性相关}\\ \iff{}&\text{至少有一个向量可由其余向量线性表示} \end{aligned} }
+$$
+
+注意，是**至少有一个**，不是任意一个。
+
+**结论二：无关组添加新向量**
+
+已知 $\alpha_1,\ldots,\alpha_s$ 线性无关，则：
+
+$$
+\boxed{ \begin{aligned} &\alpha_1,\ldots,\alpha_s,\beta\text{ 线性相关}\\ \iff{}&\beta\text{ 可由 }\alpha_1,\ldots,\alpha_s\text{ 表出} \end{aligned} }
+$$
+
+以及：
+
+$$
+\boxed{ \begin{aligned} &\alpha_1,\ldots,\alpha_s,\beta\text{ 线性无关}\\ \iff{}&\beta\text{ 不能由 }\alpha_1,\ldots,\alpha_s\text{ 表出} \end{aligned} }
+$$
+
+**使用前提：原向量组必须线性无关。**
+
+如果原向量组本来就相关，那么无论添加什么向量，整个向量组依然相关。
+
+**结论三：两个向量组之间的线性表出**
+
+设向量组Ⅰ可以由向量组Ⅱ线性表示，则：
+
+$$
+\boxed{r(\mathrm I)\le r(\mathrm {II})}
+$$
+
+若Ⅰ中有 $p$ 个向量且线性无关，Ⅱ中有 $q$ 个向量，则：
+
+$$
+p=r(\mathrm I)\le r(\mathrm {II})\le q
+$$
+
+因此：
+
+$$
+\boxed{p\le q}
+$$
+
+重要推论：
+
+**如果较多的向量能够由较少的向量线性表示，那么较多的那个向量组一定线性相关。**
+
+### 5. 线性组合与系数矩阵：本节第一核心解题工具
+
+已知原向量组：
+
+$$
+\alpha_1,\ldots,\alpha_s
+$$
+
+线性无关，新向量组 $\beta_1,\ldots,\beta_t$ 由原向量组线性组合得到。
+
+令：
+
+$$
+U=(\alpha_1,\ldots,\alpha_s)
+$$
+
+$$
+V=(\beta_1,\ldots,\beta_t)=UC
+$$
+
+其中 $C$ 是 $s\times t$ 的系数矩阵。
+
+由于 $U$ 满列秩，有：
+
+$$
+\boxed{r(UC)=r(C)}
+$$
+
+因此：
+
+$$
+\boxed{ \beta_1,\ldots,\beta_t\text{ 线性无关} \iff r(C)=t }
+$$
+
+如果新旧向量的个数相同，即 $s=t$，则：
+
+$$
+\boxed{ \beta_1,\ldots,\beta_s\text{ 线性无关} \iff |C|\ne0 }
+$$
+
+**为什么可以只看系数矩阵？**
+
+因为：
+
+$$
+UCx=0
+$$
+
+原向量组无关，所以 $Uy=0$ 只有零解，从而：
+
+$$
+UCx=0\iff Cx=0
+$$
+
+两者具有完全相同的系数解，因此相关性一致。
+
+这意味着，做抽象向量题时，完全不需要知道原向量的具体坐标。
+
+**看到“已知一组向量线性无关，判断它们的线性组合是否无关”，立即写系数矩阵。**
+
+这一方法能够统一解决1994、2005、2007、2014年数一等多道真题。
+
+### 6. 矩阵乘法对线性相关性的影响
+
+设原向量组为：
+
+$$
+\alpha_1,\ldots,\alpha_s
+$$
+
+新向量组为：
+
+$$
+A\alpha_1,\ldots,A\alpha_s
+$$
+
+其中 $A$ 是维数相容的矩阵。
+
+对于任意这样的矩阵 $A$，一定有：
+
+$$
+\boxed{ \text{原组相关}\Rightarrow\text{新组相关} }
+$$
+
+其逆否命题为：
+
+$$
+\boxed{ \text{新组无关}\Rightarrow\text{原组无关} }
+$$
+
+但是下面两个方向一般不成立：
+
+$$
+\text{原组无关}\nRightarrow\text{新组无关}
+$$
+
+$$
+\text{新组相关}\nRightarrow\text{原组相关}
+$$
+
+如果 $A$ 满列秩，特别是 $A$ 可逆时，则有：
+
+$$
+\boxed{ \text{原组无关}\iff\text{新组无关} }
+$$
+
+原理来自：
+
+$$
+r(AU)\le r(U)
+$$
+
+任意矩阵左乘不会增加向量组的秩；满列秩矩阵左乘则保持其秩。
+
+**记忆口诀相关一定传递，无关不一定传递；可逆变换双向成立。**
+
+### 7. 两类重要的秩公式
+
+这两个结论经常与向量的相关性、特征值、二次型结合考查。
+
+对于实矩阵 $A$：
+
+$$
+\boxed{r(A^TA)=r(AA^T)=r(A)}
+$$
+
+对于实列向量 $\alpha_1,\ldots,\alpha_s$，令：
+
+$$
+B=(\alpha_1,\ldots,\alpha_s)
+$$
+
+则：
+
+$$
+\sum_{i=1}^{s}\alpha_i\alpha_i^T=BB^T
+$$
+
+从而：
+
+$$
+\boxed{ r\left(\sum_{i=1}^{s}\alpha_i\alpha_i^T\right) =r(B) }
+$$
+
+特别地：
+
+$$
+\boxed{ r(\alpha\alpha^T+\beta\beta^T) = r(\alpha,\beta) }
+$$
+
+这正是2008年数学一证明题背后的通用母题。
+
+考前掌握上述结论及使用条件即可，不需要深入研究抽象线性空间、商空间等超出本节实战需要的理论。
+
+## 二、高频题型识别：看到什么条件，就用什么方法
+
+考场上不要一看到向量就机械地列矩阵。先识别题型，再决定切入点。
+
+| 题目中的关键词或结构                                       | 第一反应           |
+| ------------------------------------------------ | -------------- |
+| 已知若干具体坐标向量                                       | 排成矩阵，求秩        |
+| 含任意常数、恒线性相关                                      | 寻找不依赖参数的行列比例关系 |
+| 整体相关，任意两个无关                                      | 三个向量时，秩恰好为2    |
+| 已知原向量组线性无关                                       | 提取新向量的系数矩阵     |
+| $\alpha_1-\alpha_2,\alpha_2-\alpha_3,\ldots$ | 首尾相消           |
+| 相邻向量循环相加                                         | 交替相消、奇偶性       |
+| 一个向量组可由另一个表出                                     | 比较两组的秩         |
+| 原组无关，新向量不能被表出                                    | 扩充后仍然无关        |
+| $A\alpha_1,\ldots,A\alpha_s$                 | 左乘矩阵的相关性传递     |
+| $AB=E$                                       | 前者行满秩，后者列满秩    |
+| 向量组等价、矩阵等价                                       | 区分张成空间相同与秩相同   |
+| $A\alpha_i=\lambda_i\alpha_i$                | 用特征值替换矩阵作用     |
+| $\alpha\alpha^T+\beta\beta^T$                | 分解为 $BB^T$ |
+| $A^k\alpha=0,\ A^{k-1}\alpha\ne0$            | 左乘矩阵的不同次幂，逐项消去 |
+| 充分、必要、任意、存在                                      | 检查推导方向与反例      |
+
+下面按这些题型精讲真题。相似真题合并讲解，避免重复刷题。
+
+## 三、题型一：具体向量与含参数的相关性判定
+
+**重要程度：★★★★★**
+
+代表真题：2012年、2024年数学一。
+
+<Question id="math-method-1213-linear-dependence-01" type="single" points={5} tags="来源:2024年数学一, 科目:线性代数, 考点:线性相关与线性无关">
+
+设向量：
+
+$$
+\alpha_1=\begin{pmatrix} a\\1\\-1\\1 \end{pmatrix},\quad \alpha_2=\begin{pmatrix} 1\\1\\b\\a \end{pmatrix},\quad \alpha_3=\begin{pmatrix} 1\\a\\-1\\1 \end{pmatrix}
+$$
+
+若 $\alpha_1,\alpha_2,\alpha_3$ 线性相关，且其中任意两个向量均线性无关，则（ ）。
+
+<Option>$a=1,\ b\ne-1$</Option>
+<Option>$a=1,\ b=-1$</Option>
+<Option>$a\ne-2,\ b=2$</Option>
+<Option correct>$a=-2,\ b=2$</Option>
+
+<Solution>
+
+**第一步：翻译题目条件**
+
+整体线性相关：
+
+$$
+r(\alpha_1,\alpha_2,\alpha_3)\le2
+$$
+
+任意两个向量线性无关：
+
+$$
+r(\alpha_1,\alpha_2,\alpha_3)\ge2
+$$
+
+所以：
+
+$$
+\boxed{r(\alpha_1,\alpha_2,\alpha_3)=2}
+$$
+
+而且任意两列都不能成比例。
+
+**方法一：利用三阶子式（通用方法）**
+
+矩阵为：
+
+$$
+M=\begin{pmatrix} a&1&1\\ 1&1&a\\ -1&b&-1\\ 1&a&1 \end{pmatrix}
+$$
+
+这是一个 $4\times3$ 矩阵，不能直接计算整个矩阵的行列式。
+
+由于秩为2，所以所有三阶子式均为零。
+
+优先选择不含 $b$ 的第1、2、4行：
+
+$$
+\begin{vmatrix} a&1&1\\ 1&1&a\\ 1&a&1 \end{vmatrix} =-(a-1)^2(a+2)=0
+$$
+
+得到：
+
+$$
+a=1\quad\text{或}\quad a=-2
+$$
+
+当 $a=1$ 时：
+
+$$
+\alpha_1=\alpha_3
+$$
+
+与两两无关矛盾，舍去。
+
+因此：
+
+$$
+a=-2
+$$
+
+再取第1、2、3行：
+
+$$
+\begin{vmatrix} -2&1&1\\ 1&1&-2\\ -1&b&-1 \end{vmatrix} =-3(b-2)=0
+$$
+
+所以：
+
+$$
+b=2
+$$
+
+代回可发现：
+
+$$
+\alpha_1+\alpha_2+\alpha_3=0
+$$
+
+且任意两列均无关，符合题意。
+
+**方法二：利用两两无关与对称结构（考场快解）**
+
+由于任意两个向量无关，而三个向量相关，所以存在非零实数 $x,y$，使：
+
+$$
+\alpha_2=x\alpha_1+y\alpha_3
+$$
+
+对比四个坐标：
+
+$$
+\begin{cases} ax+y=1\\ x+ay=1\\ -x-y=b\\ x+y=a \end{cases}
+$$
+
+前两式相减：
+
+$$
+(a-1)(x-y)=0
+$$
+
+由于 $a=1$ 会导致 $\alpha_1=\alpha_3$，所以 $a\ne1$。
+
+于是：
+
+$$
+x=y
+$$
+
+再由第四式：
+
+$$
+2x=a
+$$
+
+即：
+
+$$
+x=y=\frac a2
+$$
+
+代入第一式：
+
+$$
+\frac{a(a+1)}2=1
+$$
+
+整理：
+
+$$
+(a-1)(a+2)=0
+$$
+
+排除 $a=1$，得到：
+
+$$
+a=-2
+$$
+
+由第三、四式：
+
+$$
+b=-(x+y)=-a=2
+$$
+
+同样得到：
+
+$$
+\boxed{a=-2,\quad b=2}
+$$
+
+**本题的迁移价值**
+
+如果 $s\ge2$ 个向量整体相关，但任意 $s-1$ 个向量都无关，那么：
+
+$$
+\boxed{r(\alpha_1,\ldots,\alpha_s)=s-1}
+$$
+
+而且任何一个非平凡的相关关系：
+
+$$
+k_1\alpha_1+\cdots+k_s\alpha_s=0
+$$
+
+都必然满足：
+
+$$
+k_i\ne0,\qquad i=1,\ldots,s
+$$
+
+否则就能得到一个部分组的非平凡相关关系，与条件矛盾。
+
+注意：当 $s>3$ 时，仅仅知道两两无关，不能推出秩为 $s-1$。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-linear-dependence-02" type="single" points={4} tags="来源:2012年数学一 / 数学二 / 数学三, 科目:线性代数, 考点:线性相关与线性无关">
+
+设：
+
+$$
+\alpha_1=\begin{pmatrix}0\\0\\c_1\end{pmatrix}, \quad \alpha_2=\begin{pmatrix}0\\1\\c_2\end{pmatrix}
+$$
+
+$$
+\alpha_3=\begin{pmatrix}1\\-1\\c_3\end{pmatrix}, \quad \alpha_4=\begin{pmatrix}-1\\1\\c_4\end{pmatrix}
+$$
+
+其中 $c_1,c_2,c_3,c_4$ 为任意常数，判断下列哪组必线性相关。
+
+<Option>$\alpha_1,\alpha_2,\alpha_3$</Option>
+<Option>$\alpha_1,\alpha_2,\alpha_4$</Option>
+<Option correct>$\alpha_1,\alpha_3,\alpha_4$</Option>
+<Option>$\alpha_2,\alpha_3,\alpha_4$</Option>
+
+<Solution>
+
+**考场快解**
+
+看到“任意常数”，就应该寻找不受参数影响的结构。
+
+观察C项：
+
+$$
+(\alpha_1,\alpha_3,\alpha_4) = \begin{pmatrix} 0&1&-1\\ 0&-1&1\\ c_1&c_3&c_4 \end{pmatrix}
+$$
+
+第一行与第二行互为相反数。
+
+因此无论第三行是什么：
+
+$$
+|\alpha_1,\alpha_3,\alpha_4|=0
+$$
+
+故必然线性相关。
+
+$$
+\boxed{C}
+$$
+
+**易错点**
+
+不能因为 $\alpha_1$ 的前两个坐标为零，就说它是零向量；也不能因为 $\alpha_3,\alpha_4$ 的前两个坐标相反，就说这两个向量必成比例。
+
+真正使C项恒相关的是**矩阵的前两行线性相关**，从而整个三阶行列式恒为零。
+
+**本题型标准套路**
+
+方阵参数题：
+
+$$
+\text{相关}\iff |A|=0
+$$
+
+非方阵参数题：
+
+$$
+\text{相关}\iff r(A)<\text{列数}
+$$
+
+若要证明 $s$ 列相关：
+
+- 找到一个 $s$ 阶子式为零，一般不够。
+- 找到一个 $s$ 阶子式不为零，则可以立即证明 $s$ 列无关。
+- 如果先通过部分子式求得参数候选值，最后应代回验证。
+
+</Solution>
+
+</Question>
+
+## 四、题型二：抽象向量的线性组合
+
+**重要程度：★★★★★**
+
+这是本节最值得掌握的通用方法，历年反复出现。
+
+代表真题：1994、2007年数一，1997年数三。
+
+<Question id="math-method-1213-linear-dependence-03" type="single" points={4} tags="来源:2007年数学一 / 数学二 / 数学三, 科目:线性代数, 考点:线性相关与线性无关">
+
+设 $\alpha_1,\alpha_2,\alpha_3$ 线性无关，下列向量组线性相关的是（ ）。
+
+<Option correct>$\alpha_1-\alpha_2,\quad \alpha_2-\alpha_3,\quad \alpha_3-\alpha_1$</Option>
+<Option>$\alpha_1+\alpha_2,\quad \alpha_2+\alpha_3,\quad \alpha_3+\alpha_1$</Option>
+<Option>$\alpha_1-2\alpha_2,\quad \alpha_2-2\alpha_3,\quad \alpha_3-2\alpha_1$</Option>
+<Option>$\alpha_1+2\alpha_2,\quad \alpha_2+2\alpha_3,\quad \alpha_3+2\alpha_1$</Option>
+
+<Solution>
+
+**方法一：直接构造非平凡关系**
+
+观察A项：
+
+$$
+\begin{aligned} &(\alpha_1-\alpha_2) +(\alpha_2-\alpha_3)\\ &\qquad+(\alpha_3-\alpha_1)=0 \end{aligned}
+$$
+
+三个系数均为1，显然不全为零。
+
+因此A项线性相关。
+
+$$
+\boxed{A}
+$$
+
+考场上找到这一关系就可以直接选择。
+
+**方法二：系数矩阵法（必须掌握）**
+
+将所有选项统一写成：
+
+$$
+\begin{cases} \beta_1=\alpha_1+t\alpha_2\\ \beta_2=\alpha_2+t\alpha_3\\ \beta_3=\alpha_3+t\alpha_1 \end{cases}
+$$
+
+其中A、B、C、D分别对应：
+
+$$
+t=-1,\quad1,\quad-2,\quad2
+$$
+
+写出系数矩阵：
+
+$$
+(\beta_1,\beta_2,\beta_3) =(\alpha_1,\alpha_2,\alpha_3) \begin{pmatrix} 1&0&t\\ t&1&0\\ 0&t&1 \end{pmatrix}
+$$
+
+由于原组线性无关，因此只需要判断：
+
+$$
+\begin{vmatrix} 1&0&t\\ t&1&0\\ 0&t&1 \end{vmatrix} =1+t^3
+$$
+
+当且仅当：
+
+$$
+1+t^3=0
+$$
+
+即：
+
+$$
+t=-1
+$$
+
+新向量组线性相关。
+
+**进一步推广：循环向量组母题**
+
+已知 $\alpha_1,\ldots,\alpha_s$ 线性无关，$s\ge2$，且：
+
+$$
+\begin{cases} \beta_1=\alpha_1+t\alpha_2\\ \beta_2=\alpha_2+t\alpha_3\\ \cdots\\ \beta_s=\alpha_s+t\alpha_1 \end{cases}
+$$
+
+其系数矩阵的行列式为：
+
+$$
+\boxed{|C|=1-(-t)^s}
+$$
+
+因此对于实数 $t$：
+
+| 情况          | 相关条件         |
+| ----------- | ------------ |
+| $s$ 为奇数 | $t=-1$   |
+| $s$ 为偶数 | $t=\pm1$ |
+
+特别是：
+
+- 循环相减：一定相关。
+- 循环相加：奇数个向量无关，偶数个向量相关。
+
+后一结论正是1988年数学三的证明题。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-linear-dependence-04" type="single" points={3} tags="来源:1994年数学一, 科目:线性代数, 考点:线性相关与线性无关">
+
+已知 $\alpha_1,\alpha_2,\alpha_3,\alpha_4$ 线性无关，判断下列哪组线性无关。
+
+<Option>$\alpha_1+\alpha_2,\ \alpha_2+\alpha_3,\ \alpha_3+\alpha_4,\ \alpha_4+\alpha_1$</Option>
+<Option>$\alpha_1-\alpha_2,\ \alpha_2-\alpha_3,\ \alpha_3-\alpha_4,\ \alpha_4-\alpha_1$</Option>
+<Option correct>$\alpha_1+\alpha_2,\ \alpha_2+\alpha_3,\ \alpha_3+\alpha_4,\ \alpha_4-\alpha_1$</Option>
+<Option>$\alpha_1+\alpha_2,\ \alpha_2+\alpha_3,\ \alpha_3-\alpha_4,\ \alpha_4-\alpha_1$</Option>
+
+<Solution>
+
+**快速排除**
+
+将每组向量分别记作 $\beta_1,\ldots,\beta_4$。
+
+A项存在：
+
+$$
+\beta_1-\beta_2+\beta_3-\beta_4=0
+$$
+
+B项存在：
+
+$$
+\beta_1+\beta_2+\beta_3+\beta_4=0
+$$
+
+D项存在：
+
+$$
+\beta_1-\beta_2+\beta_3+\beta_4=0
+$$
+
+因此A、B、D均相关。
+
+答案：
+
+$$
+\boxed{C}
+$$
+
+**C项的标准证明**
+
+假设：
+
+$$
+k_1\beta_1+k_2\beta_2+k_3\beta_3+k_4\beta_4=0
+$$
+
+按原向量合并同类项，由原向量组无关可得：
+
+$$
+\begin{cases} k_1-k_4=0\\ k_1+k_2=0\\ k_2+k_3=0\\ k_3+k_4=0 \end{cases}
+$$
+
+前三式得到：
+
+$$
+k_4=k_1,\quad k_2=-k_1,\quad k_3=k_1
+$$
+
+最后一式得到：
+
+$$
+2k_1=0
+$$
+
+所以所有系数均为零，证得C项无关。
+
+**本题型的核心总结**
+
+遇到抽象组合向量时，按以下顺序思考：
+
+1. 能否直接相加、相减构造零向量？
+2. 能否看出一个新向量是其他新向量的线性组合？
+3. 如果看不出来，就提取系数矩阵求秩或行列式。
+
+**系数矩阵法是保底方法，观察相消是最快方法。**
+
+</Solution>
+
+</Question>
+
+## 五、题型三：线性表出、向量组扩充与充分必要条件
+
+**重要程度：★★★★★**
+
+这类题主要考查逻辑，计算量很小，但非常容易因为条件方向错误而失分。
+
+<Question id="math-method-1213-linear-dependence-05" type="single" points={4} tags="来源:2014年数学一 / 数学二 / 数学三, 科目:线性代数, 考点:线性相关与线性无关">
+
+设 $\alpha_1,\alpha_2,\alpha_3$ 为三维向量，则对任意常数 $k,l$，向量组：
+
+$$
+\alpha_1+k\alpha_3,\quad \alpha_2+l\alpha_3
+$$
+
+线性无关，是向量组 $\alpha_1,\alpha_2,\alpha_3$ 线性无关的什么条件？
+
+<Option correct>必要非充分条件</Option>
+<Option>充分非必要条件</Option>
+<Option>充分必要条件</Option>
+<Option>既非充分也非必要条件</Option>
+
+<Solution>
+
+**第一步：判断充分性与必要性的方向**
+
+记：
+
+$$
+P:\alpha_1,\alpha_2,\alpha_3\text{ 无关}
+$$
+
+$$
+Q:\text{对任意 }k,l,\text{ 新组均无关}
+$$
+
+题目问的是 $Q$ 是 $P$ 的什么条件。
+
+- $P\Rightarrow Q$：说明 $Q$ 是必要条件。
+- $Q\Rightarrow P$：说明 $Q$ 是充分条件。
+
+**第二步：证明必要性**
+
+如果原三向量无关，设：
+
+$$
+x(\alpha_1+k\alpha_3) +y(\alpha_2+l\alpha_3)=0
+$$
+
+展开：
+
+$$
+x\alpha_1+y\alpha_2+(kx+ly)\alpha_3=0
+$$
+
+因为原组无关，所以：
+
+$$
+x=y=kx+ly=0
+$$
+
+从而：
+
+$$
+x=y=0
+$$
+
+因此：
+
+$$
+P\Rightarrow Q
+$$
+
+必要性成立。
+
+**第三步：构造反例否定充分性**
+
+取：
+
+$$
+\alpha_1=\begin{pmatrix}1\\0\\0\end{pmatrix}, \quad \alpha_2=\begin{pmatrix}0\\1\\0\end{pmatrix}, \quad \alpha_3=0
+$$
+
+则无论 $k,l$ 如何取值：
+
+$$
+\alpha_1+k\alpha_3=\alpha_1
+$$
+
+$$
+\alpha_2+l\alpha_3=\alpha_2
+$$
+
+新组始终无关，但是原组包含零向量，必相关。
+
+因此：
+
+$$
+Q\nRightarrow P
+$$
+
+故：
+
+$$
+\boxed{A.\text{ 必要非充分条件}}
+$$
+
+**一个值得掌握的真题变式**
+
+如果额外给出：
+
+$$
+\alpha_3\ne0
+$$
+
+那么原题中的 $Q$ 就成为 $P$ 的充分必要条件。
+
+为什么？
+
+如果原组三向量相关，存在不全为零的 $x,y,z$：
+
+$$
+x\alpha_1+y\alpha_2+z\alpha_3=0
+$$
+
+由于 $\alpha_3\ne0$，必有 $x,y$ 不全为零。
+
+因此可以选择 $k,l$，使：
+
+$$
+kx+ly=z
+$$
+
+从而：
+
+$$
+x(\alpha_1+k\alpha_3) +y(\alpha_2+l\alpha_3)=0
+$$
+
+新组对于这组参数就是相关的，与 $Q$ 矛盾。
+
+所以原题的零向量反例不是随意构造的，而是找到了充分性不成立的关键所在。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-linear-dependence-06" type="single" points={3} tags="来源:2000年数学一, 科目:线性代数, 考点:线性相关与线性无关">
+
+设 $n$ 维列向量组：
+
+$$
+\alpha_1,\ldots,\alpha_m,\qquad m<n
+$$
+
+线性无关，则另一个 $n$ 维向量组 $\beta_1,\ldots,\beta_m$ 线性无关的充分必要条件是什么？
+
+<Option>$\alpha$ 组可由 $\beta$ 组线性表示</Option>
+<Option>$\beta$ 组可由 $\alpha$ 组线性表示</Option>
+<Option>两个向量组等价</Option>
+<Option correct>两个向量组对应的矩阵等价</Option>
+
+<Solution>
+
+**核心：区分两种等价**
+
+设：
+
+$$
+A=(\alpha_1,\ldots,\alpha_m)
+$$
+
+$$
+B=(\beta_1,\ldots,\beta_m)
+$$
+
+已知：
+
+$$
+r(A)=m
+$$
+
+由于同型矩阵等价的充分必要条件是秩相同，因此：
+
+$$
+\begin{aligned} &A,B\text{ 矩阵等价}\\ \iff{}&r(A)=r(B)\\ \iff{}&r(B)=m\\ \iff{}&\beta_1,\ldots,\beta_m\text{ 无关} \end{aligned}
+$$
+
+**为什么不是C？**
+
+取：
+
+$$
+\alpha_1=\begin{pmatrix}1\\0\end{pmatrix}, \qquad \beta_1=\begin{pmatrix}0\\1\end{pmatrix}
+$$
+
+两个单向量组均无关，对应矩阵秩均为1，所以矩阵等价。
+
+但是两个向量不能相互线性表示，因此向量组不等价。
+
+| 比较         | 矩阵等价     | 向量组等价      |
+| ---------- | -------- | ---------- |
+| 本质         | 同型矩阵的秩相同 | 两组能够相互线性表示 |
+| 是否要求张成空间相同 | 否        | 是          |
+| 是否能推出秩相同   | 能        | 能          |
+| 秩相同能否推出等价  | 同型时能     | 不一定        |
+
+附带记住：
+
+A、C在本题中都是充分非必要条件；B则既非充分条件，也非必要条件。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-linear-dependence-07" type="essay" tags="来源:2003年数学一 / 数学二, 科目:线性代数, 考点:线性相关与线性无关">
+
+向量组Ⅰ有 $p$ 个向量，向量组Ⅱ有 $q$ 个向量。已知Ⅰ可由Ⅱ线性表示，若 $p>q$，哪组必相关？
+
+<Solution>
+
+直接使用：
+
+$$
+r(\mathrm I)\le r(\mathrm {II})\le q<p
+$$
+
+所以Ⅰ必线性相关。
+
+不要误认为是Ⅱ相关。
+
+**多向量由少向量表出，多的那组必相关。**
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-linear-dependence-08" type="essay" tags="来源:2002年数学二, 科目:线性代数, 考点:线性相关与线性无关">
+
+已知 $\alpha_1,\alpha_2,\alpha_3$ 线性无关，$\beta_1$ 可由原组表示，而 $\beta_2$ 不能由原组表示。
+
+判断加入 $k\beta_1+\beta_2$ 后的相关性。
+
+<Solution>
+
+如果 $k\beta_1+\beta_2$ 可以由原组表示，则：
+
+$$
+\beta_2=(k\beta_1+\beta_2)-k\beta_1
+$$
+
+也能够由原组表示，与已知矛盾。
+
+所以对于任意 $k$：
+
+$$
+\boxed{ \alpha_1,\alpha_2,\alpha_3,k\beta_1+\beta_2 \text{ 无关} }
+$$
+
+而对于：
+
+$$
+\alpha_1,\alpha_2,\alpha_3,\beta_1+k\beta_2
+$$
+
+只有 $k\ne0$ 时线性无关，$k=0$ 时线性相关。
+
+记住这个思路：**不能被原组表出的向量，只要保留非零倍数，再加上能够被原组表出的向量，仍然不能被原组表出。**
+
+</Solution>
+
+</Question>
+
+## 六、题型四：矩阵乘法与向量组的相关性
+
+**重要程度：★★★★★**
+
+代表真题：1993、2006年数学一。
+
+<Question id="math-method-1213-linear-dependence-09" type="single" points={4} tags="来源:2006年数学一 / 数学二 / 数学三, 科目:线性代数, 考点:线性相关与线性无关">
+
+设 $\alpha_1,\ldots,\alpha_s$ 均为 $n$ 维列向量，$A$ 是 $m\times n$ 矩阵，下列选项正确的是（ ）。
+
+<Option correct>原组相关，则 $A\alpha_1,\ldots,A\alpha_s$ 相关。</Option>
+<Option>原组相关，则 $A\alpha_1,\ldots,A\alpha_s$ 无关。</Option>
+<Option>原组无关，则 $A\alpha_1,\ldots,A\alpha_s$ 相关。</Option>
+<Option>原组无关，则 $A\alpha_1,\ldots,A\alpha_s$ 无关。</Option>
+
+<Solution>
+
+**方法一：定义法**
+
+若原组线性相关，则存在不全为零的系数：
+
+$$
+k_1,\ldots,k_s
+$$
+
+使：
+
+$$
+k_1\alpha_1+\cdots+k_s\alpha_s=0
+$$
+
+两边同时左乘 $A$：
+
+$$
+k_1A\alpha_1+\cdots+k_sA\alpha_s=0
+$$
+
+由于系数仍然不全为零，因此新组必然相关。
+
+故：
+
+$$
+\boxed{A}
+$$
+
+**方法二：秩判据**
+
+令：
+
+$$
+B=(\alpha_1,\ldots,\alpha_s)
+$$
+
+则：
+
+$$
+AB=(A\alpha_1,\ldots,A\alpha_s)
+$$
+
+由原组相关可知：
+
+$$
+r(B)<s
+$$
+
+又因为：
+
+$$
+r(AB)\le r(B)<s
+$$
+
+所以新组相关。
+
+**如何快速构造反例？**
+
+对于“原组无关，新组必然无关”的错误说法，直接令：
+
+$$
+A=O
+$$
+
+原组即使无关，乘以零矩阵后得到的全是零向量，必然相关。
+
+对于“原组无关，新组必然相关”的错误说法，令：
+
+$$
+A=E
+$$
+
+新旧向量完全相同，仍然无关。
+
+**四个方向必须分清**
+
+| 推导方向                        | 是否一定成立 |
+| --------------------------- | ------ |
+| 原组相关 $\Rightarrow$ 新组相关 | 成立     |
+| 新组无关 $\Rightarrow$ 原组无关 | 成立     |
+| 原组无关 $\Rightarrow$ 新组无关 | 不一定    |
+| 新组相关 $\Rightarrow$ 原组相关 | 不一定    |
+
+如果 $A$ 可逆或满列秩，则可以双向推导。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-linear-dependence-10" type="essay" points={6} tags="来源:1993年数学一, 科目:线性代数, 考点:线性相关与线性无关">
+
+设 $A$ 是 $n\times m$ 矩阵，$B$ 是 $m\times n$ 矩阵，其中 $n<m$。
+
+若：
+
+$$
+AB=E_n
+$$
+
+证明 $B$ 的列向量组线性无关。
+
+<Solution>
+
+**方法一：齐次方程组法**
+
+设：
+
+$$
+Bx=0
+$$
+
+两边左乘 $A$：
+
+$$
+ABx=0
+$$
+
+由于：
+
+$$
+AB=E_n
+$$
+
+故：
+
+$$
+E_nx=x=0
+$$
+
+所以 $Bx=0$ 只有零解。
+
+因此 $B$ 的列向量组线性无关。
+
+**方法二：秩不等式法**
+
+由：
+
+$$
+n=r(E_n)=r(AB)
+$$
+
+以及：
+
+$$
+r(AB)\le r(B)\le n
+$$
+
+得到：
+
+$$
+r(B)=n
+$$
+
+由于 $B$ 恰有 $n$ 列，因此其列向量组线性无关。
+
+同理：
+
+$$
+r(A)=n
+$$
+
+由于 $A$ 恰有 $n$ 行，因此其行向量组线性无关。
+
+**必须记住的推广结论**
+
+对于：
+
+$$
+A_{n\times m}B_{m\times n}=E_n
+$$
+
+必有：
+
+$$
+\boxed{r(A)=r(B)=n}
+$$
+
+并且：
+
+$$
+\boxed{ \begin{aligned} &A\text{ 的行向量组无关}\\ &B\text{ 的列向量组无关} \end{aligned} }
+$$
+
+口诀：
+
+**乘积为单位矩阵，左边行满秩，右边列满秩。**
+
+特别注意：矩阵不一定是方阵，不能直接说 $A,B$ 互为通常意义下的逆矩阵。
+
+当 $n<m$ 时，实际上：
+
+$$
+r(BA)\le n<m
+$$
+
+所以：
+
+$$
+BA\ne E_m
+$$
+
+这也是非常常见的真题变式。
+
+</Solution>
+
+</Question>
+
+## 七、题型五：与特征值、矩阵秩的综合
+
+**重要程度：★★★★☆**
+
+这部分需要特别重视，因为它能够直接迁移到后面特征值、特征向量及二次型的大题。
+
+<Question id="math-method-1213-linear-dependence-11" type="single" points={4} tags="来源:2005年数学一 / 数学二 / 数学三, 科目:线性代数, 考点:线性相关与线性无关">
+
+设 $\lambda_1,\lambda_2$ 是矩阵 $A$ 的两个不同的特征值，对应的特征向量分别为 $\alpha_1,\alpha_2$。
+
+求向量组：
+
+$$
+\alpha_1,\quad A(\alpha_1+\alpha_2)
+$$
+
+线性无关的充分必要条件。
+
+<Option>$\lambda_1\ne0$</Option>
+<Option correct>$\lambda_2\ne0$</Option>
+<Option>$\lambda_1=0$</Option>
+<Option>$\lambda_2=0$</Option>
+
+<Solution>
+
+**第一步：识别隐含条件**
+
+不同特征值对应的特征向量线性无关。
+
+所以：
+
+$$
+\alpha_1,\alpha_2\text{ 线性无关}
+$$
+
+**第二步：利用特征值定义**
+
+由：
+
+$$
+A\alpha_1=\lambda_1\alpha_1
+$$
+
+$$
+A\alpha_2=\lambda_2\alpha_2
+$$
+
+得到：
+
+$$
+A(\alpha_1+\alpha_2) =\lambda_1\alpha_1+\lambda_2\alpha_2
+$$
+
+**第三步：提取系数矩阵**
+
+$$
+\begin{aligned} &(\alpha_1,A(\alpha_1+\alpha_2))\\ &=(\alpha_1,\alpha_2) \begin{pmatrix} 1&\lambda_1\\ 0&\lambda_2 \end{pmatrix} \end{aligned}
+$$
+
+因为原组无关，所以新组无关当且仅当：
+
+$$
+\begin{vmatrix} 1&\lambda_1\\ 0&\lambda_2 \end{vmatrix} =\lambda_2\ne0
+$$
+
+故：
+
+$$
+\boxed{B}
+$$
+
+**考场快速理解**
+
+第一个向量已经提供了 $\alpha_1$ 方向。
+
+第二个向量只需要在 $\alpha_2$ 方向上有非零分量，就能保证两者无关。
+
+因此 $\lambda_1$ 是否为零无关紧要。
+
+**高价值迁移**
+
+若 $\alpha_1,\alpha_2$ 是不同特征值对应的特征向量，则判断：
+
+$$
+\alpha_1+\alpha_2,\quad A(\alpha_1+\alpha_2)
+$$
+
+是否线性无关，只需计算：
+
+$$
+\begin{vmatrix} 1&\lambda_1\\ 1&\lambda_2 \end{vmatrix} =\lambda_2-\lambda_1\ne0
+$$
+
+所以必线性无关。
+
+再进一步，如果 $\lambda_1,\lambda_2,\lambda_3$ 两两不同，令：
+
+$$
+\beta=\alpha_1+\alpha_2+\alpha_3
+$$
+
+则：
+
+$$
+\beta,\ A\beta,\ A^2\beta
+$$
+
+必线性无关，因为系数矩阵为：
+
+$$
+C=\begin{pmatrix} 1&\lambda_1&\lambda_1^2\\ 1&\lambda_2&\lambda_2^2\\ 1&\lambda_3&\lambda_3^2 \end{pmatrix}
+$$
+
+其行列式是范德蒙德行列式：
+
+$$
+|C|=(\lambda_2-\lambda_1) (\lambda_3-\lambda_1) (\lambda_3-\lambda_2)\ne0
+$$
+
+这种变式只需理解，不必额外花时间刷大量同类题。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-linear-dependence-12" type="essay" points={10} tags="来源:2008年数学一, 科目:线性代数, 考点:线性相关与线性无关">
+
+设：
+
+$$
+A=\alpha\alpha^T+\beta\beta^T
+$$
+
+其中 $\alpha,\beta$ 为三维列向量。证明：
+
+（1）$r(A)\le2$。
+
+（2）若 $\alpha,\beta$ 线性相关，则 $r(A)<2$。
+
+<Solution>
+
+**解题入口**
+
+看到多个向量的外积之和，立即想到分块矩阵乘法。
+
+令：
+
+$$
+B=(\alpha,\beta)
+$$
+
+则：
+
+$$
+\begin{aligned} BB^T &=(\alpha,\beta) \begin{pmatrix} \alpha^T\\ \beta^T \end{pmatrix}\\ &=\alpha\alpha^T+\beta\beta^T\\ &=A \end{aligned}
+$$
+
+**第一问**
+
+由于 $B$ 只有两列：
+
+$$
+r(B)\le2
+$$
+
+所以：
+
+$$
+r(A)=r(BB^T)\le r(B)\le2
+$$
+
+得证。
+
+**第二问**
+
+如果 $\alpha,\beta$ 线性相关，则：
+
+$$
+r(B)\le1
+$$
+
+从而：
+
+$$
+r(A)=r(BB^T)\le r(B)\le1<2
+$$
+
+得证。
+
+这套方法不需要区分两个向量是否为零，也不需要展开 $A$ 的具体元素。
+
+**必须进一步掌握：精确的秩**
+
+对于实矩阵 $B$，实际上：
+
+$$
+r(BB^T)=r(B)
+$$
+
+为什么？
+
+设：
+
+$$
+BB^Tx=0
+$$
+
+两边左乘 $x^T$：
+
+$$
+x^TBB^Tx=0
+$$
+
+即：
+
+$$
+(B^Tx)^T(B^Tx)=0
+$$
+
+因此：
+
+$$
+\|B^Tx\|^2=0
+$$
+
+所以：
+
+$$
+B^Tx=0
+$$
+
+而 $B^Tx=0$ 显然也能推出 $BB^Tx=0$。
+
+两方程组同解，因此：
+
+$$
+r(BB^T)=r(B^T)=r(B)
+$$
+
+于是得到更强的结论：
+
+$$
+\boxed{ r(\alpha\alpha^T+\beta\beta^T) =r(\alpha,\beta) }
+$$
+
+| 向量情况       | $r(\alpha\alpha^T+\beta\beta^T)$ |
+| ---------- | ------------------------------------ |
+| 两向量均为零     | 0                                    |
+| 两向量相关但不全为零 | 1                                    |
+| 两向量无关      | 2                                    |
+
+**易错提醒**
+
+这个精确秩公式依赖实数内积的平方和性质。
+
+而对于：
+
+$$
+\alpha\alpha^T-\beta\beta^T
+$$
+
+则不能直接套用上述等式。
+
+例如 $\alpha=\beta\ne0$ 时：
+
+$$
+\alpha\alpha^T-\beta\beta^T=O
+$$
+
+其秩为0，但 $r(\alpha,\beta)=1$。
+
+</Solution>
+
+</Question>
+
+## 八、题型六：构造型线性无关证明
+
+**重要程度：★★★★☆**
+
+这类题虽然不一定独立考查，但证明方法能够广泛迁移到线性方程组和特征值的综合题中。
+
+<Question id="math-method-1213-linear-dependence-13" type="essay" points={3} tags="来源:1998年数学一, 科目:线性代数, 考点:线性相关与线性无关">
+
+设 $A$ 是 $n$ 阶矩阵，若存在正整数 $k$，使得：
+
+$$
+A^k\alpha=0
+$$
+
+且：
+
+$$
+A^{k-1}\alpha\ne0
+$$
+
+证明向量组：
+
+$$
+\alpha,A\alpha,\ldots,A^{k-1}\alpha
+$$
+
+线性无关。
+
+<Solution>
+
+**先看简单情况**
+
+假设 $k=3$，即：
+
+$$
+A^3\alpha=0,\qquad A^2\alpha\ne0
+$$
+
+需要证明：
+
+$$
+\alpha,A\alpha,A^2\alpha
+$$
+
+线性无关。
+
+设：
+
+$$
+x\alpha+yA\alpha+zA^2\alpha=0
+$$
+
+两边左乘 $A^2$：
+
+$$
+xA^2\alpha+yA^3\alpha+zA^4\alpha=0
+$$
+
+由于：
+
+$$
+A^3\alpha=A^4\alpha=0
+$$
+
+于是：
+
+$$
+xA^2\alpha=0
+$$
+
+而 $A^2\alpha\ne0$，所以：
+
+$$
+x=0
+$$
+
+将 $x=0$ 代回原式：
+
+$$
+yA\alpha+zA^2\alpha=0
+$$
+
+左乘 $A$：
+
+$$
+yA^2\alpha=0
+$$
+
+所以：
+
+$$
+y=0
+$$
+
+最后：
+
+$$
+zA^2\alpha=0\Rightarrow z=0
+$$
+
+全部系数均为零，得证。
+
+**一般情况的标准证明**
+
+设：
+
+$$
+c_0\alpha+c_1A\alpha+\cdots+ c_{k-1}A^{k-1}\alpha=0
+$$
+
+两边左乘 $A^{k-1}$，利用所有高于或等于 $k$ 次的项均为零，得到：
+
+$$
+c_0A^{k-1}\alpha=0
+$$
+
+所以：
+
+$$
+c_0=0
+$$
+
+再左乘 $A^{k-2}$，得到：
+
+$$
+c_1A^{k-1}\alpha=0
+$$
+
+所以：
+
+$$
+c_1=0
+$$
+
+依次进行，最终得到：
+
+$$
+c_0=c_1=\cdots=c_{k-1}=0
+$$
+
+故：
+
+$$
+\boxed{ \alpha,A\alpha,\ldots,A^{k-1}\alpha \text{ 线性无关} }
+$$
+
+**本题的重要推论**
+
+既然 $k$ 个 $n$ 维向量线性无关，就一定有：
+
+$$
+\boxed{k\le n}
+$$
+
+此外还可以得到：
+
+$$
+r(A^j)\ge k-j,\qquad 0\le j<k
+$$
+
+因为向量组：
+
+$$
+A^j\alpha,A^{j+1}\alpha,\ldots,A^{k-1}\alpha
+$$
+
+是原无关组的部分组，并且均能由 $A^j$ 的列向量线性表示。
+
+**易错点**
+
+题设只是：
+
+$$
+A^k\alpha=0
+$$
+
+不能擅自推导为：
+
+$$
+A^k=O
+$$
+
+证明过程中只需要利用矩阵在特定向量上的作用即可。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-linear-dependence-14" type="essay" points={8} tags="来源:1996年数学三, 科目:线性代数, 考点:线性相关与线性无关">
+
+设 $\alpha_1,\ldots,\alpha_t$ 是齐次线性方程组：
+
+$$
+Ax=0
+$$
+
+的基础解系，而：
+
+$$
+A\beta\ne0
+$$
+
+证明：
+
+$$
+\beta,\beta+\alpha_1,\ldots,\beta+\alpha_t
+$$
+
+线性无关。
+
+<Solution>
+
+**快速方法：列变换**
+
+将向量排列成矩阵：
+
+$$
+M=(\beta,\beta+\alpha_1,\ldots,\beta+\alpha_t)
+$$
+
+对后面各列减去第一列，得到：
+
+$$
+M\xrightarrow{\text{列变换}} (\beta,\alpha_1,\ldots,\alpha_t)
+$$
+
+基础解系本身无关。
+
+如果 $\beta$ 能被基础解系表出，即：
+
+$$
+\beta=k_1\alpha_1+\cdots+k_t\alpha_t
+$$
+
+则：
+
+$$
+A\beta=k_1A\alpha_1+\cdots+k_tA\alpha_t=0
+$$
+
+与 $A\beta\ne0$ 矛盾。
+
+因此 $\beta$ 不能由基础解系表出，扩充后仍无关。
+
+由于初等列变换不改变矩阵的秩，所以原组也无关。
+
+这个母题的实质是将**线性表出、向量组扩充、齐次线性方程组**三个知识点连接起来。
+
+</Solution>
+
+</Question>
+
+## 九、考场易错点集中总结
+
+<Callout type="warn" title="易错点">
+
+下面这些错误都是有可能通过选择题直接考查的。
+
+| 常见错误                             | 正确结论                    |
+| -------------------------------- | ----------------------- |
+| 所有系数均非零才叫相关                      | 只要求系数不全为零               |
+| 向量组相关意味着任意系数组合均为零                | 只需要存在一组非平凡关系            |
+| 向量均非零就无关                         | 不一定                     |
+| 两两无关就整体无关                        | 不一定                     |
+| 向量个数小于维数就无关                      | 不一定                     |
+| 整体相关时每个向量都可由其余向量表出               | 至少有一个可以                 |
+| 部分组无关就整体无关                       | 不一定                     |
+| 两组秩相同就向量组等价                      | 不一定                     |
+| 左乘矩阵后仍然无关                        | 原组无关不保证新组无关             |
+| $AB=E$ 必有 $BA=E$         | 对非方阵不成立                 |
+| 一个最高阶子式为零就相关                     | 一般必须保证所有相应阶数的子式为零       |
+| 原向量组相关时也能只看系数矩阵                  | 不能直接使用 $r(UC)=r(C)$ |
+| 系数矩阵不是方阵也求行列式                    | 应当求秩                    |
+| $A^k\alpha=0$ 推出 $A^k=O$ | 错误                      |
+| $r(AB)=\min(r(A),r(B))$      | 一般只有小于等于关系              |
+
+**特别容易混淆：初等行变换与初等列变换**
+
+设：
+
+$$
+A=(\alpha_1,\ldots,\alpha_s)
+$$
+
+**初等行变换**不仅保持秩，而且保持各列之间的线性关系，即相同的系数关系。
+
+因为初等行变换相当于左乘可逆矩阵 $P$：
+
+$$
+Ax=0\iff PAx=0
+$$
+
+**初等列变换**保持整个向量组的秩和整体相关性，但一般会改变具体的列向量以及原来的系数关系。
+
+因此：
+
+- 只判断整体相关或无关，行变换、列变换均可。
+- 求原向量组的具体线性关系，优先使用行变换。
+- 求原向量组的极大线性无关组时，也应优先使用行变换，再根据主元列编号回到原矩阵选列。
+
+这条结论对于下一节极大线性无关组特别重要。
+
+</Callout>
+
+## 十、考前自测：检查是否真正掌握
+
+以下为根据历年真题核心考点整理的快速变式，建议在3分钟内完成。
+
+<Question id="math-method-1213-linear-dependence-check-01" type="boolean" answer={false} tags="来源:自测变式, 考点:线性相关与线性无关">
+
+三个非零向量两两无关，则三个向量整体无关
+
+<Solution>
+
+可能秩为2。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-linear-dependence-check-02" type="boolean" answer={true} tags="来源:自测变式, 考点:线性相关与线性无关">
+
+四个三维向量一定相关
+
+<Solution>
+
+向量个数大于维数。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-linear-dependence-check-03" type="boolean" answer={false} tags="来源:自测变式, 考点:线性相关与线性无关">
+
+原组无关，则左乘任意矩阵后仍无关
+
+<Solution>
+
+左乘零矩阵。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-linear-dependence-check-04" type="boolean" answer={true} tags="来源:自测变式, 考点:线性相关与线性无关">
+
+新组 $A\alpha_1,\ldots,A\alpha_s$ 无关，则原组无关
+
+<Solution>
+
+逆否命题。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-linear-dependence-check-05" type="boolean" answer={true} tags="来源:自测变式, 考点:线性相关与线性无关">
+
+两个向量组等价，则其秩相同
+
+<Solution>
+
+相互表出。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-linear-dependence-check-06" type="boolean" answer={false} tags="来源:自测变式, 考点:线性相关与线性无关">
+
+两个向量组秩相同，则必等价
+
+<Solution>
+
+张成空间可能不同。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-linear-dependence-check-07" type="boolean" answer={true} tags="来源:自测变式, 考点:线性相关与线性无关">
+
+$AB=E_n$，则 $B$ 列满秩
+
+<Solution>
+
+秩不等式。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-linear-dependence-check-08" type="boolean" answer={true} tags="来源:自测变式, 考点:线性相关与线性无关">
+
+$\alpha_1,\alpha_2,\alpha_3$ 无关，则三个循环相加向量无关
+
+<Solution>
+
+奇数环。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-linear-dependence-check-09" type="boolean" answer={false} tags="来源:自测变式, 考点:线性相关与线性无关">
+
+四个无关向量循环相加所得新组仍无关
+
+<Solution>
+
+偶数环交替相消。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-linear-dependence-check-10" type="boolean" answer={true} tags="来源:自测变式, 考点:线性相关与线性无关">
+
+实矩阵 $A$ 满列秩，则 $A^TA$ 可逆
+
+<Solution>
+
+两者秩相等。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-linear-dependence-check-11" type="boolean" answer={true} tags="来源:自测变式, 考点:线性相关与线性无关">
+
+$A\alpha=0,\ A\beta\ne0$，且 $\alpha\ne0$，则 $\alpha,\beta$ 无关
+
+<Solution>
+
+$\beta$ 不能由 $\alpha$ 表出。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-linear-dependence-check-12" type="boolean" answer={true} tags="来源:自测变式, 考点:线性相关与线性无关">
+
+三向量整体相关但任意两向量无关，则非平凡相关关系的三个系数均非零
+
+<Solution>
+
+否则存在相关的部分组。
+
+</Solution>
+
+</Question>
+
+## 十一、考前速记清单
+
+以下内容建议考前反复回顾，达到不需要重新推导的程度。
+
+### 1. 五个核心等价关系
+
+设：
+
+$$
+A=(\alpha_1,\ldots,\alpha_s)
+$$
+
+**线性无关：**
+
+$$
+\boxed{ \text{无关}\iff r(A)=s \iff Ax=0\text{ 只有零解} }
+$$
+
+**线性相关：**
+
+$$
+\boxed{ \text{相关}\iff r(A)<s \iff Ax=0\text{ 有非零解} }
+$$
+
+**方阵情形：**
+
+$$
+\boxed{ \text{列无关}\iff |A|\ne0 \iff A\text{ 可逆} }
+$$
+
+**无关组扩充：**
+
+$$
+\boxed{ (\alpha_1,\ldots,\alpha_s,\beta)\text{ 无关} \iff \beta\text{ 不能被原组表出} }
+$$
+
+使用前提：原 $\alpha$ 组无关。
+
+**同型矩阵等价：**
+
+$$
+\boxed{ A\text{ 与 }B\text{ 矩阵等价} \iff r(A)=r(B) }
+$$
+
+### 2. 六个核心公式
+
+**公式一：线性表出比较秩**
+
+$$
+U=VC\Rightarrow r(U)\le r(V)
+$$
+
+**公式二：无关组的线性组合**
+
+$$
+r(U)=s\Rightarrow r(UC)=r(C)
+$$
+
+其中 $U$ 有 $s$ 列。
+
+**公式三：矩阵乘积**
+
+$$
+r(AB)\le\min\{r(A),r(B)\}
+$$
+
+**公式四：单位矩阵乘积**
+
+$$
+AB=E_n\Rightarrow r(A)=r(B)=n
+$$
+
+其中 $A$ 为 $n\times m$ 矩阵，$B$ 为 $m\times n$ 矩阵。
+
+**公式五：实矩阵与转置**
+
+$$
+r(A^TA)=r(AA^T)=r(A)
+$$
+
+**公式六：外积之和**
+
+$$
+r(\alpha\alpha^T+\beta\beta^T) =r(\alpha,\beta)
+$$
+
+### 3. 七句考场口诀
+
+| 口诀               | 对应知识点      |
+| ---------------- | ---------- |
+| 无关向少处传，相关向多处传    | 整体与部分组     |
+| 多的由少的表出，多的必相关    | 线性表出       |
+| 无关组做组合，只看系数阵     | 系数矩阵法      |
+| 相关必传递，无关需条件      | 左乘矩阵       |
+| 左行满秩，右列满秩        | $AB=E$ |
+| 循环减必相关，循环加看奇偶    | 循环向量组      |
+| 整体相关、两两无关，三向量秩为二 | 2024年数一    |
+
+### 4. 考场解题决策表
+
+| 遇到的题型  | 首选方法           | 备选方法   |
+| ------ | -------------- | ------ |
+| 具体坐标向量 | 求秩、行列式         | 定义法    |
+| 含参数向量  | 选择简单子式         | 行化简    |
+| 抽象组合向量 | 系数矩阵           | 相消、定义法 |
+| 充分必要条件 | 正向证明、反例        | 秩判据    |
+| 矩阵映射   | 秩不等式           | 左乘矩阵   |
+| 向量外积之和 | 分解为 $BB^T$ | 列向量表出  |
+| 幂次向量组  | 乘以高次幂消元        | 定义法    |
+| 特征向量组合 | 特征值替换          | 系数行列式  |
+
+## 十二、最后几天的复习取舍
+
+如果本节只剩下20分钟的复习时间，建议按下面的顺序进行。
+
+| 时间  | 复习内容                  |
+| --- | --------------------- |
+| 3分钟 | 相关、无关、秩、齐次方程组的等价关系    |
+| 4分钟 | 2007年数一：系数矩阵法         |
+| 4分钟 | 2024年数一：含参数、整体相关且两两无关 |
+| 3分钟 | 2014年数一：充分必要条件及反例     |
+| 3分钟 | 1993、2006年数一：矩阵乘积与相关性 |
+| 3分钟 | 2005、2008年数一：特征值与外积矩阵 |
+
+如果还有额外时间，再看1998年数一的幂次向量组证明题。
+
+**可以暂时降低优先级的内容**
+
+- 特殊循环行列式的复杂推广。
+- 抽象线性空间与商空间理论。
+- 大量高阶含参数行列式的机械计算。
+- 脱离真题常见结构的复杂线性无关证明。
+
+**真题复习索引**
+
+| 优先级 | 年份     | 核心题库题号 | 考点        |
+| --- | ------ | ------ | --------- |
+| S   | 2024数一 | 9      | 整体相关、两两无关 |
+| S   | 2007数一 | 5      | 系数矩阵法     |
+| S   | 2014数一 | 3      | 充分必要条件    |
+| S   | 2006数一 | 11     | 矩阵映射      |
+| S   | 1993数一 | 12     | 单侧逆与列无关   |
+| A   | 2012数一 | 2      | 任意参数恒相关   |
+| A   | 2000数一 | 4      | 两种等价关系    |
+| A   | 1994数一 | 6      | 循环组合向量    |
+| A   | 2005数一 | 8      | 特征向量综合    |
+| A   | 2008数一 | 13     | 外积矩阵的秩    |
+| A   | 1998数一 | 16     | 幂次向量组证明   |
+
+补充参考：[27版历年分类真题·本节全部26道真题](https://exam.any1.tech/docs/math/past-exams/04-6fd2c05a/s-5a89c4c6/02-ddb6a044/)。复习优先级依据真题代表性、方法复用程度及考场价值划分，并非完整试卷的频率统计。
+
+**本节最终需要建立的解题思维：**
+
+$$
+\boxed{ \text{向量组相关性} \longleftrightarrow \text{矩阵的秩} \longleftrightarrow \text{齐次方程组的解} }
+$$
+
+遇到抽象向量组合，优先提取系数矩阵；遇到矩阵作用，优先使用秩或左乘消元；遇到充分必要条件，优先检查推导方向，再利用零向量、单位矩阵、零矩阵构造反例。
+
+把这些方法真正掌握，本节绝大多数常规真题及其变式就都有了明确的切入点，同时也为下一节极大线性无关组和后续基础解系的学习打好了基础。

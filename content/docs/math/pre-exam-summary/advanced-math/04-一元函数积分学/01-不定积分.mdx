@@ -1,0 +1,2122 @@
+---
+title: 第一节 不定积分
+description: 凑微分、换元、分部积分、有理函数与分段原函数
+---
+
+**适用对象：考研数学一｜建议复习时间：60～90 分钟**
+
+**真题来源：** [考研核心题目·第一节 不定积分](https://exam.any1.tech/docs/math/core-questions/01-b69fd298/04-372983cf/01-8a94eb62/)（19 道分类核心真题及解析）。
+
+**不定积分最重要的不是记住大量复杂的积分结果，而是看到被积函数的结构，能够迅速判断应该凑微分、换元、分部积分，还是进行代数拆分。**
+
+本节建议复习时间为60～90分钟。如果时间特别紧张，优先掌握分部积分、复合换元、有理函数积分和分段原函数。
+
+## 核心考点与复习优先级
+
+根据本节19道核心真题的分类：
+
+| 考点           | 文档题量 | 复习优先级 |
+| ------------ | ---- | ----- |
+| 分部积分与多重复合换元  | 9道   | ★★★★★ |
+| 凑微分与有理式换元    | 5道   | ★★★★★ |
+| 分段函数原函数的拼接   | 2道   | ★★★★★ |
+| 复合关系反求函数与原函数 | 3道   | ★★★★☆ |
+
+上述题量是指定文档中的收录数量，并非全部历年真题的频率统计。
+
+从考前提分角度，尤其需要关注：
+
+- **分部积分与换元的组合：** 本节最重要的大题计算方法，2018年数一是极具代表性的母题。
+- **分段原函数：** 难度不大，但容易因为忽略连续性而失分。
+- **有理函数积分：** 不仅用于不定积分，还广泛用于定积分、微分方程、二重积分和曲线积分。
+- **根式换元：** 掌握如何将复杂根式转化为有理函数，比背诵特殊积分更重要。
+- **复合函数关系：** 掌握 $f'(g(x))$ 与 $[f(g(x))]'$ 的区别，通常能够快速拿分。
+
+## 必须掌握的核心知识与公式
+
+### 2.1 原函数与不定积分
+
+如果在某个区间 $I$ 上有
+
+$$
+F'(x)=f(x),
+$$
+
+则称 $F(x)$ 为 $f(x)$ 在该区间上的一个原函数。
+
+其全部原函数构成不定积分：
+
+$$
+\boxed{\int f(x)\,\mathrm dx=F(x)+C}
+$$
+
+其中 $C$ 是任意常数。
+
+**必须掌握的性质**
+
+| 结论                      | 是否正确 |
+| ----------------------- | ---- |
+| 连续函数一定存在原函数             | 正确   |
+| 存在原函数的函数一定连续            | 错误   |
+| 原函数一定可导                 | 正确   |
+| 原函数一定连续                 | 正确   |
+| 含跳跃间断点的函数在包含该点的区间上存在原函数 | 错误   |
+| 同一区间上的两个原函数相差一个常数       | 正确   |
+
+特别注意：
+
+**被积函数可以不连续，但原函数一定连续。**
+
+例如定义
+
+$$
+F(x)= \begin{cases} x^2\sin\dfrac1x,&x\ne0,\\ 0,&x=0. \end{cases}
+$$
+
+则
+
+$$
+F'(x)= \begin{cases} 2x\sin\dfrac1x-\cos\dfrac1x,&x\ne0,\\ 0,&x=0. \end{cases}
+$$
+
+虽然 $F'(x)$ 在 $x=0$ 处不连续，但它仍然有原函数 $F(x)$。
+
+导函数具有介值性，因此跳跃间断和无穷间断不能出现在某个原函数的导函数内部；振荡间断则有可能出现。
+
+考前只需掌握这个结论及其应用，不必研究导函数介值定理的证明。
+
+### 2.2 基本积分公式
+
+**第一组：幂函数、指数函数、对数型**
+
+$$
+\boxed{ \int x^\alpha\,\mathrm dx =\frac{x^{\alpha+1}}{\alpha+1}+C \quad(\alpha\ne-1) }
+$$
+
+$$
+\boxed{\int\frac1x\,\mathrm dx=\ln|x|+C}
+$$
+
+$$
+\int e^x\,\mathrm dx=e^x+C
+$$
+
+$$
+\int a^x\,\mathrm dx =\frac{a^x}{\ln a}+C \quad(a>0,\ a\ne1)
+$$
+
+其中最容易出错的是：
+
+$$
+\int\frac1{x^2}\,\mathrm dx=-\frac1x+C
+$$
+
+$$
+\int\frac1{x^3}\,\mathrm dx=-\frac1{2x^2}+C
+$$
+
+不要将所有分式积分都误认为对数。
+
+**第二组：三角函数**
+
+| 被积函数               | 原函数（省略 $C$）            |
+| ------------------ | -------------------------- |
+| $\sin x$       | $-\cos x$              |
+| $\cos x$       | $\sin x$               |
+| $\sec^2x$      | $\tan x$               |
+| $\csc^2x$      | $-\cot x$              |
+| $\sec x\tan x$ | $\sec x$               |
+| $\csc x\cot x$ | $-\csc x$              |
+| $\tan x$       | $-\ln\vert \cos x\vert $       |
+| $\cot x$       | $\ln\vert \sin x\vert $        |
+| $\sec x$       | $\ln\vert \sec x+\tan x\vert $ |
+| $\csc x$       | $\ln\vert \csc x-\cot x\vert $ |
+
+**第三组：反三角函数与根式积分**
+
+以下公式取 $a>0$。
+
+$$
+\boxed{ \int\frac{\mathrm dx}{a^2+x^2} =\frac1a\arctan\frac xa+C }
+$$
+
+$$
+\boxed{ \int\frac{\mathrm dx}{\sqrt{a^2-x^2}} =\arcsin\frac xa+C }
+$$
+
+$$
+\boxed{ \int\frac{\mathrm dx}{\sqrt{x^2+a^2}} =\ln\left|x+\sqrt{x^2+a^2}\right|+C }
+$$
+
+$$
+\boxed{ \int\frac{\mathrm dx}{\sqrt{x^2-a^2}} =\ln\left|x+\sqrt{x^2-a^2}\right|+C }
+$$
+
+$$
+\boxed{ \int\frac{\mathrm dx}{a^2-x^2} =\frac1{2a}\ln\left|\frac{a+x}{a-x}\right|+C }
+$$
+
+$$
+\boxed{ \int\frac{\mathrm dx}{x^2-a^2} =\frac1{2a}\ln\left|\frac{x-a}{x+a}\right|+C }
+$$
+
+**考场识别规律：**
+
+| 分母结构               | 积分结果类型 |
+| ------------------ | ------ |
+| $1+x^2$        | 反正切    |
+| $\sqrt{1-x^2}$ | 反正弦    |
+| $\sqrt{1+x^2}$ | 对数     |
+| $\sqrt{x^2-1}$ | 对数     |
+| $1-x^2$        | 对数     |
+| $x^2-1$        | 对数     |
+
+一定要区分有没有根号，以及二次项之间是加号还是减号。
+
+### 2.3 凑微分：第一类换元法
+
+核心公式：
+
+$$
+\boxed{ \int f(g(x))g'(x)\,\mathrm dx =\int f(u)\,\mathrm du }
+$$
+
+其中 $u=g(x)$。
+
+凑微分本质上就是复合函数求导的逆运算。
+
+**必须形成条件反射的结构**
+
+$$
+\int\frac{g'(x)}{g(x)}\,\mathrm dx =\ln|g(x)|+C
+$$
+
+$$
+\int g'(x)[g(x)]^\alpha\,\mathrm dx =\frac{[g(x)]^{\alpha+1}}{\alpha+1}+C
+$$
+
+其中 $\alpha\ne-1$。
+
+$$
+\int g'(x)e^{g(x)}\,\mathrm dx =e^{g(x)}+C
+$$
+
+$$
+\int\frac{g'(x)}{1+g^2(x)}\,\mathrm dx =\arctan g(x)+C
+$$
+
+$$
+\int\frac{g'(x)}{\sqrt{1-g^2(x)}}\,\mathrm dx =\arcsin g(x)+C
+$$
+
+例如：
+
+$$
+\begin{aligned} \int\frac{\ln x}{x}\,\mathrm dx &=\int\ln x\,\mathrm d(\ln x)\\ &=\frac12\ln^2x+C. \end{aligned}
+$$
+
+遇到复合函数，首先观察其内层函数的导数是否已经出现，或者只差一个常数系数。
+
+### 2.4 第二类换元法
+
+核心思想：主动选择新变量，消除根式、指数式或复杂三角函数。
+
+$$
+x=\varphi(t),\qquad \mathrm dx=\varphi'(t)\,\mathrm dt
+$$
+
+因此
+
+$$
+\boxed{ \int f(x)\,\mathrm dx =\int f(\varphi(t))\varphi'(t)\,\mathrm dt }
+$$
+
+**根式换元必背表**
+
+取 $a>0$。
+
+| 题目结构                                      | 优先考虑的换元              |
+| ----------------------------------------- | -------------------- |
+| $\sqrt{x}$                            | $t=\sqrt{x}$     |
+| $\sqrt{ax+b}$                         | $t=\sqrt{ax+b}$  |
+| $\sqrt{e^x-1}$                        | $t=\sqrt{e^x-1}$ |
+| $\sqrt{a^2-x^2}$                      | $x=a\sin t$      |
+| $\sqrt{a^2+x^2}$                      | $x=a\tan t$      |
+| $\sqrt{x^2-a^2}$                      | $x=a\sec t$，注意区间 |
+| $\sqrt{\dfrac{x+a}{x+b}}$             | 令整个根式等于 $t$      |
+| 多种分数次幂                                    | 令 $x=t^m$，消去分数指数 |
+| 多个 $e^{kx}$                           | $t=e^x$          |
+| $\ln x$ 与 $\dfrac{\mathrm dx}{x}$ | $t=\ln x$        |
+
+特别是历年真题反复出现的结构：
+
+$$
+t=\sqrt{e^x-1}
+$$
+
+必须能够立即写出
+
+$$
+\boxed{ e^x=1+t^2,\qquad \mathrm dx=\frac{2t}{1+t^2}\,\mathrm dt }
+$$
+
+这套换元直接用于1993年、2018年数一真题。
+
+### 2.5 分部积分法
+
+这是本节最重要的解题方法之一。
+
+由乘积求导公式
+
+$$
+(uv)'=u'v+uv'
+$$
+
+得到
+
+$$
+\boxed{\int u\,\mathrm dv=uv-\int v\,\mathrm du}
+$$
+
+或者
+
+$$
+\boxed{ \int u(x)v'(x)\,\mathrm dx =u(x)v(x)-\int u'(x)v(x)\,\mathrm dx }
+$$
+
+**如何选择 $u$？**
+
+通常按照以下优先顺序选择求导项 $u$：
+
+**反三角函数 → 对数函数 → 幂函数 → 三角函数 → 指数函数。**
+
+简称：**反、对、幂、三、指。**
+
+但这只是经验规则，并非绝对规则。真正的判断依据是：
+
+1. 选出的 $\mathrm dv$ 必须容易积分。
+2. $u$ 求导以后应当更简单。
+3. 剩余积分必须比原积分更容易处理。
+
+| 被积函数                            | 优先选择的 $u$                             |
+| ------------------------------- | ----------------------------------------- |
+| $x^n e^x$                   | $x^n$                                 |
+| $x^n\sin x$                 | $x^n$                                 |
+| $x^n\ln x$                  | $\ln x$                               |
+| $x^n\arctan x$              | $\arctan x$                           |
+| $e^x\ln(1+e^x)$             | $\ln(1+e^x)$                          |
+| $e^{2x}\arctan\sqrt{e^x-1}$ | 反正切部分                                     |
+| $\ln x$                     | $\ln x$，令 $\mathrm dv=\mathrm dx$ |
+
+**建议直接记住的分部积分结果**
+
+$$
+\int\ln x\,\mathrm dx=x\ln x-x+C
+$$
+
+$$
+\int\arctan x\,\mathrm dx =x\arctan x-\frac12\ln(1+x^2)+C
+$$
+
+$$
+\int\arcsin x\,\mathrm dx =x\arcsin x+\sqrt{1-x^2}+C
+$$
+
+$$
+\int\arccos x\,\mathrm dx =x\arccos x-\sqrt{1-x^2}+C
+$$
+
+指数函数与三角函数的乘积也值得记住：
+
+$$
+\int e^{ax}\sin bx\,\mathrm dx =\frac{e^{ax}(a\sin bx-b\cos bx)} {a^2+b^2}+C
+$$
+
+$$
+\int e^{ax}\cos bx\,\mathrm dx =\frac{e^{ax}(a\cos bx+b\sin bx)} {a^2+b^2}+C
+$$
+
+其中 $a,b$ 不全为零。这两式可以通过两次分部积分得到，考前不必反复推导。
+
+## 考场题型识别与方法选择
+
+拿到一道不定积分题，建议按照下面的顺序判断，而不是看到复杂表达式就立即换元。
+
+| 看到的题目特征                  | 首选方法       |
+| ------------------------ | ---------- |
+| 直接符合基本积分公式               | 直接积分       |
+| 分子是分母的导数或只差常数            | 凑微分        |
+| 复合函数与内层导数同时出现            | 第一类换元      |
+| 指数函数与另一函数的导数同时出现         | 尝试逆用乘积求导   |
+| 对数、反三角函数乘其他函数            | 分部积分       |
+| 根式造成表达式复杂                | 根式换元       |
+| 多项式除以多项式                 | 有理函数分解     |
+| 分子次数不低于分母次数              | 先做多项式除法    |
+| $\sin x,\cos x$ 的奇次幂 | 保留一个因子凑微分  |
+| $\sin^2x,\cos^2x$    | 降幂公式或正切换元  |
+| $f'(g(x))$ 已知        | 恢复自变量，再积分  |
+| 分段函数求原函数                 | 分段积分，再连续拼接 |
+
+最关键的方法选择原则是：
+
+**能直接凑微分，就不要使用复杂换元；能简单换元，就不要强行分部积分；能局部拆分，就不要贸然进行万能代换。**
+
+复杂真题往往不是考一种新方法，而是将两三种基础方法串联起来。
+
+## 核心题型一：分部积分与复合换元
+
+**重要程度：★★★★★**
+
+这是指定真题文档中题量最多的考点，也是本节最值得投入时间的部分。
+
+考研经常将指数函数、根式、对数函数、反三角函数结合起来，要求通过换元和分部积分将复杂积分转化为基本积分。
+
+**4.1 母题一：先换元，再分部积分**
+
+
+<Question id="math-method-1213-indefinite-integral-01" type="essay" number="母题1" points={10} tags="来源:2018年数一、数二, 科目:高等数学, 考点:不定积分">
+
+求
+
+$$
+I=\int e^{2x}\arctan\sqrt{e^x-1}\,\mathrm dx.
+$$
+
+<Solution>
+
+**题型识别**
+
+观察到三个重要结构：
+
+- $e^{2x}$：容易积分的指数函数。
+- $\arctan$：求导后能够化为有理形式。
+- $\sqrt{e^x-1}$：可以通过整体换元同时消除指数和根式。
+
+这是典型的**复合换元＋分部积分**题。
+
+
+<Tabs items={['先换元，再分部积分', '直接分部积分']}>
+
+<Tab value="先换元，再分部积分">
+
+**方法一：先换元，再分部积分**
+
+第一步，令
+
+$$
+t=\sqrt{e^x-1}.
+$$
+
+则
+
+$$
+e^x=1+t^2,
+$$
+
+$$
+e^{2x}=(1+t^2)^2,
+$$
+
+$$
+\mathrm dx=\frac{2t}{1+t^2}\,\mathrm dt.
+$$
+
+所以
+
+$$
+\begin{aligned} I &=\int(1+t^2)^2\arctan t \frac{2t}{1+t^2}\,\mathrm dt\\ &=2\int t(1+t^2)\arctan t\,\mathrm dt. \end{aligned}
+$$
+
+此时已经将复杂的指数根式积分转化成多项式与反三角函数的乘积。
+
+第二步，分部积分。
+
+取
+
+$$
+u=\arctan t,
+$$
+
+$$
+\mathrm dv=2t(1+t^2)\,\mathrm dt.
+$$
+
+于是
+
+$$
+\mathrm du=\frac{\mathrm dt}{1+t^2},
+$$
+
+$$
+v=\frac12(1+t^2)^2.
+$$
+
+代入得
+
+$$
+\begin{aligned} I &=\frac12(1+t^2)^2\arctan t\\ &\quad-\frac12\int(1+t^2)\,\mathrm dt\\ &=\frac12(1+t^2)^2\arctan t -\frac12t-\frac16t^3+C. \end{aligned}
+$$
+
+第三步，回代：
+
+$$
+\boxed{ \begin{aligned} I={}&\frac12e^{2x}\arctan\sqrt{e^x-1}\\ &-\frac12\sqrt{e^x-1}\\ &-\frac16(e^x-1)^{3/2}+C. \end{aligned} }
+$$
+
+</Tab>
+
+<Tab value="直接分部积分">
+
+**方法二：直接分部积分**
+
+如果能够熟练计算复合函数的导数，这个方法也很快。
+
+取
+
+$$
+u=\arctan\sqrt{e^x-1}, \qquad \mathrm dv=e^{2x}\,\mathrm dx.
+$$
+
+注意：
+
+$$
+\begin{aligned} u' &=\frac1{1+(e^x-1)} \cdot\frac{e^x}{2\sqrt{e^x-1}}\\ &=\frac1{2\sqrt{e^x-1}}. \end{aligned}
+$$
+
+因此
+
+$$
+I=\frac12e^{2x}\arctan\sqrt{e^x-1} -\frac14\int\frac{e^{2x}}{\sqrt{e^x-1}}\,\mathrm dx.
+$$
+
+剩余积分令 $t=\sqrt{e^x-1}$，便有
+
+$$
+\int\frac{e^{2x}}{\sqrt{e^x-1}}\,\mathrm dx =2\int(1+t^2)\,\mathrm dt.
+$$
+
+最终得到相同的结果。
+
+</Tab>
+
+</Tabs>
+
+</Solution>
+
+</Question>
+
+**母题迁移**
+
+这道题必须掌握的不只是答案，而是如下结构：
+
+$$
+\int P(g(x))\arctan g(x)\,g'(x)\,\mathrm dx.
+$$
+
+先令 $t=g(x)$，转化为
+
+$$
+\int P(t)\arctan t\,\mathrm dt,
+$$
+
+再通过分部积分消掉反三角函数。
+
+类似地，
+
+$$
+\arcsin g(x),\qquad \arccos g(x),\qquad \ln g(x)
+$$
+
+也经常使用这种处理方法。
+
+**考场建议：** 如果复合函数求导容易出现因子抵消，可以先分部积分；如果换元后整体表达式明显更简单，就先换元。
+
+**4.2 母题二：先分部积分，再根式换元**
+
+
+<Question id="math-method-1213-indefinite-integral-02" type="essay" number="母题2" tags="来源:1993年数一, 科目:高等数学, 考点:不定积分">
+
+求
+
+$$
+I=\int\frac{xe^x}{\sqrt{e^x-1}}\,\mathrm dx.
+$$
+
+<Solution>
+
+**题型识别**
+
+看见 $x$ 与复杂指数根式相乘，不要急着进行整体换元。
+
+因为
+
+$$
+\frac{e^x}{\sqrt{e^x-1}}\,\mathrm dx =2\,\mathrm d\sqrt{e^x-1}.
+$$
+
+其余部分已经可以直接凑微分。
+
+因此优先选择分部积分，将 $x$ 求导消掉。
+
+**标准解法**
+
+$$
+\begin{aligned} I &=2\int x\,\mathrm d\sqrt{e^x-1}\\ &=2x\sqrt{e^x-1} -2\int\sqrt{e^x-1}\,\mathrm dx. \end{aligned}
+$$
+
+令
+
+$$
+J=\int\sqrt{e^x-1}\,\mathrm dx.
+$$
+
+取
+
+$$
+t=\sqrt{e^x-1},
+$$
+
+则
+
+$$
+\mathrm dx=\frac{2t}{1+t^2}\,\mathrm dt.
+$$
+
+因此
+
+$$
+\begin{aligned} J &=2\int\frac{t^2}{1+t^2}\,\mathrm dt\\ &=2\int\left(1-\frac1{1+t^2}\right)\,\mathrm dt\\ &=2t-2\arctan t+C. \end{aligned}
+$$
+
+回代得到
+
+$$
+\boxed{ \begin{aligned} I={}&2x\sqrt{e^x-1} -4\sqrt{e^x-1}\\ &+4\arctan\sqrt{e^x-1}+C. \end{aligned} }
+$$
+
+</Solution>
+
+</Question>
+
+**为什么不优先整体换元？**
+
+如果一开始令
+
+$$
+t=\sqrt{e^x-1},
+$$
+
+则
+
+$$
+x=\ln(1+t^2),
+$$
+
+原积分将变为
+
+$$
+2\int\ln(1+t^2)\,\mathrm dt.
+$$
+
+这仍然可解，但最终还需要分部积分。
+
+本题的核心经验是：
+
+**当某个因子容易求导消失，而其余部分已经容易积分时，优先分部积分。**
+
+**4.3 母题三：反三角函数与指数函数组合**
+
+
+<Question id="math-method-1213-indefinite-integral-03" type="essay" number="母题3" points={6} tags="来源:2001年数一, 科目:高等数学, 考点:不定积分">
+
+求
+
+$$
+I=\int\frac{\arctan e^x}{e^{2x}}\,\mathrm dx.
+$$
+
+<Solution>
+
+**题型识别**
+
+将原式写为
+
+$$
+I=\int e^{-2x}\arctan(e^x)\,\mathrm dx.
+$$
+
+反三角函数求导后更简单，而指数函数容易积分。
+
+直接分部积分。
+
+**标准解法**
+
+取
+
+$$
+u=\arctan(e^x), \qquad \mathrm dv=e^{-2x}\,\mathrm dx.
+$$
+
+则
+
+$$
+\mathrm du=\frac{e^x}{1+e^{2x}}\,\mathrm dx,
+$$
+
+$$
+v=-\frac12e^{-2x}.
+$$
+
+所以
+
+$$
+I=-\frac12e^{-2x}\arctan(e^x) +\frac12\int\frac{e^{-x}}{1+e^{2x}}\,\mathrm dx.
+$$
+
+剩余积分：
+
+$$
+J=\int\frac{e^{-x}}{1+e^{2x}}\,\mathrm dx.
+$$
+
+注意分子出现 $e^{-x}$，因此令
+
+$$
+t=e^{-x}, \qquad \mathrm dt=-e^{-x}\,\mathrm dx.
+$$
+
+于是
+
+$$
+\begin{aligned} J &=-\int\frac{t^2}{1+t^2}\,\mathrm dt\\ &=-\int\left(1-\frac1{1+t^2}\right)\,\mathrm dt\\ &=-t+\arctan t+C. \end{aligned}
+$$
+
+因此
+
+$$
+I=-\frac{\arctan(e^x)}{2e^{2x}} -\frac12e^{-x} +\frac12\arctan(e^{-x})+C.
+$$
+
+由于 $e^x>0$，有
+
+$$
+\arctan(e^{-x})+\arctan(e^x) =\frac\pi2.
+$$
+
+将常数并入 $C$，得到
+
+$$
+\boxed{ I=-\frac12\left[ (1+e^{-2x})\arctan(e^x)+e^{-x} \right]+C }
+$$
+
+</Solution>
+
+</Question>
+
+**本题需要积累的技巧**
+
+当指数形式较复杂时，不一定总是令 $t=e^x$。
+
+如果出现
+
+$$
+e^{-x}\,\mathrm dx,
+$$
+
+令 $t=e^{-x}$ 可能更加自然。
+
+还要熟练掌握：
+
+$$
+\boxed{ \frac{t^2}{1+t^2}=1-\frac1{1+t^2} }
+$$
+
+这是1993年和2001年数一真题共同出现的代数拆分技巧。
+
+**4.4 补充母题：根式换元与两个标准分部积分**
+
+
+<Question id="math-method-1213-indefinite-integral-04" type="essay" number="补充母题" points={10} tags="来源:2011年数三, 科目:高等数学, 考点:不定积分">
+
+求
+
+$$
+I=\int \frac{\arcsin\sqrt{x}+\ln x}{\sqrt{x}} \,\mathrm dx.
+$$
+
+<Solution>
+
+这道题虽然是数三真题，但对数一同样具有很高的训练价值。
+
+看到 $\sqrt{x}$ 在反三角函数中和分母中同时出现，立即令
+
+$$
+t=\sqrt{x}.
+$$
+
+于是
+
+$$
+x=t^2,\qquad \mathrm dx=2t\,\mathrm dt.
+$$
+
+所以
+
+$$
+I=2\int\arcsin t\,\mathrm dt +4\int\ln t\,\mathrm dt.
+$$
+
+使用两个标准积分：
+
+$$
+\int\arcsin t\,\mathrm dt =t\arcsin t+\sqrt{1-t^2}+C,
+$$
+
+$$
+\int\ln t\,\mathrm dt=t\ln t-t+C.
+$$
+
+得到
+
+$$
+\boxed{ \begin{aligned} I={}&2\sqrt{x}\arcsin\sqrt{x} +2\sqrt{1-x}\\ &+2\sqrt{x}\ln x-4\sqrt{x}+C. \end{aligned} }
+$$
+
+**迁移价值：** 当一个根式在多个位置反复出现时，优先令整个根式为新变量，通常能够一次消除多个复杂结构。
+
+</Solution>
+
+</Question>
+
+## 核心题型二：有理函数积分与代数拆分
+
+**重要程度：★★★★★**
+
+这是整个高等数学积分计算的基础。即使今年不单独考不定积分，也很可能在其他章节中用到。
+
+### 5.1 有理函数积分的标准流程
+
+有理函数积分的形式为
+
+$$
+\int\frac{P(x)}{Q(x)}\,\mathrm dx.
+$$
+
+第一步：比较分子、分母次数。
+
+如果
+
+$$
+\deg P\geq\deg Q,
+$$
+
+先做多项式除法，将假分式化为整式与真分式之和。
+
+第二步：分解分母。
+
+第三步：列部分分式，求待定系数。
+
+第四步：逐项积分。
+
+**部分分式必须掌握的结构**
+
+| 分母因子                   | 对应分式                                                    |
+| ---------------------- | ------------------------------------------------------- |
+| $x-a$              | $\dfrac A{x-a}$                                     |
+| $(x-a)^2$          | $\dfrac A{x-a}+\dfrac B{(x-a)^2}$                   |
+| $(x-a)^3$          | $\dfrac A{x-a}+\dfrac B{(x-a)^2}+\dfrac C{(x-a)^3}$ |
+| 不可约二次因子 $x^2+px+q$ | $\dfrac{Ax+B}{x^2+px+q}$                            |
+
+最容易忘记的是：**重根因子必须从一次幂开始逐级列出。**
+
+例如分母含有 $(x-1)^3$，不能只写
+
+$$
+\frac A{(x-1)^3}.
+$$
+
+而必须完整写出一次项、二次项和三次项。
+
+**常用拆分结果**
+
+下面几个式子建议熟练到不需要计算待定系数：
+
+$$
+\boxed{ \frac1{x(x+1)}=\frac1x-\frac1{x+1} }
+$$
+
+$$
+\boxed{ \frac1{1-x^2} =\frac12\left(\frac1{1-x}+\frac1{1+x}\right) }
+$$
+
+$$
+\boxed{ \frac1{x(1+x^2)} =\frac1x-\frac{x}{1+x^2} }
+$$
+
+$$
+\boxed{ \frac1{x^2(1+x^2)} =\frac1{x^2}-\frac1{1+x^2} }
+$$
+
+$$
+\boxed{ \frac{x^2}{1+x^2}=1-\frac1{1+x^2} }
+$$
+
+**5.2 母题四：三角换元＋部分分式**
+
+
+<Question id="math-method-1213-indefinite-integral-05" type="essay" number="母题4" tags="来源:1994年数一、数二, 科目:高等数学, 考点:不定积分">
+
+求
+
+$$
+I=\int\frac{\mathrm dx}{\sin2x+2\sin x}.
+$$
+
+<Solution>
+
+**题型识别**
+
+分母中同时出现 $\sin2x$ 和 $\sin x$，首先使用倍角公式，而不是万能换元。
+
+$$
+\sin2x=2\sin x\cos x.
+$$
+
+所以
+
+$$
+I=\frac12\int \frac{\mathrm dx}{\sin x(1+\cos x)}.
+$$
+
+现在有两个选择：正切半角换元，或者令 $t=\cos x$。
+
+这里选择后者更直接。
+
+**第一步：构造凑微分**
+
+$$
+\begin{aligned} I &=\frac12\int \frac{\sin x\,\mathrm dx} {\sin^2x(1+\cos x)}\\ &=-\frac12\int \frac{\mathrm d(\cos x)} {(1-\cos x)(1+\cos x)^2}. \end{aligned}
+$$
+
+令
+
+$$
+t=\cos x.
+$$
+
+得到
+
+$$
+I=-\frac12\int \frac{\mathrm dt}{(1-t)(1+t)^2}.
+$$
+
+**第二步：部分分式**
+
+设
+
+$$
+\frac1{(1-t)(1+t)^2} =\frac A{1-t}+\frac B{1+t} +\frac D{(1+t)^2}.
+$$
+
+去分母：
+
+$$
+1=A(1+t)^2+B(1-t)(1+t)+D(1-t).
+$$
+
+令 $t=1$：
+
+$$
+1=4A \quad\Rightarrow\quad A=\frac14.
+$$
+
+令 $t=-1$：
+
+$$
+1=2D \quad\Rightarrow\quad D=\frac12.
+$$
+
+令 $t=0$：
+
+$$
+1=A+B+D \quad\Rightarrow\quad B=\frac14.
+$$
+
+所以
+
+$$
+\begin{aligned} I={}&-\frac18\int\frac{\mathrm dt}{1-t} -\frac18\int\frac{\mathrm dt}{1+t}\\ &-\frac14\int\frac{\mathrm dt}{(1+t)^2}. \end{aligned}
+$$
+
+**第三步：积分并回代**
+
+$$
+I=\frac18\ln|1-t| -\frac18\ln|1+t| +\frac1{4(1+t)}+C.
+$$
+
+故
+
+$$
+\boxed{ I=\frac18\ln\frac{1-\cos x}{1+\cos x} +\frac1{4(1+\cos x)}+C }
+$$
+
+在原积分有定义的区间上，$1\pm\cos x$ 均为正，所以这里能够省略绝对值。
+
+</Solution>
+
+</Question>
+
+**本题的通用技巧**
+
+遇到
+
+$$
+\int\frac{\mathrm dx}{\sin x\,P(\cos x)},
+$$
+
+可以在分子分母同乘 $\sin x$，使其变为
+
+$$
+\int\frac{\sin x\,\mathrm dx} {(1-\cos^2x)P(\cos x)}.
+$$
+
+再令
+
+$$
+t=\cos x,
+$$
+
+就能化成有理函数积分。
+
+类似地，
+
+$$
+\int\frac{\mathrm dx}{\cos x\,P(\sin x)}
+$$
+
+通常可以通过分子分母同乘 $\cos x$，令 $t=\sin x$ 处理。
+
+这比盲目使用万能换元更高效。
+
+**5.3 母题五：重根与不可约二次因子**
+
+
+<Question id="math-method-1213-indefinite-integral-06" type="essay" number="母题5" points={10} tags="来源:2019年数二, 科目:高等数学, 考点:不定积分">
+
+求
+
+$$
+I=\int \frac{3x+6}{(x-1)^2(x^2+x+1)}\,\mathrm dx.
+$$
+
+<Solution>
+
+这道真题非常适合数一考生掌握部分分式的完整套路。
+
+**第一步：列出分式结构**
+
+$$
+\frac{3x+6}{(x-1)^2(x^2+x+1)} =\frac A{x-1}+\frac B{(x-1)^2} +\frac{Dx+E}{x^2+x+1}.
+$$
+
+注意两个细节：
+
+- $(x-1)^2$ 对应两个分式。
+- 不可约二次因子对应的分子必须是一次式。
+
+**第二步：求系数**
+
+去分母：
+
+$$
+\begin{aligned} 3x+6={}&A(x-1)(x^2+x+1)\\ &+B(x^2+x+1)\\ &+(Dx+E)(x-1)^2. \end{aligned}
+$$
+
+令 $x=1$，得到
+
+$$
+9=3B,\qquad B=3.
+$$
+
+再通过比较系数得到
+
+$$
+A=-2,\qquad D=2,\qquad E=1.
+$$
+
+于是
+
+$$
+I=\int\left[ -\frac2{x-1} +\frac3{(x-1)^2} +\frac{2x+1}{x^2+x+1} \right]\mathrm dx.
+$$
+
+**第三步：逐项积分**
+
+由于
+
+$$
+(x^2+x+1)'=2x+1,
+$$
+
+最后一项可以直接凑对数。
+
+最终得到
+
+$$
+\boxed{ I=-2\ln|x-1|-\frac3{x-1} +\ln(x^2+x+1)+C }
+$$
+
+</Solution>
+
+</Question>
+
+**通用方法：二次分母如何处理？**
+
+如果遇到
+
+$$
+\int\frac{mx+n}{ax^2+bx+c}\,\mathrm dx,
+$$
+
+优先把分子拆成
+
+$$
+mx+n =\frac m{2a}(2ax+b) +\left(n-\frac{mb}{2a}\right).
+$$
+
+因此原积分被拆成两类：
+
+$$
+\frac m{2a}\int \frac{2ax+b}{ax^2+bx+c}\,\mathrm dx
+$$
+
+和
+
+$$
+\left(n-\frac{mb}{2a}\right) \int\frac{\mathrm dx}{ax^2+bx+c}.
+$$
+
+第一类直接得到对数；第二类配方后，根据二次式的结构转化为对数型或反正切型积分。
+
+**看到二次分母、一次分子，首先想到分子凑分母导数。**
+
+## 核心题型三：逆用乘积求导与特殊凑微分
+
+**重要程度：★★★★☆**
+
+这类题目如果常规计算，可能非常麻烦；一旦识别结构，就可以几步完成。
+
+**6.1 母题六：逆用乘积求导**
+
+
+<Question id="math-method-1213-indefinite-integral-07" type="essay" number="母题6" tags="来源:1997年数二, 科目:高等数学, 考点:不定积分">
+
+求
+
+$$
+I=\int e^{2x}(\tan x+1)^2\,\mathrm dx.
+$$
+
+<Solution>
+
+**常规方法为什么不好？**
+
+如果令
+
+$$
+t=\tan x,
+$$
+
+则指数函数将变为
+
+$$
+e^{2\arctan t},
+$$
+
+积分反而更加复杂。
+
+因此应当优先整理平方项。
+
+$$
+\begin{aligned} (1+\tan x)^2 &=1+2\tan x+\tan^2x\\ &=\sec^2x+2\tan x. \end{aligned}
+$$
+
+于是
+
+$$
+I=\int \left(e^{2x}\sec^2x+2e^{2x}\tan x\right)\mathrm dx.
+$$
+
+注意
+
+$$
+(e^{2x}\tan x)' =2e^{2x}\tan x+e^{2x}\sec^2x.
+$$
+
+因此立即得到
+
+$$
+\boxed{I=e^{2x}\tan x+C}
+$$
+
+</Solution>
+
+</Question>
+
+**必须掌握的通用识别公式**
+
+$$
+\boxed{ \int\left[f'(x)g(x)+f(x)g'(x)\right]\mathrm dx =f(x)g(x)+C }
+$$
+
+特别是
+
+$$
+\boxed{ \int e^{ax}[g'(x)+ag(x)]\,\mathrm dx =e^{ax}g(x)+C }
+$$
+
+这个结构还与一阶线性微分方程的积分因子法密切相关。
+
+只要看到指数函数乘括号，括号内可能同时包含某个函数及其导数，就应尝试逆用乘积求导。
+
+**6.2 特殊根式换元技巧**
+
+
+<Question id="math-method-1213-indefinite-integral-08" type="essay" number="补充真题" tags="来源:2001年数二, 科目:高等数学, 考点:不定积分">
+
+求
+
+$$
+I=\int\frac{\mathrm dx} {(1+2x^2)\sqrt{1+x^2}}.
+$$
+
+<Solution>
+
+此题可以使用标准三角换元，也可以构造更巧妙的变量。
+
+
+<Tabs items={['标准三角换元', '直接构造换元']}>
+
+<Tab value="标准三角换元">
+
+**推荐方法：标准三角换元**
+
+令
+
+$$
+x=\tan t, \qquad t\in\left(-\frac\pi2,\frac\pi2\right).
+$$
+
+则
+
+$$
+\mathrm dx=\sec^2t\,\mathrm dt, \qquad \sqrt{1+x^2}=\sec t.
+$$
+
+因此
+
+$$
+\begin{aligned} I &=\int\frac{\sec t}{1+2\tan^2t}\,\mathrm dt\\ &=\int\frac{\cos t}{1+\sin^2t}\,\mathrm dt\\ &=\int\frac{\mathrm d(\sin t)}{1+\sin^2t}\\ &=\arctan(\sin t)+C. \end{aligned}
+$$
+
+由于
+
+$$
+\sin t=\frac{x}{\sqrt{1+x^2}},
+$$
+
+故
+
+$$
+\boxed{ I=\arctan\frac{x}{\sqrt{1+x^2}}+C }
+$$
+
+</Tab>
+
+<Tab value="直接构造换元">
+
+**快速方法：直接构造换元**
+
+熟悉以下公式后，可以直接令
+
+$$
+u=\frac{x}{\sqrt{1+x^2}}.
+$$
+
+因为
+
+$$
+\boxed{ \left(\frac{x}{\sqrt{1+x^2}}\right)' =\frac1{(1+x^2)^{3/2}} }
+$$
+
+并且
+
+$$
+1+u^2=\frac{1+2x^2}{1+x^2}.
+$$
+
+故原式立即化为
+
+$$
+I=\int\frac{\mathrm du}{1+u^2} =\arctan u+C.
+$$
+
+考前不必强行记忆所有特殊换元。**优先掌握标准三角换元，再积累少量有代表性的巧妙换元。**
+
+</Tab>
+
+</Tabs>
+
+</Solution>
+
+</Question>
+
+## 核心题型四：分段函数的原函数
+
+**重要程度：★★★★★**
+
+这是特别适合考前快速提分的题型。计算量通常不大，但对概念理解要求较高。
+
+2016年数一、2023年数二和数三都出现了非常相似的考法。
+
+### 7.1 标准解题方法
+
+设
+
+$$
+f(x)= \begin{cases} f_1(x),&x<a,\\ f_2(x),&x\geq a. \end{cases}
+$$
+
+分别积分得到
+
+$$
+F(x)= \begin{cases} F_1(x)+C_1,&x<a,\\ F_2(x)+C_2,&x\geq a. \end{cases}
+$$
+
+但 $C_1,C_2$ 不能各自随意选择。
+
+因为原函数一定可导，所以必须连续：
+
+$$
+\boxed{ F(a^-)=F(a)=F(a^+) }
+$$
+
+还要保证
+
+$$
+\boxed{F'(a)=f(a)}
+$$
+
+如果已知 $f(x)$ 在分界点连续，且各段原函数正确，那么连续拼接后即可借助中值定理保证分界点处导数正确。
+
+因此考研选择题的快速做法就是：
+
+**先检查各段求导，再检查分界点连续性。**
+
+**7.2 母题七：分段原函数的连续拼接**
+
+
+<Question id="math-method-1213-indefinite-integral-09" type="single" number="母题7" tags="来源:2016年数一、数二, 科目:高等数学, 考点:不定积分">
+
+已知
+
+$$
+f(x)= \begin{cases} 2(x-1),&x<1,\\ \ln x,&x\geq1. \end{cases}
+$$
+
+则 $f(x)$ 的一个原函数是（ ）。
+
+<Option>
+
+$$
+F(x)= \begin{cases} (x-1)^2,&x<1,\\ x(\ln x-1),&x\geq1. \end{cases}
+$$
+
+</Option>
+
+<Option>
+
+$$
+F(x)= \begin{cases} (x-1)^2,&x<1,\\ x(\ln x+1),&x\geq1. \end{cases}
+$$
+
+</Option>
+
+<Option>
+
+$$
+F(x)= \begin{cases} (x-1)^2,&x<1,\\ x(\ln x+1)+1,&x\geq1. \end{cases}
+$$
+
+</Option>
+
+<Option correct>
+
+$$
+F(x)= \begin{cases} (x-1)^2,&x<1,\\ x(\ln x-1)+1,&x\geq1. \end{cases}
+$$
+
+</Option>
+
+<Solution>
+
+**考场快速解法**
+
+第一步：检查右侧导数。
+
+$$
+[x(\ln x-1)]'=\ln x.
+$$
+
+而
+
+$$
+[x(\ln x+1)]'=\ln x+2.
+$$
+
+立即排除B、C。
+
+第二步：检查分界点连续性。
+
+左侧极限为
+
+$$
+F(1^-)=0.
+$$
+
+A选项右侧：
+
+$$
+F(1)=1(\ln1-1)=-1.
+$$
+
+不连续，因此排除A。
+
+D选项：
+
+$$
+F(1)=1(\ln1-1)+1=0.
+$$
+
+满足连续性。
+
+两侧导数趋于同一个值 $0$，与 $f(1)$ 一致。
+
+**这道题最容易错在哪里？**
+
+A选项左右两段的导数分别正确，但整个函数在 $x=1$ 处不连续，更不可能可导。
+
+**各段分别是原函数，不代表拼接起来就是整个函数的原函数。**
+
+</Solution>
+
+</Question>
+
+**7.3 同类真题：2023年数二、数三**
+
+
+<Question id="math-method-1213-indefinite-integral-10" type="essay" number="同类真题" tags="来源:2023年数二、数三, 科目:高等数学, 考点:不定积分">
+
+已知
+
+$$
+f(x)= \begin{cases} \dfrac1{\sqrt{1+x^2}},&x\leq0,\\ (x+1)\cos x,&x>0. \end{cases}
+$$
+
+求其一个原函数。
+
+<Solution>
+
+左侧原函数为
+
+$$
+F_1(x)=\ln(x+\sqrt{1+x^2}).
+$$
+
+右侧分部积分得
+
+$$
+\begin{aligned} F_2(x) &=\int(x+1)\cos x\,\mathrm dx\\ &=(x+1)\sin x+\cos x. \end{aligned}
+$$
+
+但是
+
+$$
+F_1(0)=0,\qquad F_2(0^+)=1.
+$$
+
+因此需要给左侧补上常数 $1$。
+
+$$
+\boxed{ F(x)= \begin{cases} \ln(x+\sqrt{1+x^2})+1,&x\leq0,\\ (x+1)\sin x+\cos x,&x>0. \end{cases} }
+$$
+
+这与2016年数一真题的本质完全相同，只是替换了左右两段的积分形式。
+
+</Solution>
+
+</Question>
+
+**必须掌握的两个结论**
+
+$$
+\frac{\mathrm d}{\mathrm dx} \ln(\sqrt{1+x^2}+x) =\frac1{\sqrt{1+x^2}}
+$$
+
+$$
+\frac{\mathrm d}{\mathrm dx} \ln(\sqrt{1+x^2}-x) =-\frac1{\sqrt{1+x^2}}
+$$
+
+这两个式子符号正好相反，是2023年真题的选项陷阱之一。
+
+**分段原函数的统一构造**
+
+如果 $f(x)$ 连续，可以直接构造
+
+$$
+\boxed{ F(x)=\int_a^x f(t)\,\mathrm dt+C }
+$$
+
+它天然满足分界点连续，并且
+
+$$
+F'(x)=f(x).
+$$
+
+例如
+
+$$
+f(x)=|x|,
+$$
+
+则其原函数可以统一写成
+
+$$
+\boxed{ \int|x|\,\mathrm dx=\frac12x|x|+C }
+$$
+
+这类绝对值原函数也值得熟记。
+
+## 核心题型五：复合函数关系反求原函数
+
+**重要程度：★★★★☆**
+
+这一类题目的积分计算通常并不困难，真正的考点是能否准确恢复函数关系。
+
+**8.1 母题八：已知复合导数与初值**
+
+
+<Question id="math-method-1213-indefinite-integral-11" type="essay" number="母题8" tags="来源:2004年数一, 科目:高等数学, 考点:不定积分">
+
+已知
+
+$$
+f'(e^x)=xe^{-x}, \qquad f(1)=0,
+$$
+
+求 $f(x)$。
+
+<Solution>
+
+
+<Tabs items={['恢复自变量', '链式法则']}>
+
+<Tab value="恢复自变量">
+
+**方法一：直接恢复自变量**
+
+令
+
+$$
+t=e^x.
+$$
+
+则
+
+$$
+x=\ln t,\qquad e^{-x}=\frac1t.
+$$
+
+所以
+
+$$
+f'(t)=\frac{\ln t}{t}.
+$$
+
+积分得
+
+$$
+\begin{aligned} f(t) &=\int\frac{\ln t}{t}\,\mathrm dt\\ &=\frac12(\ln t)^2+C. \end{aligned}
+$$
+
+代入初值
+
+$$
+f(1)=0,
+$$
+
+得到 $C=0$。
+
+因此
+
+$$
+\boxed{f(x)=\frac12(\ln x)^2,\qquad x>0}
+$$
+
+</Tab>
+
+<Tab value="链式法则">
+
+**方法二：直接使用链式法则**
+
+因为
+
+$$
+f'(e^x)=xe^{-x},
+$$
+
+两边乘以 $e^x$，得到
+
+$$
+f'(e^x)e^x=x.
+$$
+
+即
+
+$$
+[f(e^x)]'=x.
+$$
+
+积分：
+
+$$
+f(e^x)=\frac12x^2+C.
+$$
+
+令 $x=0$，利用 $f(1)=0$，得到 $C=0$。
+
+再令 $t=e^x$，即得
+
+$$
+f(t)=\frac12(\ln t)^2.
+$$
+
+</Tab>
+
+</Tabs>
+
+</Solution>
+
+</Question>
+
+**本题最核心的区别**
+
+$$
+\boxed{ f'(g(x))\ne[f(g(x))]' }
+$$
+
+正确的链式法则是
+
+$$
+\boxed{ [f(g(x))]'=f'(g(x))g'(x) }
+$$
+
+尤其要区分
+
+$$
+f'(e^x)
+$$
+
+与
+
+$$
+[f(e^x)]'=e^xf'(e^x).
+$$
+
+**通用解题模板**
+
+如果题目给出
+
+$$
+f'(g(x))=h(x),
+$$
+
+通常有两条路线：
+
+| 方法                            | 适用条件                 |
+| ----------------------------- | -------------------- |
+| 令 $t=g(x)$，恢复 $f'(t)$ | 内层函数容易反解             |
+| 两边乘 $g'(x)$，构成复合函数导数      | $h(x)g'(x)$ 容易积分 |
+
+哪条路线的积分更简单，就选哪条。
+
+## 三角函数积分的考前专项补充
+
+虽然本节核心真题没有将三角函数积分单独列为一类，但它属于有理式换元的重要基础，而且在数一后续积分章节中使用频繁。
+
+### 9.1 正弦与余弦的幂函数积分
+
+考虑
+
+$$
+I=\int\sin^m x\cos^n x\,\mathrm dx.
+$$
+
+对于非负整数 $m,n$：
+
+| 指数特征           | 方法                                 |
+| -------------- | ---------------------------------- |
+| $m$ 为奇数    | 保留一个 $\sin x$，令 $t=\cos x$ |
+| $n$ 为奇数    | 保留一个 $\cos x$，令 $t=\sin x$ |
+| $m,n$ 均为偶数 | 使用降幂公式                             |
+| 奇偶性较复杂的有理式     | 考虑三角恒等变形或换元                        |
+
+例如
+
+$$
+\begin{aligned} \int\sin^3x\cos^2x\,\mathrm dx &=\int(1-\cos^2x)\cos^2x \sin x\,\mathrm dx\\ &=-\int(1-t^2)t^2\,\mathrm dt\\ &=-\frac13t^3+\frac15t^5+C. \end{aligned}
+$$
+
+因此
+
+$$
+\boxed{ I=-\frac13\cos^3x+\frac15\cos^5x+C }
+$$
+
+降幂公式必须熟记：
+
+$$
+\sin^2x=\frac{1-\cos2x}{2}
+$$
+
+$$
+\cos^2x=\frac{1+\cos2x}{2}
+$$
+
+$$
+\sin x\cos x=\frac12\sin2x.
+$$
+
+### 9.2 正切函数与正割函数
+
+对于
+
+$$
+\int\tan^m x\sec^n x\,\mathrm dx,
+$$
+
+通常根据以下关系选择换元：
+
+$$
+\mathrm d(\tan x)=\sec^2x\,\mathrm dx
+$$
+
+$$
+\mathrm d(\sec x)=\sec x\tan x\,\mathrm dx
+$$
+
+$$
+\sec^2x=1+\tan^2x.
+$$
+
+例如
+
+$$
+\begin{aligned} \int\tan^2x\,\mathrm dx &=\int(\sec^2x-1)\,\mathrm dx\\ &=\tan x-x+C. \end{aligned}
+$$
+
+再如
+
+$$
+\begin{aligned} \int\tan^3x\,\mathrm dx &=\int\tan x(\sec^2x-1)\,\mathrm dx\\ &=\frac12\tan^2x+\ln|\cos x|+C. \end{aligned}
+$$
+
+### 9.3 正切换元处理二次三角分母
+
+**【1987年考研数学二真题所考结构】**
+
+$$
+I=\int\frac{\mathrm dx} {a^2\sin^2x+b^2\cos^2x}.
+$$
+
+当 $a,b>0$ 时，令
+
+$$
+t=\tan x.
+$$
+
+则
+
+$$
+\sin^2x=\frac{t^2}{1+t^2}, \qquad \cos^2x=\frac1{1+t^2},
+$$
+
+$$
+\mathrm dx=\frac{\mathrm dt}{1+t^2}.
+$$
+
+因此
+
+$$
+I=\int\frac{\mathrm dt}{a^2t^2+b^2}.
+$$
+
+得到局部原函数
+
+$$
+\boxed{ I=\frac1{ab}\arctan\left(\frac ab\tan x\right)+C }
+$$
+
+如果参数允许为零，还需要单独讨论：
+
+$$
+a=0,\ b>0: \qquad I=\frac1{b^2}\tan x+C.
+$$
+
+$$
+b=0,\ a>0: \qquad I=-\frac1{a^2}\cot x+C.
+$$
+
+当 $a,b>0$ 时，原被积函数在全实轴连续，但反正切与正切的复合表达式需要分区间使用，跨越正切函数无定义点时应调整常数进行连续拼接。
+
+考前最需要记住的不是分支细节，而是：
+
+$$
+\boxed{ a^2\sin^2x+b^2\cos^2x \quad\Longrightarrow\quad t=\tan x }
+$$
+
+### 9.4 万能换元：掌握公式，但不要滥用
+
+令
+
+$$
+t=\tan\frac x2.
+$$
+
+则
+
+$$
+\boxed{ \sin x=\frac{2t}{1+t^2} }
+$$
+
+$$
+\boxed{ \cos x=\frac{1-t^2}{1+t^2} }
+$$
+
+$$
+\boxed{ \mathrm dx=\frac{2}{1+t^2}\,\mathrm dt }
+$$
+
+它能够将 $\sin x,\cos x$ 的有理函数积分转化为关于 $t$ 的有理函数积分。
+
+但万能换元往往使分式次数升高，计算量变大。
+
+**方法优先级：**
+
+简单凑微分 ＞ 三角恒等变形 ＞ 普通三角换元 ＞ 万能换元。
+
+考前只需要熟记万能换元公式，不必专门训练大量复杂万能换元题。
+
+## 重要的积分变形技巧
+
+下面这些小技巧在综合题中往往比记忆特殊积分公式更有效。
+
+### 10.1 分子凑分母导数
+
+例如
+
+$$
+I=\int\frac{x+2}{x^2+2x+5}\,\mathrm dx.
+$$
+
+注意
+
+$$
+x+2=\frac12(2x+2)+1.
+$$
+
+所以
+
+$$
+I=\frac12\ln(x^2+2x+5) +\int\frac{\mathrm dx}{(x+1)^2+4}.
+$$
+
+最终
+
+$$
+\boxed{ I=\frac12\ln(x^2+2x+5) +\frac12\arctan\frac{x+1}{2}+C }
+$$
+
+看到二次分母与一次分子，就应该优先使用这种拆分。
+
+### 10.2 分子凑分母本身
+
+$$
+\frac{x^2}{1+x^2} =1-\frac1{1+x^2}.
+$$
+
+$$
+\frac{x^2}{1-x^2} =-1+\frac1{1-x^2}.
+$$
+
+$$
+\frac{x^2}{\sqrt{1+x^2}} =\sqrt{1+x^2}-\frac1{\sqrt{1+x^2}}.
+$$
+
+这类技巧在换元后的剩余积分中非常常见。
+
+### 10.3 对数拆分
+
+如果出现
+
+$$
+\ln\left(x+\sqrt{1+x^2}\right),
+$$
+
+应立即想到其导数是
+
+$$
+\frac1{\sqrt{1+x^2}}.
+$$
+
+另外：
+
+$$
+(\sqrt{1+x^2}+x)(\sqrt{1+x^2}-x)=1.
+$$
+
+因此
+
+$$
+\boxed{ \ln(\sqrt{1+x^2}+x) =-\ln(\sqrt{1+x^2}-x) }
+$$
+
+可用于快速判断不同积分结果是否等价。
+
+### 10.4 反三角函数恒等式
+
+当 $x>0$ 时，
+
+$$
+\boxed{ \arctan x+\arctan\frac1x=\frac\pi2 }
+$$
+
+当 $x<0$ 时，
+
+$$
+\arctan x+\arctan\frac1x=-\frac\pi2.
+$$
+
+当 $-1\leq x\leq1$ 时，
+
+$$
+\arcsin x+\arccos x=\frac\pi2.
+$$
+
+特别注意：
+
+$$
+\arcsin\sqrt{1-x^2}=\arccos x
+$$
+
+仅在 $0\leq x\leq1$ 时成立。
+
+不要忽略反三角函数的主值范围。
+
+## 考研不定积分十大易错点
+
+| 易错点             | 正确做法                                      |
+| --------------- | ----------------------------------------- |
+| 忘记积分常数          | 不定积分最终结果必须写 $+C$                      |
+| 对数忘记绝对值         | $\int\frac1x\,\mathrm dx=\ln\vert x\vert +C$ |
+| 凑微分漏掉常数         | 先求导检查系数                                   |
+| 换元后仍混用新旧变量      | 把被积函数和微分全部转换                              |
+| 分部积分符号错误        | 牢记 $uv-\int v\,\mathrm du$           |
+| 重根分式漏项          | 从一次幂开始逐级列出                                |
+| 分段原函数只检查导数      | 还必须检查分界点                                  |
+| 将复合导数误认为复合函数的导数 | 检查内层导数因子                                  |
+| 三角换元直接去绝对值      | 先确定角度范围                                   |
+| 积分结果形式不同就认为算错   | 通过求导判断是否相差常数                              |
+
+
+<Accordions>
+
+<Accordion title="特别提醒一：凑微分的常数系数">
+
+例如
+
+$$
+\int\frac{\mathrm dx}{1+4x^2}
+$$
+
+不能直接写成 $\arctan2x+C$。
+
+正确做法：
+
+$$
+\begin{aligned} \int\frac{\mathrm dx}{1+4x^2} &=\frac12\int\frac{\mathrm d(2x)}{1+(2x)^2}\\ &=\frac12\arctan2x+C. \end{aligned}
+$$
+
+</Accordion>
+
+<Accordion title="特别提醒二：根号与平方的关系">
+
+$$
+\boxed{\sqrt{x^2}=|x|}
+$$
+
+而不是始终等于 $x$。
+
+三角换元时：
+
+$$
+\sqrt{1+\tan^2t}=|\sec t|.
+$$
+
+只有在选定 $\cos t>0$ 的区间时，才能直接写为 $\sec t$。
+
+</Accordion>
+
+<Accordion title="特别提醒三：并非所有函数都有初等原函数">
+
+例如
+
+$$
+\int e^{-x^2}\,\mathrm dx, \qquad \int\frac{\sin x}{x}\,\mathrm dx, \qquad \int\frac{e^x}{x}\,\mathrm dx
+$$
+
+都不能用有限个常见初等函数表达其原函数。
+
+如果在一道常规考研不定积分计算题中，变形后出现这种难以积分的形式，应当优先检查前面的换元或分部积分选择是否合理。
+
+但不能据此认为这些函数不存在原函数。
+
+</Accordion>
+
+</Accordions>
+
+## 考前自测：看到题目能否立即找到切入点？
+
+下面不必全部动手计算，重点测试自己能否在十几秒内识别正确方法。
+
+| 题目                                                          | 首选切入点                              |
+| ----------------------------------------------------------- | ---------------------------------- |
+| $\displaystyle\int\frac{x}{1+x^2}\,\mathrm dx$         | 凑 $\mathrm d(1+x^2)$           |
+| $\displaystyle\int\frac{\ln x}{x}\,\mathrm dx$         | 令 $t=\ln x$                    |
+| $\displaystyle\int x\arctan x\,\mathrm dx$             | 分部积分                               |
+| $\displaystyle\int\frac{\arctan x}{1+x^2}\,\mathrm dx$ | 令 $t=\arctan x$，而非分部积分         |
+| $\displaystyle\int\frac{x^3}{1+x^2}\,\mathrm dx$       | 先拆成 $x-\dfrac{x}{1+x^2}$       |
+| $\displaystyle\int\frac{\mathrm dx}{x^2+2x+5}$          | 分母配方                               |
+| $\displaystyle\int e^x(1+x)\,\mathrm dx$               | 逆用 $(xe^x)'$                   |
+| $\displaystyle\int\frac{\mathrm dx}{\sqrt{1+x^2}}$      | 根式对数型基本公式                          |
+| $\displaystyle\int\sqrt{e^x-1}\,\mathrm dx$            | 令 $t=\sqrt{e^x-1}$             |
+| $\displaystyle\int\sin^3x\,\mathrm dx$                 | 保留一个 $\sin x$，令 $t=\cos x$ |
+| $\displaystyle\int x\ln(1+x^2)\,\mathrm dx$            | 先令 $t=1+x^2$，再分部积分             |
+| $\displaystyle\int\vert x-1\vert \,\mathrm dx$                 | 分段积分或直接构造原函数                       |
+| $f'(\ln x)=h(x)$                                        | 令 $t=\ln x$，恢复导函数              |
+
+如果你能够迅速判断上面这些题目的第一步，就已经建立了不定积分最重要的题型识别能力。
+
+## 考前5分钟速记清单
+
+**13.1 六大核心积分结构**
+
+$$
+\boxed{ \int\frac{f'(x)}{f(x)}\,\mathrm dx =\ln|f(x)|+C }
+$$
+
+$$
+\boxed{ \int\frac{f'(x)}{1+f^2(x)}\,\mathrm dx =\arctan f(x)+C }
+$$
+
+$$
+\boxed{ \int\frac{f'(x)}{\sqrt{1-f^2(x)}}\,\mathrm dx =\arcsin f(x)+C }
+$$
+
+$$
+\boxed{ \int\frac{\mathrm dx}{\sqrt{1+x^2}} =\ln(x+\sqrt{1+x^2})+C }
+$$
+
+$$
+\boxed{\int u\,\mathrm dv=uv-\int v\,\mathrm du}
+$$
+
+$$
+\boxed{ \int e^{ax}[f'(x)+af(x)]\,\mathrm dx =e^{ax}f(x)+C }
+$$
+
+**13.2 五大必背换元**
+
+| 结构                          | 换元                   |
+| --------------------------- | -------------------- |
+| $\sqrt{a^2-x^2}$        | $x=a\sin t$      |
+| $\sqrt{a^2+x^2}$        | $x=a\tan t$      |
+| $\sqrt{x^2-a^2}$        | $x=a\sec t$      |
+| $\sqrt{e^x-1}$          | $t=\sqrt{e^x-1}$ |
+| $a^2\sin^2x+b^2\cos^2x$ | $t=\tan x$       |
+
+**13.3 五大核心解题套路**
+
+| 题型    | 标准套路            |
+| ----- | --------------- |
+| 凑微分   | 找内层函数，检查内层导数    |
+| 分部积分  | 反对幂三指，保证剩余积分更简单 |
+| 有理函数  | 先除法，再分解，再逐项积分   |
+| 分段原函数 | 分段积分、连续拼接、检查导数  |
+| 复合关系  | 恢复自变量或构造链式求导    |
+
+**13.4 最重要的真题复习顺序**
+
+如果只剩30分钟，建议按以下顺序重做或回忆解题过程。
+
+| 优先级 | 真题      | 必须掌握的方法   |
+| --- | ------- | --------- |
+| 1   | 2018年数一 | 根式换元＋分部积分 |
+| 2   | 2016年数一 | 分段原函数连续拼接 |
+| 3   | 2001年数一 | 分部积分＋指数换元 |
+| 4   | 1993年数一 | 分部积分＋根式换元 |
+| 5   | 1994年数一 | 三角换元＋部分分式 |
+| 6   | 2004年数一 | 复合导数与链式法则 |
+| 7   | 2019年数二 | 有理函数部分分式  |
+| 8   | 1997年数二 | 逆用乘积求导    |
+
+其中前六道数一真题最值得优先掌握。
+
+**13.5 考前知识掌握标准**
+
+- 能够熟练写出基本积分公式。
+- 能够识别分母与分子之间的导数关系。
+- 知道何时先换元、何时先分部积分。
+- 能够独立完成部分分式分解。
+- 能够处理指数函数与根式的组合换元。
+- 知道分段原函数必须满足连续性。
+- 能够区分 $f'(g(x))$ 和 $[f(g(x))]'$。
+- 能够通过求导快速检验积分答案。
+- 不遗漏积分常数、绝对值及必要的参数分类。
+
+**本节最终总结**
+
+不定积分表面上题目形式很多，但考研核心方法实际上可以归纳成四种操作：
+
+**凑、换、分、拆。**
+
+| 操作 | 本质                   |
+| -- | -------------------- |
+| 凑  | 逆用链式求导               |
+| 换  | 改变变量，消除复杂结构          |
+| 分  | 逆用乘积求导，降低积分复杂度       |
+| 拆  | 利用代数恒等变形，将复杂积分化为基本积分 |
+
+考场上遇到复杂不定积分，首先观察结构，不要立即展开计算：
+
+**有没有现成导数？能不能通过换元消掉复杂部分？是否含有适合分部积分的反三角函数或对数？能否拆成几个基本积分？**
+
+本节最值得掌握的综合套路，就是2018年数一真题所代表的：
+
+$$
+\boxed{ \text{复杂复合积分} \xrightarrow{\text{换元}} \text{标准乘积积分} \xrightarrow{\text{分部积分}} \text{有理函数积分} \xrightarrow{\text{拆分}} \text{基本积分} }
+$$
+
+掌握这一条主线，再结合分段原函数、有理函数积分与复合导数关系，基本就覆盖了指定真题文档中最重要、最具迁移价值的考法。
+
+考前最后几天，不建议花大量时间钻研复杂递推积分、繁琐万能换元及特殊根式的冷门技巧。**优先保证上述典型真题能够独立完成，然后把不定积分的计算能力迁移到定积分、微分方程及多元函数积分中。**

@@ -1,0 +1,2270 @@
+---
+title: 第二节 定积分
+description: 定积分性质、变限积分、抽象函数积分、积分比较与极限
+---
+
+**真题来源：** [考研核心题目·定积分](https://exam.any1.tech/docs/math/core-questions/01-b69fd298/04-372983cf/02-d1ad5b31/)（59 道核心真题，7 类考点）。
+
+定积分是高等数学中非常值得在考前集中复习的一节。它不仅涉及独立的计算题、选择题和填空题，还会与函数性质、极限、微分方程、二重积分、无穷级数等内容结合考查。
+
+本节最重要的不是掌握更多复杂的积分技巧，而是建立以下意识：
+
+**能够利用性质的，不要硬算；能够通过换元消除复杂结构的，不要直接积分；遇到变限积分，优先考虑求导；遇到抽象函数，优先利用已知条件、对称性和分部积分。**
+
+## 考前复习优先级
+
+以下优先级根据本节核心真题的分布、解题方法的通用性和考场提分价值划分，并非对下一次考试的概率预测。
+
+| 核心考点          | 文档题量 | 复习优先级 |
+| ------------- | ---- | ----- |
+| 变限积分求导、奇偶性及图像 | 12   | ★★★★★ |
+| 积分比较、凸性估计与极限  | 11   | ★★★★★ |
+| 黎曼和、换元与基本定积分  | 9    | ★★★★★ |
+| 奇偶对称、周期及几何意义  | 8    | ★★★★★ |
+| 积分函数方程与累次积分   | 7    | ★★★★  |
+| 分部积分降阶与边界信息   | 6    | ★★★★  |
+| 分段积分、区间平移     | 6    | ★★★★  |
+
+如果只剩 **60分钟** 复习本节，建议分配如下：
+
+- 15分钟：变限积分求导、连续性、可导性、奇偶性。
+- 15分钟：奇偶对称、区间再现、周期性、平移。
+- 10分钟：定积分计算与黎曼和。
+- 10分钟：积分大小比较、积分极限、凸性。
+- 10分钟：抽象函数积分、分部积分降阶、累次积分。
+
+定积分计算技巧与上一节不定积分存在大量重合，因此本节会更侧重于**定积分独有的性质和综合解题套路**。
+
+## 必须掌握的核心知识体系
+
+### 2.1 定积分的定义与可积性
+
+**（1）黎曼和定义 ★★★★★**
+
+将区间 $[a,b]$ 等分成 $n$ 份，每一份的长度为
+
+$$
+\Delta x=\frac{b-a}{n}.
+$$
+
+若 $f(x)$ 在该区间连续，则
+
+$$
+\boxed{ \int_a^b f(x)\,\mathrm dx =\lim_{n\to\infty} \frac{b-a}{n} \sum_{k=1}^n f\left(a+\frac{k(b-a)}n\right) }
+$$
+
+特别地，必须熟记：
+
+$$
+\boxed{ \lim_{n\to\infty}\frac1n \sum_{k=1}^n f\left(\frac kn\right) =\int_0^1f(x)\,\mathrm dx }
+$$
+
+取左端点、右端点或者中点，都不影响连续函数的积分极限。
+
+**识别关键词：** 数列极限、求和符号、$k/n$、$1/n$、$n$ 项相加。
+
+考场上检查三个量：**积分区间、分割份数、每份宽度。**
+
+<Callout type="warn" title="可积性与连续性">
+
+| 函数条件        | 能否推出在闭区间上可积 |
+| ----------- | ----------- |
+| 连续          | 能           |
+| 单调          | 能           |
+| 有界且只有有限个间断点 | 能           |
+| 有界          | 不一定         |
+| 黎曼可积        | 必然有界，但不一定连续 |
+
+必须区分：
+
+$$
+\text{连续}\Rightarrow\text{可积}
+$$
+
+$$
+\text{连续}\Rightarrow\text{存在原函数}
+$$
+
+但可积不一定存在原函数，存在原函数也不一定在闭区间上黎曼可积。
+
+例如阶跃函数有跳跃间断点，可以定积分，但在包含跳跃点的区间上不存在原函数，因为导函数具有介值性。
+
+这一部分掌握结论与典型反例即可，不必花时间复习一般黎曼可积判别定理。
+
+</Callout>
+
+### 2.2 定积分的基本性质 ★★★★★
+
+默认 $a<b$，有关函数可积。
+
+| 性质     | 公式                                                                            |
+| ------ | ----------------------------------------------------------------------------- |
+| 线性性质   | $\displaystyle \int_a^b(\alpha f+\beta g)=\alpha\int_a^bf+\beta\int_a^bg$ |
+| 区间可加性  | $\displaystyle \int_a^bf=\int_a^cf+\int_c^bf$                             |
+| 交换上下限  | $\displaystyle \int_a^bf=-\int_b^af$                                      |
+| 同限积分   | $\displaystyle \int_a^af=0$                                               |
+| 保序性    | $\displaystyle f\leq g\Rightarrow\int_a^bf\leq\int_a^bg$                  |
+| 绝对值不等式 | $\displaystyle \left\lvert \int_a^bf\right\rvert \leq\int_a^b\lvert f\rvert $                 |
+
+**积分估值定理**
+
+若 $m\leq f(x)\leq M$，则
+
+$$
+\boxed{ m(b-a)\leq\int_a^bf(x)\,\mathrm dx \leq M(b-a) }
+$$
+
+特别地，若 $|f(x)|\leq M$，则
+
+$$
+\left|\int_a^bf(x)\,\mathrm dx\right| \leq M(b-a).
+$$
+
+这是处理含参数积分极限的重要工具。
+
+**积分中值定理**
+
+若 $f(x)$ 在 $[a,b]$ 上连续，则存在 $\xi\in(a,b)$，使得
+
+$$
+\boxed{ \int_a^bf(x)\,\mathrm dx=f(\xi)(b-a) }
+$$
+
+推广：若 $f$ 连续，$g$ 可积且不变号，则存在 $\xi\in[a,b]$，使得
+
+$$
+\boxed{ \int_a^bf(x)g(x)\,\mathrm dx =f(\xi)\int_a^bg(x)\,\mathrm dx }
+$$
+
+**使用条件尤其重要：** 权函数 $g(x)$ 不变号。不能对任意变号函数机械使用加权积分中值定理。
+
+**牛顿—莱布尼茨公式**
+
+若 $f$ 在 $[a,b]$ 上连续，$F'(x)=f(x)$，则
+
+$$
+\boxed{ \int_a^bf(x)\,\mathrm dx=F(b)-F(a) }
+$$
+
+定积分结果是一个数（或者关于外部参数的函数），不需要写积分常数 $C$。
+
+### 2.3 定积分的特殊性质：考场快速计算的核心
+
+这一部分必须熟练到看到积分区间就能立即联想到相应公式。
+
+**（1）奇偶对称**
+
+若积分区间为 $[-a,a]$，则
+
+$$
+\boxed{ \int_{-a}^af(x)\,\mathrm dx= \begin{cases} 0,&f(x)\text{为奇函数},\\ 2\displaystyle\int_0^af(x)\,\mathrm dx, &f(x)\text{为偶函数}. \end{cases} }
+$$
+
+若被积函数既非奇函数也非偶函数，则使用对称配对：
+
+$$
+\boxed{ \int_{-a}^af(x)\,\mathrm dx =\int_0^a[f(x)+f(-x)]\,\mathrm dx }
+$$
+
+这个公式比单纯判断奇偶性更通用。
+
+**（2）区间再现公式（对称换元）**
+
+对任意可积函数 $f$，令 $x=a+b-t$，得到
+
+$$
+\boxed{ \int_a^bf(x)\,\mathrm dx =\int_a^bf(a+b-x)\,\mathrm dx }
+$$
+
+两式相加：
+
+$$
+\boxed{ \int_a^bf(x)\,\mathrm dx =\frac12\int_a^b [f(x)+f(a+b-x)]\,\mathrm dx }
+$$
+
+如果两个复杂的函数相加后等于常数或者简单函数，就能直接计算积分。
+
+典型推论：若 $g(x)=g(a+b-x)$，则
+
+$$
+\boxed{ \int_a^bxg(x)\,\mathrm dx =\frac{a+b}{2}\int_a^bg(x)\,\mathrm dx }
+$$
+
+常见母题公式：
+
+$$
+\boxed{ \int_0^{\pi/2}xf(\sin x\cos x)\,\mathrm dx =\frac{\pi}{4} \int_0^{\pi/2}f(\sin x\cos x)\,\mathrm dx }
+$$
+
+**（3）周期函数积分**
+
+如果 $f(x)$ 是以 $T>0$ 为周期的可积函数，则
+
+$$
+\boxed{ \int_x^{x+T}f(t)\,\mathrm dt =\int_0^Tf(t)\,\mathrm dt }
+$$
+
+对正整数 $n$，有
+
+$$
+\int_a^{a+nT}f(x)\,\mathrm dx =n\int_0^Tf(x)\,\mathrm dx.
+$$
+
+**最容易遗忘的重要结论：**
+
+设
+
+$$
+F(x)=\int_0^xf(t)\,\mathrm dt,
+$$
+
+则
+
+$$
+F(x+T)-F(x)=\int_0^Tf(t)\,\mathrm dt.
+$$
+
+因此，在已知 $f$ 以 $T$ 为周期的条件下，
+
+$$
+\boxed{ F(x)\text{以 }T\text{ 为周期} \iff\int_0^Tf(t)\,\mathrm dt=0 }
+$$
+
+也就是说，周期函数的积分函数不一定是周期函数。
+
+例如 $f(x)=1+\sin x$ 以 $2\pi$ 为周期，但
+
+$$
+F(x)=x+1-\cos x
+$$
+
+不是周期函数。
+
+**（4）几何意义**
+
+必须熟记半圆、四分之一圆的积分：
+
+$$
+\boxed{ \int_{-R}^R\sqrt{R^2-x^2}\,\mathrm dx =\frac{\pi R^2}{2} }
+$$
+
+$$
+\boxed{ \int_0^R\sqrt{R^2-x^2}\,\mathrm dx =\frac{\pi R^2}{4} }
+$$
+
+看到
+
+$$
+\sqrt{R^2-(x-c)^2}
+$$
+
+优先想到圆弧、配方、平移、对称性，而不是立即三角换元。
+
+注意定积分与几何面积的区别：
+
+$$
+\int_a^bf(x)\,\mathrm dx =\text{正面积}-\text{负区域的面积}
+$$
+
+$$
+S=\int_a^b|f(x)|\,\mathrm dx.
+$$
+
+**（5）华里士公式**
+
+又称点火公式，对非负整数 $n$：
+
+$$
+I_n=\int_0^{\pi/2}\sin^nx\,\mathrm dx =\int_0^{\pi/2}\cos^nx\,\mathrm dx.
+$$
+
+递推关系：
+
+$$
+\boxed{I_n=\frac{n-1}{n}I_{n-2}} \qquad(n\geq2)
+$$
+
+其中
+
+$$
+I_0=\frac\pi2,\qquad I_1=1.
+$$
+
+考前重点记住：
+
+$$
+\begin{aligned} I_2&=\frac\pi4,&I_3&=\frac23,\\ I_4&=\frac{3\pi}{16},&I_5&=\frac8{15}. \end{aligned}
+$$
+
+没有必要专门背诵复杂的双阶乘形式，记住递推式即可。这一公式在二重积分极坐标计算中也很有价值。
+
+### 2.4 变限积分：本节最重要的综合考点
+
+**（1）基本求导公式**
+
+若 $f(x)$ 连续，则
+
+$$
+F(x)=\int_a^xf(t)\,\mathrm dt
+$$
+
+满足
+
+$$
+\boxed{F'(x)=f(x)}
+$$
+
+如果上限是复合函数：
+
+$$
+\boxed{ \frac{\mathrm d}{\mathrm dx} \int_a^{u(x)}f(t)\,\mathrm dt =f(u(x))u'(x) }
+$$
+
+如果上下限同时变化：
+
+$$
+\boxed{ \frac{\mathrm d}{\mathrm dx} \int_{u(x)}^{v(x)}f(t)\,\mathrm dt =f(v(x))v'(x)-f(u(x))u'(x) }
+$$
+
+口诀：**上限代入乘上限导数，减去下限代入乘下限导数。**
+
+**（2）被积函数也含有参数**
+
+例如
+
+$$
+F(x)=\int_{u(x)}^{v(x)}g(x,t)\,\mathrm dt.
+$$
+
+在 $g$ 和关于 $x$ 的偏导数连续等足以保证公式成立的条件下，
+
+$$
+\begin{aligned} F'(x) ={}&g(x,v(x))v'(x)\\ &-g(x,u(x))u'(x)\\ &+\int_{u(x)}^{v(x)} \frac{\partial g(x,t)}{\partial x}\,\mathrm dt. \end{aligned}
+$$
+
+不过，对于考研数学一，遇到这一类题时优先考虑：
+
+1. 能否把参数提到积分号外？
+2. 能否把被积函数拆成若干项？
+3. 能否通过换元消去被积函数中的参数？
+4. 最后才考虑一般含参积分求导公式。
+
+尤其当题目只给出 $f$ 连续时，不能擅自假设 $f'$ 存在。
+
+<Callout type="warn" title="连续性不等于可导性">
+
+设 $f$ 在闭区间上黎曼可积，
+
+$$
+F(x)=\int_a^xf(t)\,\mathrm dt.
+$$
+
+则 $F(x)$ 一定连续，因为
+
+$$
+|F(x+h)-F(x)| \leq M|h|\to0.
+$$
+
+进一步：
+
+| $f$ 在 $x_0$ 处的性质 | $F$ 在 $x_0$ 处的性质  |
+| ------------------------ | ------------------------- |
+| 连续                       | 可导，且 $F'(x_0)=f(x_0)$ |
+| 可去间断点                    | 可导，导数等于 $f$ 的极限值      |
+| 跳跃间断点                    | 连续，但不可导                   |
+
+其中后两种情况假设存在有限的左右极限。
+
+必须理解下面两个公式：
+
+$$
+F'_-(x_0)=f(x_0^-),
+$$
+
+$$
+F'_+(x_0)=f(x_0^+).
+$$
+
+**积分函数在间断点处是否可导，取决于左右极限是否相等，而不是被积函数在该点的具体取值。**
+
+</Callout>
+
+**（4）变限积分的奇偶性**
+
+设
+
+$$
+F(x)=\int_0^xf(t)\,\mathrm dt.
+$$
+
+利用 $t=-u$，得到
+
+$$
+F(-x)=-\int_0^xf(-u)\,\mathrm du.
+$$
+
+因此：
+
+$$
+\boxed{ f\text{为奇函数}\Rightarrow F\text{为偶函数} }
+$$
+
+$$
+\boxed{ f\text{为偶函数}\Rightarrow F\text{为奇函数} }
+$$
+
+特别注意：偶函数积分得到奇函数，要求这里的固定下限为 $0$，或者等价地选择满足 $F(0)=0$ 的原函数。
+
+**（5）积分函数图像与极值**
+
+当 $f$ 连续时，
+
+$$
+F(x)=\int_a^xf(t)\,\mathrm dt, \qquad F'(x)=f(x).
+$$
+
+| 被积函数 $f$ 的特征 | 积分函数 $F$ 的特征 |
+| ---------------- | ---------------- |
+| $f>0$        | $F$ 单调递增     |
+| $f<0$        | $F$ 单调递减     |
+| $f$ 由正变负     | $F$ 取得极大值    |
+| $f$ 由负变正     | $F$ 取得极小值    |
+| $f$ 恒为零      | $F$ 为常数      |
+| $f'>0$       | $F''>0$      |
+| $f'<0$       | $F''<0$      |
+
+图像题首先找 $F(a)=0$，然后看 $f$ 的正负、增减和累计有向面积。
+
+**不要把 $f$ 的极值点误当成 $F$ 的极值点。**
+
+## 考场题型识别与方法选择
+
+下表建议反复看几遍，训练看到题目结构就能联想到方法。
+
+| 看到的题目结构                                             | 第一反应               |
+| --------------------------------------------------- | ------------------ |
+| $\frac1n\sum f(k/n)$                            | 黎曼和转定积分            |
+| 积分区间为 $[-a,a]$                                  | 奇偶性、对称配对           |
+| $[0,a]$，且存在互补结构                                 | 令 $x=a-t$，两式相加 |
+| 含 $\sin x,\cos x$，区间为 $[0,\pi/2]$           | 令 $x=\pi/2-t$  |
+| $x$ 到 $x+T$ 的周期积分                           | 判断是否为整周期积分         |
+| $\sqrt{R^2-(x-c)^2}$                            | 圆面积、平移对称           |
+| 分段函数、绝对值                                            | 找分界点，再拆积分          |
+| $f(x+T)-f(x)=g(x)$                              | 平移积分区间             |
+| $\ln x$ 或反三角函数乘代数式                              | 分部积分               |
+| $x^mf^{(n)}(x)$                                 | 分部积分降阶             |
+| $\int_a^{u(x)}f(t)\,\mathrm dt$                | 变限积分求导             |
+| 积分号内同时出现 $x,t$                                  | 提参数或换元消参           |
+| 函数方程中有固定上下限积分                                       | 将积分设为未知常数          |
+| $\int_a^b[\int_a^xf(t)\,\mathrm dt]\mathrm dx$ | 分部积分或交换积分次序        |
+| 比较几个积分大小                                            | 比较被积函数，不硬算         |
+| 给出 $f''$ 的符号及函数值                                | 凸性、弦线与切线估计         |
+| $\lim_{n\to\infty}\int f_n(x)\,\mathrm dx$    | 放缩夹逼或分部积分          |
+
+## 历年真题精讲：基础计算与定积分性质
+
+### 题型一：黎曼和与定积分定义
+
+**真题1｜2021年数学一、二（文档题1）**
+
+<Question id="math-method-1213-definite-integral-01" type="single" number="例1" tags="来源:2021年数一、数二, 科目:高等数学, 考点:定积分">
+
+设 $f(x)$ 在 $[0,1]$ 上连续，下列哪个表达式等于 $\displaystyle\int_0^1f(x)\,\mathrm dx$？
+
+<Option>
+
+$$
+\lim_{n\to\infty}\sum_{k=1}^n f\left(\frac{2k-1}{2n}\right)\frac1{2n}
+$$
+
+</Option>
+
+<Option correct>
+
+$$
+\lim_{n\to\infty}\sum_{k=1}^n f\left(\frac{2k-1}{2n}\right)\frac1n
+$$
+
+</Option>
+
+<Option>
+
+$$
+\lim_{n\to\infty}\sum_{k=1}^{2n} f\left(\frac{k-1}{2n}\right)\frac1n
+$$
+
+</Option>
+
+<Option>
+
+$$
+\lim_{n\to\infty}\sum_{k=1}^{2n} f\left(\frac{k}{2n}\right)\frac2n
+$$
+
+</Option>
+
+<Solution>
+
+<Tabs items={["黎曼和定义", "特殊值排除"]}>
+
+<Tab value="黎曼和定义">
+
+**常规解法：**
+
+将 $[0,1]$ 分为 $n$ 等份，每个小区间的长度为 $1/n$，其中点为
+
+$$
+\xi_k=\frac12\left(\frac{k-1}{n}+\frac kn\right) =\frac{2k-1}{2n}.
+$$
+
+所以
+
+$$
+\int_0^1f(x)\,\mathrm dx =\lim_{n\to\infty}\frac1n \sum_{k=1}^nf\left(\frac{2k-1}{2n}\right).
+$$
+
+</Tab>
+
+<Tab value="特殊值排除">
+
+**考场秒杀：特殊值法。**
+
+取 $f(x)\equiv1$，原积分为 $1$。
+
+四个选项分别等于
+
+$$
+\frac12,\quad1,\quad2,\quad4.
+$$
+
+直接排除 A、C、D。
+
+</Tab>
+
+</Tabs>
+**迁移价值：** 对任意连续函数都成立的选择题，经常可以通过 $f(x)=1$、$f(x)=x$、$f(x)=x^2$ 排除错误选项。
+
+</Solution>
+
+</Question>
+
+### 题型二：基本定积分计算
+
+**真题2｜2025年数学一、二、三（文档题2）**
+
+<Question id="math-method-1213-definite-integral-02" type="essay" number="例2" tags="来源:2025年数一、数二、数三, 科目:高等数学, 考点:定积分">
+
+计算
+
+$$
+I=\int_0^1\frac{\mathrm dx} {(x+1)(x^2-2x+2)}.
+$$
+
+<Solution>
+
+**题型识别：** 一次因式乘不可约二次因式，立即想到部分分式分解。
+
+设
+
+$$
+\frac1{(x+1)(x^2-2x+2)} =\frac A{x+1}+\frac{Bx+C}{x^2-2x+2}.
+$$
+
+通分后，
+
+$$
+1=A(x^2-2x+2)+(Bx+C)(x+1).
+$$
+
+比较系数：
+
+$$
+\begin{cases} A+B=0,\\ -2A+B+C=0,\\ 2A+C=1. \end{cases}
+$$
+
+得到
+
+$$
+A=\frac15,\quad B=-\frac15,\quad C=\frac35.
+$$
+
+于是
+
+$$
+I=\frac15\int_0^1 \left(\frac1{x+1} +\frac{-x+3}{x^2-2x+2}\right)\mathrm dx.
+$$
+
+第二个分式要继续拆成导数型与反正切型：
+
+$$
+-x+3=-\frac12(2x-2)+2,
+$$
+
+$$
+x^2-2x+2=(x-1)^2+1.
+$$
+
+故
+
+$$
+\begin{aligned} I =\Bigg[ &\frac15\ln(x+1)\\ &-\frac1{10}\ln(x^2-2x+2)\\ &+\frac25\arctan(x-1) \Bigg]_0^1. \end{aligned}
+$$
+
+代入上下限：
+
+$$
+\begin{aligned} I &=\frac15\ln2+\frac1{10}\ln2 +\frac25\cdot\frac\pi4\\ &=\boxed{\frac3{10}\ln2+\frac\pi{10}}. \end{aligned}
+$$
+
+**母题方法：**
+
+遇到
+
+$$
+\int\frac{mx+n}{ax^2+bx+c}\,\mathrm dx
+$$
+
+先把分子拆为分母导数的倍数加常数。第一部分产生对数，剩余部分通过配方决定使用反正切或者对数型积分。
+
+2025年真题再次体现了基础计算能力的重要性：不需要生僻技巧，但必须具备熟练的代数拆分能力。
+
+</Solution>
+
+</Question>
+
+**真题3｜2022年数学一（文档题3）**
+
+<Question id="math-method-1213-definite-integral-03" type="essay" number="例3" tags="来源:2022年数一, 科目:高等数学, 考点:定积分">
+
+计算
+
+$$
+I=\int_1^{e^2}\frac{\ln x}{\sqrt x}\,\mathrm dx.
+$$
+
+<Solution>
+
+<Tabs items={["平方换元", "直接分部积分"]}>
+
+<Tab value="平方换元">
+
+**第一反应：** 根式与对数同时出现，平方换元后分部积分。
+
+令 $x=t^2$，则
+
+$$
+\mathrm dx=2t\,\mathrm dt,\qquad \ln x=2\ln t.
+$$
+
+上下限变为 $1,e$，于是
+
+$$
+\begin{aligned} I&=4\int_1^e\ln t\,\mathrm dt\\ &=4[t\ln t-t]_1^e\\ &=\boxed4. \end{aligned}
+$$
+
+</Tab>
+
+<Tab value="直接分部积分">
+
+也可以直接分部积分：
+
+$$
+\begin{aligned} I &=[2\sqrt x\ln x]_1^{e^2} -2\int_1^{e^2}\frac{\mathrm dx}{\sqrt x}\\ &=4e-4(e-1)=4. \end{aligned}
+$$
+
+</Tab>
+
+</Tabs>
+**方法选择：** 本题两种方法都很快。若直接分部积分的原函数容易写出，可以不用换元。
+
+</Solution>
+
+</Question>
+
+同类数一真题：
+
+| 年份   | 题目                                                               | 切入点                    |
+| ---- | ---------------------------------------------------------------- | ---------------------- |
+| 2007 | $\displaystyle\int_1^2\frac{e^{1/x}}{x^3}\,\mathrm dx$      | $t=1/x$，再分部积分      |
+| 2010 | $\displaystyle\int_0^{\pi^2}\sqrt x\cos\sqrt x\,\mathrm dx$ | $t=\sqrt x$，两次分部积分 |
+| 1990 | $\displaystyle\int_0^1\frac{\ln(1+x)}{(2-x)^2}\,\mathrm dx$ | 分部积分，再部分分式分解           |
+
+这些真题的核心都是：**先消去复杂复合结构，再把问题变成基本积分。**
+
+### 题型三：奇偶性、隐藏对称性与几何意义
+
+**真题4｜2015年数学一（文档题10）**
+
+<Question id="math-method-1213-definite-integral-04" type="essay" number="例4" tags="来源:2015年数一, 科目:高等数学, 考点:定积分">
+
+计算
+
+$$
+I=\int_{-\pi/2}^{\pi/2} \left(\frac{\sin x}{1+\cos x}+|x|\right) \mathrm dx.
+$$
+
+<Solution>
+
+看到对称区间，首先判断奇偶性。
+
+因为 $\sin x$ 是奇函数，$1+\cos x$ 是偶函数，所以
+
+$$
+\frac{\sin x}{1+\cos x}
+$$
+
+是奇函数，其积分为零。
+
+而 $|x|$ 是偶函数，因此
+
+$$
+\begin{aligned} I&=2\int_0^{\pi/2}x\,\mathrm dx\\ &=[x^2]_0^{\pi/2}\\ &=\boxed{\frac{\pi^2}{4}}. \end{aligned}
+$$
+
+这道题不需要求任何三角函数的原函数。
+
+</Solution>
+
+</Question>
+
+**真题5｜2012年数学一（文档题12）**
+
+<Question id="math-method-1213-definite-integral-05" type="essay" number="例5" tags="来源:2012年数一, 科目:高等数学, 考点:定积分">
+
+计算
+
+$$
+I=\int_0^2x\sqrt{2x-x^2}\,\mathrm dx.
+$$
+
+<Solution>
+
+**最重要的识别特征：** 二次根式可以配方，积分区间关于 $1$ 对称。
+
+<Tabs items={["平移与奇偶性", "区间再现"]}>
+
+<Tab value="平移与奇偶性">
+
+**方法一：平移后利用奇偶性。**
+
+因为
+
+$$
+2x-x^2=1-(x-1)^2,
+$$
+
+令 $t=x-1$，得到
+
+$$
+\begin{aligned} I &=\int_{-1}^1(t+1)\sqrt{1-t^2}\,\mathrm dt\\ &=\int_{-1}^1t\sqrt{1-t^2}\,\mathrm dt +\int_{-1}^1\sqrt{1-t^2}\,\mathrm dt. \end{aligned}
+$$
+
+第一项是奇函数积分，等于零；第二项是单位上半圆的面积。
+
+所以
+
+$$
+\boxed{I=\frac\pi2}.
+$$
+
+</Tab>
+
+<Tab value="区间再现">
+
+**方法二：区间再现，考场更快。**
+
+令 $x=2-t$，则
+
+$$
+I=\int_0^2(2-t)\sqrt{2t-t^2}\,\mathrm dt.
+$$
+
+与原积分相加：
+
+$$
+2I=2\int_0^2\sqrt{2x-x^2}\,\mathrm dx.
+$$
+
+故
+
+$$
+I=\int_0^2\sqrt{1-(x-1)^2}\,\mathrm dx =\frac\pi2.
+$$
+
+</Tab>
+
+</Tabs>
+
+</Solution>
+
+</Question>
+
+**推广母题：**
+
+若 $g(x)$ 关于区间中点对称，即
+
+$$
+g(a+b-x)=g(x),
+$$
+
+那么
+
+$$
+\int_a^bxg(x)\,\mathrm dx =\frac{a+b}{2}\int_a^bg(x)\,\mathrm dx.
+$$
+
+这是非常值得记忆的速算公式。
+
+### 题型四：周期、区间平移及配对
+
+**真题6｜2023年数学一、二（文档题21）**
+
+<Question id="math-method-1213-definite-integral-06" type="essay" number="例6" tags="来源:2023年数一、数二, 科目:高等数学, 考点:定积分">
+
+设连续函数 $f(x)$ 满足
+
+$$
+f(x+2)-f(x)=x,
+$$
+
+且
+
+$$
+\int_0^2f(x)\,\mathrm dx=0,
+$$
+
+求
+
+$$
+I=\int_1^3f(x)\,\mathrm dx.
+$$
+
+<Solution>
+
+**题型识别：** 已知函数平移关系和一个区间的积分，要求另一个区间的积分。
+
+不要试图求出 $f(x)$ 的解析式。
+
+利用区间可加性，直接作差：
+
+$$
+\begin{aligned} I-\int_0^2f(x)\,\mathrm dx &=\int_2^3f(x)\,\mathrm dx -\int_0^1f(x)\,\mathrm dx\\ &=\int_0^1[f(t+2)-f(t)]\,\mathrm dt\\ &=\int_0^1t\,\mathrm dt\\ &=\frac12. \end{aligned}
+$$
+
+因此
+
+$$
+\boxed{I=\frac12}.
+$$
+
+**高度通用的母题结论：**
+
+若
+
+$$
+f(x+T)-f(x)=g(x),
+$$
+
+则令
+
+$$
+H(x)=\int_x^{x+T}f(t)\,\mathrm dt.
+$$
+
+求导得到
+
+$$
+\boxed{H'(x)=g(x)}.
+$$
+
+从而
+
+$$
+\boxed{ H(x)=H(0)+\int_0^xg(t)\,\mathrm dt }
+$$
+
+对本题而言，
+
+$$
+H'(x)=x,\qquad H(0)=0,
+$$
+
+所以 $H(x)=x^2/2$，所求就是 $H(1)=1/2$。
+
+这是将变限积分和函数平移结合起来的经典题型。
+
+</Solution>
+
+</Question>
+
+**真题7｜1997年数学一、二（文档题15）**
+
+<Question id="math-method-1213-definite-integral-07" type="essay" number="例7" tags="来源:1997年数一、数二, 科目:高等数学, 考点:定积分">
+
+设
+
+$$
+F(x)=\int_x^{x+2\pi}e^{\sin t}\sin t\,\mathrm dt,
+$$
+
+判断它是正常数、负常数、零还是非常数。
+
+<Solution>
+
+先判断被积函数以 $2\pi$ 为周期。
+
+因此
+
+$$
+F'(x)=0,
+$$
+
+即 $F(x)$ 为常数。
+
+接下来需要判断常数的正负。
+
+**最快方法：利用指数基本不等式。**
+
+对任意实数 $u$，都有
+
+$$
+u(e^u-1)\geq0,
+$$
+
+且 $u\neq0$ 时严格大于零。
+
+令 $u=\sin t$，则
+
+$$
+\begin{aligned} F(0) &=\int_0^{2\pi}\sin t\,\mathrm dt\\ &\quad+\int_0^{2\pi} \sin t(e^{\sin t}-1)\,\mathrm dt\\ &>0. \end{aligned}
+$$
+
+所以
+
+$$
+\boxed{F(x)\text{为正常数}}.
+$$
+
+也可以将 $[0,\pi]$ 与 $[\pi,2\pi]$ 配对，得到
+
+$$
+F(0)=\int_0^\pi \sin t(e^{\sin t}-e^{-\sin t})\,\mathrm dt>0.
+$$
+
+**易错点：** 整周期积分为常数，不代表积分为零。必须继续分析被积函数。
+
+</Solution>
+
+</Question>
+
+## 历年真题精讲：变限积分与抽象函数
+
+### 题型五：变限积分求导与消参换元
+
+**真题8｜1998年数学一、二（文档题26）**
+
+<Question id="math-method-1213-definite-integral-08" type="essay" number="例8" tags="来源:1998年数一、数二, 科目:高等数学, 考点:定积分">
+
+设 $f(x)$ 连续，求
+
+$$
+\frac{\mathrm d}{\mathrm dx} \int_0^xtf(x^2-t^2)\,\mathrm dt.
+$$
+
+<Solution>
+
+**关键难点：** 不仅积分上限含 $x$，被积函数也含 $x$。
+
+如果直接对 $f(x^2-t^2)$ 求导，就需要 $f'$ 存在，但题目只说 $f$ 连续，因此不能这样做。
+
+**正确方法：先换元。**
+
+令
+
+$$
+u=x^2-t^2,\qquad \mathrm du=-2t\,\mathrm dt.
+$$
+
+于是
+
+$$
+\begin{aligned} \int_0^xtf(x^2-t^2)\,\mathrm dt &=-\frac12\int_{x^2}^0f(u)\,\mathrm du\\ &=\frac12\int_0^{x^2}f(u)\,\mathrm du. \end{aligned}
+$$
+
+现在直接对变上限积分求导：
+
+$$
+\begin{aligned} F'(x) &=\frac12f(x^2)\cdot2x\\ &=\boxed{xf(x^2)}. \end{aligned}
+$$
+
+**母题识别：** 当抽象函数中含有 $x^2-t^2$、$x-t$、$2x-t$ 等结构时，尝试将整个复合表达式设为新的积分变量。
+
+例如：
+
+$$
+\int_0^xf(x-t)\,\mathrm dt =\int_0^xf(u)\,\mathrm du.
+$$
+
+很多看似复杂的含参积分，通过这一步就能变成普通变上限积分。
+
+</Solution>
+
+</Question>
+
+**真题9｜1995年数学一（文档题25）**
+
+<Question id="math-method-1213-definite-integral-09" type="essay" number="例9" tags="来源:1995年数一, 科目:高等数学, 考点:定积分">
+
+计算
+
+$$
+\frac{\mathrm d}{\mathrm dx} \int_{x^2}^0x\cos(t^2)\,\mathrm dt.
+$$
+
+<Solution>
+
+此题的参数 $x$ 可以直接提到积分号外。
+
+$$
+F(x)=x\int_{x^2}^0\cos(t^2)\,\mathrm dt.
+$$
+
+使用乘积求导：
+
+$$
+\begin{aligned} F'(x) &=\int_{x^2}^0\cos(t^2)\,\mathrm dt\\ &\quad+x[-\cos(x^4)\cdot2x]\\ &=\boxed{ \int_{x^2}^0\cos(t^2)\,\mathrm dt -2x^2\cos(x^4) }. \end{aligned}
+$$
+
+本题最容易漏掉第一项，或者把 $\cos(x^4)$ 错写为 $\cos(x^2)$。
+
+</Solution>
+
+</Question>
+
+### 题型六：积分函数的连续性、可导性与周期性
+
+**真题10｜2013年数学二（文档题30）**
+
+<Question id="math-method-1213-definite-integral-10" type="essay" number="例10" tags="来源:2013年数二, 科目:高等数学, 考点:定积分">
+
+设
+
+$$
+f(x)= \begin{cases} \sin x,&0\leq x<\pi,\\ 2,&\pi\leq x\leq2\pi, \end{cases}
+$$
+
+$$
+F(x)=\int_0^xf(t)\,\mathrm dt.
+$$
+
+判断 $F(x)$ 在 $x=\pi$ 处的连续性和可导性。
+
+<Solution>
+
+**第一步：判断连续性。**
+
+由于 $f$ 有界且分段连续，故可积，积分函数 $F$ 必然连续。
+
+**第二步：判断左右导数。**
+
+$$
+F'_-(\pi)=\lim_{x\to\pi^-}f(x)=0,
+$$
+
+$$
+F'_+(\pi)=\lim_{x\to\pi^+}f(x)=2.
+$$
+
+左右导数不相等，因此
+
+$$
+\boxed{F(x)\text{在 }x=\pi\text{ 处连续但不可导}}.
+$$
+
+也可以直接计算分段函数：
+
+$$
+F(x)= \begin{cases} 1-\cos x,&0\leq x\leq\pi,\\ 2+2(x-\pi),&\pi<x\leq2\pi. \end{cases}
+$$
+
+两段在连接处的函数值均为 $2$，但斜率分别是 $0$ 与 $2$。
+
+**考前一定要记住：积分能够消除被积函数的跳跃间断，但不一定消除不可导性。**
+
+</Solution>
+
+</Question>
+
+**真题11｜2008年数学一（文档题33）**
+
+<Question id="math-method-1213-definite-integral-11" type="essay" number="例11" tags="来源:2008年数一, 科目:高等数学, 考点:定积分">
+
+设 $f(x)$ 连续。
+
+（1）利用定义证明
+
+$$
+F(x)=\int_0^xf(t)\,\mathrm dt
+$$
+
+可导，且 $F'(x)=f(x)$。
+
+（2）若 $f(x)$ 以 $2$ 为周期，证明
+
+$$
+G(x)=2\int_0^xf(t)\,\mathrm dt -x\int_0^2f(t)\,\mathrm dt
+$$
+
+也以 $2$ 为周期。
+
+<Solution>
+
+**第一问：使用导数定义和积分中值定理。**
+
+$$
+\begin{aligned} F'(x) &=\lim_{h\to0}\frac{F(x+h)-F(x)}h\\ &=\lim_{h\to0}\frac1h\int_x^{x+h}f(t)\,\mathrm dt. \end{aligned}
+$$
+
+由积分中值定理，存在介于 $x$ 与 $x+h$ 之间的 $\xi_h$，使得
+
+$$
+\frac1h\int_x^{x+h}f(t)\,\mathrm dt =f(\xi_h).
+$$
+
+当 $h\to0$ 时，$\xi_h\to x$，又因为 $f$ 连续，所以
+
+$$
+\boxed{F'(x)=f(x)}.
+$$
+
+**第二问：周期性直接作差。**
+
+记
+
+$$
+A=\int_0^2f(t)\,\mathrm dt.
+$$
+
+则
+
+$$
+\begin{aligned} G(x+2)-G(x) &=2\int_x^{x+2}f(t)\,\mathrm dt-2A\\ &=2A-2A\\ &=0. \end{aligned}
+$$
+
+因此 $G(x)$ 以 $2$ 为周期。
+
+**必须掌握的推广：**
+
+对于以 $T$ 为周期的连续函数 $f$，令其周期平均值为
+
+$$
+\bar f=\frac1T\int_0^Tf(t)\,\mathrm dt.
+$$
+
+那么
+
+$$
+\boxed{ G(x)=\int_0^xf(t)\,\mathrm dt-\bar f x }
+$$
+
+必定以 $T$ 为周期。
+
+本质是减去积分函数中的线性增长部分，使每个周期的积分增量为零。
+
+</Solution>
+
+</Question>
+
+### 题型七：积分函数方程
+
+**真题12｜1989年数学一、二（文档题36）**
+
+<Question id="math-method-1213-definite-integral-12" type="essay" number="例12" tags="来源:1989年数一、数二, 科目:高等数学, 考点:定积分">
+
+设连续函数 $f(x)$ 满足
+
+$$
+f(x)=x+2\int_0^1f(t)\,\mathrm dt,
+$$
+
+求 $f(x)$。
+
+<Solution>
+
+这里的积分上下限均为常数，所以整个积分是一个常数。
+
+设
+
+$$
+A=\int_0^1f(t)\,\mathrm dt.
+$$
+
+则
+
+$$
+f(x)=x+2A.
+$$
+
+在 $[0,1]$ 上积分，
+
+$$
+A=\frac12+2A.
+$$
+
+解得
+
+$$
+A=-\frac12.
+$$
+
+所以
+
+$$
+\boxed{f(x)=x-1}.
+$$
+
+</Solution>
+
+</Question>
+
+**积分函数方程的统一处理方法**
+
+| 题目结构                                                        | 解题方法                    |
+| ----------------------------------------------------------- | ----------------------- |
+| $\displaystyle f(x)=g(x)+h(x)\int_a^bf(t)\,\mathrm dt$ | 设积分为常数，两边积分             |
+| $\displaystyle f(x)=g(x)+\int_a^xf(t)\,\mathrm dt$     | 两边求导，转化为微分方程            |
+| $\displaystyle \int_a^xf(t)\,\mathrm dt=g(x)$          | 两边求导得到 $f(x)=g'(x)$ |
+| $\displaystyle \int_0^xf(x-t)\,\mathrm dt=g(x)$        | 先换元，再求导                 |
+
+对于第一类，可以直接得到通用公式。
+
+设
+
+$$
+f(x)=g(x)+h(x)\int_a^bf(t)\,\mathrm dt.
+$$
+
+只要分母非零，就有
+
+$$
+\boxed{ \int_a^bf(t)\,\mathrm dt =\frac{\displaystyle\int_a^bg(x)\,\mathrm dx} {1-\displaystyle\int_a^bh(x)\,\mathrm dx} }
+$$
+
+记住思路比背公式更重要。
+
+### 题型八：积分套积分、分部积分消去抽象函数
+
+**真题13｜2013年数学一（文档题41，重点大题）**
+
+<Question id="math-method-1213-definite-integral-13" type="essay" number="例13" tags="来源:2013年数一, 科目:高等数学, 考点:定积分">
+
+计算
+
+$$
+I=\int_0^1\frac{f(x)}{\sqrt x}\,\mathrm dx,
+$$
+
+其中
+
+$$
+f(x)=\int_1^x\frac{\ln(1+t)}t\,\mathrm dt.
+$$
+
+<Solution>
+
+**这是一道值得重点复习的母题。**
+
+题目给出 $f(x)$ 的变上限积分表达式，直接计算 $f(x)$ 非常困难，但 $f'(x)$ 极为简单。
+
+**第一步：求导获取可利用的信息。**
+
+$$
+f'(x)=\frac{\ln(1+x)}x,\qquad f(1)=0.
+$$
+
+**第二步：分部积分消去 $f(x)$。**
+
+取
+
+$$
+u=f(x),\qquad \mathrm dv=\frac{\mathrm dx}{\sqrt x},
+$$
+
+得到
+
+$$
+\begin{aligned} I &=[2\sqrt x f(x)]_0^1 -2\int_0^1\sqrt x f'(x)\,\mathrm dx\\ &=-2\int_0^1 \frac{\ln(1+x)}{\sqrt x}\,\mathrm dx. \end{aligned}
+$$
+
+这里边界项为零，因为 $f(1)=0$，且 $f(x)$ 在 $0$ 附近有界。
+
+原式在 $x=0$ 为反常积分，严格处理时应先在 $[\varepsilon,1]$ 上分部积分，再令 $\varepsilon\to0^+$。
+
+**第三步：平方换元。**
+
+令 $x=t^2$，则
+
+$$
+I=-4\int_0^1\ln(1+t^2)\,\mathrm dt.
+$$
+
+**第四步：再次分部积分。**
+
+$$
+\begin{aligned} \int_0^1\ln(1+t^2)\,\mathrm dt &=[t\ln(1+t^2)]_0^1 -\int_0^1\frac{2t^2}{1+t^2}\,\mathrm dt\\ &=\ln2-2\int_0^1 \left(1-\frac1{1+t^2}\right)\mathrm dt\\ &=\ln2-2+\frac\pi2. \end{aligned}
+$$
+
+因此
+
+$$
+\boxed{I=8-4\ln2-2\pi}.
+$$
+
+**第二种方法：交换积分次序。**
+
+对于数学一，也可以写为
+
+$$
+I=-\int_0^1\int_x^1 \frac{\ln(1+t)}{\sqrt x\,t} \,\mathrm dt\,\mathrm dx.
+$$
+
+积分区域为 $0\leq x\leq t\leq1$，交换次序得到
+
+$$
+\begin{aligned} I &=-\int_0^1\frac{\ln(1+t)}t \left(\int_0^t\frac{\mathrm dx}{\sqrt x}\right) \mathrm dt\\ &=-2\int_0^1 \frac{\ln(1+t)}{\sqrt t}\,\mathrm dt. \end{aligned}
+$$
+
+与分部积分结果完全一致。
+
+</Solution>
+
+</Question>
+
+**累次积分必须记住的两个公式**
+
+设 $f$ 连续，则
+
+$$
+\boxed{ \int_a^b\left(\int_a^xf(t)\,\mathrm dt\right) \mathrm dx =\int_a^b(b-t)f(t)\,\mathrm dt }
+$$
+
+以及
+
+$$
+\boxed{ \int_a^b\left(\int_b^xf(t)\,\mathrm dt\right) \mathrm dx =-\int_a^b(t-a)f(t)\,\mathrm dt }
+$$
+
+更一般地：
+
+$$
+\boxed{ \int_a^bg(x)\int_a^xf(t)\,\mathrm dt\,\mathrm dx =\int_a^bf(t)\int_t^bg(x)\,\mathrm dx\,\mathrm dt }
+$$
+
+**方法选择：**
+
+- 外层权函数容易积分，且边界项容易消失：优先分部积分。
+- 积分区域简单，内外层变量容易分离：优先交换积分次序。
+
+2019年数学二、三的相关真题也使用了相同方法，说明这种题型具有很强的迁移价值。
+
+### 题型九：高阶导数的分部积分降阶
+
+**真题14｜2018年数学一（文档题44）**
+
+<Question id="math-method-1213-definite-integral-14" type="essay" number="例14" tags="来源:2018年数一, 科目:高等数学, 考点:定积分">
+
+设 $f(x)$ 具有二阶连续导数，曲线 $y=f(x)$ 经过 $(0,0)$，且与 $y=2^x$ 在 $(1,2)$ 处相切，求
+
+$$
+I=\int_0^1xf''(x)\,\mathrm dx.
+$$
+
+<Solution>
+
+**题型识别：** 高阶导数积分，同时给出切线、交点等几何信息。
+
+首先将几何信息转化为端点条件：
+
+$$
+f(0)=0,\qquad f(1)=2,
+$$
+
+$$
+f'(1)=2\ln2.
+$$
+
+再利用分部积分降阶：
+
+$$
+\begin{aligned} I&=[xf'(x)]_0^1-\int_0^1f'(x)\,\mathrm dx\\ &=f'(1)-f(1)+f(0)\\ &=\boxed{2(\ln2-1)}. \end{aligned}
+$$
+
+完全不需要知道 $f(x)$ 的具体表达式。
+
+</Solution>
+
+</Question>
+
+**真题15｜2005年数学一、二（文档题47，综合母题）**
+
+<Question id="math-method-1213-definite-integral-15" type="essay" number="例15" tags="来源:2005年数一、数二, 科目:高等数学, 考点:定积分">
+
+已知曲线 $y=f(x)$ 经过 $(0,0)$ 与 $(3,2)$，其中 $(3,2)$ 是拐点。
+
+曲线在这两点处的切线相交于 $(2,4)$，且 $f(x)$ 具有三阶连续导数，求
+
+$$
+I=\int_0^3(x^2+x)f'''(x)\,\mathrm dx.
+$$
+
+<Solution>
+
+**第一步：提取函数值、导数值。**
+
+$$
+f(0)=0,\qquad f(3)=2.
+$$
+
+利用切线斜率：
+
+$$
+f'(0)=\frac{4-0}{2-0}=2,
+$$
+
+$$
+f'(3)=\frac{4-2}{2-3}=-2.
+$$
+
+由于 $x=3$ 是拐点，且 $f''$ 连续，因此
+
+$$
+f''(3)=0.
+$$
+
+**第二步：第一次分部积分。**
+
+$$
+\begin{aligned} I&=[(x^2+x)f''(x)]_0^3\\ &\quad-\int_0^3(2x+1)f''(x)\,\mathrm dx. \end{aligned}
+$$
+
+注意边界项为零，因为
+
+$$
+f''(3)=0,\qquad (x^2+x)|_{x=0}=0.
+$$
+
+所以
+
+$$
+I=-\int_0^3(2x+1)f''(x)\,\mathrm dx.
+$$
+
+**第三步：再次分部积分。**
+
+$$
+\begin{aligned} I &=-[(2x+1)f'(x)]_0^3 +2\int_0^3f'(x)\,\mathrm dx\\ &=-7f'(3)+f'(0)+2[f(3)-f(0)]\\ &=14+2+4\\ &=\boxed{20}. \end{aligned}
+$$
+
+</Solution>
+
+</Question>
+
+**这一类题的统一套路**
+
+看到
+
+$$
+\int_a^bP(x)f^{(n)}(x)\,\mathrm dx
+$$
+
+其中 $P(x)$ 是低次多项式，立即使用分部积分：
+
+$$
+\int_a^bP(x)f^{(n)}(x)\,\mathrm dx =[P(x)f^{(n-1)}(x)]_a^b -\int_a^bP'(x)f^{(n-1)}(x)\,\mathrm dx.
+$$
+
+反复分部积分，一方面降低 $f$ 的导数阶数，另一方面降低多项式次数，直到只剩下已知的边界信息。
+
+特别注意几何条件的转换：
+
+| 题目条件                           | 数学表达                        |
+| ------------------------------ | --------------------------- |
+| 曲线经过 $(a,b)$               | $f(a)=b$                |
+| 切线斜率为 $k$                  | $f'(a)=k$               |
+| 与 $y=g(x)$ 在 $x=a$ 处相切 | $f(a)=g(a),f'(a)=g'(a)$ |
+| 水平切线                           | $f'(a)=0$               |
+| 拐点且二阶导数连续                      | $f''(a)=0$              |
+
+## 历年真题精讲：积分比较、估值与极限
+
+这一部分是选择题快速提分的重要来源，同时与第三模块的微分中值定理和积分不等式证明密切相关。
+
+### 6.1 积分大小比较
+
+**必须熟记的基本不等式**
+
+对于 $x>0$：
+
+$$
+\boxed{ \frac{x}{1+x}<\ln(1+x)<x }
+$$
+
+对于任意实数 $x$：
+
+$$
+\boxed{e^x\geq1+x}
+$$
+
+对于 $0<x<\pi/2$：
+
+$$
+\boxed{\sin x<x<\tan x}
+$$
+
+对于 $0<x<1$：
+
+$$
+x^2<x<\sqrt x.
+$$
+
+对于 $x>1$，后三者顺序相反。
+
+这些不等式在积分大小比较、极限夹逼、不等式证明中反复出现，考前必须熟练。
+
+**真题16｜2022年数学一、二、三（文档题52）**
+
+<Question id="math-method-1213-definite-integral-16" type="essay" number="例16" tags="来源:2022年数一、数二、数三, 科目:高等数学, 考点:定积分">
+
+设
+
+$$
+I_1=\int_0^1\frac{x}{2(1+\cos x)}\,\mathrm dx,
+$$
+
+$$
+I_2=\int_0^1\frac{\ln(1+x)}{1+\cos x}\,\mathrm dx,
+$$
+
+$$
+I_3=\int_0^1\frac{2x}{1+\sin x}\,\mathrm dx.
+$$
+
+比较三个积分的大小。
+
+<Solution>
+
+**第一步：比较 $I_1,I_2$。**
+
+当 $0<x\leq1$ 时，
+
+$$
+\ln(1+x)>\frac{x}{1+x}\geq\frac x2.
+$$
+
+由于分母相同且为正，
+
+$$
+I_1<I_2.
+$$
+
+**第二步：寻找中间函数。**
+
+因为在积分区间上 $\cos x>0$，所以
+
+$$
+\frac{\ln(1+x)}{1+\cos x}<x.
+$$
+
+同时由于 $\sin x<1$，得到
+
+$$
+\frac{2x}{1+\sin x}>x.
+$$
+
+因此
+
+$$
+I_2<\int_0^1x\,\mathrm dx<I_3.
+$$
+
+最终
+
+$$
+\boxed{I_1<I_2<I_3}.
+$$
+
+**最重要的解题技巧：寻找比较桥梁。**
+
+当两个复杂的函数无法直接比较时，尝试寻找 $1,x,x^2,e^x$ 等简单的中间函数。
+
+本题的三个积分都不适合直接计算，但利用性质不到一分钟就能完成。
+
+</Solution>
+
+</Question>
+
+**真题17｜2018年数学一、二、三（文档题55）**
+
+<Question id="math-method-1213-definite-integral-17" type="essay" number="例17" tags="来源:2018年数一、数二、数三, 科目:高等数学, 考点:定积分">
+
+设
+
+$$
+M=\int_{-\pi/2}^{\pi/2} \frac{(1+x)^2}{1+x^2}\,\mathrm dx,
+$$
+
+$$
+N=\int_{-\pi/2}^{\pi/2} \frac{1+x}{e^x}\,\mathrm dx,
+$$
+
+$$
+K=\int_{-\pi/2}^{\pi/2} (1+\sqrt{\cos x})\,\mathrm dx.
+$$
+
+比较三者大小。
+
+<Solution>
+
+**第一步：利用奇偶性计算 $M$。**
+
+$$
+\frac{(1+x)^2}{1+x^2} =1+\frac{2x}{1+x^2}.
+$$
+
+第二项是奇函数，因此
+
+$$
+M=\int_{-\pi/2}^{\pi/2}1\,\mathrm dx=\pi.
+$$
+
+**第二步：利用基本不等式比较 $N$。**
+
+由
+
+$$
+e^x\geq1+x
+$$
+
+得到
+
+$$
+\frac{1+x}{e^x}\leq1.
+$$
+
+除 $x=0$ 外严格小于 $1$，因此
+
+$$
+N<\pi.
+$$
+
+**第三步：判断 $K$。**
+
+由于 $\sqrt{\cos x}\geq0$，且在区间内部严格为正，
+
+$$
+K>\pi.
+$$
+
+所以
+
+$$
+\boxed{K>M>N}.
+$$
+
+这道题尤其适合作为考前母题，因为它同时考查了奇偶性、代数拆分、基本不等式和积分保序性。
+
+文档解析通过对称配对和构造函数证明 $N<\pi$，这里采用了更短的 $e^x\geq1+x$ 解法。
+
+</Solution>
+
+</Question>
+
+### 6.2 凸性与积分估计
+
+当题目给出 $f''(x)$ 的符号以及若干点的函数值时，优先想到凸性，而不是积分计算。
+
+为了避免不同教材对凹凸性名称的使用差异，直接记住几何关系：
+
+| 条件             | 函数图像与弦线、切线的关系 |
+| -------------- | ------------- |
+| $f''(x)>0$ | 曲线在弦线下方、切线上方  |
+| $f''(x)<0$ | 曲线在弦线上方、切线下方  |
+
+若 $f''(x)\geq0$，则有非常重要的积分估计：
+
+$$
+\boxed{ f\left(\frac{a+b}{2}\right) \leq\frac1{b-a}\int_a^bf(x)\,\mathrm dx \leq\frac{f(a)+f(b)}2 }
+$$
+
+称为 Hermite–Hadamard 不等式。
+
+若 $f''(x)>0$，且 $a<b$，则两处均为严格不等式；若 $f''(x)\leq0$，则不等号方向相反。
+
+**真题18｜2017年数学二（文档题53）**
+
+<Question id="math-method-1213-definite-integral-18" type="essay" number="例18" tags="来源:2017年数二, 科目:高等数学, 考点:定积分">
+
+设二阶可导函数 $f(x)$ 满足
+
+$$
+f(-1)=f(1)=1,\qquad f(0)=-1,
+$$
+
+且 $f''(x)>0$。
+
+判断
+
+$$
+\int_{-1}^1f(x)\,\mathrm dx
+$$
+
+的符号。
+
+<Solution>
+
+由于 $f''>0$，曲线在弦线下方。
+
+在 $[-1,0]$ 上，连接 $(-1,1)$ 与 $(0,-1)$ 的弦线为
+
+$$
+y=-2x-1.
+$$
+
+在 $[0,1]$ 上，连接 $(0,-1)$ 与 $(1,1)$ 的弦线为
+
+$$
+y=2x-1.
+$$
+
+因此
+
+$$
+\begin{aligned} \int_{-1}^1f(x)\,\mathrm dx &<\int_{-1}^0(-2x-1)\,\mathrm dx\\ &\quad+\int_0^1(2x-1)\,\mathrm dx\\ &=0. \end{aligned}
+$$
+
+所以
+
+$$
+\boxed{\int_{-1}^1f(x)\,\mathrm dx<0}.
+$$
+
+也可以直接使用上述积分估计公式，分别对 $[-1,0]$ 与 $[0,1]$ 应用。
+
+</Solution>
+
+</Question>
+
+**迁移真题：2018年数学二、三（文档题54）。**
+
+已知
+
+$$
+\int_0^1f(x)\,\mathrm dx=0,\qquad f''(x)>0,
+$$
+
+则必有
+
+$$
+\boxed{f\left(\frac12\right)<0}.
+$$
+
+这是由严格凸性直接推出的。
+
+注意仅仅知道 $f'(x)>0$ 或 $f'(x)<0$，不能得到这一结论。例如
+
+$$
+f(x)=x-\frac12
+$$
+
+严格递增，积分为零，但中点函数值等于零。
+
+### 6.3 含参数积分极限
+
+常见结构可以分成三种：
+
+| 被积函数结构                                              | 优先方法              |
+| --------------------------------------------------- | ----------------- |
+| $x^n$、$[\ln(1+x)]^n$                        | 放缩、夹逼             |
+| $\sin nx,\cos nx$                               | 分部积分，产生 $1/n$ |
+| $\displaystyle\frac1x\int_0^xf(t)\,\mathrm dt$ | 积分中值定理、等价关系       |
+
+**真题19｜2010年数学一、二、三（文档题57）**
+
+<Question id="math-method-1213-definite-integral-19" type="essay" number="例19" tags="来源:2010年数一、数二、数三, 科目:高等数学, 考点:定积分">
+
+设
+
+$$
+u_n=\int_0^1|\ln t|[\ln(1+t)]^n\,\mathrm dt.
+$$
+
+（1）比较 $u_n$ 与
+
+$$
+v_n=\int_0^1t^n|\ln t|\,\mathrm dt
+$$
+
+的大小。
+
+（2）求 $\displaystyle\lim_{n\to\infty}u_n$。
+
+<Solution>
+
+**第一步：使用基本不等式。**
+
+当 $0<t<1$ 时，
+
+$$
+0<\ln(1+t)<t.
+$$
+
+所以
+
+$$
+0<[\ln(1+t)]^n<t^n.
+$$
+
+乘以正因子 $|\ln t|$，再积分得到
+
+$$
+\boxed{0<u_n<v_n}.
+$$
+
+**第二步：计算比较积分。**
+
+因为 $0<t<1$，
+
+$$
+|\ln t|=-\ln t.
+$$
+
+分部积分得
+
+$$
+\begin{aligned} v_n &=-\int_0^1t^n\ln t\,\mathrm dt\\ &=\left[-\frac{t^{n+1}\ln t}{n+1}\right]_0^1 +\frac1{n+1}\int_0^1t^n\,\mathrm dt. \end{aligned}
+$$
+
+由
+
+$$
+\lim_{t\to0^+}t^{n+1}\ln t=0
+$$
+
+得到
+
+$$
+\boxed{v_n=\frac1{(n+1)^2}}.
+$$
+
+**第三步：夹逼定理。**
+
+$$
+0<u_n<\frac1{(n+1)^2}\to0.
+$$
+
+因此
+
+$$
+\boxed{\lim_{n\to\infty}u_n=0}.
+$$
+
+**更快的极限解法：**
+
+如果只要求第二问，可以直接利用
+
+$$
+0<\ln(1+t)\leq\ln2<1
+$$
+
+得到
+
+$$
+0\leq u_n\leq(\ln2)^n \int_0^1|\ln t|\,\mathrm dt=(\ln2)^n\to0.
+$$
+
+根本不需要计算 $v_n$。
+
+但原真题第一问明确要求比较两个积分，因此仍然需要完成相应比较。
+
+</Solution>
+
+</Question>
+
+**真题20｜2009年数学二（文档题58）**
+
+<Question id="math-method-1213-definite-integral-20" type="essay" number="例20" tags="来源:2009年数二, 科目:高等数学, 考点:定积分">
+
+求
+
+$$
+\lim_{n\to\infty}\int_0^1e^{-x}\sin nx\,\mathrm dx.
+$$
+
+<Solution>
+
+看到高频振荡因子 $\sin nx$，优先分部积分。
+
+$$
+\begin{aligned} I_n &=\left[-\frac{e^{-x}\cos nx}{n}\right]_0^1\\ &\quad-\frac1n\int_0^1e^{-x}\cos nx\,\mathrm dx. \end{aligned}
+$$
+
+利用 $|\cos nx|\leq1$，有
+
+$$
+\begin{aligned} |I_n| &\leq\frac{1+e^{-1}}n +\frac1n\int_0^1e^{-x}\,\mathrm dx\\ &=\frac2n\to0. \end{aligned}
+$$
+
+故
+
+$$
+\boxed{\lim_{n\to\infty}I_n=0}.
+$$
+
+**重要推广：** 当 $f$ 在 $[a,b]$ 上连续可导时，
+
+$$
+\lim_{n\to\infty}\int_a^bf(x)\sin nx\,\mathrm dx=0,
+$$
+
+$$
+\lim_{n\to\infty}\int_a^bf(x)\cos nx\,\mathrm dx=0.
+$$
+
+掌握分部积分加放缩的证明方法即可，无须学习更一般的振荡积分理论。
+
+绝不能认为 $\sin nx\to0$，再直接把极限移入积分号，因为其逐点极限通常不存在。
+
+</Solution>
+
+</Question>
+
+## 数一值得额外掌握的三个综合技巧
+
+### 7.1 小区间积分的等价无穷小
+
+设 $f$ 在 $a$ 处连续，则
+
+$$
+\boxed{ \lim_{x\to a} \frac{\displaystyle\int_a^xf(t)\,\mathrm dt} {x-a} =f(a) }
+$$
+
+如果 $f(a)\neq0$，则
+
+$$
+\int_a^xf(t)\,\mathrm dt \sim f(a)(x-a).
+$$
+
+如果 $f(a)=0$，则继续分析被积函数的最低阶非零项。
+
+更一般地，若当 $t\to0^+$ 时
+
+$$
+f(t)\sim ct^\alpha,\qquad c\neq0,\ \alpha>-1,
+$$
+
+则
+
+$$
+\boxed{ \int_0^xf(t)\,\mathrm dt \sim\frac{c}{\alpha+1}x^{\alpha+1} \quad(x\to0^+) }
+$$
+
+例如：
+
+$$
+\int_0^x\sin(t^2)\,\mathrm dt \sim\int_0^xt^2\,\mathrm dt =\frac{x^3}{3}.
+$$
+
+又如
+
+$$
+\int_0^x(1-\cos t)\,\mathrm dt \sim\frac{x^3}{6}.
+$$
+
+这是定积分与第一模块函数极限、无穷小比较结合时非常实用的结论。
+
+### 7.2 对称分式的快速积分
+
+若 $f(x)>0$ 且相关函数连续，则
+
+$$
+I=\int_a^b \frac{f(x)}{f(x)+f(a+b-x)}\,\mathrm dx.
+$$
+
+利用 $x=a+b-t$，有
+
+$$
+I=\int_a^b \frac{f(a+b-x)}{f(x)+f(a+b-x)}\,\mathrm dx.
+$$
+
+相加得到
+
+$$
+2I=b-a.
+$$
+
+因此
+
+$$
+\boxed{I=\frac{b-a}{2}}.
+$$
+
+例如下面这个通用练习母题：
+
+$$
+\int_0^{\pi/2} \frac{\sin^{2026}x} {\sin^{2026}x+\cos^{2026}x} \,\mathrm dx.
+$$
+
+无需展开高次幂，只需令 $x=\pi/2-t$，得到
+
+$$
+\boxed{I=\frac\pi4}.
+$$
+
+这里的高次幂只是干扰项，真正考查的是区间再现。
+
+### 7.3 积分最小二乘与三角正交性
+
+**2014年数学一真题（文档题59）**
+
+<Question id="math-method-1213-definite-integral-21" type="essay" number="例21" tags="来源:2014年数一, 科目:高等数学, 考点:定积分">
+
+若
+
+$$
+J(a,b)=\int_{-\pi}^{\pi} (x-a\cos x-b\sin x)^2\,\mathrm dx
+$$
+
+取得最小值，求相应的
+
+$$
+a\cos x+b\sin x.
+$$
+
+<Solution>
+
+将平方展开，根据奇偶性：
+
+$$
+\int_{-\pi}^\pi x\cos x\,\mathrm dx=0,
+$$
+
+$$
+\int_{-\pi}^\pi\sin x\cos x\,\mathrm dx=0.
+$$
+
+又有
+
+$$
+\int_{-\pi}^\pi\cos^2x\,\mathrm dx =\int_{-\pi}^\pi\sin^2x\,\mathrm dx=\pi,
+$$
+
+$$
+\int_{-\pi}^\pi x\sin x\,\mathrm dx=2\pi.
+$$
+
+因此
+
+$$
+J(a,b)=C+\pi a^2+\pi b^2-4\pi b,
+$$
+
+其中 $C$ 与 $a,b$ 无关。
+
+配方：
+
+$$
+J(a,b)=C-4\pi+\pi a^2+\pi(b-2)^2.
+$$
+
+所以
+
+$$
+a=0,\qquad b=2.
+$$
+
+最终答案为
+
+$$
+\boxed{2\sin x}.
+$$
+
+这一题型不是本节最高优先级，但对于数学一的傅里叶级数、三角函数正交性也有帮助。掌握平方展开、奇偶性消项和配方即可。
+
+</Solution>
+
+</Question>
+
+## 考研定积分常见失分点
+
+<Accordions>
+
+<Accordion title="常见失分点与正确处理">
+
+| 常见错误                          | 正确处理                  |
+| ----------------------------- | --------------------- |
+| 换元后仍使用原来的上下限                  | 被积函数、微分、积分限同时改变       |
+| 倒数换元时漏掉负号                     | 保留负号与新上下限，反转积分限后再消去负号 |
+| 黎曼和只看 $k/n$，忽略权重          | 同时检查取样点、分割份数、区间宽度     |
+| 看到绝对值直接去掉                     | 先找零点，判断是否需要分段         |
+| 将 $\sqrt{A^2}$ 写成 $A$ | 必须写成 $\lvert A\rvert $      |
+| 把偶函数积分认为必然为正                  | 偶性只允许对称化简，不决定正负       |
+| 将定积分直接理解成几何面积                 | 面积使用绝对值，定积分具有符号       |
+| 认为周期函数整周期积分一定为零               | 整周期积分只是与起点无关          |
+| 认为周期函数的原函数必为周期函数              | 需要整周期积分为零             |
+| 被积函数间断，就认为积分函数间断              | 黎曼可积函数的变上限积分一定连续      |
+| 在跳跃点机械使用 $F'=f$           | 判断左右导数                |
+| 变限积分求导遗漏链式系数                  | 代入端点后乘端点导数            |
+| 只给 $f$ 连续却直接使用 $f'$   | 优先换元，消去抽象函数中的参数       |
+| 将固定上下限积分当成变量                  | 设置为未知常数               |
+| 遇到 $f''(x)$ 积分就尝试求具体函数    | 优先分部积分降阶              |
+| 积分大小比较时分别求原函数                 | 优先利用保序性、对称性、基本不等式     |
+| 积分中值定理忽略权函数符号                 | 加权形式要求权函数不变号          |
+| 认为有拐点一定有 $f''=0$          | 需要二阶导数存在并满足相应条件       |
+| 直接交换积分号与极限符号                  | 优先使用夹逼、估值与分部积分        |
+| 端点存在奇性时直接代入                   | 先按反常积分的极限处理           |
+
+</Accordion>
+
+</Accordions>
+
+## 考前速记清单
+
+**9.1 必背公式**
+
+如果考前只能看一页内容，重点看下面这些。
+
+**① 黎曼和**
+
+$$
+\lim_{n\to\infty}\frac1n \sum_{k=1}^nf\left(\frac kn\right) =\int_0^1f(x)\,\mathrm dx
+$$
+
+**② 牛顿—莱布尼茨公式**
+
+$$
+\int_a^bf(x)\,\mathrm dx=F(b)-F(a)
+$$
+
+**③ 定积分换元**
+
+$$
+\int_a^bf(x)\,\mathrm dx =\int_\alpha^\beta f(\varphi(t))\varphi'(t)\,\mathrm dt
+$$
+
+其中 $\varphi(\alpha)=a,\ \varphi(\beta)=b$，并满足通常的换元条件。
+
+**④ 分部积分**
+
+$$
+\int_a^bu\,\mathrm dv =[uv]_a^b-\int_a^bv\,\mathrm du
+$$
+
+**⑤ 对称配对**
+
+$$
+\int_{-a}^af(x)\,\mathrm dx =\int_0^a[f(x)+f(-x)]\,\mathrm dx
+$$
+
+**⑥ 区间再现**
+
+$$
+\int_a^bf(x)\,\mathrm dx =\int_a^bf(a+b-x)\,\mathrm dx
+$$
+
+**⑦ 周期积分**
+
+$$
+\int_x^{x+T}f(t)\,\mathrm dt =\int_0^Tf(t)\,\mathrm dt
+$$
+
+**⑧ 变限积分求导**
+
+$$
+\left[\int_{u(x)}^{v(x)}f(t)\,\mathrm dt\right]' =f(v)v'-f(u)u'
+$$
+
+**⑨ 积分估值**
+
+$$
+m(b-a)\leq\int_a^bf(x)\,\mathrm dx \leq M(b-a)
+$$
+
+**⑩ 积分中值定理**
+
+$$
+\int_a^bf(x)\,\mathrm dx=f(\xi)(b-a)
+$$
+
+**⑪ 累次积分**
+
+$$
+\int_a^b\int_a^xf(t)\,\mathrm dt\,\mathrm dx =\int_a^b(b-t)f(t)\,\mathrm dt
+$$
+
+**⑫ 凸性积分估计（$f''\geq0$）**
+
+$$
+f\left(\frac{a+b}{2}\right) \leq\frac1{b-a}\int_a^bf(x)\,\mathrm dx \leq\frac{f(a)+f(b)}2
+$$
+
+**⑬ 两个常用积分**
+
+$$
+\int_0^1x^n\,\mathrm dx=\frac1{n+1}
+$$
+
+$$
+\int_0^1x^n|\ln x|\,\mathrm dx =\frac1{(n+1)^2} \qquad(n>-1)
+$$
+
+**9.2 必须形成的条件反射**
+
+| 关键词     | 条件反射             |
+| ------- | ---------------- |
+| 对称区间    | 奇偶性              |
+| 互补结构    | 区间再现             |
+| 周期      | 整周期积分            |
+| 平移关系    | 区间平移、积分作差        |
+| 高阶导数    | 分部积分降阶           |
+| 变限积分    | 求导               |
+| 固定上下限积分 | 设常数              |
+| 积分套积分   | 分部积分或换序          |
+| 积分比较    | 被积函数比较           |
+| 二阶导数符号  | 弦线、切线估计          |
+| 参数趋于无穷  | 放缩夹逼             |
+| 高频振荡    | 分部积分产生 $1/n$ |
+| 短区间积分极限 | 中值定理、等价无穷小       |
+
+**最后几天最值得重做的真题**
+
+不建议在考前重新刷完本节59道题。如果时间紧张，优先独立完成以下12道。
+
+| 优先级   | 真题年份        | 文档题号 | 训练目标       |
+| ----- | ----------- | ---- | ---------- |
+| ★★★★★ | 2025 数一、二、三 | 2    | 有理函数定积分计算  |
+| ★★★★★ | 2023 数一、二   | 21   | 平移关系与区间再现  |
+| ★★★★★ | 2022 数一、二、三 | 52   | 积分大小比较     |
+| ★★★★★ | 2022 数一     | 3    | 换元与分部积分    |
+| ★★★★★ | 2021 数一、二   | 1    | 黎曼和定义      |
+| ★★★★★ | 2018 数一     | 44   | 分部积分与边界信息  |
+| ★★★★★ | 2018 数一、二、三 | 55   | 对称性与基本不等式  |
+| ★★★★★ | 2013 数一     | 41   | 积分套积分综合大题  |
+| ★★★★★ | 2012 数一     | 12   | 隐藏对称性与圆面积  |
+| ★★★★★ | 2010 数一、二、三 | 57   | 积分放缩与数列极限  |
+| ★★★★★ | 2008 数一     | 33   | 变限积分与周期性证明 |
+| ★★★★★ | 1998 数一、二   | 26   | 换元消参后求导    |
+
+如果只剩20分钟，则重点重做文档中的第 **2、21、52、44、41、26** 题。这六道题能够覆盖基础积分计算、平移、大小比较、高阶导数降阶、累次积分以及变限积分求导等核心方法。
+
+**考前可以暂时降低优先级的内容：** 特别复杂的三角有理函数积分、一般含参积分求导的严格理论证明、复杂递推积分、低频特殊积分公式，以及大量重复性的基础换元练习。
+
+**本节最终记忆：**
+
+定积分有四个最核心的解题方向：
+
+- **计算题：** 换元、分部、拆分、对称。
+- **性质题：** 奇偶、周期、保序、估值。
+- **抽象函数题：** 求导、降阶、边界、换序。
+- **极限与证明题：** 基本不等式、放缩、夹逼。
+
+尤其要养成一个考场习惯：**拿到定积分题，先观察积分区间和被积函数结构，再决定是否真正进行积分计算。** 这往往比单纯提高计算速度更能节省时间、减少错误。

@@ -1,0 +1,10 @@
+{
+  "title": "考前知识点总结",
+  "pages": [
+    "index",
+    "advanced-math",
+    "linear-algebra",
+    "probability"
+  ],
+  "defaultOpen": false
+}

@@ -1,0 +1,2040 @@
+---
+title: 协方差与相关系数
+description: 协方差与相关系数、二维正态、条件模型、示性变量及样本协方差
+---
+
+**参考题库：** [考研核心题目·概率论与数理统计·第三章第二节 协方差与相关系数](https://exam.any1.tech/docs/math/core-questions/03-611e560f/s-7c720806/02-4ba048c2/)
+
+本节非常值得在考前集中复习。知识点数量不多，核心公式高度统一，但可以与二维随机变量、常见概率分布、独立性、条件概率、样本统计量等知识结合。尤其值得重视的是2020、2021、2022、2024、2025、2026年真题涉及的相关题型。
+
+**本节真正需要掌握的是：如何把复杂的随机变量关系，转化为简单的期望、方差和协方差运算，而不是盲目求联合分布。**
+
+## 一、考情分析与复习重点
+
+指定核心题库将本节划分为五大考点：
+
+| 考点            | 核心真题数量 | 代表性数一真题        | 优先级   |
+| ------------- | ------ | -------------- | ----- |
+| 协方差基础运算与和差变换  | 7      | 2000、2020、2026 | ★★★★★ |
+| 不相关、独立与完全线性相关 | 5      | 1993、2008、2012 | ★★★★★ |
+| 计数与示性变量的相关性   | 4      | 2016、2021      | ★★★★☆ |
+| 样本协方差与相关二次型   | 3      | 2004、2005、2025 | ★★★★☆ |
+| 正态及条件模型的相关性   | 5      | 1994、2022、2024 | ★★★★★ |
+
+上述数量为指定的24道核心真题中的分类数量，包含数一、数三，不代表历年数一全部真题的实际考试频率。
+
+如果你的时间非常有限，建议按照以下顺序复习：
+
+1. 协方差定义、线性运算、方差展开公式。
+2. 独立、不相关、完全相关之间的关系。
+3. 二维正态分布与线性组合。
+4. 条件分布求协方差的快速方法。
+5. 0-1变量、计数变量与样本均值。
+
+建议用 **60～90分钟** 完成本节的集中复习，其中至少一半时间用于真题解法，而不是背诵定义。
+
+## 二、必须掌握的核心知识点
+
+### 2.1 协方差的定义与计算公式
+
+**1. 基本定义**
+
+$$
+\operatorname{Cov}(X,Y) =E\{[X-E(X)][Y-E(Y)]\}
+$$
+
+但考试计算时，几乎总是使用下面这个公式：
+
+$$
+\boxed{\operatorname{Cov}(X,Y) =E(XY)-E(X)E(Y)}
+$$
+
+这是本节最基础、最重要的公式。
+
+反过来也必须会用：
+
+$$
+\boxed{E(XY)=\operatorname{Cov}(X,Y)+E(X)E(Y)}
+$$
+
+特别是当题目要求乘积期望 $E(XY)$，却没有直接给出联合分布时，应考虑通过独立性、不相关性或者方差关系，先求出协方差。
+
+**2. 协方差的基本性质**
+
+以下性质必须熟练到能够直接使用：
+
+| 性质     | 公式                                                                              |
+| ------ | ------------------------------------------------------------------------------- |
+| 对称性    | $\operatorname{Cov}(X,Y)=\operatorname{Cov}(Y,X)$                           |
+| 自身协方差  | $\operatorname{Cov}(X,X)=D(X)$                                              |
+| 常数的协方差 | $\operatorname{Cov}(X,c)=0$                                                 |
+| 常数倍    | $\operatorname{Cov}(aX,bY)=ab\operatorname{Cov}(X,Y)$                       |
+| 加法展开   | $\operatorname{Cov}(X+Y,Z)=\operatorname{Cov}(X,Z)+\operatorname{Cov}(Y,Z)$ |
+
+综合起来：
+
+$$
+\boxed{ \operatorname{Cov}(aX+b,cY+d) =ac\operatorname{Cov}(X,Y) }
+$$
+
+其中 $a,b,c,d$ 为常数。
+
+**记忆方法：协方差可以像代数乘法一样拆开，但相同随机变量配对变成方差，常数配对变成零。**
+
+例如：
+
+$$
+\begin{aligned} &\operatorname{Cov}(2X+Y,X-3Y)\\ ={}&2D(X)-6\operatorname{Cov}(X,Y)\\ &+\operatorname{Cov}(Y,X)-3D(Y)\\ ={}&2D(X)-5\operatorname{Cov}(X,Y)-3D(Y) \end{aligned}
+$$
+
+这类运算不需要知道 $X,Y$ 的具体分布。
+
+### 2.2 方差与协方差的联系
+
+本节另一组必须掌握的公式：
+
+$$
+\boxed{ D(X+Y)=D(X)+D(Y)+2\operatorname{Cov}(X,Y) }
+$$
+
+$$
+\boxed{ D(X-Y)=D(X)+D(Y)-2\operatorname{Cov}(X,Y) }
+$$
+
+一般形式：
+
+$$
+\boxed{ D(aX+bY)=a^2D(X)+b^2D(Y)+2ab\operatorname{Cov}(X,Y) }
+$$
+
+**注意：只有已知 $X,Y$ 不相关或独立时，交叉协方差项才能消失。**
+
+如果题目给出的是和、差的方差，则反过来求协方差：
+
+$$
+\boxed{ \operatorname{Cov}(X,Y) =\frac{D(X+Y)-D(X)-D(Y)}{2} }
+$$
+
+还有一个容易遗忘的快速公式：
+
+$$
+\boxed{ \operatorname{Cov}(X,Y) =\frac{D(X+Y)-D(X-Y)}4 }
+$$
+
+**高频母公式：和与差的协方差**
+
+$$
+\boxed{ \operatorname{Cov}(X+Y,X-Y)=D(X)-D(Y) }
+$$
+
+这个公式非常重要，在2000年数一、1995年数三、2023年数三真题中都有直接体现。
+
+原因是：
+
+$$
+\begin{aligned} &\operatorname{Cov}(X+Y,X-Y)\\ ={}&D(X)-\operatorname{Cov}(X,Y)\\ &+\operatorname{Cov}(Y,X)-D(Y)\\ ={}&D(X)-D(Y) \end{aligned}
+$$
+
+**不要求 $X,Y$ 独立，也不要求正态分布。**
+
+只要具有有限二阶矩，公式就成立。
+
+若 $X,Y$ 独立或不相关，还可以进一步得到：
+
+$$
+\boxed{ \rho_{X+Y,X-Y} =\frac{D(X)-D(Y)}{D(X)+D(Y)} }
+$$
+
+前提是相关系数有定义。
+
+### 2.3 相关系数
+
+**1. 定义**
+
+$$
+\boxed{ \rho_{XY} =\frac{\operatorname{Cov}(X,Y)} {\sqrt{D(X)D(Y)}} }
+$$
+
+要求两个随机变量均具有有限正方差。
+
+因此，求相关系数本质上就是求三个量：
+
+$$
+\boxed{ D(X),\quad D(Y),\quad \operatorname{Cov}(X,Y) }
+$$
+
+已知相关系数时，反向计算协方差：
+
+$$
+\boxed{ \operatorname{Cov}(X,Y)=\rho_{XY}\sigma_X\sigma_Y }
+$$
+
+这里的 $\sigma_X,\sigma_Y$ 是**标准差，而不是方差**。
+
+**2. 取值范围及意义**
+
+$$
+\boxed{-1\leq \rho_{XY}\leq 1}
+$$
+
+| 相关系数            | 含义      |
+| --------------- | ------- |
+| $\rho=1$    | 完全正线性相关 |
+| $0<\rho<1$  | 正相关     |
+| $\rho=0$    | 不相关     |
+| $-1<\rho<0$ | 负相关     |
+| $\rho=-1$   | 完全负线性相关 |
+
+注意：相关系数衡量的是**线性相关程度**，并不是任意形式的依赖关系。
+
+**3. 线性变换对相关系数的影响**
+
+当 $a,c\neq0$ 时：
+
+$$
+\boxed{ \rho_{aX+b,cY+d} =\frac{ac}{|ac|}\rho_{XY} }
+$$
+
+因此，平移不影响相关系数；正数缩放不改变相关系数；单侧乘负数会改变相关系数的符号。
+
+尤其要记住：
+
+$$
+\rho_{X,X}=1,\qquad \rho_{X,-X}=-1
+$$
+
+### 2.4 独立、不相关与完全相关
+
+这是选择题中最容易出现概念陷阱的部分。
+
+**1. 独立一定推出不相关吗？**
+
+在具有有限二阶矩的通常考试条件下：
+
+$$
+X,Y\text{ 独立} \Longrightarrow E(XY)=E(X)E(Y)
+$$
+
+因此：
+
+$$
+\boxed{ X,Y\text{ 独立} \Longrightarrow \operatorname{Cov}(X,Y)=0 }
+$$
+
+但是反过来一般不成立。
+
+$$
+\boxed{ X,Y\text{ 不相关} \not\Longrightarrow X,Y\text{ 独立} }
+$$
+
+考场上可以使用下面的判断逻辑：
+
+````
+```mermaid
+flowchart TD
+ A["计算协方差 Cov(X,Y)"] --> B{"是否为零？"}
+ B -->|"非零"| C["相关，且一定不独立"]
+ B -->|"为零"| D["不相关"]
+ D --> E{"是否联合正态？"}
+ E -->|"是"| F["相互独立"]
+ E -->|"不是或未知"| G["不能仅凭协方差判断独立"]
+
+```
+````
+
+一般情形下，若已经证明协方差为零，还要进一步通过联合分布、边缘分布或者事件概率验证独立性。
+
+**2. 二维正态分布的特殊性质**
+
+若 $(X,Y)$ 服从二维正态分布，则：
+
+$$
+\boxed{ X,Y\text{ 独立} \iff X,Y\text{ 不相关} \iff \rho_{XY}=0 }
+$$
+
+这是本节必须掌握的特殊结论。
+
+注意区分：
+
+- $(X,Y)$ 服从二维正态分布：可以使用上述结论。
+- $X,Y$ 分别服从一维正态分布：不能直接使用上述结论。
+- $X,Y$ 独立且各自服从正态分布：可以推出联合正态。
+
+此外，二维正态随机变量的线性组合仍服从正态分布，其线性变换得到的随机向量仍具有联合正态性质（必要时包含退化情形）。
+
+因此，遇到二维正态的线性组合独立性问题，优先计算协方差，不要去求复杂的联合密度。
+
+**3. 完全线性相关**
+
+若 $X,Y$ 具有有限正方差，则：
+
+$$
+\boxed{ |\rho_{XY}|=1 \iff P(Y=aX+b)=1,\quad a\neq0 }
+$$
+
+且斜率的符号与相关系数一致。
+
+如果已知 $\rho_{XY}=\pm1$，可以直接使用：
+
+$$
+\boxed{ \frac{Y-E(Y)}{\sigma_Y} =\rho_{XY}\frac{X-E(X)}{\sigma_X} \quad\text{几乎处处} }
+$$
+
+从而：
+
+$$
+\boxed{ Y=E(Y)+\rho_{XY}\frac{\sigma_Y}{\sigma_X} [X-E(X)] \quad\text{几乎处处} }
+$$
+
+**看到总和固定、差值固定、确定的线性关系，立即联想到完全相关。**
+
+例如：
+
+$$
+X+Y=10\Longrightarrow \rho_{XY}=-1
+$$
+
+$$
+Y=3X+2\Longrightarrow \rho_{XY}=1
+$$
+
+以上均假设相关系数有定义。
+
+### 2.5 0-1变量与示性变量
+
+这是解决抽球、计数、事件发生次数等题目的重要工具。
+
+设事件 $A$ 的示性变量为：
+
+$$
+I_A= \begin{cases} 1,&A\text{ 发生}\\ 0,&A\text{ 不发生} \end{cases}
+$$
+
+令 $P(A)=p$，则：
+
+$$
+\boxed{ E(I_A)=p,\qquad D(I_A)=p(1-p) }
+$$
+
+由于 $I_A^2=I_A$，计算二阶矩非常方便。
+
+对于两个事件 $A,B$，有：
+
+$$
+I_AI_B=I_{A\cap B}
+$$
+
+因此：
+
+$$
+\boxed{ \operatorname{Cov}(I_A,I_B) =P(AB)-P(A)P(B) }
+$$
+
+进一步得到：
+
+$$
+\boxed{ \rho_{I_A,I_B} = \frac{P(AB)-P(A)P(B)} {\sqrt{P(A)P(\overline A)P(B)P(\overline B)}} }
+$$
+
+**这意味着两个0-1变量的相关系数，只需要计算三个概率：**
+
+$$
+P(A),\qquad P(B),\qquad P(AB)
+$$
+
+不必完整列出联合分布。
+
+**特殊情况一：两个事件互斥**
+
+若 $AB=\varnothing$，则：
+
+$$
+\operatorname{Cov}(I_A,I_B) =-P(A)P(B)
+$$
+
+当两个事件概率均为正时，协方差为负。
+
+**特殊情况二：两个事件独立**
+
+$$
+P(AB)=P(A)P(B)
+$$
+
+因此：
+
+$$
+\operatorname{Cov}(I_A,I_B)=0
+$$
+
+对于两个示性变量，零协方差恰好等价于对应事件独立。这是一般随机变量不具备的特殊性质。
+
+### 2.6 条件分布求协方差的快速方法
+
+**特别重视这一部分：2022年、2024年数一连续出现了具有高度迁移价值的条件分布题型。**
+
+当题目给出 $X$ 的分布，以及在 $X=x$ 条件下 $Y$ 的分布时，传统方法是先求联合密度：
+
+$$
+f_{X,Y}(x,y)=f_X(x)f_{Y\mid X}(y\mid x)
+$$
+
+然后通过二重积分计算相关数字特征。
+
+但如果题目仅要求协方差或相关系数，可以使用更快的方法。
+
+**1. 全期望公式**
+
+$$
+\boxed{E(Y)=E[E(Y\mid X)]}
+$$
+
+$$
+\boxed{E(XY)=E[XE(Y\mid X)]}
+$$
+
+直观理解：固定 $X=x$ 后，先对 $Y$ 求平均，再对 $X$ 求平均。
+
+**2. 全方差公式**
+
+$$
+\boxed{ D(Y)=E[D(Y\mid X)]+D[E(Y\mid X)] }
+$$
+
+它将 $Y$ 的波动分为两部分：固定 $X$ 时自身的波动，以及条件均值随 $X$ 变化产生的波动。
+
+**3. 条件协方差快捷公式**
+
+$$
+\boxed{ \operatorname{Cov}(X,Y) =\operatorname{Cov}(X,E(Y\mid X)) }
+$$
+
+特别地，如果：
+
+$$
+E(Y\mid X)=aX+b
+$$
+
+那么：
+
+$$
+\boxed{ \operatorname{Cov}(X,Y)=aD(X) }
+$$
+
+若进一步知道：
+
+$$
+D(Y\mid X)=c
+$$
+
+其中 $c$ 为常数，则：
+
+$$
+\boxed{D(Y)=a^2D(X)+c}
+$$
+
+从而：
+
+$$
+\boxed{ \rho_{XY} =\frac{a\sqrt{D(X)}}{\sqrt{a^2D(X)+c}} }
+$$
+
+这组公式能够快速处理多种条件正态、条件均匀、条件二项分布问题。
+
+**复习定位：**&#x2060;条件期望和全方差作为快速解题工具掌握即可，不必深入其抽象理论。如果不熟悉，仍然可以通过联合密度和积分完成求解。
+
+## 三、考场题型识别：看到什么，就想到什么
+
+这一部分建议反复阅读，训练看到题目后迅速建立解题方向的能力。
+
+| 题目特征                              | 第一反应                |
+| --------------------------------- | ------------------- |
+| 直接求 $\operatorname{Cov}(X,Y)$ | 计算三个期望              |
+| 已知相关系数、两个方差                       | 还原协方差               |
+| 求 $D(aX+bY)$                  | 展开方差，保留交叉项          |
+| 出现 $X+Y$ 与 $X-Y$          | 和差协方差等于方差之差         |
+| 某两个线性组合独立或不相关                     | 将条件写成协方差为零          |
+| 给出 $(X,Y)$ 二维正态               | 零协方差等价于独立           |
+| 分别给出两个正态分布                        | 警惕不一定联合正态           |
+| 出现 $\rho=\pm1$                | 建立确定的线性关系           |
+| 两个随机变量之和固定                        | 完全负相关               |
+| 给出 $Y=g(X)$                   | 转化为关于 $X$ 的一维期望 |
+| $X$ 关于原点对称，出现 $\|X\|,X^2$ | 利用奇偶性               |
+| 两个随机变量只取0和1                       | 示性变量公式              |
+| 多次独立试验、类别出现次数                     | 拆成示性变量之和            |
+| 给出 $Y\mid X=x$ 的分布            | 条件期望、全方差            |
+| 出现样本均值 $\overline X$          | 展开协方差，仅保留有效配对       |
+| 出现 $X_i-\overline X$          | 样本残差相关性公式           |
+| 方差最大值且系数满足平方和为1                   | 展开二次型，再用基本不等式       |
+
+**一个统一的解题框架**
+
+对于本节绝大多数计算题，可以先记录：
+
+$$
+\begin{aligned} E(X)&=\mu_X\\ E(Y)&=\mu_Y\\ D(X)&=A\\ D(Y)&=B\\ \operatorname{Cov}(X,Y)&=C \end{aligned}
+$$
+
+然后把题目条件全部转化为 $A,B,C$ 的关系。
+
+特别是线性组合题，往往只需要这三个二阶数字特征，不需要概率密度、分布函数或者复杂积分。
+
+## 四、高频真题精讲：协方差基础运算
+
+<Question id="math-method-1213-covariance-correlation-01" type="essay" tags="来源:2026年数学一与数学三, 科目:概率论与数理统计, 考点:独立与乘积期望">
+
+设：
+
+$$
+X\sim P(1),\qquad Y\sim P(3)
+$$
+
+且 $X$ 与 $Y-X$ 相互独立，求：
+
+$$
+E(XY)
+$$
+
+<Solution>
+
+**第一步：识别题型**
+
+题目只给出边缘分布，没有给出联合分布，因此直接求乘积期望并不方便。
+
+关键条件是：
+
+$$
+X\perp(Y-X)
+$$
+
+独立可以转化为协方差为零。
+
+**第二步：提取泊松分布的数字特征**
+
+泊松分布满足：
+
+$$
+Z\sim P(\lambda) \Longrightarrow E(Z)=D(Z)=\lambda
+$$
+
+所以：
+
+$$
+E(X)=1,\qquad D(X)=1,\qquad E(Y)=3
+$$
+
+**第三步：利用独立性求协方差**
+
+$$
+\begin{aligned} 0&=\operatorname{Cov}(X,Y-X)\\ &=\operatorname{Cov}(X,Y)-D(X) \end{aligned}
+$$
+
+于是：
+
+$$
+\operatorname{Cov}(X,Y)=1
+$$
+
+**第四步：求乘积期望**
+
+$$
+\begin{aligned} E(XY) &=\operatorname{Cov}(X,Y)+E(X)E(Y)\\ &=1+1\times3\\ &=\boxed{4} \end{aligned}
+$$
+
+**更快的解法**
+
+直接拆开：
+
+$$
+\begin{aligned} E(XY) &=E[X(X+Y-X)]\\ &=E(X^2)+E[X(Y-X)]\\ &=E(X^2)+E(X)E(Y-X)\\ &=2+1\times2\\ &=4 \end{aligned}
+$$
+
+**母题迁移**
+
+如果已知 $X$ 与 $aX+bY$ 不相关，那么：
+
+$$
+\boxed{ aD(X)+b\operatorname{Cov}(X,Y)=0 }
+$$
+
+若 $b\neq0$，直接得到：
+
+$$
+\boxed{ \operatorname{Cov}(X,Y)=-\frac abD(X) }
+$$
+
+这类题的本质是利用特殊的独立或不相关条件，反求原随机变量的协方差。
+
+**易错点：独立的是 $X$ 和** $Y-X$**，不是 $X$ 和** $Y$**。**
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-covariance-correlation-02" type="essay" tags="来源:2000年数学一, 科目:概率论与数理统计, 考点:和差不相关">
+
+设 $(X,Y)$ 服从二维正态分布，令：
+
+$$
+U=X+Y,\qquad V=X-Y
+$$
+
+求 $U,V$ 不相关的充分必要条件。
+
+<Solution>
+
+**快速解法**
+
+直接使用母公式：
+
+$$
+\operatorname{Cov}(U,V)=D(X)-D(Y)
+$$
+
+因此：
+
+$$
+\boxed{ U,V\text{ 不相关} \iff D(X)=D(Y) }
+$$
+
+即：
+
+$$
+\boxed{ E(X^2)-[E(X)]^2 =E(Y^2)-[E(Y)]^2 }
+$$
+
+**这道题真正值得记住的结论**
+
+| 题目条件                  | 能够推出的结论       |
+| --------------------- | ------------- |
+| $D(X)=D(Y)$       | 和差变量不相关       |
+| $X,Y$ 同分布且方差有限    | 和差变量不相关       |
+| $X,Y$ 独立同分布       | 和差变量不相关，但未必独立 |
+| $(X,Y)$ 二维正态且方差相等 | 和差变量独立        |
+
+最后一行的独立性，来自联合正态的特殊性质，而不是仅仅来自方差相等。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-covariance-correlation-03" type="essay" tags="来源:2023年数学三, 科目:概率论与数理统计, 考点:和差相关系数">
+
+设 $X,Y$ 独立，且：
+
+$$
+X\sim B(1,p),\qquad Y\sim B(2,p)
+$$
+
+求 $X+Y$ 与 $X-Y$ 的相关系数。
+
+<Solution>
+
+因为：
+
+$$
+D(X)=p(1-p),\qquad D(Y)=2p(1-p)
+$$
+
+直接代入：
+
+$$
+\begin{aligned} \rho_{X+Y,X-Y} &=\frac{D(X)-D(Y)}{D(X)+D(Y)}\\ &=\frac{-p(1-p)}{3p(1-p)}\\ &=\boxed{-\frac13} \end{aligned}
+$$
+
+考场熟练后，这类题可以在几十秒内完成。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-covariance-correlation-04" type="essay" tags="来源:2020年数学一, 科目:概率论与数理统计, 考点:函数协方差">
+
+设：
+
+$$
+X\sim U\left(-\frac\pi2,\frac\pi2\right)
+$$
+
+且：
+
+$$
+Y=\sin X
+$$
+
+求 $\operatorname{Cov}(X,Y)$。
+
+<Solution>
+
+**第一步：识别为一维函数期望**
+
+因为 $Y$ 完全由 $X$ 确定，所以不需要求 $(X,Y)$ 的联合密度。
+
+直接写：
+
+$$
+\operatorname{Cov}(X,\sin X) =E(X\sin X)-E(X)E(\sin X)
+$$
+
+**第二步：利用奇偶性**
+
+$X$ 关于原点对称，且 $x,\sin x$ 都是奇函数，因此：
+
+$$
+E(X)=0,\qquad E(\sin X)=0
+$$
+
+故：
+
+$$
+\operatorname{Cov}(X,\sin X)=E(X\sin X)
+$$
+
+**第三步：计算积分**
+
+由于 $x\sin x$ 是偶函数：
+
+$$
+\begin{aligned} E(X\sin X) &=\frac1\pi \int_{-\pi/2}^{\pi/2}x\sin x\,dx\\ &=\frac2\pi\int_0^{\pi/2}x\sin x\,dx\\ &=\frac2\pi[-x\cos x+\sin x]_0^{\pi/2}\\ &=\boxed{\frac2\pi} \end{aligned}
+$$
+
+**母题规律**
+
+若 $X$ 关于原点对称，相关期望均存在，则：
+
+| 函数形式            | 可以直接得到                             |
+| --------------- | ---------------------------------- |
+| $g(x)$ 为奇函数 | $E[g(X)]=0$                    |
+| $g(x)$ 为偶函数 | $E[Xg(X)]=0$                   |
+| $g(x)$ 为偶函数 | $\operatorname{Cov}(X,g(X))=0$ |
+
+尤其是：
+
+$$
+\boxed{ \operatorname{Cov}(X,X^2)=0 }
+$$
+
+$$
+\boxed{ \operatorname{Cov}(X,|X|)=0 }
+$$
+
+以上结论要求相应矩存在。
+
+但不能由此推出独立。
+
+</Solution>
+
+</Question>
+
+## 五、高频真题精讲：独立性与完全相关
+
+<Question id="math-method-1213-covariance-correlation-05" type="essay" tags="来源:1993年数学一, 科目:概率论与数理统计, 考点:不相关与独立">
+
+设随机变量 $X$ 的密度为：
+
+$$
+f(x)=\frac12e^{-|x|},\qquad x\in\mathbb R
+$$
+
+求：
+
+（1）$E(X)$ 与 $D(X)$。
+
+（2）$X$ 与 $|X|$ 是否不相关。
+
+（3）$X$ 与 $|X|$ 是否独立。
+
+<Solution>
+
+**第一问：数学期望与方差**
+
+由于密度为偶函数：
+
+$$
+E(X)=0
+$$
+
+二阶矩：
+
+$$
+\begin{aligned} E(X^2) &=\frac12\int_{-\infty}^{+\infty}x^2e^{-|x|}\,dx\\ &=\int_0^{+\infty}x^2e^{-x}\,dx\\ &=2 \end{aligned}
+$$
+
+因此：
+
+$$
+\boxed{D(X)=2}
+$$
+
+这里用到了常见积分：
+
+$$
+\int_0^\infty x^ne^{-x}\,dx=n!
+$$
+
+其中 $n$ 为非负整数。
+
+**第二问：判断是否不相关**
+
+$$
+\operatorname{Cov}(X,|X|) =E(X|X|)-E(X)E(|X|)
+$$
+
+因为 $x|x|$ 为奇函数，所以：
+
+$$
+E(X|X|)=0
+$$
+
+加上 $E(X)=0$，得到：
+
+$$
+\boxed{\operatorname{Cov}(X,|X|)=0}
+$$
+
+因此二者不相关。
+
+**第三问：判断独立性**
+
+不能由零协方差推出独立。
+
+构造两个事件：
+
+$$
+A=\{X>1\},\qquad B=\{|X|\leq1\}
+$$
+
+显然：
+
+$$
+P(A)>0,\qquad P(B)>0
+$$
+
+但是两个事件不可能同时发生，因此：
+
+$$
+P(AB)=0\neq P(A)P(B)
+$$
+
+所以：
+
+$$
+\boxed{X\text{ 与 }|X|\text{ 不独立}}
+$$
+
+**这道题为什么重要？**
+
+它是“不相关但不独立”这一概念的经典母题。
+
+看到对称分布中的 $X$ 与 $X^2$、$X$ 与 $|X|$，应该立即联想到：
+
+$$
+\text{对称性}\Longrightarrow\text{协方差为零}
+$$
+
+但二者之间可能仍然存在很强的非线性依赖关系。
+
+作为反例记住：
+
+$$
+X\sim N(0,1),\qquad Y=X^2
+$$
+
+则：
+
+$$
+\operatorname{Cov}(X,Y)=E(X^3)=0
+$$
+
+但 $X,Y$ 不独立。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-covariance-correlation-06" type="essay" tags="来源:2008年数学一与数学三, 科目:概率论与数理统计, 考点:完全相关">
+
+已知：
+
+$$
+X\sim N(0,1),\qquad Y\sim N(1,4)
+$$
+
+且：
+
+$$
+\rho_{XY}=1
+$$
+
+求 $X,Y$ 的确定关系。
+
+<Solution>
+
+**快速解法**
+
+完全正相关意味着标准化后的两个随机变量相等：
+
+$$
+\frac{X-E(X)}{\sigma_X} =\frac{Y-E(Y)}{\sigma_Y}
+$$
+
+代入：
+
+$$
+\frac X1=\frac{Y-1}{2}
+$$
+
+因此：
+
+$$
+\boxed{P(Y=2X+1)=1}
+$$
+
+注意 $Y\sim N(1,4)$ 中的 $4$ 是方差，所以标准差为 $2$。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-covariance-correlation-07" type="essay" tags="来源:2012年数学一, 科目:概率论与数理统计, 考点:完全负相关">
+
+将长度为1米的木棒随机截成两段，求两段长度的相关系数。
+
+<Solution>
+
+设两段长度分别为 $X,Y$，则：
+
+$$
+X+Y=1
+$$
+
+即：
+
+$$
+Y=1-X
+$$
+
+因此：
+
+$$
+\boxed{\rho_{XY}=-1}
+$$
+
+这类题不必考虑截断点是否服从均匀分布，只需识别确定的线性关系。
+
+</Solution>
+
+</Question>
+
+## 六、高频真题精讲：二维正态与条件分布
+
+这一部分与近年的真题联系紧密，是本节冲刺时值得重点投入时间的内容。
+
+<Question id="math-method-1213-covariance-correlation-08" type="essay" tags="来源:1994年数学一, 科目:概率论与数理统计, 考点:二维正态">
+
+设 $(X,Y)$ 服从二维正态分布，且：
+
+$$
+X\sim N(1,9),\qquad Y\sim N(0,16)
+$$
+
+$$
+\rho_{XY}=-\frac12
+$$
+
+令：
+
+$$
+Z=\frac X3+\frac Y2
+$$
+
+求：
+
+（1）$E(Z),D(Z)$。
+
+（2）$X,Z$ 的相关系数。
+
+（3）$X,Z$ 是否独立。
+
+<Solution>
+
+**第一步：把相关系数转化为协方差**
+
+$$
+\begin{aligned} \operatorname{Cov}(X,Y) &=\rho_{XY}\sqrt{D(X)D(Y)}\\ &=-\frac12\times3\times4\\ &=-6 \end{aligned}
+$$
+
+**第二步：求线性组合的期望与方差**
+
+$$
+E(Z)=\frac13E(X)+\frac12E(Y) =\boxed{\frac13}
+$$
+
+$$
+\begin{aligned} D(Z) &=\frac19D(X)+\frac14D(Y)\\ &\quad+\frac13\operatorname{Cov}(X,Y)\\ &=1+4-2\\ &=\boxed3 \end{aligned}
+$$
+
+**第三步：计算协方差**
+
+$$
+\begin{aligned} \operatorname{Cov}(X,Z) &=\operatorname{Cov}\left(X,\frac X3+\frac Y2\right)\\ &=\frac13D(X)+\frac12\operatorname{Cov}(X,Y)\\ &=3-3\\ &=0 \end{aligned}
+$$
+
+因此：
+
+$$
+\boxed{\rho_{XZ}=0}
+$$
+
+**第四步：判断独立性**
+
+由于 $(X,Y)$ 服从二维正态分布，$(X,Z)$ 作为其线性变换，仍服从联合正态分布。
+
+又因为：
+
+$$
+\operatorname{Cov}(X,Z)=0
+$$
+
+所以：
+
+$$
+\boxed{X,Z\text{ 相互独立}}
+$$
+
+**重要变式：构造与 $X$ 独立的随机变量**
+
+设：
+
+$$
+Z=Y-aX
+$$
+
+要求 $Z$ 与 $X$ 独立。
+
+在联合正态条件下，直接令：
+
+$$
+\operatorname{Cov}(X,Y-aX)=0
+$$
+
+得到：
+
+$$
+\boxed{ a=\frac{\operatorname{Cov}(X,Y)}{D(X)} }
+$$
+
+若还要求 $Z$ 服从标准正态分布，则再对 $Z$ 进行标准化：
+
+$$
+Z^*=\frac{Z-E(Z)}{\sqrt{D(Z)}}
+$$
+
+2020年数学三考查的正是这类构造独立标准正态变量的题型。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-covariance-correlation-09" type="essay" tags="来源:2022年数学一, 科目:概率论与数理统计, 考点:条件正态">
+
+设：
+
+$$
+X\sim N(0,1)
+$$
+
+在 $X=x$ 的条件下：
+
+$$
+Y\mid X=x\sim N(x,1)
+$$
+
+求 $X,Y$ 的相关系数。
+
+<Solution>
+
+**方法一：独立噪声模型法（考场最快）**
+
+看到：
+
+$$
+Y\mid X=x\sim N(x,1)
+$$
+
+应该想到可以令：
+
+$$
+Z=Y-X
+$$
+
+则在任意给定 $X=x$ 时：
+
+$$
+Z\mid X=x\sim N(0,1)
+$$
+
+因为该条件分布与 $x$ 无关，所以 $Z$ 与 $X$ 独立。
+
+于是：
+
+$$
+Y=X+Z,\qquad Z\sim N(0,1),\quad X\perp Z
+$$
+
+因此：
+
+$$
+D(Y)=D(X)+D(Z)=2
+$$
+
+$$
+\operatorname{Cov}(X,Y) =\operatorname{Cov}(X,X+Z)=1
+$$
+
+故：
+
+$$
+\boxed{ \rho_{XY}=\frac1{\sqrt2}=\frac{\sqrt2}{2} }
+$$
+
+**方法二：条件期望与全方差法（通用性更强）**
+
+由条件正态分布：
+
+$$
+E(Y\mid X)=X
+$$
+
+$$
+D(Y\mid X)=1
+$$
+
+于是：
+
+$$
+D(Y)=E(1)+D(X)=2
+$$
+
+$$
+\operatorname{Cov}(X,Y) =\operatorname{Cov}(X,X)=1
+$$
+
+因此同样得到：
+
+$$
+\boxed{\rho_{XY}=\frac{\sqrt2}{2}}
+$$
+
+**通用母题**
+
+如果：
+
+$$
+X\sim N(\mu,\sigma_X^2)
+$$
+
+$$
+Y\mid X=x\sim N(ax+b,\sigma^2)
+$$
+
+则可以转化为：
+
+$$
+Y=aX+b+Z
+$$
+
+其中：
+
+$$
+Z\sim N(0,\sigma^2),\qquad Z\perp X
+$$
+
+直接得到：
+
+$$
+\boxed{ \begin{aligned} E(Y)&=a\mu+b\\ D(Y)&=a^2\sigma_X^2+\sigma^2\\ \operatorname{Cov}(X,Y)&=a\sigma_X^2 \end{aligned} }
+$$
+
+这组结果值得理解和记忆。
+
+**最大陷阱：条件方差为1，不代表 $Y$ 本身的方差为1。**
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-covariance-correlation-10" type="essay" tags="来源:2024年数学一, 科目:概率论与数理统计, 考点:条件均匀分布">
+
+设 $X$ 的密度为：
+
+$$
+f_X(x)= \begin{cases} 2(1-x),&0<x<1\\ 0,&\text{其他} \end{cases}
+$$
+
+在 $X=x$ 的条件下，$Y$ 在区间 $(x,1)$ 上服从均匀分布。
+
+求：
+
+$$
+\operatorname{Cov}(X,Y)
+$$
+
+<Solution>
+
+这是非常值得在考前重新做一遍的近年真题。
+
+**方法一：条件期望快捷法**
+
+因为：
+
+$$
+Y\mid X=x\sim U(x,1)
+$$
+
+均匀分布的期望为两个端点的平均值，因此：
+
+$$
+E(Y\mid X=x)=\frac{x+1}{2}
+$$
+
+即：
+
+$$
+E(Y\mid X)=\frac{X+1}{2}
+$$
+
+所以：
+
+$$
+\begin{aligned} \operatorname{Cov}(X,Y) &=\operatorname{Cov}\left(X,\frac{X+1}{2}\right)\\ &=\frac12D(X) \end{aligned}
+$$
+
+现在只需要计算 $X$ 的方差。
+
+$$
+E(X)=\int_0^1 2x(1-x)\,dx=\frac13
+$$
+
+$$
+E(X^2)=\int_0^1 2x^2(1-x)\,dx=\frac16
+$$
+
+因此：
+
+$$
+D(X)=\frac16-\frac19=\frac1{18}
+$$
+
+最终：
+
+$$
+\boxed{ \operatorname{Cov}(X,Y)=\frac1{36} }
+$$
+
+**方法二：联合密度积分法**
+
+如果考场上想不起条件期望公式，使用这个标准方法也完全可以。
+
+由：
+
+$$
+f_{Y\mid X}(y\mid x)=\frac1{1-x}, \qquad x<y<1
+$$
+
+可得联合密度：
+
+$$
+\begin{aligned} f_{X,Y}(x,y) &=f_X(x)f_{Y\mid X}(y\mid x)\\ &=2(1-x)\frac1{1-x}\\ &=2 \end{aligned}
+$$
+
+其有效区域为：
+
+$$
+\boxed{0<x<y<1}
+$$
+
+这是单位正方形中位于直线 $y=x$ 上方的三角形区域。
+
+固定 $x$ 时，$y$ 从 $x$ 积到1；固定 $y$ 时，$x$ 从0积到 $y$。
+
+然后：
+
+$$
+E(Y)=\int_0^1\int_0^y2y\,dx\,dy =\frac23
+$$
+
+$$
+E(XY)=\int_0^1\int_0^y2xy\,dx\,dy =\frac14
+$$
+
+于是：
+
+$$
+\begin{aligned} \operatorname{Cov}(X,Y) &=\frac14-\frac13\times\frac23\\ &=\boxed{\frac1{36}} \end{aligned}
+$$
+
+**解法选择**
+
+| 方法               | 特点              |
+| ---------------- | --------------- |
+| 条件期望法            | 计算量小，优先使用       |
+| 联合密度法            | 通用、稳妥，但需要确定积分区域 |
+| 先求 $Y$ 的边缘密度 | 可以做，但本题没有必要     |
+
+这道题最重要的迁移结论是：
+
+若
+
+$$
+Y\mid X=x\sim U(ax+b,cx+d)
+$$
+
+并且区间合法，则：
+
+$$
+E(Y\mid X)=\frac{a+c}{2}X+\frac{b+d}{2}
+$$
+
+因此：
+
+$$
+\boxed{ \operatorname{Cov}(X,Y)=\frac{a+c}{2}D(X) }
+$$
+
+</Solution>
+
+</Question>
+
+## 七、高频真题精讲：抽球、计数与示性变量
+
+<Question id="math-method-1213-covariance-correlation-11" type="essay" tags="来源:2021年数学一与数学三, 科目:概率论与数理统计, 考点:示性变量">
+
+甲、乙两个盒子各有2个红球、2个白球。
+
+从甲盒任取一球放入乙盒，再从乙盒任取一球。
+
+设 $X,Y$ 分别表示两次取到的红球个数，求相关系数。
+
+<Solution>
+
+**第一步：识别0-1变量**
+
+由于每次只取一个球：
+
+$$
+X,Y\in\{0,1\}
+$$
+
+因此只需要求：
+
+$$
+P(X=1),\quad P(Y=1),\quad P(X=1,Y=1)
+$$
+
+**第二步：建立条件概率模型**
+
+第一次取到红球的概率为：
+
+$$
+P(X=1)=\frac12
+$$
+
+若第一次取到红球，乙盒变为3红2白：
+
+$$
+P(Y=1\mid X=1)=\frac35
+$$
+
+若第一次取到白球，乙盒变为2红3白：
+
+$$
+P(Y=1\mid X=0)=\frac25
+$$
+
+由全概率公式：
+
+$$
+\begin{aligned} P(Y=1) &=\frac12\times\frac35 +\frac12\times\frac25\\ &=\frac12 \end{aligned}
+$$
+
+由乘法公式：
+
+$$
+P(X=1,Y=1)=\frac12\times\frac35=\frac3{10}
+$$
+
+**第三步：求数字特征**
+
+$$
+E(X)=E(Y)=\frac12
+$$
+
+$$
+D(X)=D(Y)=\frac14
+$$
+
+$$
+E(XY)=\frac3{10}
+$$
+
+因此：
+
+$$
+\operatorname{Cov}(X,Y) =\frac3{10}-\frac14=\frac1{20}
+$$
+
+最终：
+
+$$
+\boxed{ \rho_{XY}=\frac{1/20}{1/4}=\frac15 }
+$$
+
+**考场通用套路**
+
+涉及两个0-1变量时，首先求三个概率，而不是先列完整联合分布。
+
+第一次试验改变第二次试验的条件时，要使用条件概率和全概率公式，不能擅自假设两次试验独立。
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-covariance-correlation-12" type="essay" tags="来源:2016年数学一, 科目:概率论与数理统计, 考点:计数变量">
+
+某试验有三个两两不相容的结果 $A_1,A_2,A_3$，各自发生的概率均为：
+
+$$
+\frac13
+$$
+
+独立重复试验2次，$X,Y$ 分别表示 $A_1,A_2$ 出现的次数，求相关系数。
+
+<Solution>
+
+**第一步：分别识别二项分布**
+
+$$
+X,Y\sim B\left(2,\frac13\right)
+$$
+
+因此：
+
+$$
+D(X)=D(Y) =2\times\frac13\times\frac23=\frac49
+$$
+
+但是：
+
+**两个变量分别服从二项分布，不代表它们独立。**
+
+**第二步：拆成示性变量**
+
+令 $I_i,J_i$ 分别表示第 $i$ 次试验是否出现 $A_1,A_2$，则：
+
+$$
+X=I_1+I_2,\qquad Y=J_1+J_2
+$$
+
+同一次试验中，$A_1,A_2$ 不可能同时发生：
+
+$$
+E(I_iJ_i)=0
+$$
+
+所以：
+
+$$
+\operatorname{Cov}(I_i,J_i) =0-\frac13\times\frac13 =-\frac19
+$$
+
+不同次试验之间相互独立，因此不同下标的协方差为零。
+
+于是：
+
+$$
+\begin{aligned} \operatorname{Cov}(X,Y) &=\operatorname{Cov}(I_1,J_1) +\operatorname{Cov}(I_2,J_2)\\ &=-\frac29 \end{aligned}
+$$
+
+**第三步：求相关系数**
+
+$$
+\boxed{ \rho_{XY}=\frac{-2/9}{4/9}=-\frac12 }
+$$
+
+**通用母题结论**
+
+在 $n$ 次独立重复试验中，两个互斥类别的发生概率分别为 $p,q$，发生次数分别为 $X,Y$，则：
+
+$$
+\boxed{ \begin{aligned} E(X)&=np\\ E(Y)&=nq\\ D(X)&=np(1-p)\\ D(Y)&=nq(1-q)\\ \operatorname{Cov}(X,Y)&=-npq \end{aligned} }
+$$
+
+因此：
+
+$$
+\boxed{ \rho_{XY}= -\sqrt{\frac{pq}{(1-p)(1-q)}} }
+$$
+
+其中 $0<p,q<1$，且 $p+q\leq1$。
+
+若有 $m\geq2$ 个等概率类别，任意两个不同类别的计数相关系数为：
+
+$$
+\boxed{\rho=-\frac1{m-1}}
+$$
+
+这个结论只需作为快捷工具记忆，不需要专门研究多项分布的完整分布律。
+
+</Solution>
+
+</Question>
+
+## 八、高频真题精讲：样本均值与方差最值
+
+<Question id="math-method-1213-covariance-correlation-13" type="essay" tags="来源:2004年数学一, 科目:概率论与数理统计, 考点:样本均值协方差">
+
+设：
+
+$$
+X_1,X_2,\ldots,X_n
+$$
+
+独立同分布，且：
+
+$$
+D(X_i)=\sigma^2>0
+$$
+
+样本均值为：
+
+$$
+\overline X=\frac1n\sum_{i=1}^nX_i
+$$
+
+求 $\operatorname{Cov}(X_1,\overline X)$。
+
+<Solution>
+
+利用协方差的线性性：
+
+$$
+\begin{aligned} \operatorname{Cov}(X_1,\overline X) &=\frac1n\sum_{i=1}^n \operatorname{Cov}(X_1,X_i)\\ &=\frac1nD(X_1)\\ &=\boxed{\frac{\sigma^2}{n}} \end{aligned}
+$$
+
+原因是不同下标的样本独立，只有 $X_1$ 与自身的协方差不为零。
+
+同时：
+
+$$
+\boxed{D(\overline X)=\frac{\sigma^2}{n}}
+$$
+
+由此还能得到：
+
+$$
+\boxed{ \rho_{X_i,\overline X}=\frac1{\sqrt n} }
+$$
+
+</Solution>
+
+</Question>
+
+<Question id="math-method-1213-covariance-correlation-14" type="essay" tags="来源:2005年数学一, 科目:概率论与数理统计, 考点:中心化样本">
+
+设：
+
+$$
+X_1,X_2,\ldots,X_n
+$$
+
+独立同分布，且：
+
+$$
+D(X_i)=\sigma^2>0
+$$
+
+样本均值为：
+
+$$
+\overline X=\frac1n\sum_{i=1}^nX_i
+$$
+
+进一步设原样本来自正态总体，令：
+
+$$
+Y_i=X_i-\overline X
+$$
+
+求 $D(Y_i)$ 和 $\operatorname{Cov}(Y_1,Y_n)$。
+
+<Solution>
+
+首先：
+
+$$
+\begin{aligned} D(Y_i) &=D(X_i)+D(\overline X)\\ &\quad-2\operatorname{Cov}(X_i,\overline X)\\ &=\sigma^2+\frac{\sigma^2}{n} -\frac{2\sigma^2}{n}\\ &=\boxed{\frac{n-1}{n}\sigma^2} \end{aligned}
+$$
+
+对任意不同下标 $i,j$：
+
+$$
+\begin{aligned} \operatorname{Cov}(Y_i,Y_j) &=\operatorname{Cov}(X_i-\overline X,X_j-\overline X)\\ &=0-\frac{\sigma^2}{n} -\frac{\sigma^2}{n} +\frac{\sigma^2}{n}\\ &=\boxed{-\frac{\sigma^2}{n}} \end{aligned}
+$$
+
+</Solution>
+
+</Question>
+
+**需要记住的五个样本结论**
+
+在独立同分布且具有有限正方差的条件下：
+
+$$
+\boxed{D(\overline X)=\frac{\sigma^2}{n}}
+$$
+
+$$
+\boxed{ \operatorname{Cov}(X_i,\overline X) =\frac{\sigma^2}{n} }
+$$
+
+$$
+\boxed{ D(X_i-\overline X) =\frac{n-1}{n}\sigma^2 }
+$$
+
+当 $i\neq j$ 时：
+
+$$
+\boxed{ \operatorname{Cov}(X_i-\overline X,X_j-\overline X) =-\frac{\sigma^2}{n} }
+$$
+
+$$
+\boxed{ \rho_{X_i-\overline X,X_j-\overline X} =-\frac1{n-1} }
+$$
+
+另外：
+
+$$
+\begin{aligned} \operatorname{Cov}(X_i-\overline X,\overline X) &=\frac{\sigma^2}{n}-\frac{\sigma^2}{n}\\ &=0 \end{aligned}
+$$
+
+因此样本残差与样本均值不相关。
+
+若来自正态总体，还可以进一步推出样本残差与样本均值独立。
+
+**关键陷阱：原始样本之间独立，不代表中心化后的样本残差之间独立。**
+
+<Question id="math-method-1213-covariance-correlation-15" type="essay" tags="来源:2025年数学一, 科目:概率论与数理统计, 考点:线性组合方差最值">
+
+设：
+
+$$
+(X,Y)\sim N(0,0;1,1;\rho)
+$$
+
+其中 $\rho\in(-1,1)$。
+
+若：
+
+$$
+a^2+b^2=1
+$$
+
+求 $D(aX+bY)$ 的最大值。
+
+<Solution>
+
+**第一步：展开方差**
+
+因为：
+
+$$
+D(X)=D(Y)=1,\qquad \operatorname{Cov}(X,Y)=\rho
+$$
+
+所以：
+
+$$
+\begin{aligned} D(aX+bY) &=a^2+b^2+2ab\rho\\ &=1+2ab\rho \end{aligned}
+$$
+
+**第二步：利用约束条件**
+
+由基本不等式：
+
+$$
+2|ab|\leq a^2+b^2=1
+$$
+
+因此：
+
+$$
+-1\leq2ab\leq1
+$$
+
+从而：
+
+$$
+1-|\rho| \leq D(aX+bY) \leq1+|\rho|
+$$
+
+当 $\rho>0$ 时，取：
+
+$$
+a=b=\frac1{\sqrt2}
+$$
+
+当 $\rho<0$ 时，取：
+
+$$
+a=-b=\frac1{\sqrt2}
+$$
+
+均可以取得上界；$\rho=0$ 时方差恒为1。
+
+故：
+
+$$
+\boxed{ \max D(aX+bY)=1+|\rho| }
+$$
+
+**顺便掌握最小值**
+
+$$
+\boxed{ \min D(aX+bY)=1-|\rho| }
+$$
+
+**与线性代数结合的解法**
+
+方差可以写成二次型：
+
+$$
+D(aX+bY)= \begin{pmatrix}a&b\end{pmatrix} \begin{pmatrix} 1&\rho\\ \rho&1 \end{pmatrix} \begin{pmatrix}a\\b\end{pmatrix}
+$$
+
+矩阵的两个特征值为：
+
+$$
+\lambda_1=1+\rho,\qquad \lambda_2=1-\rho
+$$
+
+单位向量上的二次型最大值等于最大特征值：
+
+$$
+\lambda_{\max}=1+|\rho|
+$$
+
+不过本题在考场上直接使用基本不等式最快，不必特意计算特征值。
+
+</Solution>
+
+</Question>
+
+## 九、其他值得掌握的综合题技巧
+
+下面几个结论能够覆盖核心题库中剩余的一些计算题，不必再逐道展开。
+
+### 9.1 独立随机变量乘积的方差
+
+若 $X,Y$ 独立，则：
+
+$$
+E(XY)=E(X)E(Y)
+$$
+
+并且：
+
+$$
+E(X^2Y^2)=E(X^2)E(Y^2)
+$$
+
+因此：
+
+$$
+\begin{aligned} D(XY) ={}&E(X^2)E(Y^2)\\ &-[E(X)E(Y)]^2 \end{aligned}
+$$
+
+展开后得到：
+
+$$
+\boxed{ \begin{aligned} D(XY) ={}&D(X)D(Y)\\ &+D(X)[E(Y)]^2\\ &+D(Y)[E(X)]^2 \end{aligned} }
+$$
+
+尤其当 $E(X)=0$ 时：
+
+$$
+\boxed{D(XY)=D(X)E(Y^2)}
+$$
+
+类似地：
+
+$$
+\boxed{ \operatorname{Cov}(XY,X)=E(Y)D(X) }
+$$
+
+$$
+\boxed{ \operatorname{Cov}(XY,Y)=E(X)D(Y) }
+$$
+
+这可以直接处理2026年数学三中 $XY$ 与 $X+Y$ 的相关系数问题。
+
+在 $X,Y$ 独立时：
+
+$$
+\boxed{ \operatorname{Cov}(XY,X+Y) =E(Y)D(X)+E(X)D(Y) }
+$$
+
+### 9.2 给出联合分布表时怎样快速计算
+
+对于离散型随机变量：
+
+$$
+P(X=x_i,Y=y_j)=p_{ij}
+$$
+
+直接使用：
+
+$$
+E(XY)=\sum_i\sum_jx_iy_jp_{ij}
+$$
+
+而 $E(X),E(Y)$ 可以通过行和、列和得到。
+
+如果出现 $X^2,Y^2,|X|,|Y|$，不必重新求完整的函数联合分布，直接计算：
+
+$$
+E[g(X)h(Y)] =\sum_i\sum_jg(x_i)h(y_j)p_{ij}
+$$
+
+再代入：
+
+$$
+\operatorname{Cov}(g(X),h(Y)) =E[g(X)h(Y)]-E[g(X)]E[h(Y)]
+$$
+
+2002年数学三就是这一类型。
+
+特别注意，当 $X$ 只取0和1时：
+
+$$
+X^2=X
+$$
+
+当 $Y$ 只取 $-1,0,1$ 时：
+
+$$
+Y^2=I_{\{Y\neq0\}}
+$$
+
+先进行这些简化，计算会非常快。
+
+### 9.3 联合均匀分布中的对称性
+
+例如1991年数学三真题，$(X,Y)$ 在圆域：
+
+$$
+x^2+y^2\leq r^2
+$$
+
+上服从联合均匀分布。
+
+利用圆域关于坐标轴对称，可以立即得到：
+
+$$
+E(X)=E(Y)=E(XY)=0
+$$
+
+因此：
+
+$$
+\operatorname{Cov}(X,Y)=0
+$$
+
+但由于圆形区域限制了 $X,Y$ 的联合取值，所以二者并不独立。
+
+这个结论与二重积分中的对称性技巧完全相通。
+
+注意：不能仅凭区域不是矩形就机械地下结论。严谨判断仍应使用概率乘法关系或联合密度与边缘密度的分解关系；对于本题这种圆盘上的均匀分布，可以直接构造不可能同时发生的正概率事件来证明不独立。
+
+## 十、考研最容易失分的10个陷阱
+
+<Callout type="warn" title="易错检查">
+
+| 错误思路                                   | 正确做法                |
+| -------------------------------------- | ------------------- |
+| 任何情况下 $D(X+Y)=D(X)+D(Y)$           | 必须先确认协方差为零          |
+| 不相关一定独立                                | 一般不成立，联合正态是重要例外     |
+| 两个边缘都是正态，所以联合正态                        | 不成立                 |
+| 用方差计算相关系数的分母                           | 分母为标准差的乘积           |
+| $X,Y$ 独立，所以 $X,X+Y$ 独立         | 共享变量的线性组合通常不独立      |
+| $X$ 与 $Y-X$ 独立，所以 $X,Y$ 独立 | 必须针对真正独立的两个变量列式     |
+| 条件方差等于无条件方差                            | 无条件方差还包含条件均值的波动     |
+| 相互独立的重复试验中，不同类别计数也独立                   | 同一次试验中的类别可能互斥       |
+| $X_i$ 与样本均值独立                      | 样本均值包含 $X_i$ 自身 |
+| $\rho=1$ 意味着 $X=Y$             | 只能推出斜率为正的确定线性关系     |
+
+此外，还要特别警惕以下三个公式混淆：
+
+$$
+E(X^2)\neq [E(X)]^2
+$$
+
+$$
+E(XY)\neq E(X)E(Y)
+$$
+
+$$
+D(aX+bY)\neq aD(X)+bD(Y)
+$$
+
+这些等式在一般情况下都不成立。
+
+</Callout>
+
+## 十一、考前速记清单
+
+这一部分可以在考试前用5分钟快速回顾。
+
+### 11.1 核心公式速记
+
+**第一组：协方差**
+
+$$
+\boxed{\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)}
+$$
+
+$$
+\boxed{\operatorname{Cov}(X,X)=D(X)}
+$$
+
+$$
+\boxed{\operatorname{Cov}(X,c)=0}
+$$
+
+$$
+\boxed{ \operatorname{Cov}(aX+bY,Z) =a\operatorname{Cov}(X,Z)+b\operatorname{Cov}(Y,Z) }
+$$
+
+**第二组：方差与相关系数**
+
+$$
+\boxed{ D(aX+bY)=a^2D(X)+b^2D(Y)+2ab\operatorname{Cov}(X,Y) }
+$$
+
+$$
+\boxed{ \rho_{XY}=\frac{\operatorname{Cov}(X,Y)} {\sqrt{D(X)D(Y)}} }
+$$
+
+$$
+\boxed{ \operatorname{Cov}(X+Y,X-Y)=D(X)-D(Y) }
+$$
+
+**第三组：独立性与完全相关**
+
+$$
+\boxed{\text{独立}\Longrightarrow\text{不相关}}
+$$
+
+$$
+\boxed{\text{联合正态}\Longrightarrow (\text{独立}\iff\text{不相关})}
+$$
+
+$$
+\boxed{ |\rho|=1\iff P(Y=aX+b)=1,\ a\neq0 }
+$$
+
+**第四组：示性变量**
+
+$$
+\boxed{E(I_A)=P(A)}
+$$
+
+$$
+\boxed{D(I_A)=P(A)[1-P(A)]}
+$$
+
+$$
+\boxed{ \operatorname{Cov}(I_A,I_B)=P(AB)-P(A)P(B) }
+$$
+
+**第五组：条件分布快捷公式**
+
+$$
+\boxed{ \operatorname{Cov}(X,Y) =\operatorname{Cov}(X,E(Y\mid X)) }
+$$
+
+$$
+\boxed{ E(Y\mid X)=aX+b \Longrightarrow \operatorname{Cov}(X,Y)=aD(X) }
+$$
+
+$$
+\boxed{ D(Y)=E[D(Y\mid X)]+D[E(Y\mid X)] }
+$$
+
+**第六组：样本均值**
+
+$$
+\boxed{ D(\overline X)= \operatorname{Cov}(X_i,\overline X) =\frac{\sigma^2}{n} }
+$$
+
+$$
+\boxed{ D(X_i-\overline X)=\frac{n-1}{n}\sigma^2 }
+$$
+
+当 $i\neq j$：
+
+$$
+\boxed{ \operatorname{Cov}(X_i-\overline X,X_j-\overline X) =-\frac{\sigma^2}{n} }
+$$
+
+### 11.2 常见分布的期望与方差速查
+
+这些是本节真题中经常需要直接调用的前置知识。
+
+| 分布                                            | 数学期望                | 方差                       |
+| --------------------------------------------- | ------------------- | ------------------------ |
+| 0-1分布 $B(1,p)$                            | $p$             | $p(1-p)$             |
+| 二项分布 $B(n,p)$                             | $np$            | $np(1-p)$            |
+| 泊松分布 $P(\lambda)$                         | $\lambda$       | $\lambda$            |
+| 均匀分布 $U(a,b)$                             | $\frac{a+b}{2}$ | $\frac{(b-a)^2}{12}$ |
+| 指数分布 $f(x)=\lambda e^{-\lambda x},\,x>0$ | $\frac1\lambda$ | $\frac1{\lambda^2}$  |
+| 正态分布 $N(\mu,\sigma^2)$                    | $\mu$           | $\sigma^2$           |
+| 标准正态分布 $N(0,1)$                           | $0$             | $1$                  |
+
+二阶矩统一使用：
+
+$$
+\boxed{E(X^2)=D(X)+[E(X)]^2}
+$$
+
+## 十二、真题复习安排
+
+**如果只剩30分钟**
+
+建议优先重做下列8道真题。这是按照数一优先、近年考点和方法迁移价值选出的最小复习集合，而不是对未来考题的预测。
+
+| 顺序 | 核心题库题号 | 真题年份   | 必须掌握的能力    |
+| -- | ------ | ------ | ---------- |
+| 1  | 第7题    | 2026数一 | 独立条件反推协方差  |
+| 2  | 第3题    | 2000数一 | 和差协方差公式    |
+| 3  | 第20题   | 1994数一 | 二维正态与独立性   |
+| 4  | 第22题   | 2022数一 | 条件正态模型     |
+| 5  | 第23题   | 2024数一 | 条件期望求协方差   |
+| 6  | 第14题   | 2021数一 | 0-1变量与条件概率 |
+| 7  | 第19题   | 2025数一 | 线性组合方差最值   |
+| 8  | 第12题   | 2008数一 | 完全相关       |
+
+**如果还有60～90分钟**
+
+在上述题目基础上，再完成：
+
+| 核心题库题号 | 真题年份   | 复习目的      |
+| ------ | ------ | --------- |
+| 第2题    | 2020数一 | 对称性与函数协方差 |
+| 第9题    | 1993数一 | 不相关但不独立   |
+| 第13题   | 2016数一 | 多类别计数     |
+| 第17题   | 2004数一 | 样本均值的协方差  |
+| 第18题   | 2005数一 | 样本残差的协方差  |
+| 第5题    | 2023数三 | 和差相关系数    |
+| 第24题   | 2026数三 | 乘积与线性组合   |
+
+本次精讲全部使用指定核心题库中的历年真题，没有额外引入模拟题。主要依据指定章节24道真题的分类与内容确定复习优先级，未另外统计全量历年试卷的考频。
