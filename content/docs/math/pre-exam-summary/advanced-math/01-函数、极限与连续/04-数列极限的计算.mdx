@@ -1225,13 +1225,17 @@ $$
 
 </Question>
 
-<Question id="math-methods-1213-m01-s04-0787" type="essay" tags="来源:2004年数二, 科目:高等数学">
+<Question id="math-methods-1213-m01-s04-0787" type="single" tags="来源:2004年数二, 科目:高等数学">
 
-求
+$\lim_{n \to \infty} \ln \sqrt[n]{\left(1+\frac{1}{n}\right)^2 \left(1+\frac{2}{n}\right)^2 \cdots \left(1+\frac{n}{n}\right)^2}$ 等于（ $\quad$ ）.
 
-$$
-\lim_{n\to\infty} \ln\sqrt[n]{ \left(1+\frac1n\right)^2 \left(1+\frac2n\right)^2 \cdots \left(1+\frac nn\right)^2 }
-$$
+<Option>$\int_1^2 \ln^2 x \, dx$</Option>
+
+<Option correct>$2 \int_1^2 \ln x \, dx$</Option>
+
+<Option>$2 \int_1^2 \ln(1+x) \, dx$</Option>
+
+<Option>$\int_1^2 \ln^2(1+x) \, dx$</Option>
 
 <Solution>
 
@@ -1263,13 +1267,9 @@ $$
 
 记住这一条即可解决大部分乘积开方型黎曼和。
 
-<Question id="math-methods-1213-m01-s04-0808" type="essay" tags="来源:2025年数二, 科目:高等数学">
+<Question id="math-methods-1213-m01-s04-0808" type="blank" tags="来源:2025年数二, 科目:高等数学">
 
-求
-
-$$
-\lim_{n\to\infty} \frac1{n^2} \sum_{k=1}^{n-1} k\ln\frac kn
-$$
+$\lim_{n\to\infty}\frac{1}{n^2}\left[\ln\frac{1}{n}+2\ln\frac{2}{n}+\cdots+(n-1)\ln\frac{n-1}{n}\right]=$ <Blank answer="-((1)/(4))" kind="math" />。
 
 <Solution>
 
@@ -1415,19 +1415,17 @@ $$
 
 </Question>
 
-<Question id="math-methods-1213-m01-s04-0897" type="essay" tags="来源:2022年数一／二（解答式整理）, 科目:高等数学">
+<Question id="math-methods-1213-m01-s04-0897" type="single" tags="来源:2022年数一／二, 科目:高等数学">
 
-已知
+设数列 $\{x_n\}$ 满足 $-\frac{\pi}{2}\leqslant x_n\leqslant\frac{\pi}{2}$，则（ ）。
 
-$$
--\frac\pi2\le x_n\le\frac\pi2
-$$
+<Option>若 $\lim_{n\to\infty}\cos(\sin x_n)$ 存在，则 $\lim_{n\to\infty} x_n$ 存在</Option>
 
-考查以下两种复合数列收敛时，能否推出内层数列及原数列收敛：
+<Option>若 $\lim_{n\to\infty}\sin(\cos x_n)$ 存在，则 $\lim_{n\to\infty} x_n$ 存在</Option>
 
-$$
-\cos(\sin x_n),\qquad \sin(\cos x_n)
-$$
+<Option>若 $\lim_{n\to\infty}\cos(\sin x_n)$ 存在，则 $\lim_{n\to\infty}\sin x_n$ 存在，但 $\lim_{n\to\infty} x_n$ 不一定存在</Option>
+
+<Option correct>若 $\lim_{n\to\infty}\sin(\cos x_n)$ 存在，则 $\lim_{n\to\infty}\cos x_n$ 存在，但 $\lim_{n\to\infty} x_n$ 不一定存在</Option>
 
 <Solution>
 
@@ -1904,19 +1902,23 @@ $$
 
 **重要提醒：** 已知跨两项比值趋于 $1$，不能在没有证明单调性等附加条件时直接推出相邻项比值趋于 $1$。
 
-<Question id="math-methods-1213-m01-s04-1200" type="essay" tags="来源:2003年数二, 科目:高等数学">
+<Question id="math-methods-1213-m01-s04-1200" type="single" tags="来源:2003年数二, 科目:高等数学">
 
 设
 
 $$
-a_n=\frac32 \int_0^{n/(n+1)} x^{n-1}\sqrt{1+x^n}\,dx
+a_n=\frac32\int_0^{\frac{n}{n+1}}x^{n-1}\sqrt{1+x^n}\,\mathrm{d}x,
 $$
 
-求
+则极限 $\lim_{n\to\infty}na_n$ 等于（ $\quad$ ）。
 
-$$
-\lim_{n\to\infty}na_n
-$$
+<Option>$(1+e)^{\frac32}+1$</Option>
+
+<Option correct>$(1+e^{-1})^{\frac32}-1$</Option>
+
+<Option>$(1+e^{-1})^{\frac32}+1$</Option>
+
+<Option>$(1+e)^{\frac32}-1$</Option>
 
 <Solution>
 

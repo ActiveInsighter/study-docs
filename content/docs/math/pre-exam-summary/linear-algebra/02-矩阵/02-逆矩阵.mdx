@@ -324,7 +324,7 @@ $$
 
 不需要知道矩阵的具体元素，也不需要计算行列式。
 
-<Question id="math-method-1213-inverse-matrix-01" type="essay" tags="来源:2001年数学一, 科目:线性代数, 考点:逆矩阵">
+<Question id="math-method-1213-inverse-matrix-01" type="blank" tags="来源:2001年数学一, 科目:线性代数, 考点:逆矩阵">
 
 设矩阵 $A$ 满足
 
@@ -332,11 +332,15 @@ $$
 A^2+A-4E=O,
 $$
 
-求
+则
 
 $$
-(A-E)^{-1}.
+(A-E)^{-1}=
 $$
+
+<Blank answer="\frac12(A+2E)" kind="text" placeholder="输入文字或 LaTeX" />
+
+.
 
 <Solution>
 
@@ -456,15 +460,23 @@ $$
 
 其中 $t$ 为任意实数。
 
-<Question id="math-method-1213-inverse-matrix-02" type="essay" tags="来源:2008年数学一 / 数学二 / 数学三, 科目:线性代数, 考点:逆矩阵">
+<Question id="math-method-1213-inverse-matrix-02" type="single" tags="来源:2008年数学一 / 数学二 / 数学三, 科目:线性代数, 考点:逆矩阵">
 
-设 $A\ne O$，且
+设 $A$ 为 $n$ 阶非零矩阵，$E$ 为 $n$ 阶单位矩阵，满足
 
 $$
-A^3=O.
+A^3=O,
 $$
 
-判断 $E-A$ 与 $E+A$ 是否可逆。
+则（ ）。
+
+<Option>$E-A$ 不可逆，$E+A$ 不可逆</Option>
+
+<Option>$E-A$ 不可逆，$E+A$ 可逆</Option>
+
+<Option correct>$E-A$ 可逆，$E+A$ 可逆</Option>
+
+<Option>$E-A$ 可逆，$E+A$ 不可逆</Option>
 
 <Solution>
 
@@ -976,21 +988,34 @@ $$
 
 应该先进行抽象变形。
 
-<Question id="math-method-1213-inverse-matrix-06" type="essay" tags="来源:2000年数学二, 科目:线性代数, 考点:逆矩阵">
+<Question id="math-method-1213-inverse-matrix-06" type="blank" tags="来源:2000年数学二, 科目:线性代数, 考点:逆矩阵">
 
 设
 
 $$
-A=\begin{pmatrix} 1&0&0&0\\ -2&3&0&0\\ 0&-4&5&0\\ 0&0&-6&7 \end{pmatrix},
+A=\begin{pmatrix}
+1&0&0&0\\
+-2&3&0&0\\
+0&-4&5&0\\
+0&0&-6&7
+\end{pmatrix},
 $$
 
-且
+$E$ 为四阶单位矩阵，且
 
 $$
-B=(E+A)^{-1}(E-A).
+B=(E+A)^{-1}(E-A),
 $$
 
-求 $(E+B)^{-1}$。
+则
+
+$$
+(E+B)^{-1}=
+$$
+
+<Blank answer="\begin{pmatrix} 1&amp;0&amp;0&amp;0\\ -1&amp;2&amp;0&amp;0\\ 0&amp;-2&amp;3&amp;0\\ 0&amp;0&amp;-3&amp;4 \end{pmatrix}" kind="text" placeholder="输入文字或 LaTeX" />
+
+.
 
 <Solution>
 
@@ -1086,15 +1111,17 @@ $$
 - 可逆性的判断；
 - 矩阵等式化简。
 
-<Question id="math-method-1213-inverse-matrix-07" type="essay" tags="来源:2026年数学三, 科目:线性代数, 考点:逆矩阵">
+<Question id="math-method-1213-inverse-matrix-07" type="single" tags="来源:2026年数学三, 科目:线性代数, 考点:逆矩阵">
 
-设 $A$ 为三阶非零矩阵，$A^*$ 为其伴随矩阵，且
+设 $A$ 为三阶非零矩阵，$A^*$ 为 $A$ 的伴随矩阵。若 $A^*=-2A$，则 $A^2=$（ ）。
 
-$$
-A^*=-2A.
-$$
+<Option>$\operatorname{diag}(-4,-4,-4)$</Option>
 
-求 $A^2$。
+<Option>$\operatorname{diag}(-4,-4,4)$</Option>
+
+<Option>$\operatorname{diag}(-4,4,4)$</Option>
+
+<Option correct>$\operatorname{diag}(4,4,4)$</Option>
 
 <Solution>
 
@@ -1288,13 +1315,18 @@ $$
 
 ### 2. 反对角分块矩阵
 
-<Question id="math-method-1213-inverse-matrix-08" type="essay" tags="来源:1991年数学三, 科目:线性代数, 考点:逆矩阵">
+<Question id="math-method-1213-inverse-matrix-08" type="blank" tags="来源:1991年数学三, 科目:线性代数, 考点:逆矩阵">
 
-设 $A,B$ 为可逆矩阵，求
+设 $A,B$ 为可逆矩阵，
 
 $$
-X^{-1},\qquad X=\begin{pmatrix} O&A\\ B&O \end{pmatrix}.
+X=\begin{pmatrix}
+O&A\\
+B&O
+\end{pmatrix},
 $$
+
+则 $X^{-1}=$ <Blank answer="\begin{pmatrix} O&amp;B^{-1}\\ A^{-1}&amp;O \end{pmatrix}" kind="text" placeholder="输入文字或 LaTeX" />。
 
 <Solution>
 

@@ -119,15 +119,31 @@ $$
 
 注意这里的 $n$ 是未知量个数，即矩阵列数，而不是行数。
 
-<Question id="math-method-1213-math1-vector-space-01" type="essay" points={4} tags="来源:2010年数学一, 科目:线性代数, 考点:数一专有考点">
+<Question id="math-method-1213-math1-vector-space-01" type="blank" points={4} tags="来源:2010年数学一, 科目:线性代数, 考点:数一专有考点">
 
 设
 
 $$
-\begin{aligned} \alpha_1&=(1,2,-1,0)^T,\\ \alpha_2&=(1,1,0,2)^T,\\ \alpha_3&=(2,1,1,a)^T. \end{aligned}
+\alpha_1=(1,2,-1,0)^T,
 $$
 
-若三个向量生成的向量空间维数为2，求 $a$。
+$$
+\alpha_2=(1,1,0,2)^T,
+$$
+
+$$
+\alpha_3=(2,1,1,a)^T.
+$$
+
+若由 $\alpha_1,\alpha_2,\alpha_3$ 生成的向量空间的维数是 $2$，则
+
+$$
+a=
+$$
+
+<Blank answer="6" kind="math" />
+
+.
 
 <Solution>
 
@@ -359,21 +375,31 @@ $$
 
 对于具体数值矩阵，通常没必要先单独计算 $A^{-1}$，再与 $B$ 相乘。
 
-<Question id="math-method-1213-math1-vector-space-02" type="essay" points={4} tags="来源:2009年数学一, 科目:线性代数, 考点:数一专有考点">
+<Question id="math-method-1213-math1-vector-space-02" type="single" points={4} tags="来源:2009年数学一, 科目:线性代数, 考点:数一专有考点">
 
-设 $\alpha_1,\alpha_2,\alpha_3$ 是 $\mathbb R^3$ 的一组基，求由基
+设 $\alpha_1,\alpha_2,\alpha_3$ 是三维向量空间 $\mathbb R^3$ 的一组基，则由基
 
 $$
-\alpha_1,\quad \frac12\alpha_2,\quad \frac13\alpha_3
+\alpha_1,\frac12\alpha_2,\frac13\alpha_3
 $$
 
 到基
 
 $$
-\alpha_1+\alpha_2,\quad \alpha_2+\alpha_3,\quad \alpha_3+\alpha_1
+\alpha_1+\alpha_2,\qquad
+\alpha_2+\alpha_3,\qquad
+\alpha_3+\alpha_1
 $$
 
-的过渡矩阵。
+的过渡矩阵为（ ）。
+
+<Option correct>$\begin{pmatrix}1&0&1\\2&2&0\\0&3&3\end{pmatrix}$</Option>
+
+<Option>$\begin{pmatrix}1&2&0\\0&2&3\\1&0&3\end{pmatrix}$</Option>
+
+<Option>$\begin{pmatrix}\frac12&\frac14&-\frac16\\-\frac12&\frac14&\frac16\\\frac12&-\frac14&\frac16\end{pmatrix}$</Option>
+
+<Option>$\begin{pmatrix}\frac12&-\frac12&\frac12\\\frac14&\frac14&-\frac14\\-\frac16&\frac16&\frac16\end{pmatrix}$</Option>
 
 <Solution>
 
@@ -1150,35 +1176,38 @@ $$
 
 当秩为1时，有两个自由参数，形成一个平面。
 
-<Question id="math-method-1213-math1-vector-space-06" type="essay" points={5} tags="来源:2024年数学一, 科目:线性代数, 考点:数一专有考点">
+<Question id="math-method-1213-math1-vector-space-06" type="single" points={5} tags="来源:2024年数学一, 科目:线性代数, 考点:数一专有考点">
 
-设三个互不重合的平面共同相交于一条直线：
-
-$$
-\pi_i:a_ix+b_iy+c_iz=d_i,\quad i=1,2,3.
-$$
-
-记
+在空间直角坐标系中，三张平面
 
 $$
-\alpha_i=(a_i,b_i,c_i),
+\pi_i:a_ix+b_iy+c_iz=d_i,\qquad i=1,2,3
 $$
 
-$$
-\beta_i=(a_i,b_i,c_i,d_i).
-$$
-
-设
+三张平面互不重合，且共同相交于一条直线。记
 
 $$
-r\begin{pmatrix} \alpha_1\\\alpha_2\\\alpha_3 \end{pmatrix}=m,
+\alpha_i=(a_i,b_i,c_i),\qquad
+\beta_i=(a_i,b_i,c_i,d_i),
 $$
 
+若
+
 $$
-r\begin{pmatrix} \beta_1\\\beta_2\\\beta_3 \end{pmatrix}=n.
+r\begin{pmatrix}\alpha_1\\\alpha_2\\\alpha_3\end{pmatrix}=m,
+\qquad
+r\begin{pmatrix}\beta_1\\\beta_2\\\beta_3\end{pmatrix}=n,
 $$
 
-求 $m,n$。
+则（ ）。
+
+<Option>$m=1,n=2$</Option>
+
+<Option correct>$m=2,n=2$</Option>
+
+<Option>$m=2,n=3$</Option>
+
+<Option>$m=3,n=3$</Option>
 
 <Solution>
 
@@ -1232,9 +1261,23 @@ $$
 
 **2002年与2024年的题目，本质上互为逆向考查。**
 
-<Question id="math-method-1213-math1-vector-space-07" type="essay" points={4} tags="来源:2019年数学一, 科目:线性代数, 考点:数一专有考点">
+<Question id="math-method-1213-math1-vector-space-07" type="single" points={4} tags="来源:2019年数学一, 科目:线性代数, 考点:数一专有考点">
 
-三个不同平面两两相交，但三条交线互不重合且相互平行。求对应方程组的系数矩阵与增广矩阵的秩。
+有 3 张不同的平面两两相交，三条交线互不重合且相互平行。它们的方程
+
+$$
+a_{i1}x+a_{i2}y+a_{i3}z=d_i,\qquad i=1,2,3
+$$
+
+组成的线性方程组的系数矩阵和增广矩阵分别记为 $A,\bar A$，则（ ）。
+
+<Option correct>$r(A)=2,\ r(\bar A)=3$</Option>
+
+<Option>$r(A)=2,\ r(\bar A)=2$</Option>
+
+<Option>$r(A)=1,\ r(\bar A)=2$</Option>
+
+<Option>$r(A)=1,\ r(\bar A)=1$</Option>
 
 <Solution>
 
@@ -1348,29 +1391,35 @@ $$
 
 不必死记整张表，考场只需要判断方向向量是否相关，以及交点方程是否有解。
 
-<Question id="math-method-1213-math1-vector-space-08" type="essay" points={4} tags="来源:2020年数学一, 科目:线性代数, 考点:数一专有考点">
+<Question id="math-method-1213-math1-vector-space-08" type="single" points={4} tags="来源:2020年数学一, 科目:线性代数, 考点:数一专有考点">
 
 已知直线
 
 $$
-l_1: \frac{x-a_2}{a_1} =\frac{y-b_2}{b_1} =\frac{z-c_2}{c_1}
+l_1:\frac{x-a_2}{a_1}=\frac{y-b_2}{b_1}=\frac{z-c_2}{c_1}
 $$
 
 与直线
 
 $$
-l_2: \frac{x-a_3}{a_2} =\frac{y-b_3}{b_2} =\frac{z-c_3}{c_2}
+l_2:\frac{x-a_3}{a_2}=\frac{y-b_3}{b_2}=\frac{z-c_3}{c_2}
 $$
 
-相交于一点。
-
-记
+相交于一点。记向量
 
 $$
-\alpha_i= \begin{pmatrix} a_i\\b_i\\c_i \end{pmatrix}, \qquad i=1,2,3.
+\alpha_i=\begin{pmatrix}a_i\\b_i\\c_i\end{pmatrix},\qquad i=1,2,3,
 $$
 
-判断三个向量之间必然成立的线性表出关系。
+则（ ）。
+
+<Option>$\alpha_1$ 可由 $\alpha_2,\alpha_3$ 线性表示</Option>
+
+<Option>$\alpha_2$ 可由 $\alpha_1,\alpha_3$ 线性表示</Option>
+
+<Option correct>$\alpha_3$ 可由 $\alpha_1,\alpha_2$ 线性表示</Option>
+
+<Option>$\alpha_1,\alpha_2,\alpha_3$ 线性无关</Option>
 
 <Solution>
 

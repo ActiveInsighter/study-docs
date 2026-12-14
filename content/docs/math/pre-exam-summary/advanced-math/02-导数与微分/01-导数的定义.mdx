@@ -828,15 +828,17 @@ $$
 
 </Question>
 
-<Question id="math-methods-1213-m02-s01-q06" type="essay" tags="来源:1999年数一／二, 科目:高等数学">
+<Question id="math-methods-1213-m02-s01-q06" type="single" tags="来源:1999年数一／二, 科目:高等数学">
 
-设
+设 $f(x) = \begin{cases} \dfrac{1-\cos x}{\sqrt{x}}, & x>0, \\ x^2 g(x), & x \le 0, \end{cases}$ 其中 $g(x)$ 是有界函数，则 $f(x)$ 在 $x=0$ 处（ ）.
 
-$$
-f(x)= \begin{cases} \dfrac{1-\cos x}{\sqrt{x}},&x>0,\\[6pt] x^2g(x),&x\le0, \end{cases}
-$$
+<Option>极限不存在</Option>
 
-其中 $g(x)$ 是有界函数，判断 $f(x)$ 在原点的连续性与可导性。
+<Option>极限存在，但不连续</Option>
+
+<Option>连续,但不可导</Option>
+
+<Option correct>可导</Option>
 
 <Solution>
 
@@ -884,15 +886,23 @@ $$
 
 </Question>
 
-<Question id="math-methods-1213-m02-s01-q07" type="essay" tags="来源:2016年数一, 科目:高等数学">
+<Question id="math-methods-1213-m02-s01-q07" type="single" tags="来源:2016年数一, 科目:高等数学">
 
 已知函数
 
 $$
-f(x)= \begin{cases} x,&x\le0,\\[3pt] \dfrac1n,& \dfrac1{n+1}<x\le\dfrac1n,\quad n=1,2,\ldots \end{cases}
+f(x) = \begin{cases} x, & x \le 0, \\ \dfrac{1}{n}, & \dfrac{1}{n+1} < x \le \dfrac{1}{n}, n = 1, 2, \cdots \end{cases}
 $$
 
-判断 $f(x)$ 在 $x=0$ 处的连续性与可导性。
+则 $(\quad)$.
+
+<Option>$x = 0$ 是 $f(x)$ 的第一类间断点</Option>
+
+<Option>$x = 0$ 是 $f(x)$ 的第二类间断点</Option>
+
+<Option>$f(x)$ 在 $x = 0$ 处连续但不可导</Option>
+
+<Option correct>$f(x)$ 在 $x = 0$ 处可导</Option>
 
 <Solution>
 
@@ -1029,15 +1039,17 @@ $$
 - 内部函数在该点的导数为零，也可以消除尖点。
 - 两者均不为零，尖点保留。
 
-<Question id="math-methods-1213-m02-s01-q08" type="essay" tags="来源:1998年数一／二, 科目:高等数学">
+<Question id="math-methods-1213-m02-s01-q08" type="single" tags="来源:1998年数一／二, 科目:高等数学">
 
-函数
+函数 $f(x) = (x^2-x-2)|x^3-x|$ 不可导点的个数是 ( ).
 
-$$
-f(x)=(x^2-x-2)|x^3-x|
-$$
+<Option>3</Option>
 
-不可导点的个数为多少？
+<Option correct>2</Option>
+
+<Option>1</Option>
+
+<Option>0</Option>
 
 <Solution>
 
@@ -1333,15 +1345,17 @@ $$
 
 这是容易被忽略的高阶导数陷阱：仅仅存在二阶形式的渐近展开，并不足以保证二阶导数存在。
 
-<Question id="math-methods-1213-m02-s01-q10" type="essay" tags="来源:1992年数一, 科目:高等数学">
+<Question id="math-methods-1213-m02-s01-q10" type="single" tags="来源:1992年数一, 科目:高等数学">
 
-设
+设 $f(x) = 3x^3 + x^2|x|$，则使 $f^{(n)}(0)$ 存在的最高阶数 $n$ 为 ( ).
 
-$$
-f(x)=3x^3+x^2|x|
-$$
+<Option>$0$</Option>
 
-求使 $f^{(n)}(0)$ 存在的最高阶数 $n$。
+<Option>$1$</Option>
+
+<Option correct>$2$</Option>
+
+<Option>$3$</Option>
 
 <Solution>
 
@@ -1590,19 +1604,9 @@ $$
 
 **基点处的导数，以及自变量增量的缩放系数。**
 
-<Question id="math-methods-1213-m02-s01-q12" type="essay" tags="来源:2013年数一, 科目:高等数学">
+<Question id="math-methods-1213-m02-s01-q12" type="blank" tags="来源:2013年数一, 科目:高等数学">
 
-设函数 $f(x)$ 由方程
-
-$$
-y-x=e^{x(1-y)}
-$$
-
-确定，求
-
-$$
-\lim_{n\to\infty} n\left[f\left(\frac1n\right)-1\right]
-$$
+设函数 $f(x)$ 由方程 $y-x = e^{x(1-y)}$ 确定, 则 $\lim_{n\to\infty}n\left[f\left(\frac{1}{n}\right)-1\right] =$ <Blank answer="1" kind="math" />.
 
 <Solution>
 
@@ -1692,15 +1696,17 @@ $$
 
 **多因子乘积在特殊点的求导**
 
-<Question id="math-methods-1213-m02-s01-q13" type="essay" tags="来源:2012年数一／二／三, 科目:高等数学">
+<Question id="math-methods-1213-m02-s01-q13" type="single" tags="来源:2012年数一／二／三, 科目:高等数学">
 
-设
+设函数 $f(x) = (e^x-1)(e^{2x}-2)\cdots(e^{nx}-n)$, 其中 $n$ 为正整数, 则 $f'(0) = (\quad)$.
 
-$$
-f(x)=(e^x-1)(e^{2x}-2)\cdots(e^{nx}-n)
-$$
+<Option correct>$(-1)^{n-1}(n-1)!$</Option>
 
-求 $f'(0)$。
+<Option>$(-1)^n(n-1)!$</Option>
+
+<Option>$(-1)^{n-1}n!$</Option>
+
+<Option>$(-1)^nn!$</Option>
 
 <Solution>
 
@@ -2122,15 +2128,17 @@ $$
 
 因此比较 $\Delta y$ 和 $\mathrm dy$，重点看二阶项的符号。
 
-<Question id="math-methods-1213-m02-s01-q16" type="essay" tags="来源:2006年数一／二／三, 科目:高等数学">
+<Question id="math-methods-1213-m02-s01-q16" type="single" tags="来源:2006年数一／二／三, 科目:高等数学">
 
-设 $f(x)$ 具有二阶导数，且
+设函数 $y = f(x)$ 具有二阶导数，且 $f'(x) > 0, f''(x) > 0$，$\Delta x$ 为自变量 $x$ 在 $x_0$ 处的增量，$\Delta y$ 与 $\mathrm{d}y$ 分别为 $f(x)$ 在点 $x_0$ 处对应的增量与微分，若 $\Delta x > 0$，则（ ）。
 
-$$
-f'(x)>0,\qquad f''(x)>0
-$$
+<Option correct>$0 < \mathrm{d}y < \Delta y$</Option>
 
-若 $\Delta x>0$，比较函数增量与微分的大小。
+<Option>$0 < \Delta y < \mathrm{d}y$</Option>
+
+<Option>$\Delta y < \mathrm{d}y < 0$</Option>
+
+<Option>$\mathrm{d}y < \Delta y < 0$</Option>
 
 <Solution>
 

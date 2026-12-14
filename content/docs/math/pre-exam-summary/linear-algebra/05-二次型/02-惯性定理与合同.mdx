@@ -474,16 +474,17 @@ $$
 
 ### 题型一：直接求正、负惯性指数
 
-<Question id="math-method-1213-quadratic-inertia-01" type="essay" points={5} tags="来源:2025年数学一, 科目:线性代数, 考点:惯性定理与合同">
+<Question id="math-method-1213-quadratic-inertia-01" type="single" points={5} tags="来源:2025年数学一, 科目:线性代数, 考点:惯性定理与合同">
 
-二次型
+二次型 $f(x_1,x_2,x_3)=x_1^2+2x_1x_2+2x_1x_3$ 的正惯性指数为（ ）。
 
-$$
-f(x_1,x_2,x_3)
-=x_1^2+2x_1x_2+2x_1x_3
-$$
+<Option>$0$</Option>
 
-的正惯性指数为多少？
+<Option correct>$1$</Option>
+
+<Option>$2$</Option>
+
+<Option>$3$</Option>
 
 <Solution>
 
@@ -562,18 +563,23 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-quadratic-inertia-02" type="essay" points={5} tags="来源:2021年数学一、二、三, 科目:线性代数, 考点:惯性定理与合同">
+<Question id="math-method-1213-quadratic-inertia-02" type="single" points={5} tags="来源:2021年数学一、二、三, 科目:线性代数, 考点:惯性定理与合同">
 
-设二次型
+二次型
 
 $$
-\begin{aligned}
-f={}&(x_1+x_2)^2+(x_2+x_3)^2\\
-&-(x_3-x_1)^2.
-\end{aligned}
+f(x_1,x_2,x_3)=(x_1+x_2)^2+(x_2+x_3)^2-(x_3-x_1)^2
 $$
 
-求其正惯性指数和负惯性指数。
+的正惯性指数与负惯性指数依次为（ ）。
+
+<Option>$2,0$</Option>
+
+<Option correct>$1,1$</Option>
+
+<Option>$2,1$</Option>
+
+<Option>$1,2$</Option>
 
 <Solution>
 
@@ -705,15 +711,9 @@ $$
 
 ### 题型二：已知惯性指数，反求参数范围
 
-<Question id="math-method-1213-quadratic-inertia-03" type="essay" points={4} tags="来源:2014年数学一、二、三, 科目:线性代数, 考点:惯性定理与合同">
+<Question id="math-method-1213-quadratic-inertia-03" type="blank" points={4} tags="来源:2014年数学一、二、三, 科目:线性代数, 考点:惯性定理与合同">
 
-设二次型
-
-$$
-f=x_1^2-x_2^2+2ax_1x_3+4x_2x_3
-$$
-
-的负惯性指数为1，求参数 $a$ 的取值范围。
+设二次型 $f(x_1, x_2, x_3) = x_1^2 - x_2^2 + 2ax_1x_3 + 4x_2x_3$ 的负惯性指数为 $1$，则 $a$ 的取值范围是 <Blank answer="[-2,2]" kind="text" />.
 
 <Solution>
 
@@ -829,18 +829,23 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-quadratic-inertia-04" type="essay" points={4} tags="来源:2016年数学二、三, 科目:线性代数, 考点:惯性定理与合同">
+<Question id="math-method-1213-quadratic-inertia-04" type="single" points={4} tags="来源:2016年数学二、三, 科目:线性代数, 考点:惯性定理与合同">
 
 设二次型
 
 $$
-\begin{aligned}
-f={}&a(x_1^2+x_2^2+x_3^2)\\
-&+2x_1x_2+2x_2x_3+2x_1x_3,
-\end{aligned}
+f(x_1,x_2,x_3)=a(x_1^2+x_2^2+x_3^2)+2x_1x_2+2x_2x_3+2x_1x_3
 $$
 
-其正、负惯性指数分别为1、2，求 $a$ 的取值范围。
+的正、负惯性指数分别为 $1,2$，则（ ）。
+
+<Option>$a>1$</Option>
+
+<Option>$a<-2$</Option>
+
+<Option correct>$-2<a<1$</Option>
+
+<Option>$a=1$ 或 $a=-2$</Option>
 
 <Solution>
 
@@ -921,27 +926,17 @@ $$
 
 ### 题型三：判断矩阵合同与相似
 
-<Question id="math-method-1213-quadratic-inertia-05" type="essay" points={4} tags="来源:2007年数学一、二、三, 科目:线性代数, 考点:惯性定理与合同">
+<Question id="math-method-1213-quadratic-inertia-05" type="single" points={4} tags="来源:2007年数学一、二、三, 科目:线性代数, 考点:惯性定理与合同">
 
-设
+设矩阵 $A = \begin{pmatrix} 2 & -1 & -1 \\ -1 & 2 & -1 \\ -1 & -1 & 2 \end{pmatrix}, B = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 0 \end{pmatrix}$，则 $A$ 与 $B$ (\quad).
 
-$$
-A=
-\begin{pmatrix}
-2&-1&-1\\
--1&2&-1\\
--1&-1&2
-\end{pmatrix},
-\qquad
-B=
-\begin{pmatrix}
-1&0&0\\
-0&1&0\\
-0&0&0
-\end{pmatrix}.
-$$
+<Option>合同,且相似</Option>
 
-判断 $A,B$ 是否合同、是否相似。
+<Option correct>合同,但不相似</Option>
+
+<Option>不合同,但相似</Option>
+
+<Option>既不合同,也不相似</Option>
 
 <Solution>
 
@@ -1299,25 +1294,15 @@ $$
 
 ### 题型五：规范形与矩阵乘积、矩阵秩的综合
 
-<Question id="math-method-1213-quadratic-inertia-07" type="essay" points={5} tags="来源:2026年数学二、三, 科目:线性代数, 考点:惯性定理与合同">
+<Question id="math-method-1213-quadratic-inertia-07" type="blank" points={5} tags="来源:2026年数学二、三, 科目:线性代数, 考点:惯性定理与合同">
 
-设
-
-$$
-A=
-\begin{pmatrix}
-1&b&-1\\
-a+2&3&-3a
-\end{pmatrix}.
-$$
-
-若二次型
+设矩阵
 
 $$
-f=x^TAA^Tx
+A=\begin{pmatrix}1&b&-1\\a+2&3&-3a\end{pmatrix}.
 $$
 
-的规范形为 $y_1^2$，求 $a+b$。
+若二次型 $x^T(AA^T)x$ 的规范形为 $y_1^2$，则 $a+b=$ <Blank answer="2" kind="math" />。
 
 <Solution>
 

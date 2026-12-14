@@ -949,21 +949,23 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-event-basics-04" type="essay" tags="来源:1994年数学一, 科目:概率论与数理统计, 考点:对立事件与概率加法公式, 重点">
+<Question id="math-method-1213-event-basics-04" type="blank" tags="来源:1994年数学一, 科目:概率论与数理统计, 考点:对立事件与概率加法公式, 重点">
 
-已知两个事件 $A,B$ 满足
-
-$$
-P(AB)=P(\bar A\bar B)
-$$
-
-且
+已知 $A,B$ 两个事件满足条件
 
 $$
-P(A)=p
+P(AB)=P(\bar A\bar B),
 $$
 
-求 $P(B)$。
+且 $P(A)=p$，则
+
+$$
+P(B)=
+$$
+
+<Blank answer="1-p" kind="math" />
+
+.
 
 <Solution>
 
@@ -1045,23 +1047,17 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-event-basics-05" type="essay" tags="来源:1992年数学一, 科目:概率论与数理统计, 考点:三事件容斥公式与对立事件, 重点">
+<Question id="math-method-1213-event-basics-05" type="blank" tags="来源:1992年数学一, 科目:概率论与数理统计, 考点:三事件容斥公式与对立事件, 重点">
 
 已知
 
 $$
-P(A)=P(B)=P(C)=\frac14
+P(A)=P(B)=P(C)=\frac14,
+\qquad P(AB)=0,
+\qquad P(AC)=P(BC)=\frac1{16},
 $$
 
-$$
-P(AB)=0
-$$
-
-$$
-P(AC)=P(BC)=\frac1{16}
-$$
-
-求事件 $A,B,C$ 全不发生的概率。
+则事件 $A,B,C$ 全不发生的概率为 <Blank answer="((3)/(8))" kind="math" />。
 
 <Solution>
 
@@ -1118,15 +1114,17 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-event-basics-06" type="essay" tags="来源:2000年数学一, 科目:概率论与数理统计, 考点:独立事件、对立事件与概率反求, 重点">
+<Question id="math-method-1213-event-basics-06" type="blank" tags="来源:2000年数学一, 科目:概率论与数理统计, 考点:独立事件、对立事件与概率反求, 重点">
 
-设两个相互独立的事件 $A,B$ 都不发生的概率为
+设两个相互独立的事件 $A$ 和 $B$ 都不发生的概率为 $\dfrac19$，$A$ 发生而 $B$ 不发生的概率与 $B$ 发生而 $A$ 不发生的概率相等，则
 
 $$
-\frac19
+P(A)=
 $$
 
-且 $A$ 发生而 $B$ 不发生的概率，与 $B$ 发生而 $A$ 不发生的概率相等，求 $P(A)$。
+<Blank answer="((2)/(3))" kind="math" />
+
+.
 
 <Solution>
 
@@ -1370,15 +1368,13 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-event-basics-09" type="essay" tags="来源:1988年数学三, 科目:概率论与数理统计, 考点:互斥与独立的区别">
+<Question id="math-method-1213-event-basics-09" type="blank" tags="来源:1988年数学三, 科目:概率论与数理统计, 考点:互斥与独立的区别">
 
-已知
+设 $P(A)=0.4,P(A+B)=0.7$，那么
 
-$$
-P(A)=0.4,\qquad P(A\cup B)=0.7
-$$
+（1）若 $A,B$ 互不相容，则 $P(B)=$ <Blank answer="0.3" kind="math" />；
 
-分别在 $A,B$ 互斥、独立的条件下求 $P(B)$。
+（2）若 $A,B$ 相互独立，则 $P(B)=$ <Blank answer="0.5" kind="math" />。
 
 <Solution>
 
@@ -1430,17 +1426,23 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-event-basics-10" type="essay" tags="来源:2000年数学三, 科目:概率论与数理统计, 考点:事件描述与顺序统计量">
+<Question id="math-method-1213-event-basics-10" type="single" tags="来源:2000年数学三, 科目:概率论与数理统计, 考点:事件描述与顺序统计量">
 
-四个温控器显示的温度从小到大排列为
+在电炉上安装了 4 个温控器，其显示温度的误差是随机的。在使用过程中，只要有两个温控器显示的温度不低于临界温度 $t_0$，电炉就断电。以 $E$ 表示事件“电炉断电”，而
 
 $$
-T_{(1)}\leq T_{(2)}\leq T_{(3)}\leq T_{(4)}
+T_{(1)}\le T_{(2)}\le T_{(3)}\le T_{(4)}
 $$
 
-只要至少有两个温控器的显示温度不低于临界温度 $t_0$，电炉就断电。
+为 4 个温控器显示的按递增顺序排列的温度值，则 $E$ 等于（ ）。
 
-问断电事件如何表示？
+<Option>$\{T_{(1)}\ge t_0\}$</Option>
+
+<Option>$\{T_{(2)}\ge t_0\}$</Option>
+
+<Option correct>$\{T_{(3)}\ge t_0\}$</Option>
+
+<Option>$\{T_{(4)}\ge t_0\}$</Option>
 
 <Solution>
 
