@@ -4,7 +4,7 @@ import { blankAnswerMathParts } from '../../lib/blank-answer-display.mjs';
 
 type Content = { children?: ReactNode };
 type ReviewOption = Content & { correct?: boolean };
-type ReviewBlank = { answer?: string; aliases?: string[]; kind?: string; answerFormat?: string };
+type ReviewBlank = { answer?: string; aliases?: string[]; kind?: string; answerFormat?: string; answerDisplay?: string };
 
 export function Option({ children }: ReviewOption) { return <>{children}</>; }
 export function Solution({ children }: Content) { return <>{children}</>; }
@@ -14,7 +14,7 @@ export function Blank(_props: ReviewBlank) {
 }
 
 function mathAnswer(value: string, blank: ReviewBlank) {
-  const parts = blankAnswerMathParts(value, blank.kind, blank.answerFormat);
+  const parts = blankAnswerMathParts(blank.answerDisplay ?? value, blank.kind, blank.answerDisplay ? 'math' : blank.answerFormat);
   if (!parts) return value;
   return parts.map((part, i) => {
     if (!part.math) return part.value;
@@ -82,7 +82,7 @@ export function Question({ children, id, type = 'essay', tags, points, number, a
           <summary className="cursor-pointer text-sm font-medium">{solutions.length ? '查看参考答案与解析' : '查看参考答案'}</summary>
           {key !== undefined ? <p><strong>答案：</strong>{key}</p> : null}
           {blanks.some((blank) => blank.answer !== undefined) ? (
-            <p><strong>填空答案：</strong>{blanks.map((blank, i) => <span key={i}>{i ? '；' : ''}{blank.answer === undefined ? '—' : mathAnswer(blank.answer, blank)}{blank.aliases?.length ? <>（亦可：{blank.aliases.map((alias, j) => <span key={j}>{j ? '、' : ''}{mathAnswer(alias, blank)}</span>)}）</> : null}</span>)}</p>
+            <p><strong>填空答案：</strong>{blanks.map((blank, i) => <span key={i}>{i ? '；' : ''}{blank.answer === undefined ? '—' : mathAnswer(blank.answer, blank)}{!blank.answerDisplay && blank.aliases?.length ? <>（亦可：{blank.aliases.map((alias, j) => <span key={j}>{j ? '、' : ''}{mathAnswer(alias, blank)}</span>)}）</> : null}</span>)}</p>
           ) : null}
           {Children.toArray(solutions)}
         </details>

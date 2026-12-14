@@ -1,0 +1,6115 @@
+---
+title: 2022 年数学一
+description: 选择题、填空题与解答题逐题精讲，附考点归纳和复习总结。
+---
+
+全卷 22 题、150 分。先做题，再展开参考解析；解析与步骤分提示不是官方评分细则。
+
+## 一、选择题（第 1—10 题）
+
+每题 5 分，共 50 分。
+
+<Question id="math1-2022-analysis-01" type="single" number={1} points={5} tags="来源:2022考研数学一, 考点:极限与连续可导">
+
+设
+
+$$
+\lim_{x\to1}\frac{f(x)}{\ln x}=1
+$$
+
+则下列哪项正确？
+
+<Option>
+
+$f(1)=0$
+
+</Option>
+
+<Option correct>
+
+$\displaystyle\lim_{x\to1}f(x)=0$
+
+</Option>
+
+<Option>
+
+$f'(1)=1$
+
+</Option>
+
+<Option>
+
+$\displaystyle\lim_{x\to1}f'(x)=1$
+
+</Option>
+
+<Solution>
+
+**考点：极限与函数值的区别、等价无穷小、导数定义。**
+
+难度：★☆☆☆☆
+
+### 2. 基础知识 [!toc]
+
+这道题考查四个容易混淆的概念。
+
+| 概念                                    | 实际含义          |
+| ------------------------------------- | ------------- |
+| $f(1)$                            | 函数在该点的取值      |
+| $\displaystyle\lim_{x\to1}f(x)$  | 函数在该点附近的变化趋势  |
+| $f'(1)$                           | 函数在该点的瞬时变化率   |
+| $\displaystyle\lim_{x\to1}f'(x)$ | 导函数在该点附近的变化趋势 |
+
+最重要的区别是：**函数极限存在，并不代表函数在该点连续，更不代表在该点可导。**
+
+连续要求：
+
+$$
+\lim_{x\to x_0}f(x)=f(x_0)
+$$
+
+可导要求下面的极限存在且有限：
+
+$$
+f'(x_0)= \lim_{x\to x_0} \frac{f(x)-f(x_0)}{x-x_0}
+$$
+
+题目并没有告诉我们 $f(1)$ 是多少，也没有告诉我们 $f(x)$ 在该点连续。
+
+### 3. 考场最快解法 [!toc]
+
+由极限的四则运算法则，
+
+$$
+\begin{aligned} \lim_{x\to1}f(x) &=\lim_{x\to1} \left[ \frac{f(x)}{\ln x}\cdot\ln x \right]\\ &=1\times0\\ &=0. \end{aligned}
+$$
+
+因此，直接选 B。
+
+$$
+\boxed{\text{B}}
+$$
+
+### 4. 逐项辨析 [!toc]
+
+**A错误：极限不等于函数值。**
+
+构造反例：
+
+$$
+f(x)= \begin{cases} \ln x,&x\ne1,\\ 2,&x=1. \end{cases}
+$$
+
+显然满足题目条件，但 $f(1)=2$。
+
+**C错误：缺少连续性条件。**
+
+利用等价无穷小：
+
+$$
+\ln x\sim x-1,\qquad x\to1
+$$
+
+可知
+
+$$
+\lim_{x\to1}\frac{f(x)}{x-1}=1.
+$$
+
+这个式子看起来很像导数定义，但只有在 $f(1)=0$ 时，才能进一步写成
+
+$$
+f'(1)= \lim_{x\to1}\frac{f(x)-f(1)}{x-1} =1.
+$$
+
+原题并没有给出这个条件。
+
+**D错误：函数等价不能直接推出导函数等价。**
+
+即使函数在该点可导，也不能保证导函数极限存在。
+
+例如：
+
+$$
+f(x)= \begin{cases} \ln x+(x-1)^2\sin\dfrac1{x-1},&x\ne1,\\ 0,&x=1. \end{cases}
+$$
+
+该函数仍然满足原题的极限条件，而且 $f'(1)=1$，但当 $x\ne1$ 时，
+
+$$
+\begin{aligned} f'(x) ={}&\frac1x+ 2(x-1)\sin\frac1{x-1}\\ &-\cos\frac1{x-1}. \end{aligned}
+$$
+
+最后一项不断振荡，导致导函数极限不存在。
+
+### 5. 同类题通用方法 [!toc]
+
+<Callout type="idea">
+
+**考前必记：**
+
+</Callout>
+
+$$
+\text{可导}\Longrightarrow\text{连续} \Longrightarrow\text{极限存在}
+$$
+
+逆向一般不成立。
+
+遇到这种极限概念选择题，首先检查题目有没有给出函数值、连续性和可导性，不要擅自补充条件。
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2022-analysis-02" type="single" number={2} points={5} tags="来源:2022考研数学一, 考点:多元复合函数求导 / 齐次函数">
+
+设 $f(u)$ 可导，
+
+$$
+z=xyf\left(\frac yx\right)
+$$
+
+若
+
+$$
+x\frac{\partial z}{\partial x} +y\frac{\partial z}{\partial y} =y^2(\ln y-\ln x),
+$$
+
+求 $f(1)$ 与 $f'(1)$。
+
+<Option>
+
+$f(1)=$ $\frac12$，$f'(1)=$ $0$
+
+</Option>
+
+<Option correct>
+
+$f(1)=$ $0$，$f'(1)=$ $\frac12$
+
+</Option>
+
+<Option>
+
+$f(1)=$ $\frac12$，$f'(1)=$ $1$
+
+</Option>
+
+<Option>
+
+$f(1)=$ $0$，$f'(1)=$ $1$
+
+</Option>
+
+<Solution>
+
+**考点：链式求导法则、偏导数、欧拉齐次函数公式。**
+
+难度：★★☆☆☆
+
+### 2. 解题突破口 [!toc]
+
+看到
+
+$$
+z=xyf\left(\frac yx\right)
+$$
+
+先观察两个结构：
+
+- $xy$ 是二次齐次式。
+- $\dfrac yx$ 是零次齐次式，即 $x,y$ 同时扩大相同倍数，其值不变。
+
+而题目恰好出现了
+
+$$
+xz_x+yz_y.
+$$
+
+这是典型的欧拉齐次函数公式的结构。
+
+不过，即使你没有记住这个公式，直接求偏导也能够迅速解决。
+
+### 3. 常规解法：链式法则 [!toc]
+
+令
+
+$$
+u=\frac yx.
+$$
+
+那么
+
+$$
+u_x=-\frac{y}{x^2},\qquad u_y=\frac1x.
+$$
+
+对 $x$ 求偏导时，将 $y$ 看成常数：
+
+$$
+\begin{aligned} z_x &=yf(u)+xyf'(u)u_x\\ &=yf(u)-\frac{y^2}{x}f'(u). \end{aligned}
+$$
+
+对 $y$ 求偏导时，将 $x$ 看成常数：
+
+$$
+\begin{aligned} z_y &=xf(u)+xyf'(u)u_y\\ &=xf(u)+yf'(u). \end{aligned}
+$$
+
+于是
+
+$$
+\begin{aligned} xz_x+yz_y &=xyf(u)-y^2f'(u)\\ &\quad+xyf(u)+y^2f'(u)\\ &=2xyf(u). \end{aligned}
+$$
+
+注意，两个含有 $f'(u)$ 的项恰好抵消。
+
+代入题目条件：
+
+$$
+2xyf\left(\frac yx\right) =y^2\ln\frac yx.
+$$
+
+两边除以 $2xy$：
+
+$$
+f\left(\frac yx\right) =\frac{y}{2x}\ln\frac yx.
+$$
+
+因此，当 $u>0$ 时，
+
+$$
+f(u)=\frac12u\ln u.
+$$
+
+求导：
+
+$$
+f'(u)=\frac12(\ln u+1).
+$$
+
+代入 $u=1$：
+
+$$
+\boxed{ f(1)=0,\qquad f'(1)=\frac12 }
+$$
+
+故选 B。
+
+### 4. 快速解法：欧拉公式 [!toc]
+
+如果可微函数 $F(x,y)$ 满足
+
+$$
+F(tx,ty)=t^kF(x,y), \qquad t>0,
+$$
+
+则称其为 $k$ 次齐次函数，并且有
+
+$$
+\boxed{xF_x+yF_y=kF}
+$$
+
+本题中，
+
+$$
+z(tx,ty) =t^2xyf\left(\frac yx\right) =t^2z(x,y).
+$$
+
+所以 $z$ 是二次齐次函数，直接得到
+
+$$
+xz_x+yz_y=2z.
+$$
+
+进而
+
+$$
+2xyf\left(\frac yx\right) =y^2\ln\frac yx.
+$$
+
+后面与常规解法相同。
+
+### 5. 举一反三 [!toc]
+
+记住这组通用结构：
+
+| 函数结构                 | 对应公式                   |
+| -------------------- | ---------------------- |
+| $z=f(y/x)$       | $xz_x+yz_y=0$      |
+| $z=xf(y/x)$      | $xz_x+yz_y=z$      |
+| $z=xyf(y/x)$     | $xz_x+yz_y=2z$     |
+| $z=x^mf(y/x)$    | $xz_x+yz_y=mz$     |
+| $z=x^ay^bf(y/x)$ | $xz_x+yz_y=(a+b)z$ |
+
+<Callout type="warn">
+
+**易错点：**&#x2060;复合函数求偏导时，不能只对外面的 $xy$ 求导，还必须对内部的 $y/x$ 求导。齐次公式只是建立在链式法则基础上的计算捷径。
+
+</Callout>
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2022-analysis-03" type="single" number={3} points={5} tags="来源:2022考研数学一, 考点:数列极限 / 反函数">
+
+设数列 $\{x_n\}$ 满足
+
+$$
+-\frac\pi2\leq x_n\leq\frac\pi2.
+$$
+
+判断下列说法是否正确。
+
+<Option>
+
+若数列 $\cos(\sin x_n)$ 的极限存在，则 $x_n$ 收敛。
+
+</Option>
+
+<Option>
+
+若数列 $\sin(\cos x_n)$ 的极限存在，则 $x_n$ 收敛。
+
+</Option>
+
+<Option>
+
+若数列 $\cos(\sin x_n)$ 的极限存在，则 $\sin x_n$ 收敛，但 $x_n$ 不一定收敛。
+
+</Option>
+
+<Option correct>
+
+若数列 $\sin(\cos x_n)$ 的极限存在，则 $\cos x_n$ 收敛，但 $x_n$ 不一定收敛。
+
+</Option>
+
+<Solution>
+
+**考点：数列收敛、奇偶性、严格单调性、反例构造。**
+
+难度：★★★☆☆
+
+这是本套试卷中非常值得掌握的一道概念题。
+
+### 2. 基础知识：复合函数的极限能否反推？ [!toc]
+
+对于连续函数 $f$，如果
+
+$$
+x_n\to a,
+$$
+
+就可以推出
+
+$$
+f(x_n)\to f(a).
+$$
+
+但反过来，如果只知道 $f(x_n)$ 收敛，能不能推出 $x_n$ 收敛？
+
+一般不能。
+
+例如
+
+$$
+x_n=(-1)^n.
+$$
+
+虽然 $x_n$ 不收敛，但
+
+$$
+x_n^2=1
+$$
+
+显然收敛。
+
+原因在于平方函数把两个不同的输入映射成了同一个输出，导致原数列的信息丢失。
+
+如果 $f$ 在包含所有 $x_n$ 的闭区间上连续且严格单调，那么它在该区间存在连续反函数，可以通过反函数将极限反推回来。
+
+### 3. 考场最快解法：特殊数列排除法 [!toc]
+
+构造最经典的振荡数列：
+
+$$
+x_n=(-1)^n\frac\pi2.
+$$
+
+显然 $x_n$ 不收敛，并且满足题目给出的范围。
+
+计算：
+
+$$
+\sin x_n=(-1)^n,
+$$
+
+$$
+\cos x_n=0.
+$$
+
+因此，
+
+$$
+\cos(\sin x_n)=\cos1,
+$$
+
+$$
+\sin(\cos x_n)=0.
+$$
+
+整理如下：
+
+| 数列                   | 是否收敛 |
+| -------------------- | ---- |
+| $x_n$            | 否    |
+| $\sin x_n$       | 否    |
+| $\cos x_n$       | 是    |
+| $\cos(\sin x_n)$ | 是    |
+| $\sin(\cos x_n)$ | 是    |
+
+一个反例同时排除 A、B、C 三个选项。
+
+所以选 D。
+
+$$
+\boxed{\text{D}}
+$$
+
+这就是考场特殊值法最理想的使用方式：**构造一个反例，连续排除多个选项。**
+
+### 4. 为什么 D 一定正确？ [!toc]
+
+由题目范围，
+
+$$
+x_n\in\left[-\frac\pi2,\frac\pi2\right],
+$$
+
+得到
+
+$$
+\cos x_n\in[0,1].
+$$
+
+由于 $\sin t$ 在 $[0,1]$ 上严格单调递增，且存在连续反函数，所以假设
+
+$$
+\sin(\cos x_n)\to L,
+$$
+
+就有
+
+$$
+\cos x_n =\arcsin[\sin(\cos x_n)].
+$$
+
+因此，
+
+$$
+\lim_{n\to\infty}\cos x_n =\arcsin L.
+$$
+
+所以 $\cos x_n$ 必然收敛。
+
+然而，$\cos x$ 在
+
+$$
+\left[-\frac\pi2,\frac\pi2\right]
+$$
+
+上不是严格单调函数，并且
+
+$$
+\cos(-x)=\cos x.
+$$
+
+故不能继续反推出 $x_n$ 收敛。
+
+### 5. 为什么 C 特别具有迷惑性？ [!toc]
+
+因为
+
+$$
+\sin x_n\in[-1,1],
+$$
+
+而 $\cos t$ 在 $[-1,1]$ 上是偶函数，不是严格单调函数。
+
+所以
+
+$$
+\cos(\sin x_n)\text{ 收敛}
+$$
+
+不能推出
+
+$$
+\sin x_n\text{ 收敛}.
+$$
+
+但可以推出
+
+$$
+|\sin x_n|\text{ 收敛},
+$$
+
+因为
+
+$$
+|\sin x_n| =\arccos[\cos(\sin x_n)].
+$$
+
+这种绝对值信息是命题中很容易被忽略的。
+
+### 6. 同类题快速判断方法 [!toc]
+
+| 已知条件                                           | 能否推出 $x_n$ 收敛 |
+| ---------------------------------------------- | ----------------- |
+| $x_n^2$ 收敛                                 | 不一定               |
+| $\vert x_n\vert $ 收敛                               | 不一定               |
+| $x_n^3$ 收敛                                 | 可以                |
+| $e^{x_n}\to L>0$                           | 可以                |
+| $\sin x_n$ 收敛，且 $x_n\in[-\pi/2,\pi/2]$ | 可以                |
+| $\cos x_n$ 收敛，且 $x_n\in[0,\pi]$        | 可以                |
+| $\cos x_n$ 收敛，且 $x_n\in[-\pi/2,\pi/2]$ | 不一定               |
+
+**核心口诀：正向看连续，反向看反函数；遇到偶函数，优先考虑正负振荡反例。**
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2022-analysis-04" type="single" number={4} points={5} tags="来源:2022考研数学一, 考点:定积分大小比较">
+
+设
+
+$$
+I_1=\int_0^1\frac{x}{2(1+\cos x)}\,\mathrm dx,
+$$
+
+$$
+I_2=\int_0^1\frac{\ln(1+x)}{1+\cos x}\,\mathrm dx,
+$$
+
+$$
+I_3=\int_0^1\frac{2x}{1+\sin x}\,\mathrm dx.
+$$
+
+判断三个积分的大小关系。
+
+<Option correct>
+
+$I_1<I_2<I_3$
+
+</Option>
+
+<Option>
+
+$I_2<I_1<I_3$
+
+</Option>
+
+<Option>
+
+$I_1<I_3<I_2$
+
+</Option>
+
+<Option>
+
+$I_3<I_2<I_1$
+
+</Option>
+
+<Solution>
+
+**考点：定积分的保序性、对数不等式、放缩法。**
+
+难度：★★☆☆☆
+
+### 2. 解题突破口 [!toc]
+
+这类题最忌讳直接计算三个积分。
+
+尤其是
+
+$$
+\int_0^1\frac{\ln(1+x)}{1+\cos x}\,\mathrm dx
+$$
+
+没有必要进行复杂的积分运算。
+
+题目只要求比较大小，应该优先考虑定积分的保序性。
+
+若 $f(x),g(x)$ 在 $[a,b]$ 上连续，且
+
+$$
+f(x)\leq g(x),
+$$
+
+则
+
+$$
+\int_a^b f(x)\,\mathrm dx \leq \int_a^b g(x)\,\mathrm dx.
+$$
+
+若 $a<b$，且在区间中某处严格小于，则积分也严格小于。
+
+因此，本题只需要比较被积函数。
+
+### 3. 第一步：比较 $I_1$ 与 $I_2$ [!toc]
+
+它们的分母基本相同，比较分子即可。
+
+需要证明，当 $0<x\leq1$ 时，
+
+$$
+\ln(1+x)>\frac x2.
+$$
+
+构造辅助函数：
+
+$$
+F(x)=\ln(1+x)-\frac x2.
+$$
+
+则
+
+$$
+F'(x) =\frac1{1+x}-\frac12 =\frac{1-x}{2(1+x)}.
+$$
+
+在 $[0,1]$ 上，
+
+$$
+F'(x)\geq0.
+$$
+
+又因为 $F(0)=0$，所以当 $0<x\leq1$ 时，
+
+$$
+F(x)>0.
+$$
+
+从而
+
+$$
+\frac{x}{2(1+\cos x)} < \frac{\ln(1+x)}{1+\cos x}.
+$$
+
+得到
+
+$$
+I_1<I_2.
+$$
+
+### 4. 第二步：比较 $I_2$ 与 $I_3$ [!toc]
+
+直接比较较麻烦，因此引入一个简单的中间量 $x$。
+
+利用基本不等式：
+
+$$
+\ln(1+x)<x,\qquad x>0.
+$$
+
+又因为在 $[0,1]$ 上，
+
+$$
+1+\cos x\geq1,
+$$
+
+所以
+
+$$
+\frac{\ln(1+x)}{1+\cos x}<x.
+$$
+
+另一方面，
+
+$$
+1+\sin x\leq2,
+$$
+
+所以
+
+$$
+\frac{2x}{1+\sin x}\geq x.
+$$
+
+于是有
+
+$$
+\frac{\ln(1+x)}{1+\cos x} <x \leq\frac{2x}{1+\sin x}.
+$$
+
+两边积分，得到
+
+$$
+I_2<\int_0^1x\,\mathrm dx<I_3.
+$$
+
+即
+
+$$
+I_2<\frac12<I_3.
+$$
+
+综合两步：
+
+$$
+\boxed{I_1<I_2<I_3}
+$$
+
+故选 A。
+
+### 5. 考场应该记住的不等式 [!toc]
+
+| 不等式                                           | 适用范围                |
+| --------------------------------------------- | ------------------- |
+| $\ln(1+x)\leq x$                          | $x>-1$          |
+| $\displaystyle\ln(1+x)\geq\frac{x}{1+x}$  | $x\geq0$        |
+| $\displaystyle\frac x2\leq\ln(1+x)\leq x$ | $0\leq x\leq1$  |
+| $e^x\geq1+x$                              | 任意实数 $x$        |
+| $\sin x\leq x$                            | $x\geq0$        |
+| $\sin x\leq x\leq\tan x$                  | $0\leq x<\pi/2$ |
+
+其中第二个不等式也可以直接通过积分证明：
+
+$$
+\ln(1+x) =\int_0^x\frac1{1+t}\,\mathrm dt \geq\frac{x}{1+x}.
+$$
+
+由于 $0\leq x\leq1$，故
+
+$$
+\ln(1+x)\geq\frac{x}{1+x}\geq\frac x2.
+$$
+
+这是第一步的另一种速解方法。
+
+<Callout type="idea">
+
+**命题规律：**&#x2060;遇到积分比较题，先找共同分母，再比较分子；如果无法直接比较，就寻找中间量进行放缩。尽量不要计算原积分。
+
+</Callout>
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2022-analysis-05" type="single" number={5} points={5} tags="来源:2022考研数学一, 考点:相似对角化">
+
+下列哪项是三阶矩阵 $A$ 可对角化的充分而非必要条件？
+
+<Option correct>
+
+$A$ 有3个不同的特征值
+
+</Option>
+
+<Option>
+
+$A$ 有3个线性无关的特征向量
+
+</Option>
+
+<Option>
+
+$A$ 有3个两两线性无关的特征向量
+
+</Option>
+
+<Option>
+
+$A$ 不同特征值对应的特征向量正交
+
+</Option>
+
+<Solution>
+
+**考点：特征值、特征向量、相似对角化、充分必要条件。**
+
+难度：★★☆☆☆
+
+### 2. 基础知识：相似对角化到底是什么意思？ [!toc]
+
+所谓矩阵 $A$ 可以相似对角化，就是存在可逆矩阵 $P$，使
+
+$$
+P^{-1}AP=\Lambda,
+$$
+
+其中
+
+$$
+\Lambda= \begin{pmatrix} \lambda_1&&\\ &\ddots&\\ &&\lambda_n \end{pmatrix}.
+$$
+
+两边整理：
+
+$$
+AP=P\Lambda.
+$$
+
+将 $P$ 按列拆开：
+
+$$
+P=(\alpha_1,\alpha_2,\ldots,\alpha_n),
+$$
+
+得到
+
+$$
+A\alpha_i=\lambda_i\alpha_i.
+$$
+
+这说明 $P$ 的每一列都是 $A$ 的特征向量。
+
+而 $P$ 可逆，恰好要求这 $n$ 个列向量线性无关。
+
+因此，最根本的判断依据是：
+
+$$
+\boxed{ A\text{ 可相似对角化} \iff A\text{ 有 }n\text{ 个线性无关的特征向量} }
+$$
+
+### 3. 逐项分析 [!toc]
+
+**A：充分但不必要，正确。**
+
+不同特征值对应的特征向量必定线性无关。
+
+如果三阶矩阵有3个不同特征值，就一定能找到3个线性无关的特征向量，因此可以相似对角化。
+
+但反过来，可相似对角化并不要求特征值互不相同。
+
+例如：
+
+$$
+A= \begin{pmatrix} 1&0&0\\ 0&1&0\\ 0&0&1 \end{pmatrix}.
+$$
+
+这个矩阵本身已经是对角矩阵，但只有一个不同的特征值 $1$。
+
+所以 A 是充分而非必要条件。
+
+**B：充分必要条件，错误。**
+
+这是可相似对角化的标准充要条件，不符合题目要求的“充分而非必要”。
+
+**C：两两无关不等于整体无关，错误。**
+
+例如取矩阵
+
+$$
+A= \begin{pmatrix} 0&1&0\\ 0&0&0\\ 0&0&0 \end{pmatrix}.
+$$
+
+其唯一特征值是 $0$，对应特征向量满足
+
+$$
+Ax=0 \Longrightarrow x_2=0.
+$$
+
+因此，下面三个向量都是特征向量：
+
+$$
+\alpha_1= \begin{pmatrix}1\\0\\0\end{pmatrix}, \quad \alpha_2= \begin{pmatrix}0\\0\\1\end{pmatrix}, \quad \alpha_3= \begin{pmatrix}1\\0\\1\end{pmatrix}.
+$$
+
+它们两两线性无关，但
+
+$$
+\alpha_3=\alpha_1+\alpha_2.
+$$
+
+所以整体线性相关。
+
+特征子空间只有二维，找不到3个线性无关的特征向量，故该矩阵不能相似对角化。
+
+**D：正交关系不能保证特征向量数量足够，错误。**
+
+例如：
+
+$$
+A= \begin{pmatrix} 1&1&0\\ 0&1&0\\ 0&0&2 \end{pmatrix}.
+$$
+
+特征值 $1$ 对应的特征向量张成
+
+$$
+\operatorname{span} \left\{ \begin{pmatrix}1\\0\\0\end{pmatrix} \right\},
+$$
+
+特征值 $2$ 对应的特征向量张成
+
+$$
+\operatorname{span} \left\{ \begin{pmatrix}0\\0\\1\end{pmatrix} \right\}.
+$$
+
+不同特征值对应的特征向量确实正交，但是总共只能找到2个线性无关的特征向量，因此不能相似对角化。
+
+最终：
+
+$$
+\boxed{\text{A}}
+$$
+
+### 4. 相似对角化高频结论汇总 [!toc]
+
+| 条件                   | 能否保证相似对角化                    |
+| -------------------- | ---------------------------- |
+| 有 $n$ 个互不相同的特征值  | 能                            |
+| 有 $n$ 个线性无关的特征向量 | 能，且为充要条件                     |
+| 实对称矩阵                | 能，且可正交对角化                    |
+| 矩阵可逆                 | 不一定                          |
+| 矩阵有重特征值              | 不一定                          |
+| 不同特征值对应的特征向量正交       | 不一定                          |
+| 每个特征值的几何重数等于代数重数     | 能，且为充要条件，要求特征多项式在所讨论的数域内完全分解 |
+
+其中，特征值 $\lambda$ 的几何重数为
+
+$$
+n-r(A-\lambda E).
+$$
+
+**考前一定要记住：重根并不是不能对角化的原因，重根对应的线性无关特征向量数量不足，才是不能对角化的原因。**
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2022-analysis-06" type="single" number={6} points={5} tags="来源:2022考研数学一, 考点:齐次方程组同解">
+
+设 $A,B$ 均为 $n$ 阶方阵，$E$ 为单位矩阵，若
+
+$$
+Ax=0
+$$
+
+与
+
+$$
+Bx=0
+$$
+
+同解，则判断以下四个选项。
+
+<Option>
+
+$$
+\begin{pmatrix} A&O\\ E&B \end{pmatrix}x=0
+$$
+
+仅有零解。
+
+</Option>
+
+<Option>
+
+$$
+\begin{pmatrix} E&A\\ O&AB \end{pmatrix}x=0
+$$
+
+仅有零解。
+
+</Option>
+
+<Option correct>
+
+$$
+\begin{pmatrix} A&B\\ O&B \end{pmatrix}x=0
+$$
+
+与
+
+$$
+\begin{pmatrix} B&A\\ O&A \end{pmatrix}x=0
+$$
+
+同解。
+
+</Option>
+
+<Option>
+
+$$
+\begin{pmatrix} AB&B\\ O&A \end{pmatrix}x=0
+$$
+
+与
+
+$$
+\begin{pmatrix} BA&A\\ O&B \end{pmatrix}x=0
+$$
+
+同解。
+
+</Option>
+
+<Solution>
+
+**考点：方程组同解、矩阵的零空间、分块矩阵乘法、反例法。**
+
+难度：★★★☆☆
+
+### 2. 基础知识：同解的本质 [!toc]
+
+$Ax=0$ 与 $Bx=0$ 同解，表示
+
+$$
+Ax=0\iff Bx=0.
+$$
+
+也就是两个矩阵的零空间相同：
+
+$$
+\ker A=\ker B.
+$$
+
+记共同零空间为 $K$。
+
+可以推出：
+
+$$
+r(A)=r(B),
+$$
+
+因为两者都是 $n$ 阶矩阵，根据秩与零度定理，
+
+$$
+r(A)+\dim\ker A=n.
+$$
+
+还可以推出两者的行向量组等价。
+
+但是不能推出：
+
+$$
+A=B,
+$$
+
+也不能推出
+
+$$
+AB=BA,
+$$
+
+更不能推出 $A,B$ 可逆。
+
+### 3. 第一轮：利用零矩阵快速排除 A、B [!toc]
+
+题目没有给出 $A,B$ 非零或可逆，因此可以取
+
+$$
+A=B=O.
+$$
+
+显然两个齐次方程组同解。
+
+此时 A 选项变成
+
+$$
+\begin{pmatrix} O&O\\ E&O \end{pmatrix} \begin{pmatrix}u\\v\end{pmatrix} = \begin{pmatrix}0\\u\end{pmatrix} =0.
+$$
+
+只能得到 $u=0$，而 $v$ 任意。
+
+因此存在非零解，A 错误。
+
+同理，B 选项变成
+
+$$
+\begin{pmatrix} E&O\\ O&O \end{pmatrix} \begin{pmatrix}u\\v\end{pmatrix} =0,
+$$
+
+仍然是 $u=0$，而 $v$ 任意。
+
+故 B 错误。
+
+### 4. 第二轮：分块拆解，证明 C [!toc]
+
+遇到分块矩阵方程，最重要的技巧是将未知向量也进行分块。
+
+令
+
+$$
+x= \begin{pmatrix} u\\v \end{pmatrix}.
+$$
+
+那么 C 选项左边的方程组为
+
+$$
+\begin{pmatrix} A&B\\ O&B \end{pmatrix} \begin{pmatrix}u\\v\end{pmatrix}=0.
+$$
+
+根据分块矩阵乘法，
+
+$$
+\begin{cases} Au+Bv=0,\\ Bv=0. \end{cases}
+$$
+
+把第二个方程代入第一个：
+
+$$
+\begin{cases} Au=0,\\ Bv=0. \end{cases}
+$$
+
+而 C 选项右边的方程组为
+
+$$
+\begin{cases} Bu+Av=0,\\ Av=0, \end{cases}
+$$
+
+等价于
+
+$$
+\begin{cases} Bu=0,\\ Av=0. \end{cases}
+$$
+
+由于已知 $Ax=0$ 与 $Bx=0$ 同解，所以
+
+$$
+Au=0\iff Bu=0,
+$$
+
+$$
+Av=0\iff Bv=0.
+$$
+
+因此左右两个方程组均等价于
+
+$$
+u\in K,\qquad v\in K.
+$$
+
+所以 C 正确。
+
+$$
+\boxed{\text{C}}
+$$
+
+### 5. D 为什么不成立？ [!toc]
+
+D 左边等价于
+
+$$
+\begin{cases} ABu+Bv=0,\\ Av=0. \end{cases}
+$$
+
+由 $Av=0\iff Bv=0$，可化为
+
+$$
+\begin{cases} ABu=0,\\ Av=0. \end{cases}
+$$
+
+D 右边则等价于
+
+$$
+\begin{cases} BAu=0,\\ Bv=0. \end{cases}
+$$
+
+但题目只能保证
+
+$$
+Au=0\iff Bu=0,
+$$
+
+并不能保证
+
+$$
+ABu=0\iff BAu=0.
+$$
+
+构造简单反例：
+
+$$
+A= \begin{pmatrix} 1&0\\ 0&0 \end{pmatrix}, \qquad B= \begin{pmatrix} 0&0\\ 1&0 \end{pmatrix}.
+$$
+
+对任意向量
+
+$$
+u=\begin{pmatrix}u_1\\u_2\end{pmatrix},
+$$
+
+都有
+
+$$
+Au=0\iff u_1=0\iff Bu=0.
+$$
+
+但
+
+$$
+AB=O,
+$$
+
+而
+
+$$
+BA= \begin{pmatrix} 0&0\\ 1&0 \end{pmatrix}\ne O.
+$$
+
+因此 $ABu=0$ 与 $BAu=0$ 不同解，D 错误。
+
+### 6. 同类题通用技巧 [!toc]
+
+以后遇到分块矩阵，优先使用
+
+$$
+\begin{pmatrix} A&B\\ C&D \end{pmatrix} \begin{pmatrix} u\\v \end{pmatrix} = \begin{pmatrix} Au+Bv\\ Cu+Dv \end{pmatrix}.
+$$
+
+把抽象的矩阵方程转换成普通的联立方程组。
+
+对于矩阵性质判断题，优先尝试这些特殊矩阵：
+
+| 特殊矩阵         | 主要作用              |
+| ------------ | ----------------- |
+| 零矩阵 $O$  | 排除可逆、满秩、唯一解等结论    |
+| 单位矩阵 $E$ | 简化矩阵乘积和逆矩阵        |
+| 对角矩阵         | 简化秩、特征值计算         |
+| 非零奇异矩阵       | 构造有非零解的反例         |
+| 非零幂零矩阵       | 构造矩阵乘积为零、不可对角化的反例 |
+
+**本题最大的价值，是让你学会将抽象的矩阵条件翻译成零空间和方程组条件。**
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2022-analysis-07" type="single" number={7} points={5} tags="来源:2022考研数学一, 考点:向量组等价">
+
+设向量组
+
+$$
+\alpha_1= \begin{pmatrix}\lambda\\1\\1\end{pmatrix}, \qquad \alpha_2= \begin{pmatrix}1\\\lambda\\1\end{pmatrix},
+$$
+
+$$
+\alpha_3= \begin{pmatrix}1\\1\\\lambda\end{pmatrix}, \qquad \alpha_4= \begin{pmatrix}1\\\lambda\\\lambda^2\end{pmatrix}.
+$$
+
+若向量组
+
+$$
+\alpha_1,\alpha_2,\alpha_3
+$$
+
+与
+
+$$
+\alpha_1,\alpha_2,\alpha_4
+$$
+
+等价，求 $\lambda$ 的取值范围。
+
+<Option>
+
+$\{0,1\}$
+
+</Option>
+
+<Option>
+
+$\mathbb R\setminus\{-1\}$
+
+</Option>
+
+<Option correct>
+
+$\mathbb R\setminus\{-1,-2\}$
+
+</Option>
+
+<Option>
+
+$\mathbb R\setminus\{-2\}$
+
+</Option>
+
+<Solution>
+
+**考点：向量组等价、矩阵的秩、行列式、参数分类讨论。**
+
+难度：★★★☆☆
+
+### 2. 基础知识：向量组等价的含义 [!toc]
+
+两个向量组等价，表示它们可以相互线性表示，也就是张成同一个向量空间。
+
+例如：
+
+$$
+\alpha_1= \begin{pmatrix}1\\0\end{pmatrix}, \qquad \alpha_2= \begin{pmatrix}0\\1\end{pmatrix}.
+$$
+
+无论怎样线性组合，都可以表示任意二维向量。
+
+因此，只要两个二维向量组都线性无关，它们就都张成整个 $\mathbb R^2$，从而彼此等价。
+
+一般地，向量组 $A,B$ 等价的充要条件是
+
+$$
+\boxed{r(A)=r(B)=r(A,B)}
+$$
+
+注意，**仅仅秩相同，并不能保证向量组等价。**
+
+但如果两个向量组均由 $n$ 个线性无关的 $n$ 维向量组成，那么它们一定等价，因为两者都张成整个 $\mathbb R^n$。
+
+### 3. 常规解法：计算两个行列式 [!toc]
+
+记
+
+$$
+M_1=(\alpha_1,\alpha_2,\alpha_3) = \begin{pmatrix} \lambda&1&1\\ 1&\lambda&1\\ 1&1&\lambda \end{pmatrix}.
+$$
+
+对行列式进行变换，将第二、三列加到第一列：
+
+$$
+|M_1|= \begin{vmatrix} \lambda+2&1&1\\ \lambda+2&\lambda&1\\ \lambda+2&1&\lambda \end{vmatrix}.
+$$
+
+提出公因式：
+
+$$
+|M_1| =(\lambda+2) \begin{vmatrix} 1&1&1\\ 1&\lambda&1\\ 1&1&\lambda \end{vmatrix}.
+$$
+
+再用第二、三行分别减去第一行：
+
+$$
+\begin{aligned} |M_1| &=(\lambda+2) \begin{vmatrix} 1&1&1\\ 0&\lambda-1&0\\ 0&0&\lambda-1 \end{vmatrix}\\ &=(\lambda+2)(\lambda-1)^2. \end{aligned}
+$$
+
+对于第二个向量组，
+
+$$
+M_2=(\alpha_1,\alpha_2,\alpha_4) = \begin{pmatrix} \lambda&1&1\\ 1&\lambda&\lambda\\ 1&1&\lambda^2 \end{pmatrix}.
+$$
+
+第三列减去第二列：
+
+$$
+|M_2|= \begin{vmatrix} \lambda&1&0\\ 1&\lambda&0\\ 1&1&\lambda^2-1 \end{vmatrix}.
+$$
+
+按第三列展开：
+
+$$
+\begin{aligned} |M_2| &=(\lambda^2-1) \begin{vmatrix} \lambda&1\\ 1&\lambda \end{vmatrix}\\ &=(\lambda^2-1)^2\\ &=(\lambda-1)^2(\lambda+1)^2. \end{aligned}
+$$
+
+### 4. 分类讨论 [!toc]
+
+**情况一：$\lambda\ne1,-1,-2$。**
+
+两个行列式均非零，因此
+
+$$
+r(M_1)=r(M_2)=3.
+$$
+
+两组向量都张成 $\mathbb R^3$，必然等价。
+
+**情况二：$\lambda=1$。**
+
+四个向量全部相同：
+
+$$
+\alpha_1=\alpha_2=\alpha_3=\alpha_4 = \begin{pmatrix}1\\1\\1\end{pmatrix}.
+$$
+
+两个向量组显然等价。
+
+所以 $\lambda=1$ 也满足条件。
+
+**情况三：$\lambda=-1$。**
+
+$$
+|M_1|\ne0,\qquad |M_2|=0.
+$$
+
+两个向量组的秩不同，不等价。
+
+**情况四：$\lambda=-2$。**
+
+$$
+|M_1|=0,\qquad |M_2|\ne0.
+$$
+
+两个向量组的秩不同，不等价。
+
+综合得到
+
+$$
+\boxed{ \lambda\in\mathbb R\setminus\{-1,-2\} }
+$$
+
+故选 C。
+
+### 5. 考场速解：利用选项设计 [!toc]
+
+原题四个选项的主要区别就是是否排除 $-1,-2$。
+
+因此优先判断这两个特殊值。
+
+当 $\lambda=-1$ 时，
+
+$$
+\alpha_2=\alpha_4= \begin{pmatrix}1\\-1\\1\end{pmatrix},
+$$
+
+而第一组向量线性无关。
+
+所以 $-1$ 必须排除。
+
+当 $\lambda=-2$ 时，
+
+$$
+\alpha_1+\alpha_2+\alpha_3=0,
+$$
+
+第一组向量线性相关；而第二组行列式为
+
+$$
+(-2-1)^2(-2+1)^2=9\ne0.
+$$
+
+所以 $-2$ 也必须排除。
+
+再选一个不属于 A 选项的普通值，例如 $\lambda=2$，两个行列式均非零，说明 A 选项遗漏了其他解。
+
+由此也可以锁定 C。
+
+### 6. 通用解题流程 [!toc]
+
+<Callout type="warn">
+
+**常见陷阱：**&#x2060;不能只求出两个行列式为零的参数，然后全部排除。本题 $\lambda=1$ 时虽然两个行列式都为零，但两组向量仍然等价。
+
+</Callout>
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2022-analysis-08" type="single" number={8} points={5} tags="来源:2022考研数学一, 考点:方差与协方差">
+
+设随机变量
+
+$$
+X\sim U(0,3), \qquad Y\sim P(2),
+$$
+
+且
+
+$$
+\operatorname{Cov}(X,Y)=-1,
+$$
+
+求
+
+$$
+D(2X-Y+1).
+$$
+
+<Option>
+
+$1$
+
+</Option>
+
+<Option>
+
+$5$
+
+</Option>
+
+<Option correct>
+
+$9$
+
+</Option>
+
+<Option>
+
+$12$
+
+</Option>
+
+<Solution>
+
+**考点：均匀分布、泊松分布、方差运算、协方差。**
+
+难度：★☆☆☆☆
+
+### 2. 必须掌握的基础公式 [!toc]
+
+对于均匀分布
+
+$$
+X\sim U(a,b),
+$$
+
+有
+
+$$
+E(X)=\frac{a+b}{2},
+$$
+
+$$
+D(X)=\frac{(b-a)^2}{12}.
+$$
+
+对于泊松分布
+
+$$
+Y\sim P(\lambda),
+$$
+
+有
+
+$$
+E(Y)=D(Y)=\lambda.
+$$
+
+对于随机变量的线性组合，
+
+$$
+\boxed{ D(aX+bY+c) =a^2D(X)+b^2D(Y) +2ab\operatorname{Cov}(X,Y) }
+$$
+
+这是本题最重要的公式，不要求 $X,Y$ 相互独立，但要求相关的二阶矩存在。
+
+### 3. 完整计算 [!toc]
+
+首先计算各自的方差：
+
+$$
+D(X)=\frac{(3-0)^2}{12} =\frac34,
+$$
+
+$$
+D(Y)=2.
+$$
+
+在原题中，
+
+$$
+a=2,\qquad b=-1,\qquad c=1.
+$$
+
+因此
+
+$$
+\begin{aligned} D(2X-Y+1) &=4D(X)+D(Y)\\ &\quad-4\operatorname{Cov}(X,Y)\\ &=4\times\frac34+2-4\times(-1)\\ &=3+2+4\\ &=9. \end{aligned}
+$$
+
+所以
+
+$$
+\boxed{\text{C}}
+$$
+
+### 4. 选项陷阱 [!toc]
+
+| 错误答案 | 可能的错误原因              |
+| ---- | -------------------- |
+| A：1  | 协方差交叉项的符号算反          |
+| B：5  | 遗漏协方差项，误认为两变量不相关     |
+| D：12 | 计算均匀分布方差或线性组合方差时出现错误 |
+
+注意题目中的协方差是负数，而 $Y$ 的系数也是负数，因此交叉项反而是正数。
+
+### 5. 举一反三 [!toc]
+
+方差的几个基本性质：
+
+$$
+D(aX+b)=a^2D(X),
+$$
+
+$$
+D(X+Y)=D(X)+D(Y)+2\operatorname{Cov}(X,Y),
+$$
+
+$$
+D(X-Y)=D(X)+D(Y)-2\operatorname{Cov}(X,Y).
+$$
+
+如果 $X,Y$ 相互独立且二阶矩存在，则
+
+$$
+\operatorname{Cov}(X,Y)=0,
+$$
+
+于是
+
+$$
+D(X\pm Y)=D(X)+D(Y).
+$$
+
+反过来，协方差等于零只表示不相关，一般不能推出相互独立。
+
+**考场口诀：方差常数项消失，系数要平方，交叉项不能忘，独立才可放心消掉协方差。**
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2022-analysis-09" type="single" number={9} points={5} tags="来源:2022考研数学一, 考点:切比雪夫不等式">
+
+设随机变量 $X_1,X_2,\ldots,X_n$ 独立同分布，且 $X_1$ 的四阶矩存在，记
+
+$$
+E(X_1^k)=\mu_k, \qquad k=1,2,3,4.
+$$
+
+利用切比雪夫不等式估计
+
+$$
+P\left\{ \left| \frac1n\sum_{i=1}^nX_i^2-\mu_2 \right|\geq\varepsilon \right\}.
+$$
+
+其中 $\varepsilon>0$。
+
+<Option correct>
+
+$\displaystyle\frac{\mu_4-\mu_2^2}{n\varepsilon^2}$
+
+</Option>
+
+<Option>
+
+$\displaystyle\frac{\mu_4-\mu_2^2}{\sqrt n\varepsilon^2}$
+
+</Option>
+
+<Option>
+
+$\displaystyle\frac{\mu_2^2-\mu_1^2}{n\varepsilon^2}$
+
+</Option>
+
+<Option>
+
+$\displaystyle\frac{\mu_2-\mu_1^2}{\sqrt n\varepsilon^2}$
+
+</Option>
+
+<Solution>
+
+**考点：数学期望、方差、独立同分布、切比雪夫不等式。**
+
+难度：★★☆☆☆
+
+### 2. 基础知识：切比雪夫不等式 [!toc]
+
+若随机变量 $Z$ 的期望和方差存在，则对于任意 $\varepsilon>0$，
+
+$$
+\boxed{ P\{|Z-E(Z)|\geq\varepsilon\} \leq\frac{D(Z)}{\varepsilon^2} }
+$$
+
+它说明随机变量偏离自己均值较远的概率，可以利用方差进行估计。
+
+方差越小，数据就越集中在均值附近。
+
+### 3. 解题突破口：把复杂式子看作一个整体 [!toc]
+
+本题真正需要研究的随机变量不是 $X_i$，而是
+
+$$
+Z=\frac1n\sum_{i=1}^nX_i^2.
+$$
+
+一旦识别出这一点，题目就转化为求 $E(Z)$ 与 $D(Z)$。
+
+首先：
+
+$$
+\begin{aligned} E(Z) &=\frac1n\sum_{i=1}^nE(X_i^2)\\ &=\frac1n\cdot n\mu_2\\ &=\mu_2. \end{aligned}
+$$
+
+于是题目中的概率正好为
+
+$$
+P\{|Z-E(Z)|\geq\varepsilon\}.
+$$
+
+### 4. 计算方差 [!toc]
+
+由于 $X_1,\ldots,X_n$ 相互独立，所以
+
+$$
+X_1^2,\ldots,X_n^2
+$$
+
+也相互独立。
+
+因此
+
+$$
+\begin{aligned} D(Z) &=D\left(\frac1n\sum_{i=1}^nX_i^2\right)\\ &=\frac1{n^2} \sum_{i=1}^nD(X_i^2). \end{aligned}
+$$
+
+利用方差定义：
+
+$$
+D(W)=E(W^2)-[E(W)]^2.
+$$
+
+令 $W=X_i^2$，得到
+
+$$
+\begin{aligned} D(X_i^2) &=E(X_i^4)-[E(X_i^2)]^2\\ &=\mu_4-\mu_2^2. \end{aligned}
+$$
+
+因此
+
+$$
+\begin{aligned} D(Z) &=\frac1{n^2}\cdot n(\mu_4-\mu_2^2)\\ &=\frac{\mu_4-\mu_2^2}{n}. \end{aligned}
+$$
+
+代入切比雪夫不等式：
+
+$$
+\boxed{ P\left\{ \left| \frac1n\sum_{i=1}^nX_i^2-\mu_2 \right|\geq\varepsilon \right\} \leq \frac{\mu_4-\mu_2^2}{n\varepsilon^2} }
+$$
+
+故选 A。
+
+### 5. 考场最快解法 [!toc]
+
+令
+
+$$
+Y_i=X_i^2.
+$$
+
+那么 $Y_i$ 独立同分布，且
+
+$$
+E(Y_i)=\mu_2,
+$$
+
+$$
+D(Y_i)=\mu_4-\mu_2^2.
+$$
+
+直接利用样本均值的性质：
+
+$$
+D(\overline Y)=\frac{D(Y_i)}n.
+$$
+
+再套切比雪夫不等式即可。
+
+### 6. 易错点与拓展 [!toc]
+
+本题的三个陷阱：
+
+- 将 $D(X_i^2)$ 错误写成 $D(X_i)$。
+- 将样本均值的方差中的 $n$ 错误写成 $\sqrt n$。
+- 把四阶原点矩 $\mu_4$ 与二阶原点矩的平方 $\mu_2^2$ 混为一谈。
+
+严格来说，B 所给的数值是比 A 更宽松的上界，因为 $n\geq\sqrt n$。但题目要求的是直接利用切比雪夫不等式得到的标准估计，因此选择 A。
+
+这一题还能直接推广到辛钦大数定律所讨论的样本平均值收敛问题。若 $g(X_i)$ 独立同分布且方差存在，那么
+
+$$
+P\left\{ \left| \frac1n\sum_{i=1}^ng(X_i)-E[g(X)] \right|\geq\varepsilon \right\} \leq \frac{D[g(X)]}{n\varepsilon^2}.
+$$
+
+当 $n\to\infty$ 时，右边趋于零，从而得到依概率收敛。
+
+**高频公式辨析：**
+
+| 统计量                                     | 方差或标准差                                    |
+| --------------------------------------- | ----------------------------------------- |
+| $\displaystyle\sum_{i=1}^nX_i$ 的方差 | $n\sigma^2$                           |
+| $\overline X$ 的方差                   | $\displaystyle\frac{\sigma^2}{n}$     |
+| $\overline X$ 的标准差                  | $\displaystyle\frac{\sigma}{\sqrt n}$ |
+
+以上结论基于独立同分布且方差为 $\sigma^2$。
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2022-analysis-10" type="single" number={10} points={5} tags="来源:2022考研数学一, 考点:条件分布 / 相关系数">
+
+设
+
+$$
+X\sim N(0,1).
+$$
+
+若在 $X=x$ 的条件下，
+
+$$
+Y\sim N(x,1),
+$$
+
+求 $X,Y$ 的相关系数。
+
+<Option>
+
+$\frac14$
+
+</Option>
+
+<Option>
+
+$\frac12$
+
+</Option>
+
+<Option>
+
+$\frac{\sqrt3}{3}$
+
+</Option>
+
+<Option correct>
+
+$\frac{\sqrt2}{2}$
+
+</Option>
+
+<Solution>
+
+**考点：条件期望、条件方差、全期望公式、全方差公式、相关系数。**
+
+难度：★★★★☆
+
+这一题是整套选择题中概率论部分最值得重点复习的一题。
+
+### 2. 如何理解条件分布？ [!toc]
+
+条件
+
+$$
+Y\mid X=x\sim N(x,1)
+$$
+
+表示当 $X$ 的值确定为 $x$ 后，$Y$ 围绕 $x$ 进行随机波动，其条件方差为1。
+
+因此可以直接读出：
+
+$$
+E(Y\mid X=x)=x,
+$$
+
+$$
+D(Y\mid X=x)=1.
+$$
+
+使用随机变量形式：
+
+$$
+E(Y\mid X)=X,
+$$
+
+$$
+D(Y\mid X)=1.
+$$
+
+注意，这里的1是**条件方差**，不是 $Y$ 本身的无条件方差。
+
+### 3. 相关系数公式 [!toc]
+
+$$
+\boxed{ \rho_{XY} =\frac{\operatorname{Cov}(X,Y)} {\sqrt{D(X)D(Y)}} }
+$$
+
+其中
+
+$$
+\operatorname{Cov}(X,Y) =E(XY)-E(X)E(Y).
+$$
+
+已知
+
+$$
+E(X)=0,\qquad D(X)=1.
+$$
+
+所以只需要进一步求出 $E(Y)$、$D(Y)$ 和 $E(XY)$。
+
+### 4. 常规解法：全期望公式 [!toc]
+
+全期望公式为
+
+$$
+\boxed{ E(Y)=E[E(Y\mid X)] }
+$$
+
+可以理解为先在每一种 $X$ 的取值条件下求平均值，再对所有可能的 $X$ 求平均。
+
+因此，
+
+$$
+E(Y)=E(X)=0.
+$$
+
+又因为
+
+$$
+D(Y\mid X) =E(Y^2\mid X)-[E(Y\mid X)]^2,
+$$
+
+所以
+
+$$
+E(Y^2\mid X)=1+X^2.
+$$
+
+对两边求期望：
+
+$$
+\begin{aligned} E(Y^2) &=E[E(Y^2\mid X)]\\ &=E(1+X^2)\\ &=1+E(X^2)\\ &=2. \end{aligned}
+$$
+
+于是
+
+$$
+D(Y)=E(Y^2)-[E(Y)]^2=2.
+$$
+
+接下来求协方差：
+
+$$
+\begin{aligned} E(XY) &=E[E(XY\mid X)]\\ &=E[XE(Y\mid X)]\\ &=E(X^2)\\ &=1. \end{aligned}
+$$
+
+因此
+
+$$
+\operatorname{Cov}(X,Y)=1-0\times0=1.
+$$
+
+代入相关系数公式：
+
+$$
+\begin{aligned} \rho_{XY} &=\frac1{\sqrt{1\times2}}\\ &=\frac{\sqrt2}{2}. \end{aligned}
+$$
+
+故选 D。
+
+$$
+\boxed{\text{D}}
+$$
+
+### 5. 更快的方法：全方差公式 [!toc]
+
+全方差公式为
+
+$$
+\boxed{ D(Y)=E[D(Y\mid X)] +D[E(Y\mid X)] }
+$$
+
+这两个部分分别表示：
+
+| 部分                  | 含义                             |
+| ------------------- | ------------------------------ |
+| $E[D(Y\mid X)]$ | 给定 $X$ 后，$Y$ 自身的平均随机波动 |
+| $D[E(Y\mid X)]$ | 不同 $X$ 导致条件均值发生变化所产生的波动    |
+
+本题中，
+
+$$
+D(Y)=E(1)+D(X)=1+1=2.
+$$
+
+同时利用条件协方差关系：
+
+$$
+\operatorname{Cov}(X,Y) =\operatorname{Cov}(X,E(Y\mid X)).
+$$
+
+于是
+
+$$
+\operatorname{Cov}(X,Y) =\operatorname{Cov}(X,X)=D(X)=1.
+$$
+
+答案立刻得到。
+
+### 6. 最容易理解的方法：构造随机噪声 [!toc]
+
+令
+
+$$
+Z=Y-X.
+$$
+
+因为给定 $X=x$ 时，
+
+$$
+Y\sim N(x,1),
+$$
+
+所以
+
+$$
+Z\mid X=x\sim N(0,1).
+$$
+
+这个条件分布与 $x$ 无关，因此 $Z$ 与 $X$ 相互独立。
+
+于是可以将原模型理解为
+
+$$
+Y=X+Z,
+$$
+
+其中
+
+$$
+X,Z\sim N(0,1),
+$$
+
+且相互独立。
+
+那么
+
+$$
+D(Y)=D(X+Z)=2,
+$$
+
+$$
+\begin{aligned} \operatorname{Cov}(X,Y) &=\operatorname{Cov}(X,X+Z)\\ &=D(X)+\operatorname{Cov}(X,Z)\\ &=1. \end{aligned}
+$$
+
+自然得到
+
+$$
+\rho_{XY}=\frac1{\sqrt2}.
+$$
+
+### 7. 举一反三：一般的条件分布模型 [!toc]
+
+如果题目给出
+
+$$
+E(Y\mid X)=aX+b,
+$$
+
+$$
+D(Y\mid X)=c,
+$$
+
+并且
+
+$$
+D(X)=\sigma^2>0,
+$$
+
+那么只要相关二阶矩存在，就有
+
+$$
+E(Y)=aE(X)+b,
+$$
+
+$$
+\boxed{D(Y)=a^2\sigma^2+c},
+$$
+
+$$
+\boxed{\operatorname{Cov}(X,Y)=a\sigma^2}.
+$$
+
+当 $D(Y)>0$ 时，
+
+$$
+\boxed{ \rho_{XY} =\frac{a\sigma}{\sqrt{a^2\sigma^2+c}} }
+$$
+
+本题中 $a=1,\sigma=1,c=1$，因此立即得到答案。
+
+**这套通用公式非常有价值。**&#x2060;以后只要看到“在 $X=x$ 的条件下，$Y$ 服从某种分布”，就优先考虑条件期望与全方差公式，而不是急着计算复杂的联合概率密度。
+
+</Solution>
+
+</Question>
+
+## 二、填空题（第 11—16 题）
+
+每题 5 分，共 30 分。
+
+<Question id="math1-2022-analysis-11" type="blank" number={11} points={5} tags="来源:2022考研数学一, 考点:方向导数与梯度">
+
+求函数
+
+$$
+f(x,y)=x^2+2y^2
+$$
+
+在点 $(0,1)$ 处的最大方向导数。
+
+<Blank answer="4" kind="math" />
+
+<Solution>
+
+**考点：方向导数、梯度、向量数量积。**
+
+难度：★☆☆☆☆
+
+### 2. 基础知识 [!toc]
+
+方向导数表示函数沿某个指定方向的瞬时变化率。
+
+设方向单位向量为
+
+$$
+\boldsymbol e=(\cos\theta,\sin\theta),
+$$
+
+对于在该点可微的函数，有
+
+$$
+D_{\boldsymbol e}f =f_x\cos\theta+f_y\sin\theta.
+$$
+
+引入梯度：
+
+$$
+\nabla f=(f_x,f_y).
+$$
+
+因此
+
+$$
+D_{\boldsymbol e}f =\nabla f\cdot\boldsymbol e.
+$$
+
+由向量数量积公式，
+
+$$
+D_{\boldsymbol e}f =\|\nabla f\|\cos\varphi,
+$$
+
+其中 $\varphi$ 是梯度方向与指定方向的夹角。
+
+因为
+
+$$
+-1\leq\cos\varphi\leq1,
+$$
+
+所以
+
+$$
+\boxed{ \max_{\|\boldsymbol e\|=1}D_{\boldsymbol e}f =\|\nabla f\| }
+$$
+
+梯度方向就是函数增长最快的方向。
+
+### 3. 完整计算 [!toc]
+
+求偏导：
+
+$$
+f_x=2x,
+$$
+
+$$
+f_y=4y.
+$$
+
+所以
+
+$$
+\nabla f(x,y)=(2x,4y).
+$$
+
+在 $(0,1)$ 处，
+
+$$
+\nabla f(0,1)=(0,4).
+$$
+
+其模长为
+
+$$
+\|\nabla f(0,1)\| =\sqrt{0^2+4^2}=4.
+$$
+
+故填
+
+$$
+\boxed{4}
+$$
+
+### 4. 方向导数高频结论 [!toc]
+
+| 题目要求                | 答案                                                    |
+| ------------------- | ----------------------------------------------------- |
+| 最大方向导数              | $\Vert \nabla f\Vert $                                |
+| 最小方向导数              | $-\Vert \nabla f\Vert $                               |
+| 增长最快的方向             | $\displaystyle\frac{\nabla f}{\Vert \nabla f\Vert }$  |
+| 下降最快的方向             | $\displaystyle-\frac{\nabla f}{\Vert \nabla f\Vert }$ |
+| 沿非零向量 $v$ 的方向导数 | $\displaystyle\nabla f\cdot\frac v{\Vert v\Vert }$    |
+
+其中增长、下降最快方向的唯一单位向量表达式要求梯度非零。如果梯度为零，则各方向导数均为零。
+
+### 5. 举一反三 [!toc]
+
+例如函数
+
+$$
+f(x,y)=x^2+2y^2
+$$
+
+在 $(1,1)$ 处，梯度为
+
+$$
+\nabla f=(2,4).
+$$
+
+若求沿向量 $(3,4)$ 方向的方向导数，必须先单位化：
+
+$$
+\boldsymbol e= \left(\frac35,\frac45\right).
+$$
+
+所以
+
+$$
+D_{\boldsymbol e}f =2\cdot\frac35+4\cdot\frac45 =\frac{22}{5}.
+$$
+
+而最大方向导数为
+
+$$
+\sqrt{2^2+4^2}=2\sqrt5.
+$$
+
+**常见陷阱：题目给出的方向向量不一定是单位向量。求指定方向的方向导数，必须首先单位化。**
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2022-analysis-12" type="blank" number={12} points={5} tags="来源:2022考研数学一, 考点:定积分 / 分部积分">
+
+计算
+
+$$
+I=\int_1^{e^2}\frac{\ln x}{\sqrt x}\,\mathrm dx.
+$$
+
+<Blank answer="4" kind="math" />
+
+<Solution>
+
+**考点：分部积分法、换元积分法。**
+
+难度：★☆☆☆☆
+
+### 2. 解题突破口 [!toc]
+
+被积函数是
+
+$$
+x^{-1/2}\ln x.
+$$
+
+这是典型的幂函数与对数函数乘积。
+
+遇到
+
+$$
+\int x^a\ln x\,\mathrm dx,
+$$
+
+优先使用分部积分法。
+
+因为 $\ln x$ 求导后可以变成简单的 $1/x$，而幂函数容易积分。
+
+### 3. 分部积分法 [!toc]
+
+基本公式：
+
+$$
+\boxed{\int u\,\mathrm dv=uv-\int v\,\mathrm du}
+$$
+
+取
+
+$$
+u=\ln x,\qquad \mathrm dv=x^{-1/2}\,\mathrm dx.
+$$
+
+则
+
+$$
+\mathrm du=\frac1x\,\mathrm dx, \qquad v=2\sqrt x.
+$$
+
+因此
+
+$$
+\begin{aligned} I &=\left[2\sqrt x\ln x\right]_1^{e^2} -\int_1^{e^2}\frac{2\sqrt x}{x}\,\mathrm dx\\ &=\left[2\sqrt x\ln x\right]_1^{e^2} -\int_1^{e^2}\frac2{\sqrt x}\,\mathrm dx\\ &=\left[2\sqrt x\ln x-4\sqrt x\right]_1^{e^2}. \end{aligned}
+$$
+
+代入上限：
+
+$$
+2e\cdot2-4e=0.
+$$
+
+代入下限：
+
+$$
+2\cdot1\cdot0-4=-4.
+$$
+
+因此
+
+$$
+I=0-(-4)=4.
+$$
+
+答案：
+
+$$
+\boxed{4}
+$$
+
+### 4. 另一种方法：根式换元 [!toc]
+
+令
+
+$$
+t=\sqrt x,
+$$
+
+则
+
+$$
+x=t^2,\qquad \mathrm dx=2t\,\mathrm dt,
+$$
+
+$$
+\ln x=2\ln t.
+$$
+
+积分上下限相应变为 $1,e$。
+
+于是
+
+$$
+\begin{aligned} I &=\int_1^e\frac{2\ln t}{t}\cdot2t\,\mathrm dt\\ &=4\int_1^e\ln t\,\mathrm dt\\ &=4[t\ln t-t]_1^e\\ &=4. \end{aligned}
+$$
+
+这种方法可以消去根式，也非常适合考场使用。
+
+### 5. 常见分部积分题型 [!toc]
+
+| 被积函数            | 优先选作 $u$    |
+| --------------- | --------------- |
+| $x^m\ln x$  | $\ln x$     |
+| $x^me^x$    | $x^m$       |
+| $x^m\sin x$ | $x^m$       |
+| $x^m\cos x$ | $x^m$       |
+| $\arctan x$ | $\arctan x$ |
+| $\ln x$     | $\ln x$     |
+
+对数与幂函数乘积还有一个通用结果：
+
+$$
+\int x^a\ln x\,\mathrm dx = \frac{x^{a+1}}{a+1} \left(\ln x-\frac1{a+1}\right)+C,
+$$
+
+其中 $x>0$，$a\ne-1$。
+
+当 $a=-1$ 时，
+
+$$
+\int\frac{\ln x}{x}\,\mathrm dx =\frac12(\ln x)^2+C.
+$$
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2022-analysis-13" type="blank" number={13} points={5} tags="来源:2022考研数学一, 考点:多元函数最值">
+
+当
+
+$$
+x\geq0,\qquad y\geq0
+$$
+
+时，不等式
+
+$$
+x^2+y^2\leq ke^{x+y}
+$$
+
+恒成立，求 $k$ 的取值范围。
+
+<Blank answerDisplay="[4/e^2,+\infty)" answer="[4/e^2,+∞)" kind="text" aliases={["[4/e^2,+infty)", "[4/e^2,∞)"]} />
+
+<Solution>
+
+**考点：含参数不等式、全局最大值、放缩降维、边界最值。**
+
+难度：★★★☆☆
+
+### 2. 解题突破口：“恒成立”意味着什么？ [!toc]
+
+因为
+
+$$
+e^{x+y}>0,
+$$
+
+所以原不等式等价于
+
+$$
+k\geq(x^2+y^2)e^{-(x+y)}.
+$$
+
+题目要求它对所有非负 $x,y$ 成立，所以 $k$ 必须不小于右边可能达到的最大值。
+
+令
+
+$$
+F(x,y)=(x^2+y^2)e^{-(x+y)}.
+$$
+
+问题转化为
+
+$$
+k\geq\max_{x,y\geq0}F(x,y).
+$$
+
+这就是含参数不等式最常见的转化方式。
+
+### 3. 最优解法：利用非负条件降维 [!toc]
+
+观察原式：
+
+$$
+x^2+y^2
+$$
+
+以及指数中的
+
+$$
+x+y.
+$$
+
+二者存在关系：
+
+$$
+(x+y)^2=x^2+y^2+2xy.
+$$
+
+由于题目给出 $x,y\geq0$，所以
+
+$$
+xy\geq0,
+$$
+
+从而
+
+$$
+x^2+y^2\leq(x+y)^2.
+$$
+
+因此
+
+$$
+F(x,y)\leq(x+y)^2e^{-(x+y)}.
+$$
+
+令
+
+$$
+t=x+y\geq0.
+$$
+
+则
+
+$$
+F(x,y)\leq t^2e^{-t}.
+$$
+
+原来的二元函数最值问题，已经降为一元函数最值问题。
+
+### 4. 求一元函数的最大值 [!toc]
+
+设
+
+$$
+g(t)=t^2e^{-t}.
+$$
+
+求导：
+
+$$
+\begin{aligned} g'(t) &=2te^{-t}-t^2e^{-t}\\ &=t(2-t)e^{-t}. \end{aligned}
+$$
+
+根据导数符号：
+
+| $t$ 的范围  | $g'(t)$ | 单调性  |
+| ------------ | ----------- | ---- |
+| $0<t<2$ | 正           | 单调递增 |
+| $t=2$    | 0           | 最大值点 |
+| $t>2$    | 负           | 单调递减 |
+
+所以
+
+$$
+\max_{t\geq0}g(t)=g(2)=\frac4{e^2}.
+$$
+
+于是
+
+$$
+F(x,y)\leq\frac4{e^2}.
+$$
+
+### 5. 不能忘记验证等号能否成立 [!toc]
+
+前面使用了放缩：
+
+$$
+x^2+y^2\leq(x+y)^2.
+$$
+
+取等号的条件是
+
+$$
+xy=0.
+$$
+
+一元函数取得最大值的条件是
+
+$$
+x+y=2.
+$$
+
+两者能够同时成立，例如：
+
+$$
+(x,y)=(2,0)
+$$
+
+或
+
+$$
+(x,y)=(0,2).
+$$
+
+所以
+
+$$
+\max_{x,y\geq0}F(x,y)=\frac4{e^2}.
+$$
+
+最终得到
+
+$$
+\boxed{ k\in\left[\frac4{e^2},+\infty\right) }
+$$
+
+### 6. 为什么不能只令两个偏导等于零？ [!toc]
+
+如果直接使用多元函数求极值的方法：
+
+$$
+F_x=e^{-(x+y)}(2x-x^2-y^2),
+$$
+
+$$
+F_y=e^{-(x+y)}(2y-x^2-y^2).
+$$
+
+在区域内部令
+
+$$
+F_x=F_y=0,
+$$
+
+可以得到
+
+$$
+x=y=1.
+$$
+
+此时
+
+$$
+F(1,1)=\frac2{e^2}.
+$$
+
+但边界上
+
+$$
+F(2,0)=\frac4{e^2}.
+$$
+
+显然后者更大。
+
+实际上，内部驻点 $(1,1)$ 是鞍点，而全局最大值在边界上取得。
+
+因此，只求偏导数为零的点，会遗漏真正的答案。
+
+**这就是本题最重要的陷阱：多元函数在区域内的驻点，不一定是整个定义域上的最值点。**
+
+### 7. 同类题通用套路 [!toc]
+
+### 8. 可推广的高频结论 [!toc]
+
+若 $a>0$，$m>0$，求
+
+$$
+g(t)=t^me^{-at},\qquad t\geq0
+$$
+
+的最大值。
+
+当 $t>0$ 时，
+
+$$
+g'(t)=t^{m-1}e^{-at}(m-at).
+$$
+
+所以最大值点为
+
+$$
+t=\frac ma.
+$$
+
+最大值为
+
+$$
+\boxed{ \max_{t\geq0}t^me^{-at} =\left(\frac{m}{ae}\right)^m }
+$$
+
+本题正是 $m=2,a=1$ 的情况。
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2022-analysis-14" type="blank" number={14} points={5} tags="来源:2022考研数学一, 考点:正项级数收敛域">
+
+已知级数
+
+$$
+\sum_{n=1}^{\infty}\frac{n!}{n^n}e^{-nx}
+$$
+
+的收敛域为
+
+$$
+(a,+\infty),
+$$
+
+求 $a$。
+
+<Blank answer="-1" kind="math" />
+
+<Solution>
+
+**考点：比值判别法、正项级数、收敛域端点。**
+
+难度：★★☆☆☆
+
+### 2. 如何选择级数判别方法？ [!toc]
+
+本题的通项中同时出现了
+
+$$
+n!,\qquad n^n,\qquad e^{-nx}.
+$$
+
+遇到阶乘、指数、连乘积等结构，一般优先考虑比值判别法。
+
+设正项级数为
+
+$$
+\sum_{n=1}^{\infty}u_n,
+$$
+
+若
+
+$$
+\lim_{n\to\infty}\frac{u_{n+1}}{u_n}=q,
+$$
+
+则有：
+
+| 比值极限      | 收敛性         |
+| --------- | ----------- |
+| $q<1$ | 收敛          |
+| $q>1$ | 发散          |
+| $q=1$ | 无法判断，需要其他方法 |
+
+### 3. 完整计算 [!toc]
+
+令
+
+$$
+u_n=\frac{n!}{n^n}e^{-nx}.
+$$
+
+那么
+
+$$
+u_{n+1} =\frac{(n+1)!}{(n+1)^{n+1}} e^{-(n+1)x}.
+$$
+
+计算相邻两项的比值：
+
+$$
+\begin{aligned} \frac{u_{n+1}}{u_n} &=\frac{(n+1)!}{(n+1)^{n+1}} \cdot\frac{n^n}{n!}\cdot e^{-x}\\ &=\frac{n^n}{(n+1)^n}e^{-x}\\ &=\left(\frac n{n+1}\right)^ne^{-x}\\ &=\left(1+\frac1n\right)^{-n}e^{-x}. \end{aligned}
+$$
+
+利用重要极限：
+
+$$
+\lim_{n\to\infty} \left(1+\frac1n\right)^n=e.
+$$
+
+所以
+
+$$
+\lim_{n\to\infty}\frac{u_{n+1}}{u_n} =e^{-1}e^{-x} =e^{-(x+1)}.
+$$
+
+根据比值判别法，当
+
+$$
+e^{-(x+1)}<1
+$$
+
+时级数收敛。
+
+由于指数函数单调递增，因此
+
+$$
+-(x+1)<0,
+$$
+
+即
+
+$$
+x>-1.
+$$
+
+而当 $x<-1$ 时级数发散。
+
+题目已经说明收敛域为开区间 $(a,+\infty)$，因此直接得到
+
+$$
+\boxed{a=-1}
+$$
+
+### 4. 拓展：如果没有告诉你端点是否包含怎么办？ [!toc]
+
+比值判别法在 $x=-1$ 时得到 $q=1$，不能直接判断。
+
+此时级数的通项为
+
+$$
+u_n=\frac{n!e^n}{n^n}.
+$$
+
+相邻两项之比为
+
+$$
+\frac{u_{n+1}}{u_n} =e\left(1+\frac1n\right)^{-n}.
+$$
+
+根据不等式
+
+$$
+\ln(1+t)<t,\qquad t>0,
+$$
+
+可得
+
+$$
+n\ln\left(1+\frac1n\right)<1.
+$$
+
+所以
+
+$$
+\left(1+\frac1n\right)^n<e.
+$$
+
+从而
+
+$$
+\frac{u_{n+1}}{u_n}>1.
+$$
+
+这说明 $u_n$ 单调递增，而且始终为正。
+
+因此 $u_n$ 不可能趋于零。
+
+由级数收敛的必要条件：
+
+$$
+\sum_{n=1}^{\infty}u_n\text{ 收敛} \Longrightarrow \lim_{n\to\infty}u_n=0,
+$$
+
+可知在 $x=-1$ 时，级数发散。
+
+完整收敛域确实为
+
+$$
+(-1,+\infty).
+$$
+
+### 5. 级数判别法选择指南 [!toc]
+
+| 通项结构           | 优先使用的方法      |
+| -------------- | ------------ |
+| 含阶乘 $n!$   | 比值判别法        |
+| 整体为 $n$ 次幂 | 根值判别法        |
+| 类似 $1/n^p$ | 比较判别法        |
+| 含 $(-1)^n$ | 绝对收敛、莱布尼茨判别法 |
+| 可拆成前后两项之差      | 裂项相消法        |
+| 含参数的幂级数        | 求收敛半径，再检查端点  |
+| 通项极限不为零        | 直接判定发散       |
+
+**考场必记：比值等于1、根值等于1，都不能直接判断级数收敛或发散。**
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2022-analysis-15" type="blank" number={15} points={5} tags="来源:2022考研数学一, 考点:矩阵方程">
+
+设矩阵 $A,E-A$ 均可逆，若矩阵 $B$ 满足
+
+$$
+[E-(E-A)^{-1}]B=A,
+$$
+
+求
+
+$$
+B-A.
+$$
+
+<Blank answer="-E" kind="text" answerFormat="math" />
+
+<Solution>
+
+**考点：逆矩阵、矩阵方程、矩阵运算顺序。**
+
+难度：★★☆☆☆
+
+### 2. 解题突破口 [!toc]
+
+题目中存在复杂的逆矩阵：
+
+$$
+(E-A)^{-1}.
+$$
+
+而已知条件恰好告诉我们 $E-A$ 可逆。
+
+因此，首先想到在方程两边同时左乘 $E-A$，从而消除逆矩阵。
+
+不要一开始就尝试计算
+
+$$
+[E-(E-A)^{-1}]^{-1},
+$$
+
+否则运算容易变复杂。
+
+### 3. 完整推导 [!toc]
+
+原方程为
+
+$$
+[E-(E-A)^{-1}]B=A.
+$$
+
+两边同时左乘 $E-A$：
+
+$$
+(E-A)[E-(E-A)^{-1}]B =(E-A)A.
+$$
+
+根据分配律，
+
+$$
+[(E-A)-(E-A)(E-A)^{-1}]B =(E-A)A.
+$$
+
+又因为
+
+$$
+(E-A)(E-A)^{-1}=E,
+$$
+
+所以
+
+$$
+[(E-A)-E]B=(E-A)A.
+$$
+
+即
+
+$$
+-AB=A-A^2.
+$$
+
+整理：
+
+$$
+AB=A^2-A.
+$$
+
+右边提取公因式：
+
+$$
+AB=A(A-E).
+$$
+
+由于 $A$ 可逆，两边同时左乘 $A^{-1}$：
+
+$$
+B=A-E.
+$$
+
+因此
+
+$$
+\boxed{B-A=-E}
+$$
+
+### 4. 另一种快速方法：整体因式分解 [!toc]
+
+原方程可以写成
+
+$$
+\begin{aligned} E-(E-A)^{-1} &=(E-A)^{-1}(E-A)\\ &\quad-(E-A)^{-1}\\ &=(E-A)^{-1}[(E-A)-E]\\ &=-(E-A)^{-1}A. \end{aligned}
+$$
+
+代入：
+
+$$
+-(E-A)^{-1}AB=A.
+$$
+
+两边左乘 $E-A$：
+
+$$
+-AB=(E-A)A.
+$$
+
+后续即可得到 $B=A-E$。
+
+### 5. 本题最重要的易错点 [!toc]
+
+矩阵乘法一般不满足交换律：
+
+$$
+AB\ne BA.
+$$
+
+因此，矩阵方程的求解必须明确是左乘还是右乘。
+
+| 矩阵方程        | 解法                    |
+| ----------- | --------------------- |
+| $AX=B$  | $X=A^{-1}B$       |
+| $XA=B$  | $X=BA^{-1}$       |
+| $AXB=C$ | $X=A^{-1}CB^{-1}$ |
+
+以上公式要求涉及的逆矩阵存在。
+
+另外，
+
+$$
+AB=AC
+$$
+
+只有在 $A$ 可逆等能够保证左消去成立的条件下，才可以推出
+
+$$
+B=C.
+$$
+
+原题明确给出 $A$ 可逆，就是为了保证最后可以消去 $A$。
+
+**命题规律：矩阵方程出现逆矩阵时，优先寻找能够消掉逆矩阵的因子；题目特别说明某矩阵可逆，通常意味着后面需要对它进行消去。**
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2022-analysis-16" type="blank" number={16} points={5} tags="来源:2022考研数学一, 考点:条件概率">
+
+设事件 $A,B,C$ 满足：
+
+$A,B$ 互不相容，$A,C$ 互不相容，$B,C$ 相互独立，且
+
+$$
+P(A)=P(B)=P(C)=\frac13.
+$$
+
+求
+
+$$
+P[(B+C)\mid(A+B+C)].
+$$
+
+<Blank answerDisplay="\frac58" answer="5/8" kind="math" />
+
+<Solution>
+
+这里的事件加法 $+$ 表示并集，即
+
+$$
+B+C=B\cup C.
+$$
+
+**考点：条件概率公式、事件的并与交、独立性、互斥性。**
+
+难度：★★☆☆☆
+
+### 2. 首先彻底分清互斥与独立 [!toc]
+
+| 概念   | 数学表达                                       | 实际含义                |
+| ---- | ------------------------------------------ | ------------------- |
+| 互不相容 | $A\cap B=\varnothing$                  | 两事件不能同时发生           |
+| 相互独立 | $P(AB)=P(A)P(B)$                       | 一个事件发生不改变另一个事件发生的概率 |
+| 对立事件 | $A\cap B=\varnothing,\ A\cup B=\Omega$ | 两者必定发生且只能发生一个       |
+
+当两个事件的概率都大于零时，互不相容与相互独立不可能同时成立。
+
+因为互不相容要求
+
+$$
+P(AB)=0,
+$$
+
+而相互独立要求
+
+$$
+P(AB)=P(A)P(B)>0.
+$$
+
+### 3. 解题突破口：事件包含关系 [!toc]
+
+本题要求的是
+
+$$
+P(B\cup C\mid A\cup B\cup C).
+$$
+
+根据条件概率公式，
+
+$$
+P(M\mid N)=\frac{P(M\cap N)}{P(N)}, \qquad P(N)>0.
+$$
+
+令
+
+$$
+M=B\cup C,
+$$
+
+$$
+N=A\cup B\cup C.
+$$
+
+显然
+
+$$
+M\subseteq N.
+$$
+
+因此
+
+$$
+M\cap N=M.
+$$
+
+于是原式可以简化为
+
+$$
+\frac{P(B\cup C)} {P(A\cup B\cup C)}.
+$$
+
+这是本题的第一个重要突破口。
+
+### 4. 计算分子 [!toc]
+
+由于 $B,C$ 相互独立，
+
+$$
+P(BC)=P(B)P(C)=\frac19.
+$$
+
+利用概率加法公式：
+
+$$
+\begin{aligned} P(B\cup C) &=P(B)+P(C)-P(BC)\\ &=\frac13+\frac13-\frac19\\ &=\frac59. \end{aligned}
+$$
+
+### 5. 计算分母 [!toc]
+
+由于 $A$ 与 $B,C$ 分别互不相容，所以
+
+$$
+A\cap(B\cup C)=\varnothing.
+$$
+
+因此
+
+$$
+\begin{aligned} P(A\cup B\cup C) &=P(A)+P(B\cup C)\\ &=\frac13+\frac59\\ &=\frac89. \end{aligned}
+$$
+
+最后代入：
+
+$$
+\begin{aligned} P(B\cup C\mid A\cup B\cup C) &=\frac{5/9}{8/9}\\ &=\frac58. \end{aligned}
+$$
+
+答案为
+
+$$
+\boxed{\frac58}
+$$
+
+### 6. 从条件概率的实际意义理解 [!toc]
+
+题目相当于告诉你：已经确定 $A,B,C$ 至少有一个发生，现在问 $B,C$ 至少有一个发生的概率。
+
+整个新的样本空间概率为
+
+$$
+P(A\cup B\cup C)=\frac89.
+$$
+
+在这个范围内，符合要求的部分概率为
+
+$$
+P(B\cup C)=\frac59.
+$$
+
+因此相对比例就是
+
+$$
+\frac{5/9}{8/9}=\frac58.
+$$
+
+### 7. 同类题重要公式 [!toc]
+
+两个事件的并：
+
+$$
+P(A\cup B)=P(A)+P(B)-P(AB).
+$$
+
+三个事件的并：
+
+$$
+\begin{aligned} P(A\cup B\cup C) ={}&P(A)+P(B)+P(C)\\ &-P(AB)-P(AC)-P(BC)\\ &+P(ABC). \end{aligned}
+$$
+
+事件包含关系：
+
+$$
+A\subseteq B \Longrightarrow P(A\mid B)=\frac{P(A)}{P(B)}.
+$$
+
+独立事件至少有一个发生：
+
+$$
+P(A\cup B) =1-P(\overline A)P(\overline B).
+$$
+
+两个事件恰好有一个发生：
+
+$$
+P(A\overline B+\overline AB) =P(A)+P(B)-2P(AB).
+$$
+
+最后一个公式尤其容易和“至少有一个发生”混淆。
+
+</Solution>
+
+</Question>
+
+## 三、解答题（第 17—22 题）
+
+共 70 分。
+
+<Question id="math1-2022-analysis-17" type="essay" number={17} points={10} tags="来源:2022考研数学一, 考点:微分方程 / 渐近线">
+
+设 $y=y(x)$ 满足
+
+$$
+y'+\frac{1}{2\sqrt{x}}y=2+\sqrt{x},
+$$
+
+$$
+y(1)=3,
+$$
+
+求 $y(x)$ 的渐近线。
+
+<Solution>
+
+**考点：一阶线性微分方程与渐近线**
+
+### 2. 基础知识与重要公式 [!toc]
+
+**知识点一：一阶线性微分方程**
+
+标准形式为
+
+$$
+y'+P(x)y=Q(x).
+$$
+
+其通解公式为
+
+$$
+\boxed{ y=e^{-\int P(x)\,\mathrm dx} \left[ \int Q(x)e^{\int P(x)\,\mathrm dx}\mathrm dx+C \right] }
+$$
+
+这个公式不一定要死记，可以通过积分因子推导。
+
+设积分因子为
+
+$$
+\mu(x)=e^{\int P(x)\,\mathrm dx}.
+$$
+
+原方程两边同时乘以 $\mu(x)$，得到
+
+$$
+\mu(x)y'+\mu(x)P(x)y=\mu(x)Q(x).
+$$
+
+由于
+
+$$
+\mu'(x)=P(x)\mu(x),
+$$
+
+所以左边恰好是乘积的导数：
+
+$$
+[\mu(x)y]'=\mu(x)Q(x).
+$$
+
+再两边积分即可。
+
+**知识点二：三类渐近线**
+
+| 渐近线类型 | 方程           | 判断条件                         |
+| ----- | ------------ | ---------------------------- |
+| 垂直渐近线 | $x=x_0$  | 单侧函数极限为无穷                    |
+| 水平渐近线 | $y=b$    | 无穷远处函数极限为有限值 $b$         |
+| 斜渐近线  | $y=kx+b$ | 无穷远处函数与直线之差趋于零，且 $k\ne0$ |
+
+斜渐近线最重要的两个公式：
+
+$$
+\boxed{k=\lim_{x\to\infty}\frac{f(x)}x}
+$$
+
+$$
+\boxed{b=\lim_{x\to\infty}[f(x)-kx]}
+$$
+
+其中两个极限都必须存在且有限。
+
+严格来说，水平渐近线也可以看作 $k=0$ 的特殊情形。
+
+### 3. 如何找到解题突破口 [!toc]
+
+这道题有两层任务：
+
+第一层是根据微分方程和初值条件求出函数。
+
+第二层是根据函数的定义域和极限判断渐近线。
+
+看到
+
+$$
+y'+\frac{1}{2\sqrt{x}}y=2+\sqrt{x}
+$$
+
+立即想到一阶非齐次线性微分方程。
+
+但是本题还有一个非常值得注意的特殊结构：
+
+$$
+\frac{2x}{2\sqrt{x}}=\sqrt{x}.
+$$
+
+而 $2x$ 的导数恰好是 $2$。
+
+这意味着可以直接观察出一个特解 $y^*=2x$，从而跳过复杂的积分计算。
+
+### 4. 解法一：特解加齐次通解（考场推荐） [!toc]
+
+原方程为
+
+$$
+y'+\frac{1}{2\sqrt{x}}y=2+\sqrt{x}.
+$$
+
+容易验证
+
+$$
+y^*=2x
+$$
+
+是原方程的一个特解。
+
+对应的齐次微分方程为
+
+$$
+y'+\frac{1}{2\sqrt{x}}y=0.
+$$
+
+分离变量：
+
+$$
+\frac{\mathrm dy}{y} =-\frac{1}{2\sqrt{x}}\mathrm dx.
+$$
+
+两边积分：
+
+$$
+\ln|y|=-\sqrt{x}+C_1.
+$$
+
+因此齐次通解为
+
+$$
+y_h=Ce^{-\sqrt{x}}.
+$$
+
+其中也包含零解。
+
+根据一阶线性微分方程的解的结构，原方程通解为
+
+$$
+y=2x+Ce^{-\sqrt{x}}.
+$$
+
+代入初始条件 $y(1)=3$：
+
+$$
+3=2+Ce^{-1}.
+$$
+
+解得
+
+$$
+C=e.
+$$
+
+所以
+
+$$
+\boxed{y(x)=2x+e^{1-\sqrt{x}},\quad x>0.}
+$$
+
+下面判断渐近线。
+
+**第一步：判断垂直渐近线**
+
+函数定义在 $x>0$ 上，考察定义域的有限边界 $x=0$。
+
+$$
+\lim_{x\to0^+}y(x) =\lim_{x\to0^+} \left(2x+e^{1-\sqrt{x}}\right) =e.
+$$
+
+极限为有限值，所以没有垂直渐近线。
+
+**第二步：判断水平渐近线**
+
+$$
+\lim_{x\to+\infty}y(x)=+\infty.
+$$
+
+因此没有水平渐近线。
+
+**第三步：判断斜渐近线**
+
+$$
+k=\lim_{x\to+\infty} \frac{2x+e^{1-\sqrt{x}}}{x}=2.
+$$
+
+又因为
+
+$$
+b=\lim_{x\to+\infty} [y(x)-2x]
+$$
+
+$$
+=\lim_{x\to+\infty}e^{1-\sqrt{x}}=0.
+$$
+
+所以所求渐近线为
+
+$$
+\boxed{y=2x.}
+$$
+
+### 5. 解法二：积分因子法 [!toc]
+
+如果在考场没有观察出特解，就使用标准公式。
+
+由
+
+$$
+P(x)=\frac1{2\sqrt{x}}
+$$
+
+得到
+
+$$
+\int P(x)\mathrm dx=\sqrt{x}.
+$$
+
+积分因子为
+
+$$
+e^{\sqrt{x}}.
+$$
+
+原方程两边乘以积分因子：
+
+$$
+e^{\sqrt{x}}y' +\frac{e^{\sqrt{x}}}{2\sqrt{x}}y =(2+\sqrt{x})e^{\sqrt{x}}.
+$$
+
+即
+
+$$
+(ye^{\sqrt{x}})' =(2+\sqrt{x})e^{\sqrt{x}}.
+$$
+
+注意到
+
+$$
+(2xe^{\sqrt{x}})' =2e^{\sqrt{x}} +\sqrt{x}e^{\sqrt{x}}.
+$$
+
+因此直接积分可得
+
+$$
+ye^{\sqrt{x}}=2xe^{\sqrt{x}}+C.
+$$
+
+即
+
+$$
+y=2x+Ce^{-\sqrt{x}}.
+$$
+
+后续计算与解法一相同。
+
+### 6. 通用题型与考场技巧 [!toc]
+
+对于一阶非齐次线性微分方程，优先考虑以下顺序：
+
+```mermaid
+flowchart TD
+A["识别一阶线性微分方程"] --> B{"能否直接观察出特解？"}
+B -->|能| C["求齐次通解"]
+B -->|不能| D["计算积分因子"]
+C --> E["齐次通解加特解"]
+D --> E
+E --> F["代入初始条件"]
+F --> G["确定函数表达式"]
+G --> H["检查定义域及三类渐近线"]
+
+```
+
+本题最重要的计算技巧是识别这种结构：
+
+$$
+Q(x)=g'(x)+P(x)g(x).
+$$
+
+只要能够观察出这样的 $g(x)$，那么 $y=g(x)$ 就是非齐次方程的一个特解。
+
+**不会做时如何拿步骤分**
+
+- 写出一阶线性微分方程的通解公式。
+- 正确计算积分因子 $e^{\sqrt{x}}$。
+- 将方程化为乘积求导形式。
+- 即使积分没有算完，也可以写出斜渐近线的两个极限公式。
+
+<Callout type="warn">
+
+**易错点：** 指数函数 $e^{1-\sqrt{x}}$ 在 $x\to+\infty$ 时趋于零，而不是无穷；另外，定义域存在有限端点并不意味着一定存在垂直渐近线。
+
+</Callout>
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2022-analysis-18" type="essay" number={18} points={12} tags="来源:2022考研数学一, 考点:二重积分 / 极坐标">
+
+已知平面区域
+
+$$
+D=\left\{(x,y)\mid y-2\leq x\leq\sqrt{4-y^2}, \ 0\leq y\leq2 \right\},
+$$
+
+计算
+
+$$
+I=\iint_D \frac{(x-y)^2}{x^2+y^2} \mathrm dx\mathrm dy.
+$$
+
+<Solution>
+
+**考点：二重积分与极坐标计算**
+
+### 2. 基础知识与重要公式 [!toc]
+
+**知识点一：二重积分的区域可加性**
+
+如果积分区域能够分成两个内部互不重叠的区域
+
+$$
+D=D_1\cup D_2,
+$$
+
+那么
+
+$$
+\iint_D f(x,y)\mathrm dx\mathrm dy = \iint_{D_1}f(x,y)\mathrm dx\mathrm dy + \iint_{D_2}f(x,y)\mathrm dx\mathrm dy.
+$$
+
+这条性质虽然简单，但是对于复杂积分区域非常重要。
+
+**知识点二：极坐标变换**
+
+$$
+\begin{cases} x=r\cos\theta,\\ y=r\sin\theta. \end{cases}
+$$
+
+面积元素为
+
+$$
+\boxed{\mathrm dx\mathrm dy=r\,\mathrm dr\mathrm d\theta.}
+$$
+
+常见的极坐标转换：
+
+| 直角坐标表达式           | 极坐标表达式                                     |
+| ----------------- | ------------------------------------------ |
+| $x^2+y^2$     | $r^2$                                  |
+| $xy$          | $r^2\sin\theta\cos\theta$              |
+| $x^2+y^2=R^2$ | $r=R$                                  |
+| $y=kx$        | $\tan\theta=k$                         |
+| $ax+by=c$     | $r=\dfrac{c}{a\cos\theta+b\sin\theta}$ |
+
+### 3. 如何找到解题突破口 [!toc]
+
+首先观察被积函数：
+
+$$
+\frac{(x-y)^2}{x^2+y^2}.
+$$
+
+分子和分母都是关于 $x,y$ 的二次齐次式。
+
+这意味着换成极坐标以后，径向变量 $r$ 会完全约掉：
+
+$$
+\frac{(x-y)^2}{x^2+y^2} = (\cos\theta-\sin\theta)^2.
+$$
+
+进一步可化为
+
+$$
+\boxed{1-\sin2\theta.}
+$$
+
+与此同时，积分区域包含圆弧
+
+$$
+x=\sqrt{4-y^2},
+$$
+
+这又是使用极坐标的明显信号。
+
+因此，本题几乎不需要考虑直接用直角坐标积分。
+
+### 4. 第一步：分析积分区域 [!toc]
+
+题目给出的左边界为
+
+$$
+x=y-2,
+$$
+
+也就是
+
+$$
+y=x+2.
+$$
+
+右边界为
+
+$$
+x=\sqrt{4-y^2},
+$$
+
+也就是圆
+
+$$
+x^2+y^2=4
+$$
+
+的右半部分。
+
+由于
+
+$$
+0\leq y\leq2,
+$$
+
+所以整个积分区域位于 $x$ 轴上方，可以被 $y$ 轴划分为两个部分。
+
+设三个边界点为
+
+$$
+A=(-2,0),\quad B=(0,2),\quad C=(2,0).
+$$
+
+区域由左侧三角形和右侧四分之一圆组成。
+
+```text
+                  y
+                  ↑
+          B(0,2)  ●
+                ╱ │ ╲
+              ╱   │   ╲
+            ╱ D₂  │ D₁  )  圆弧
+          ╱       │     )
+ A(-2,0)●─────────O─────● C(2,0) → x
+```
+
+其中右侧区域
+
+$$
+D_1=\{x^2+y^2\leq4,\ x\geq0,\ y\geq0\},
+$$
+
+左侧区域 $D_2$ 为三角形 $AOB$。
+
+因此
+
+$$
+I=I_1+I_2.
+$$
+
+原点处被积函数没有定义，但它在原点附近有界：
+
+$$
+0\leq\frac{(x-y)^2}{x^2+y^2}\leq2.
+$$
+
+单个点不影响积分值，可以正常使用极坐标计算。
+
+### 5. 第二步：计算右侧四分之一圆的积分 [!toc]
+
+对 $D_1$，极坐标范围非常简单：
+
+$$
+0\leq\theta\leq\frac{\pi}{2}, \qquad 0\leq r\leq2.
+$$
+
+所以
+
+$$
+I_1= \int_0^{\pi/2}\mathrm d\theta \int_0^2(1-\sin2\theta)r\,\mathrm dr.
+$$
+
+先对 $r$ 积分：
+
+$$
+\int_0^2r\,\mathrm dr=2.
+$$
+
+于是
+
+$$
+I_1=2\int_0^{\pi/2}(1-\sin2\theta)\mathrm d\theta.
+$$
+
+计算得到
+
+$$
+I_1 =2\left[ \theta+\frac12\cos2\theta \right]_0^{\pi/2}.
+$$
+
+$$
+=2\left(\frac{\pi}{2}-1\right).
+$$
+
+因此
+
+$$
+\boxed{I_1=\pi-2.}
+$$
+
+### 6. 第三步：计算左侧三角形的积分 [!toc]
+
+区域 $D_2$ 位于第二象限，因此
+
+$$
+\frac{\pi}{2}\leq\theta\leq\pi.
+$$
+
+直线边界
+
+$$
+y-x=2
+$$
+
+转换为
+
+$$
+r\sin\theta-r\cos\theta=2.
+$$
+
+所以
+
+$$
+r=\frac{2}{\sin\theta-\cos\theta}.
+$$
+
+于是
+
+$$
+I_2= \int_{\pi/2}^{\pi}\mathrm d\theta \int_0^{\frac2{\sin\theta-\cos\theta}} (\cos\theta-\sin\theta)^2r\,\mathrm dr.
+$$
+
+先进行内层积分：
+
+$$
+I_2= \int_{\pi/2}^{\pi} (\cos\theta-\sin\theta)^2 \frac12 \left( \frac2{\sin\theta-\cos\theta} \right)^2 \mathrm d\theta.
+$$
+
+此时出现本题最精彩的化简：
+
+$$
+\frac{(\cos\theta-\sin\theta)^2} {(\sin\theta-\cos\theta)^2}=1.
+$$
+
+所以
+
+$$
+I_2= 2\int_{\pi/2}^{\pi}\mathrm d\theta =\pi.
+$$
+
+最终得到
+
+$$
+I=I_1+I_2 =\pi-2+\pi.
+$$
+
+**最终答案：**
+
+$$
+\boxed{I=2\pi-2.}
+$$
+
+### 7. 本题可以推广的高级技巧 [!toc]
+
+本题被积函数是零次齐次函数，即
+
+$$
+f(tx,ty)=f(x,y),\qquad t>0.
+$$
+
+对于极坐标区域
+
+$$
+\alpha\leq\theta\leq\beta,\qquad 0\leq r\leq R(\theta),
+$$
+
+如果被积函数是零次齐次函数，那么
+
+$$
+\boxed{ \iint_D f(x,y)\mathrm dx\mathrm dy = \frac12\int_\alpha^\beta f(\cos\theta,\sin\theta) R^2(\theta)\mathrm d\theta }
+$$
+
+可以直接完成径向积分。
+
+尤其是看到
+
+$$
+\frac{(ax+by)^2}{x^2+y^2}
+$$
+
+以及直线边界
+
+$$
+ax+by=c
+$$
+
+同时出现时，要特别留意分子与极径上限是否能够相互抵消。
+
+这是本题值得掌握的命题技巧。
+
+### 8. 常见错误与步骤分 [!toc]
+
+| 常见错误            | 正确做法                                        |
+| --------------- | ------------------------------------------- |
+| 把整个区域看成上半圆      | 左侧边界是直线                                     |
+| 不分区域直接使用同一个极径上限 | 按第一、第二象限分割                                  |
+| 忘记雅可比因子 $r$ | 面积元素必须是 $r\,\mathrm dr\mathrm d\theta$ |
+| 将第二象限角度写成负角     | 本题使用 $[\pi/2,\pi]$                      |
+| 提前展开三角函数导致复杂积分  | 保留平方形式以便约分                                  |
+
+如果考场计算困难，优先正确画出积分区域，写出两部分极坐标积分式。即使第二部分没有化简出来，也不要放弃第一部分的计算。
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2022-analysis-19" type="essay" number={19} points={12} tags="来源:2022考研数学一, 考点:第二类曲线积分">
+
+已知曲线 $L$ 是曲面
+
+$$
+\Sigma:\quad 4x^2+y^2+z^2=1,
+$$
+
+$$
+x\geq0,\quad y\geq0,\quad z\geq0
+$$
+
+的边界，曲面 $\Sigma$ 方向朝上，曲线 $L$ 的方向和曲面 $\Sigma$ 的方向符合右手法则，计算
+
+$$
+\begin{aligned} I=\oint_L& (yz^2-\cos z)\mathrm dx\\ &+2xz^2\mathrm dy\\ &+(2xyz+x\sin z)\mathrm dz. \end{aligned}
+$$
+
+<Solution>
+
+这道题有两种值得掌握的解法。其中斯托克斯公式是通用方法，而全微分法是本题特别简洁的考场解法。
+
+**考点：第二类曲线积分与斯托克斯公式**
+
+### 2. 基础知识与重要公式 [!toc]
+
+**知识点一：斯托克斯公式**
+
+如果 $P,Q,R$ 具有一阶连续偏导数，曲面 $\Sigma$ 分片光滑，其边界 $L$ 与曲面定向满足右手法则，则
+
+$$
+\begin{aligned} &\oint_L P\mathrm dx+Q\mathrm dy+R\mathrm dz\\ ={}&\iint_\Sigma (R_y-Q_z)\mathrm dy\mathrm dz\\ &+(P_z-R_x)\mathrm dz\mathrm dx\\ &+(Q_x-P_y)\mathrm dx\mathrm dy. \end{aligned}
+$$
+
+也可以写成行列式形式：
+
+$$
+\boxed{ \oint_L\boldsymbol F\cdot\mathrm d\boldsymbol r = \iint_\Sigma (\nabla\times\boldsymbol F) \cdot\boldsymbol n\,\mathrm dS }
+$$
+
+其中旋度为
+
+$$
+\nabla\times\boldsymbol F= \begin{pmatrix} R_y-Q_z\\ P_z-R_x\\ Q_x-P_y \end{pmatrix}.
+$$
+
+**知识点二：第二类曲面积分投影公式**
+
+如果曲面可以写成
+
+$$
+z=z(x,y)
+$$
+
+且取上侧，那么
+
+$$
+\mathrm dy\mathrm dz=-z_x\mathrm dx\mathrm dy,
+$$
+
+$$
+\mathrm dz\mathrm dx=-z_y\mathrm dx\mathrm dy.
+$$
+
+因此
+
+$$
+\boxed{ \iint_\Sigma A\mathrm dy\mathrm dz+B\mathrm dz\mathrm dx+C\mathrm dx\mathrm dy = \iint_D(-Az_x-Bz_y+C)\mathrm dx\mathrm dy }
+$$
+
+如果取下侧，整体改变符号。
+
+**知识点三：全微分的曲线积分**
+
+如果
+
+$$
+\mathrm dF=P\mathrm dx+Q\mathrm dy+R\mathrm dz,
+$$
+
+那么从点 $A$ 到点 $B$ 的曲线积分为
+
+$$
+\int_L\mathrm dF=F(B)-F(A).
+$$
+
+特别地，对任意闭合曲线，
+
+$$
+\boxed{\oint_L\mathrm dF=0.}
+$$
+
+这是因为全微分的曲线积分与路径无关，只与起点、终点有关。
+
+### 3. 解题突破口 [!toc]
+
+首先从题干识别标准信号：
+
+- 空间闭合曲线积分。
+- 曲线是某曲面的边界。
+- 给出了曲面方向。
+- 明确说明满足右手法则。
+
+这些条件几乎就是在提示使用斯托克斯公式。
+
+但是进一步观察被积表达式，可以发现其中包含大量能够凑成全微分的项。
+
+因此本题可以先学最快的解法，再掌握通用解法。
+
+### 4. 解法一：全微分法（考场最快） [!toc]
+
+原积分为
+
+$$
+\begin{aligned} I=\oint_L& (yz^2-\cos z)\mathrm dx +2xz^2\mathrm dy\\ &+(2xyz+x\sin z)\mathrm dz. \end{aligned}
+$$
+
+观察到
+
+$$
+\mathrm d(xyz^2) =yz^2\mathrm dx+xz^2\mathrm dy +2xyz\mathrm dz.
+$$
+
+又因为
+
+$$
+\mathrm d(-x\cos z) =-\cos z\mathrm dx+x\sin z\mathrm dz.
+$$
+
+所以被积表达式可以写成
+
+$$
+\begin{aligned} &P\mathrm dx+Q\mathrm dy+R\mathrm dz\\ ={}&\mathrm d(xyz^2-x\cos z) +xz^2\mathrm dy. \end{aligned}
+$$
+
+由于 $L$ 是闭合曲线，
+
+$$
+\oint_L\mathrm d(xyz^2-x\cos z)=0.
+$$
+
+因此
+
+$$
+I=\oint_Lxz^2\mathrm dy.
+$$
+
+**分析边界曲线**
+
+原曲面是椭球面位于第一卦限的部分，它的边界由三段曲线组成：
+
+| 边界        | 所在坐标面       | 特点                              |
+| --------- | ----------- | ------------------------------- |
+| $L_1$ | $xOy$ 面 | $z=0$                       |
+| $L_2$ | $yOz$ 面 | $x=0$                       |
+| $L_3$ | $xOz$ 面 | $y=0$，因此 $\mathrm dy=0$ |
+
+于是
+
+$$
+\int_{L_1}xz^2\mathrm dy=0,
+$$
+
+$$
+\int_{L_2}xz^2\mathrm dy=0,
+$$
+
+$$
+\int_{L_3}xz^2\mathrm dy=0.
+$$
+
+所以
+
+$$
+\boxed{I=0.}
+$$
+
+这个方法没有复杂的曲面积分，也不用具体计算三段曲线的参数方程。
+
+### 5. 解法二：斯托克斯公式（通用解法） [!toc]
+
+令
+
+$$
+P=yz^2-\cos z,
+$$
+
+$$
+Q=2xz^2,
+$$
+
+$$
+R=2xyz+x\sin z.
+$$
+
+分别计算旋度的三个分量。
+
+第一项：
+
+$$
+R_y-Q_z=2xz-4xz=-2xz.
+$$
+
+第二项：
+
+$$
+\begin{aligned} P_z-R_x &=(2yz+\sin z)\\ &\quad-(2yz+\sin z)\\ &=0. \end{aligned}
+$$
+
+第三项：
+
+$$
+Q_x-P_y=2z^2-z^2=z^2.
+$$
+
+因此
+
+$$
+\nabla\times\boldsymbol F=(-2xz,0,z^2).
+$$
+
+利用斯托克斯公式：
+
+$$
+I=\iint_\Sigma -2xz\,\mathrm dy\mathrm dz +z^2\,\mathrm dx\mathrm dy.
+$$
+
+**第一步：向 $xOy$ 平面投影**
+
+由曲面方程
+
+$$
+4x^2+y^2+z^2=1
+$$
+
+且 $z\geq0$，得到
+
+$$
+z=\sqrt{1-4x^2-y^2}.
+$$
+
+所以在 $z>0$ 的曲面内部，
+
+$$
+z_x=-\frac{4x}{z}, \qquad z_y=-\frac{y}{z}.
+$$
+
+因为曲面取上侧，
+
+$$
+\begin{aligned} I &=\iint_D \left[(-2xz)(-z_x)+z^2\right] \mathrm dx\mathrm dy\\ &=\iint_D(-8x^2+z^2) \mathrm dx\mathrm dy. \end{aligned}
+$$
+
+代入
+
+$$
+z^2=1-4x^2-y^2,
+$$
+
+得到
+
+$$
+I=\iint_D(1-12x^2-y^2) \mathrm dx\mathrm dy.
+$$
+
+其中
+
+$$
+D=\{(x,y)\mid4x^2+y^2\leq1, \ x\geq0,\ y\geq0\}.
+$$
+
+这是第一象限的四分之一椭圆。
+
+投影公式在曲面内部成立，边界处的结果可以通过极限理解；化简后的被积函数连续，因此不会产生额外的积分问题。
+
+**第二步：椭圆极坐标变换**
+
+令
+
+$$
+\begin{cases} x=\dfrac12r\cos\theta,\\ y=r\sin\theta. \end{cases}
+$$
+
+则
+
+$$
+4x^2+y^2=r^2.
+$$
+
+雅可比行列式为
+
+$$
+\left| \frac{\partial(x,y)}{\partial(r,\theta)} \right|=\frac r2.
+$$
+
+积分范围为
+
+$$
+0\leq r\leq1,\qquad 0\leq\theta\leq\frac{\pi}{2}.
+$$
+
+于是
+
+$$
+\begin{aligned} I =\frac12\int_0^{\pi/2}\int_0^1 &\left[ 1-3r^2\cos^2\theta -r^2\sin^2\theta \right]\\ &\cdot r\,\mathrm dr\mathrm d\theta. \end{aligned}
+$$
+
+先对 $r$ 积分：
+
+$$
+I=\frac12\int_0^{\pi/2} \left[ \frac12-\frac34\cos^2\theta -\frac14\sin^2\theta \right]\mathrm d\theta.
+$$
+
+利用
+
+$$
+\int_0^{\pi/2}\sin^2\theta\,\mathrm d\theta = \int_0^{\pi/2}\cos^2\theta\,\mathrm d\theta =\frac{\pi}{4},
+$$
+
+得到
+
+$$
+I=\frac12 \left( \frac{\pi}{4} -\frac{3\pi}{16} -\frac{\pi}{16} \right).
+$$
+
+所以
+
+$$
+\boxed{I=0.}
+$$
+
+### 6. 曲线积分和曲面积分如何选择方法 [!toc]
+
+这是数学一非常重要的综合知识点。
+
+| 题目特征          | 优先方法        |
+| ------------- | ----------- |
+| 平面闭合第二类曲线积分   | 格林公式        |
+| 空间闭合第二类曲线积分   | 斯托克斯公式      |
+| 封闭曲面的第二类曲面积分  | 高斯公式        |
+| 非闭合平面曲线积分     | 补线后使用格林公式   |
+| 非封闭曲面的第二类曲面积分 | 考虑补面后使用高斯公式 |
+| 被积表达式容易凑成全微分  | 优先考虑路径无关    |
+| 曲线或曲面方程特别简单   | 直接参数化或投影    |
+
+**三大积分公式的联系**
+
+$$
+\text{格林公式：线积分}\longleftrightarrow \text{平面积分}
+$$
+
+$$
+\text{斯托克斯公式：线积分}\longleftrightarrow \text{曲面积分}
+$$
+
+$$
+\text{高斯公式：曲面积分}\longleftrightarrow \text{体积分}
+$$
+
+它们本质上都在利用边界与内部区域之间的关系转换积分。
+
+### 7. 考场拿分策略 [!toc]
+
+本题即使最终不会计算，也应该先写出
+
+$$
+\nabla\times\boldsymbol F=(-2xz,0,z^2)
+$$
+
+以及
+
+$$
+I=\iint_\Sigma -2xz\,\mathrm dy\mathrm dz +z^2\,\mathrm dx\mathrm dy.
+$$
+
+接着写出投影区域
+
+$$
+4x^2+y^2\leq1,\qquad x,y\geq0.
+$$
+
+这些都是重要的中间步骤。
+
+**本题最大的陷阱是盲目参数化三段边界曲线。** 虽然这种方法原则上可行，但计算量明显偏大。看见复杂的多项式与三角函数混合项，应先检查能否凑成全微分。
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2022-analysis-20" type="essay" number={20} points={12} tags="来源:2022考研数学一, 考点:凸函数 / 积分不等式">
+
+设 $f(x)$ 在 $(-\infty,+\infty)$ 上有二阶连续导数，证明：
+
+$$
+f''(x)\geq0
+$$
+
+的充要条件是，对任意不同的实数 $a,b$，有
+
+$$
+\boxed{ f\left(\frac{a+b}{2}\right) \leq \frac1{b-a}\int_a^b f(x)\mathrm dx. }
+$$
+
+<Solution>
+
+**考点：凸函数与积分不等式的充要条件证明**
+
+### 2. 这道题究竟在考什么 [!toc]
+
+表面上看是积分不等式证明，实际上考查的是：
+
+**函数的二阶导数、函数图像的凸性、函数在区间上的平均值之间的关系。**
+
+如果
+
+$$
+f''(x)\geq0,
+$$
+
+说明函数的斜率单调不减，图像具有向上弯曲的性质。
+
+为了避免不同教材中“凹”“凸”名称的差异，本题直接记住两个几何性质即可：
+
+- 图像位于任意切线上方。
+- 图像位于两点之间的弦线下方。
+
+对于这类函数，有非常经典的 Hermite–Hadamard 不等式：
+
+$$
+\boxed{ f\left(\frac{a+b}{2}\right) \leq\frac1{b-a}\int_a^b f(x)\mathrm dx \leq\frac{f(a)+f(b)}2 }
+$$
+
+其中 $a<b$。
+
+本题就是证明左半部分不等式与 $f''(x)\geq0$ 互为充要条件。
+
+### 3. 必须掌握的基础定理 [!toc]
+
+**定理一：凸函数的切线不等式**
+
+若 $f''(x)\geq0$，则对任意 $x,x_0$，都有
+
+$$
+\boxed{ f(x)\geq f(x_0)+f'(x_0)(x-x_0). }
+$$
+
+它表示函数图像位于切线的上方。
+
+**定理二：带佩亚诺余项的泰勒公式**
+
+若 $f$ 在 $x_0$ 附近具有二阶连续导数，则
+
+$$
+\begin{aligned} f(x_0+h) ={}&f(x_0)+f'(x_0)h\\ &+\frac12f''(x_0)h^2+o(h^2). \end{aligned}
+$$
+
+相应地，
+
+$$
+\begin{aligned} f(x_0-h) ={}&f(x_0)-f'(x_0)h\\ &+\frac12f''(x_0)h^2+o(h^2). \end{aligned}
+$$
+
+两式相加后，一阶项会自动消失：
+
+$$
+f(x_0+h)+f(x_0-h)-2f(x_0) =f''(x_0)h^2+o(h^2).
+$$
+
+因此
+
+$$
+\boxed{ f''(x_0)= \lim_{h\to0} \frac{f(x_0+h)+f(x_0-h)-2f(x_0)}{h^2} }
+$$
+
+本题逆向证明的关键就是这种**对称构造消去一阶项**的思想。
+
+### 4. 分析证明的两个方向 [!toc]
+
+为避免充分性、必要性混淆，先把题目写成逻辑关系：
+
+设
+
+$$
+A:\quad f''(x)\geq0,
+$$
+
+$$
+B:\quad f\left(\frac{a+b}{2}\right) \leq\frac1{b-a}\int_a^b f(x)\mathrm dx.
+$$
+
+题目要求证明
+
+$$
+A\Longleftrightarrow B.
+$$
+
+所以必须分别证明
+
+$$
+A\Rightarrow B
+$$
+
+以及
+
+$$
+B\Rightarrow A.
+$$
+
+原题中积分平均值不因交换 $a,b$ 而改变，因此可以不妨设 $a<b$。
+
+### 5. 充分性证明：由二阶导数推出积分不等式 [!toc]
+
+假设
+
+$$
+f''(x)\geq0.
+$$
+
+记区间中点为
+
+$$
+c=\frac{a+b}{2}.
+$$
+
+根据切线不等式，
+
+$$
+f(x)\geq f(c)+f'(c)(x-c).
+$$
+
+对 $x\in[a,b]$ 积分：
+
+$$
+\int_a^b f(x)\mathrm dx \geq \int_a^b [f(c)+f'(c)(x-c)]\mathrm dx.
+$$
+
+于是
+
+$$
+\begin{aligned} \int_a^b f(x)\mathrm dx \geq{}&(b-a)f(c)\\ &+f'(c)\int_a^b(x-c)\mathrm dx. \end{aligned}
+$$
+
+因为 $c$ 是区间中点，所以
+
+$$
+\int_a^b(x-c)\mathrm dx=0.
+$$
+
+于是得到
+
+$$
+\int_a^b f(x)\mathrm dx \geq(b-a)f(c).
+$$
+
+两边除以 $b-a>0$：
+
+$$
+\boxed{ f\left(\frac{a+b}{2}\right) \leq\frac1{b-a}\int_a^b f(x)\mathrm dx. }
+$$
+
+充分性得证。
+
+**为什么要选择中点作为切点？**
+
+因为
+
+$$
+\int_a^b\left(x-\frac{a+b}{2}\right)\mathrm dx=0.
+$$
+
+这样就可以在积分过程中消掉含 $f'(c)$ 的一次项，只保留我们想要的 $f(c)$。
+
+这就是本题正向证明的核心。
+
+### 6. 必要性证明：由积分不等式推出二阶导数非负 [!toc]
+
+假设对任意 $a\ne b$，都有
+
+$$
+f\left(\frac{a+b}{2}\right) \leq\frac1{b-a}\int_a^b f(t)\mathrm dt.
+$$
+
+任取 $x\in\mathbb R$，令
+
+$$
+a=x-h,\qquad b=x+h,\qquad h>0.
+$$
+
+则区间中点恰好为 $x$。
+
+根据题设，
+
+$$
+f(x)\leq \frac1{2h}\int_{x-h}^{x+h}f(t)\mathrm dt.
+$$
+
+即
+
+$$
+\int_{x-h}^{x+h}[f(t)-f(x)]\mathrm dt \geq0.
+$$
+
+令 $t=x+u$，得到
+
+$$
+\int_{-h}^h[f(x+u)-f(x)]\mathrm du\geq0.
+$$
+
+对 $f(x+u)$ 在 $x$ 处进行泰勒展开：
+
+$$
+f(x+u)-f(x) =f'(x)u+\frac12f''(x)u^2+o(u^2).
+$$
+
+代入积分：
+
+$$
+\begin{aligned} 0\leq{}& f'(x)\int_{-h}^h u\,\mathrm du\\ &+\frac12f''(x)\int_{-h}^h u^2\,\mathrm du\\ &+\int_{-h}^h o(u^2)\mathrm du. \end{aligned}
+$$
+
+由奇偶性，
+
+$$
+\int_{-h}^h u\,\mathrm du=0,
+$$
+
+而
+
+$$
+\int_{-h}^h u^2\,\mathrm du=\frac{2h^3}{3}.
+$$
+
+余项的积分为 $o(h^3)$，于是
+
+$$
+0\leq\frac13f''(x)h^3+o(h^3).
+$$
+
+两边除以 $h^3>0$：
+
+$$
+0\leq\frac13f''(x)+o(1).
+$$
+
+令 $h\to0^+$，得到
+
+$$
+f''(x)\geq0.
+$$
+
+由于 $x$ 是任意选取的，因此
+
+$$
+\boxed{f''(x)\geq0,\quad x\in\mathbb R.}
+$$
+
+必要性得证。
+
+综上，原命题成立。
+
+### 7. 必要性的另一种证明：反证法 [!toc]
+
+这个方法对不熟悉泰勒余项的同学更加容易理解。
+
+假设结论不成立，则存在 $x_0$，使
+
+$$
+f''(x_0)<0.
+$$
+
+由于 $f''$ 连续，因此存在 $h>0$，使得在区间
+
+$$
+[x_0-h,x_0+h]
+$$
+
+上恒有
+
+$$
+f''(x)<0.
+$$
+
+此时函数图像严格位于切线下方。
+
+对于 $t\ne x_0$，有
+
+$$
+f(t)<f(x_0)+f'(x_0)(t-x_0).
+$$
+
+对两边在 $[x_0-h,x_0+h]$ 上积分：
+
+$$
+\begin{aligned} \int_{x_0-h}^{x_0+h}f(t)\mathrm dt <{}&2hf(x_0)\\ &+f'(x_0)\int_{x_0-h}^{x_0+h}(t-x_0)\mathrm dt. \end{aligned}
+$$
+
+后面一次项的积分为零。
+
+于是
+
+$$
+\frac1{2h} \int_{x_0-h}^{x_0+h}f(t)\mathrm dt <f(x_0).
+$$
+
+这与题设不等式矛盾。
+
+故不存在 $f''(x_0)<0$ 的点，从而
+
+$$
+\boxed{f''(x)\geq0.}
+$$
+
+我更推荐考场采用**切线不等式证明正向、反证法证明逆向**的组合，计算量较小，也能避免泰勒余项处理不严谨的问题。
+
+### 8. 这道题背后的通用证明套路 [!toc]
+
+考研数学的证明题，经常需要在以下几类条件之间进行转换：
+
+```mermaid
+flowchart TD
+A["二阶导数非负"] --> B["一阶导数单调不减"]
+B --> C["函数图像位于切线上方"]
+B --> D["割线斜率的大小关系"]
+C --> E["积分不等式"]
+D --> F["函数凸性不等式"]
+E -->|"对称区间与泰勒展开"| A
+F -->|"二阶差商取极限"| A
+
+```
+
+尤其要记住下面三个对称构造。
+
+| 目标            | 常见构造                                   |
+| ------------- | -------------------------------------- |
+| 消去一次项         | $f(x+h)+f(x-h)$                    |
+| 提取二阶导数        | $\dfrac{f(x+h)+f(x-h)-2f(x)}{h^2}$ |
+| 将积分平均值转化为局部性质 | 在 $[x-h,x+h]$ 上积分                  |
+
+**举一反三**
+
+如果某道题要求证明
+
+$$
+f''(x)\geq0
+$$
+
+的充要条件是
+
+$$
+f\left(\frac{a+b}{2}\right) \leq\frac{f(a)+f(b)}2,
+$$
+
+逆向证明同样令
+
+$$
+a=x-h,\qquad b=x+h.
+$$
+
+于是
+
+$$
+f(x+h)+f(x-h)-2f(x)\geq0.
+$$
+
+除以 $h^2$，再令 $h\to0$，立即得到
+
+$$
+f''(x)\geq0.
+$$
+
+这和原题的思想完全一致。
+
+### 9. 不会做证明题时如何拿分 [!toc]
+
+证明题不应该因为暂时没有完整思路而整题留空。
+
+本题优先写出中点
+
+$$
+c=\frac{a+b}{2}
+$$
+
+以及凸函数的切线不等式
+
+$$
+f(x)\geq f(c)+f'(c)(x-c).
+$$
+
+这样通常就能够完成其中一个方向。
+
+逆向证明如果卡住，也应写出对称区间构造
+
+$$
+a=x-h,\qquad b=x+h
+$$
+
+以及
+
+$$
+0\leq \int_{-h}^h[f(x+t)-f(x)]\mathrm dt.
+$$
+
+再进行泰勒展开。
+
+**充要条件证明必须两个方向都写。只证明一个方向，不能以“故原命题成立”结束。**
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2022-analysis-21" type="essay" number={21} points={12} tags="来源:2022考研数学一, 考点:二次型 / 正交变换">
+
+设二次型
+
+$$
+f(x_1,x_2,x_3) =\sum_{i=1}^3\sum_{j=1}^3ijx_ix_j.
+$$
+
+（1）求二次型 $f(x_1,x_2,x_3)$ 对应矩阵；
+
+（2）求正交矩阵 $\boldsymbol Q$，使得二次型经正交变换
+
+$$
+\boldsymbol x=\boldsymbol Q\boldsymbol y
+$$
+
+化为标准形；
+
+（3）求
+
+$$
+f(x_1,x_2,x_3)=0
+$$
+
+的解。
+
+<Solution>
+
+**考点：二次型、正交变换与齐次线性方程组**
+
+### 2. 基础知识与重要公式 [!toc]
+
+**知识点一：二次型的矩阵表示**
+
+一般的二次型
+
+$$
+f(x_1,\ldots,x_n) =\sum_{i=1}^n\sum_{j=1}^na_{ij}x_ix_j
+$$
+
+可以写成
+
+$$
+\boxed{f(\boldsymbol x)=\boldsymbol x^{\mathrm T}A\boldsymbol x}
+$$
+
+其中 $A$ 是实对称矩阵。
+
+例如，
+
+$$
+f(x_1,x_2)=ax_1^2+2bx_1x_2+cx_2^2
+$$
+
+对应矩阵为
+
+$$
+A= \begin{pmatrix} a&b\\ b&c \end{pmatrix}.
+$$
+
+要注意交叉项系数必须除以 $2$，分别放到对称位置。
+
+**知识点二：实对称矩阵的正交对角化**
+
+任意实对称矩阵 $A$，均存在正交矩阵 $Q$，使得
+
+$$
+\boxed{ Q^{\mathrm T}AQ= \operatorname{diag}(\lambda_1,\ldots,\lambda_n) }
+$$
+
+其中 $\lambda_i$ 是 $A$ 的特征值。
+
+因此经过正交变换
+
+$$
+\boldsymbol x=Q\boldsymbol y,
+$$
+
+二次型变为
+
+$$
+\begin{aligned} f(\boldsymbol x) &=\boldsymbol y^{\mathrm T} Q^{\mathrm T}AQ\boldsymbol y\\ &=\lambda_1y_1^2+\cdots+\lambda_ny_n^2. \end{aligned}
+$$
+
+**知识点三：秩为1的矩阵**
+
+设非零列向量 $\alpha$，矩阵
+
+$$
+A=\alpha\alpha^{\mathrm T}.
+$$
+
+则 $A$ 是实对称矩阵，且
+
+$$
+r(A)=1.
+$$
+
+其唯一非零特征值为
+
+$$
+\boxed{\lambda=\alpha^{\mathrm T}\alpha=\|\alpha\|^2}
+$$
+
+对应特征向量可以直接取 $\alpha$。
+
+其余特征值全部为零。
+
+这是本题最重要的计算技巧。
+
+### 3. 第一问：求二次型对应的矩阵 [!toc]
+
+根据题意，
+
+$$
+a_{ij}=ij.
+$$
+
+因此
+
+$$
+\boxed{ A= \begin{pmatrix} 1&2&3\\ 2&4&6\\ 3&6&9 \end{pmatrix}. }
+$$
+
+如果把二次型完全展开：
+
+$$
+\begin{aligned} f={}&x_1^2+4x_2^2+9x_3^2\\ &+4x_1x_2+6x_1x_3+12x_2x_3. \end{aligned}
+$$
+
+可以验证它恰好是一个完全平方：
+
+$$
+\boxed{f=(x_1+2x_2+3x_3)^2.}
+$$
+
+这个结构直接决定了后面两问的解题方法。
+
+### 4. 第二问：求正交矩阵并化为标准形 [!toc]
+
+**第一步：快速求特征值**
+
+观察矩阵：
+
+$$
+A= \begin{pmatrix} 1&2&3\\ 2&4&6\\ 3&6&9 \end{pmatrix}.
+$$
+
+第二行是第一行的两倍，第三行是第一行的三倍。
+
+所以
+
+$$
+r(A)=1.
+$$
+
+由于 $A$ 是三阶实对称矩阵，必定可以相似对角化。
+
+因此恰好有一个非零特征值，另外两个特征值都是零。
+
+又因为矩阵的迹等于所有特征值之和，
+
+$$
+\lambda_1+\lambda_2+\lambda_3 =\operatorname{tr}(A).
+$$
+
+而
+
+$$
+\operatorname{tr}(A)=1+4+9=14.
+$$
+
+所以
+
+$$
+\boxed{\lambda_1=14,\qquad\lambda_2=\lambda_3=0.}
+$$
+
+这里完全没有必要展开三阶特征行列式。
+
+另一种更直接的观察方式是令
+
+$$
+\alpha= \begin{pmatrix} 1\\2\\3 \end{pmatrix}.
+$$
+
+则
+
+$$
+A=\alpha\alpha^{\mathrm T}.
+$$
+
+于是
+
+$$
+A\alpha =\alpha(\alpha^{\mathrm T}\alpha) =14\alpha.
+$$
+
+非零特征值及其对应的特征向量同时求出。
+
+**第二步：求特征值14对应的单位特征向量**
+
+由上面的计算，可以取
+
+$$
+\alpha_1= \begin{pmatrix} 1\\2\\3 \end{pmatrix}.
+$$
+
+单位化：
+
+$$
+\|\alpha_1\|=\sqrt{14}.
+$$
+
+得到
+
+$$
+\boxed{ q_1=\frac1{\sqrt{14}} \begin{pmatrix} 1\\2\\3 \end{pmatrix}. }
+$$
+
+**第三步：求特征值0对应的特征向量**
+
+当 $\lambda=0$ 时，
+
+$$
+A\boldsymbol x=0.
+$$
+
+由于矩阵的三行成比例，所以方程组等价于
+
+$$
+x_1+2x_2+3x_3=0.
+$$
+
+此时需要在这个二维解空间内寻找两个相互正交的非零向量。
+
+可以先取
+
+$$
+\alpha_2= \begin{pmatrix} 2\\-1\\0 \end{pmatrix}.
+$$
+
+显然
+
+$$
+2+2(-1)+3\times0=0.
+$$
+
+再取
+
+$$
+\alpha_3= \begin{pmatrix} 3\\6\\-5 \end{pmatrix}.
+$$
+
+验证：
+
+$$
+3+2\times6+3\times(-5)=0.
+$$
+
+并且
+
+$$
+\alpha_2^{\mathrm T}\alpha_3 =2\times3-1\times6=0.
+$$
+
+所以三个向量两两正交。
+
+分别单位化：
+
+$$
+\|\alpha_2\|=\sqrt5,
+$$
+
+$$
+\|\alpha_3\|=\sqrt{70}.
+$$
+
+因此
+
+$$
+q_2=\frac1{\sqrt5} \begin{pmatrix} 2\\-1\\0 \end{pmatrix},
+$$
+
+$$
+q_3=\frac1{\sqrt{70}} \begin{pmatrix} 3\\6\\-5 \end{pmatrix}.
+$$
+
+**第四步：构造正交矩阵**
+
+以三个单位特征向量作为列向量：
+
+$$
+Q=(q_1,q_2,q_3).
+$$
+
+即
+
+$$
+\boxed{ Q= \begin{pmatrix} \dfrac1{\sqrt{14}}& \dfrac2{\sqrt5}& \dfrac3{\sqrt{70}}\\[6pt] \dfrac2{\sqrt{14}}& -\dfrac1{\sqrt5}& \dfrac6{\sqrt{70}}\\[6pt] \dfrac3{\sqrt{14}}& 0& -\dfrac5{\sqrt{70}} \end{pmatrix}. }
+$$
+
+由于列向量两两正交且均为单位向量，所以
+
+$$
+Q^{\mathrm T}Q=E.
+$$
+
+并且
+
+$$
+Q^{\mathrm T}AQ= \begin{pmatrix} 14&0&0\\ 0&0&0\\ 0&0&0 \end{pmatrix}.
+$$
+
+因此经过正交变换
+
+$$
+\boldsymbol x=Q\boldsymbol y,
+$$
+
+得到二次型的标准形：
+
+$$
+\boxed{f=14y_1^2.}
+$$
+
+### 5. 如何系统地找到两个正交向量 [!toc]
+
+刚才选择的 $\alpha_2,\alpha_3$ 可能看起来有些巧妙。如果考场上不会观察，可以用施密特正交化。
+
+例如，方程
+
+$$
+x_1+2x_2+3x_3=0
+$$
+
+的一组基础解系可以选为
+
+$$
+\beta_1= \begin{pmatrix} 2\\-1\\0 \end{pmatrix}, \qquad \beta_2= \begin{pmatrix} 3\\0\\-1 \end{pmatrix}.
+$$
+
+令
+
+$$
+\alpha_2=\beta_1,
+$$
+
+$$
+\alpha_3= \beta_2- \frac{\beta_2^{\mathrm T}\alpha_2} {\alpha_2^{\mathrm T}\alpha_2} \alpha_2.
+$$
+
+计算得
+
+$$
+\beta_2^{\mathrm T}\alpha_2=6, \qquad \alpha_2^{\mathrm T}\alpha_2=5.
+$$
+
+所以
+
+$$
+\begin{aligned} \alpha_3 &= \begin{pmatrix} 3\\0\\-1 \end{pmatrix} -\frac65 \begin{pmatrix} 2\\-1\\0 \end{pmatrix}\\ &=\frac15 \begin{pmatrix} 3\\6\\-5 \end{pmatrix}. \end{aligned}
+$$
+
+将其放大五倍不影响正交性，也不影响它是特征向量。
+
+因此可以得到前面使用的结果。
+
+另外，在三维空间中还可以直接利用叉积：
+
+$$
+\alpha_3=\alpha_1\times\alpha_2.
+$$
+
+本题有
+
+$$
+\begin{pmatrix} 1\\2\\3 \end{pmatrix} \times \begin{pmatrix} 2\\-1\\0 \end{pmatrix} = \begin{pmatrix} 3\\6\\-5 \end{pmatrix}.
+$$
+
+这也是非常实用的计算技巧。
+
+### 6. 第三问：求二次型等于零的解 [!toc]
+
+原二次型可以写成
+
+$$
+f=(x_1+2x_2+3x_3)^2.
+$$
+
+因此
+
+$$
+f=0
+$$
+
+等价于
+
+$$
+x_1+2x_2+3x_3=0.
+$$
+
+令
+
+$$
+x_2=s,\qquad x_3=t,
+$$
+
+则
+
+$$
+x_1=-2s-3t.
+$$
+
+所以全部解为
+
+$$
+\boxed{ \begin{pmatrix} x_1\\x_2\\x_3 \end{pmatrix} = s\begin{pmatrix} -2\\1\\0 \end{pmatrix} + t\begin{pmatrix} -3\\0\\1 \end{pmatrix}, \quad s,t\in\mathbb R. }
+$$
+
+几何上，这是经过原点、法向量为
+
+$$
+(1,2,3)^{\mathrm T}
+$$
+
+的一个平面。
+
+### 7. 二次型题目的高频易错概念 [!toc]
+
+**标准形与规范形**
+
+本题的标准形是
+
+$$
+14y_1^2.
+$$
+
+而规范形是
+
+$$
+z_1^2.
+$$
+
+两者不要混淆。
+
+| 比较项目 | 标准形                | 规范形                |
+| ---- | ------------------ | ------------------ |
+| 表达形式 | 对角系数不必为 $\pm1$ | 非零系数只能为 $1,-1$ |
+| 正交变换 | 系数必须是原矩阵特征值        | 一般还需非正交伸缩变换        |
+| 本题结果 | $14y_1^2$      | $z_1^2$        |
+
+题目要求的是正交变换，所以必须保留特征值 $14$。
+
+**不同特征值对应的特征向量正交**
+
+这一性质对实对称矩阵成立。
+
+但相同特征值对应的任意两个特征向量，不一定正交。
+
+因此本题两个零特征值对应的向量，需要另外进行正交化。
+
+**二次型等于零是否等价于 $Ax=0$**
+
+对于正半定或负半定实对称矩阵，这两个条件等价：
+
+$$
+x^{\mathrm T}Ax=0 \Longleftrightarrow Ax=0.
+$$
+
+但对于不定矩阵，一般不等价。
+
+例如，
+
+$$
+A= \begin{pmatrix} 1&0\\ 0&-1 \end{pmatrix}
+$$
+
+对应
+
+$$
+f=x_1^2-x_2^2.
+$$
+
+虽然
+
+$$
+f(1,1)=0,
+$$
+
+但
+
+$$
+A\begin{pmatrix}1\\1\end{pmatrix} = \begin{pmatrix}1\\-1\end{pmatrix} \ne0.
+$$
+
+这是客观题也非常喜欢考查的陷阱。
+
+### 8. 秩为1矩阵的万能结论 [!toc]
+
+对于
+
+$$
+A=\alpha\alpha^{\mathrm T}, \qquad \alpha\ne0,
+$$
+
+可以一次性记住下表。
+
+| 性质           | 结论                                 |
+| ------------ | ---------------------------------- |
+| 秩            | $r(A)=1$                       |
+| 非零特征值        | $\Vert \alpha\Vert ^2$             |
+| 非零特征值对应的特征向量 | $\alpha$                       |
+| 零特征值对应的特征空间  | $\alpha^{\mathrm T}x=0$        |
+| 二次型          | $(\alpha^{\mathrm T}x)^2$      |
+| 正惯性指数        | $1$                            |
+| 负惯性指数        | $0$                            |
+| 矩阵的幂         | $A^k=\Vert \alpha\Vert ^{2(k-1)}A$ |
+
+最后一条来自
+
+$$
+A^2 =\alpha\alpha^{\mathrm T}\alpha\alpha^{\mathrm T} =\|\alpha\|^2A.
+$$
+
+因此，如果以后遇到求高次幂的题目，也可以直接利用该结构。
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2022-analysis-22" type="essay" number={22} points={12} tags="来源:2022考研数学一, 考点:最大似然估计 / 方差">
+
+设 $X_1,X_2,\ldots,X_n$ 是来自期望为 $\theta$ 的指数分布的简单随机样本，
+
+$Y_1,Y_2,\ldots,Y_m$ 是来自期望为 $2\theta$ 的指数分布的简单随机样本，两样本相互独立，且 $\theta>0$ 为未知参数。
+
+利用样本
+
+$$
+X_1,\ldots,X_n,Y_1,\ldots,Y_m,
+$$
+
+求 $\theta$ 的最大似然估计量 $\hat\theta$，并求
+
+$$
+D(\hat\theta).
+$$
+
+<Solution>
+
+**考点：最大似然估计与估计量的方差**
+
+### 2. 基础知识与重要公式 [!toc]
+
+**知识点一：指数分布的两种参数形式**
+
+指数分布的参数写法是最容易出错的地方。
+
+如果采用速率参数 $\lambda$，则
+
+$$
+f(x)= \begin{cases} \lambda e^{-\lambda x},&x>0,\\ 0,&x\leq0. \end{cases}
+$$
+
+其期望和方差为
+
+$$
+E(X)=\frac1\lambda, \qquad D(X)=\frac1{\lambda^2}.
+$$
+
+如果直接使用期望参数 $\theta$，则
+
+$$
+f(x)= \begin{cases} \dfrac1\theta e^{-x/\theta},&x>0,\\ 0,&x\leq0. \end{cases}
+$$
+
+相应地，
+
+$$
+E(X)=\theta,\qquad D(X)=\theta^2.
+$$
+
+| 题目给出的条件            | 概率密度                                   | 方差                      |
+| ------------------ | -------------------------------------- | ----------------------- |
+| 期望为 $\theta$   | $\dfrac1\theta e^{-x/\theta}$      | $\theta^2$          |
+| 期望为 $2\theta$  | $\dfrac1{2\theta}e^{-x/(2\theta)}$ | $4\theta^2$         |
+| 速率参数为 $\theta$ | $\theta e^{-\theta x}$             | $\dfrac1{\theta^2}$ |
+
+原题明确给出的是期望，因此必须使用前两种形式。
+
+**知识点二：最大似然估计**
+
+最大似然估计的基本思想是：
+
+在观测样本已经确定的情况下，寻找一个参数，使这些样本出现的联合密度最大。
+
+标准过程为
+
+$$
+\boxed{ L(\theta) \longrightarrow \ln L(\theta) \longrightarrow \frac{\mathrm d}{\mathrm d\theta}\ln L(\theta)=0 \longrightarrow \hat\theta }
+$$
+
+但要注意，导数为零只是内部极值的必要条件，不一定保证取得全局最大值。
+
+因此需要进一步判断单调性、二阶导数或边界情况。
+
+### 3. 解题突破口 [!toc]
+
+本题和平时只涉及一个总体的最大似然估计题相比，多了第二组样本。
+
+不过两组总体中只有同一个未知参数 $\theta$，且样本相互独立。
+
+所以可以把两组样本的联合概率密度相乘，构造一个完整的似然函数。
+
+除此之外，还可以观察到：
+
+$$
+Y_j\text{ 的期望}=2\theta.
+$$
+
+如果令
+
+$$
+Z_j=\frac{Y_j}{2},
+$$
+
+那么 $Z_j$ 就服从期望为 $\theta$ 的指数分布。
+
+这个观察可以把问题转化成最熟悉的单总体参数估计题。
+
+### 4. 解法一：标准最大似然估计法 [!toc]
+
+**第一步：写出两类总体密度**
+
+由于 $X_i$ 的期望为 $\theta$，所以
+
+$$
+f_X(x;\theta) =\frac1\theta e^{-x/\theta}, \qquad x>0.
+$$
+
+由于 $Y_j$ 的期望为 $2\theta$，所以
+
+$$
+f_Y(y;\theta) =\frac1{2\theta}e^{-y/(2\theta)}, \qquad y>0.
+$$
+
+**第二步：构造似然函数**
+
+设两组样本观测值分别为
+
+$$
+x_1,\ldots,x_n,y_1,\ldots,y_m.
+$$
+
+因为样本内部独立，两组样本也相互独立，所以
+
+$$
+L(\theta)= \prod_{i=1}^n f_X(x_i;\theta) \prod_{j=1}^m f_Y(y_j;\theta).
+$$
+
+代入密度：
+
+$$
+\begin{aligned} L(\theta) ={}&\prod_{i=1}^n \left(\frac1\theta e^{-x_i/\theta}\right)\\ &\cdot \prod_{j=1}^m \left(\frac1{2\theta}e^{-y_j/(2\theta)}\right). \end{aligned}
+$$
+
+整理得
+
+$$
+\boxed{ L(\theta)= \frac1{2^m\theta^{n+m}} \exp\left[ -\frac1\theta \left( \sum_{i=1}^n x_i+ \frac12\sum_{j=1}^m y_j \right) \right]. }
+$$
+
+**第三步：取对数**
+
+$$
+\begin{aligned} \ln L(\theta) ={}&-m\ln2-(n+m)\ln\theta\\ &-\frac1\theta \left( \sum_{i=1}^n x_i+ \frac12\sum_{j=1}^m y_j \right). \end{aligned}
+$$
+
+取对数的原因是把乘积变为加法、幂函数变为对数、指数函数变为普通表达式，便于求导。
+
+**第四步：求导并令导数为零**
+
+$$
+\begin{aligned} \frac{\mathrm d}{\mathrm d\theta}\ln L(\theta) ={}&-\frac{n+m}{\theta}\\ &+\frac1{\theta^2} \left( \sum_{i=1}^n x_i+ \frac12\sum_{j=1}^m y_j \right). \end{aligned}
+$$
+
+令其等于零：
+
+$$
+-(n+m)\theta +\sum_{i=1}^n x_i+ \frac12\sum_{j=1}^m y_j=0.
+$$
+
+解得
+
+$$
+\hat\theta= \frac{ \sum_{i=1}^n x_i+\frac12\sum_{j=1}^m y_j }{n+m}.
+$$
+
+记
+
+$$
+S=\sum_{i=1}^n x_i+\frac12\sum_{j=1}^m y_j>0.
+$$
+
+则对数似然函数的导数可写成
+
+$$
+\frac{S-(n+m)\theta}{\theta^2}.
+$$
+
+当
+
+$$
+0<\theta<\frac S{n+m}
+$$
+
+时，导数为正；
+
+当
+
+$$
+\theta>\frac S{n+m}
+$$
+
+时，导数为负。
+
+因此确实在该驻点处取得最大值。
+
+将样本观测值换回样本随机变量，得到最大似然估计量：
+
+$$
+\boxed{ \hat\theta= \frac{ \displaystyle\sum_{i=1}^n X_i+ \frac12\displaystyle\sum_{j=1}^m Y_j }{n+m}. }
+$$
+
+也可以表示为
+
+$$
+\boxed{ \hat\theta= \frac{n\overline X+\frac m2\overline Y}{n+m}. }
+$$
+
+### 5. 第二步任务：求估计量的方差 [!toc]
+
+最大似然估计量为
+
+$$
+\hat\theta= \frac1{n+m} \left( \sum_{i=1}^n X_i+ \frac12\sum_{j=1}^m Y_j \right).
+$$
+
+由于所有这些样本变量相互独立，所以
+
+$$
+\begin{aligned} D(\hat\theta) =\frac1{(n+m)^2} \left[ \sum_{i=1}^nD(X_i) +\frac14\sum_{j=1}^mD(Y_j) \right]. \end{aligned}
+$$
+
+指数分布的方差等于期望的平方，因此
+
+$$
+D(X_i)=\theta^2,
+$$
+
+$$
+D(Y_j)=4\theta^2.
+$$
+
+代入：
+
+$$
+\begin{aligned} D(\hat\theta) &=\frac1{(n+m)^2} \left( n\theta^2+\frac14m\cdot4\theta^2 \right)\\ &=\frac{(n+m)\theta^2}{(n+m)^2}. \end{aligned}
+$$
+
+所以
+
+$$
+\boxed{D(\hat\theta)=\frac{\theta^2}{n+m}.}
+$$
+
+### 6. 解法二：样本尺度变换法 [!toc]
+
+这是本题最有启发性的方法。
+
+设
+
+$$
+Z_j=\frac{Y_j}{2}.
+$$
+
+由于 $Y_j$ 的概率密度为
+
+$$
+f_Y(y)=\frac1{2\theta}e^{-y/(2\theta)}, \qquad y>0,
+$$
+
+根据随机变量函数的密度公式，
+
+$$
+f_Z(z)=2f_Y(2z).
+$$
+
+于是
+
+$$
+f_Z(z)=\frac1\theta e^{-z/\theta}, \qquad z>0.
+$$
+
+因此
+
+$$
+X_1,\ldots,X_n,Z_1,\ldots,Z_m
+$$
+
+是一组来自同一个指数分布的独立同分布样本。
+
+总样本容量为
+
+$$
+n+m.
+$$
+
+对于期望参数为 $\theta$ 的指数分布，最大似然估计量就是样本均值。
+
+由于这个尺度变换的雅可比因子与 $\theta$ 无关，不改变似然函数的最大值点，因此
+
+$$
+\hat\theta= \frac{\sum_{i=1}^nX_i+\sum_{j=1}^mZ_j}{n+m}.
+$$
+
+代回 $Z_j=Y_j/2$：
+
+$$
+\boxed{ \hat\theta= \frac{\sum_{i=1}^nX_i+\frac12\sum_{j=1}^mY_j}{n+m}. }
+$$
+
+每个变换后的样本变量方差都是 $\theta^2$，所以立即得到
+
+$$
+\boxed{D(\hat\theta)=\frac{\theta^2}{n+m}.}
+$$
+
+这说明原题本质上不是两类完全不同的总体，而是**通过尺度变换即可合并的同一类总体**。
+
+### 7. 拓展：该估计量是否无偏 [!toc]
+
+虽然原题没有要求，但这是很容易延伸出的考点。
+
+$$
+\begin{aligned} E(\hat\theta) &=\frac1{n+m} \left[ \sum_{i=1}^nE(X_i) +\frac12\sum_{j=1}^mE(Y_j) \right]\\ &=\frac{n\theta+\frac12m(2\theta)}{n+m}\\ &=\theta. \end{aligned}
+$$
+
+因此
+
+$$
+\boxed{\hat\theta\text{ 是 }\theta\text{ 的无偏估计量。}}
+$$
+
+并且当总样本容量趋于无穷时，
+
+$$
+D(\hat\theta)\to0.
+$$
+
+根据切比雪夫不等式，还可以证明该估计量具有相合性。
+
+### 8. 多总体参数估计的通用结论 [!toc]
+
+假设独立的指数分布随机变量满足
+
+$$
+E(X_i)=c_i\theta, \qquad c_i>0,
+$$
+
+其中 $c_i$ 都是已知常数。
+
+那么最大似然估计量为
+
+$$
+\boxed{ \hat\theta=\frac1N\sum_{i=1}^N\frac{X_i}{c_i} }
+$$
+
+方差为
+
+$$
+\boxed{D(\hat\theta)=\frac{\theta^2}{N}.}
+$$
+
+原因是每个
+
+$$
+\frac{X_i}{c_i}
+$$
+
+都服从期望为 $\theta$ 的指数分布。
+
+这就是原题的推广形式。
+
+### 9. 常见陷阱 [!toc]
+
+| 易错点                             | 正确处理                  |
+| ------------------------------- | --------------------- |
+| 把期望参数当成速率参数                     | 根据题意先确定密度函数           |
+| 忽略第二组样本                         | 两组样本应联合构造似然           |
+| 直接平均所有原始样本                      | 第二组样本必须除以2            |
+| 求方差时常数不平方                       | $D(aX)=a^2D(X)$   |
+| 把 $Y$ 的方差写成 $2\theta^2$ | 正确结果是 $4\theta^2$ |
+| 认为导数为零一定是最大值                    | 补充单调性或极值判断            |
+| 混淆估计量与估计值                       | 估计量用随机变量，估计值用具体观测值    |
+
+本题标准步骤非常固定，是考前应该确保能够完整拿分的一类题目。
+
+</Solution>
+
+</Question>
+
+## 四、答案速查与考点分布
+
+<Accordions>
+
+<Accordion title="选择题与填空题答案速查">
+
+**一、答案速查与考点总览**
+
+| 题号 | 答案                                  | 核心考点      | 推荐方法      |
+| -- | ----------------------------------- | --------- | --------- |
+| 1  | B                                   | 极限、连续、可导  | 等价无穷小、反例法 |
+| 2  | B                                   | 多元复合函数求导  | 链式法则、齐次函数 |
+| 3  | D                                   | 数列极限      | 单调反函数、奇偶性 |
+| 4  | A                                   | 定积分大小比较   | 被积函数放缩    |
+| 5  | A                                   | 矩阵相似对角化   | 充分必要条件、反例 |
+| 6  | C                                   | 齐次方程组同解   | 分块矩阵、零空间  |
+| 7  | C                                   | 向量组等价     | 行列式、特殊值排除 |
+| 8  | C                                   | 方差与协方差    | 线性组合方差公式  |
+| 9  | A                                   | 切比雪夫不等式   | 随机变量整体替换  |
+| 10 | D                                   | 条件分布与相关系数 | 全期望、全方差公式 |
+| 11 | $4$                             | 方向导数与梯度   | 梯度模长      |
+| 12 | $4$                             | 定积分计算     | 分部积分      |
+| 13 | $\displaystyle [4/e^2,+\infty)$ | 多元函数最值    | 换元降维      |
+| 14 | $-1$                            | 正项级数收敛域   | 比值判别法     |
+| 15 | $-E$                            | 矩阵方程      | 提取公因式     |
+| 16 | $\displaystyle \frac58$         | 条件概率      | 事件包含、加法公式 |
+
+整张试卷的客观题共80分，其中高等数学40分、线性代数20分、概率论与数理统计20分。
+
+从题型来看，这套题特别重视**基本概念的精确理解、定理适用条件、公式的灵活变形和特殊值排除法**。第3、6、7、10、13题尤其值得认真复习，因为这些题能够延伸出多种常见考法。
+
+原稿称曾用公开的真题参考答案交叉核验，上表16道题的答案均一致。不同文字整理版本中，第7题B、D选项的排列以及第9题C选项的公式存在细微差异，下面以你提供的文件为讲解依据，不影响正确答案。
+
+</Accordion>
+
+<Accordion title="解答题考点概览">
+
+**一、整套解答题考点概览**
+
+| 题号   | 核心考点     | 关键解题方法          | 复习优先级 |
+| ---- | -------- | --------------- | ----- |
+| 第17题 | 微分方程、渐近线 | 一阶线性微分方程、渐近线定义  | ★★★★★ |
+| 第18题 | 二重积分     | 积分区域分割、极坐标、整体化简 | ★★★★★ |
+| 第19题 | 第二类曲线积分  | 斯托克斯公式、全微分      | ★★★★★ |
+| 第20题 | 积分不等式证明  | 凸函数、泰勒公式        | ★★★★★ |
+| 第21题 | 二次型      | 正交相似对角化、秩、特征向量  | ★★★★★ |
+| 第22题 | 参数估计     | 最大似然估计、方差计算     | ★★★★★ |
+
+这套试卷非常适合用来训练**识别题型之后迅速找到解题突破口**的能力。尤其是第18、19、21题，如果能观察出题目中的特殊结构，可以大幅减少计算量。第20题则是非常典型的充分必要条件证明题，值得认真掌握其构造思路。
+
+</Accordion>
+
+<Accordion title="解答题最终答案汇总">
+
+**二、2022年解答题最终答案汇总**
+
+| 题号      | 最终答案                                                                                                |
+| ------- | --------------------------------------------------------------------------------------------------- |
+| 第17题    | 渐近线 $y=2x$                                                                                      |
+| 第18题    | $2\pi-2$                                                                                        |
+| 第19题    | $0$                                                                                             |
+| 第20题    | 利用切线不等式、泰勒公式或反证法证明充要性                                                                               |
+| 第21题第1问 | $A=(ij)_{3\times3}$                                                                            |
+| 第21题第2问 | 特征值 $14,0,0$，标准形 $14y_1^2$，正交矩阵见上文                                                          |
+| 第21题第3问 | $x_1+2x_2+3x_3=0$                                                                               |
+| 第22题    | $\hat\theta=\dfrac{n\overline X+m\overline Y/2}{n+m}$，$D(\hat\theta)=\dfrac{\theta^2}{n+m}$ |
+
+</Accordion>
+
+</Accordions>
+
+## 五、客观题复习总结
+
+### 结合2021—2026年真题总结命题规律
+
+以下按同类题对照其他年份的选择题与填空题。
+
+这里重点总结2022年这16道题能够迁移到哪些历年真题中。
+
+**1. 高等数学高频题型**
+
+| 题型       | 2022年  | 其他年份相关真题                              | 复习优先级 |
+| -------- | ------ | ------------------------------------- | ----- |
+| 极限与连续可导  | 第1、3题  | 2021年第1题、2024年第4题、2025年第11题、2026年第12题 | ★★★★★ |
+| 多元复合函数求导 | 第2题    | 2021年第2题、2024年第12题、2026年第1题           | ★★★★★ |
+| 定积分性质与计算 | 第4、12题 | 2021年第4、11题、2023年第14题、2026年第14题       | ★★★★★ |
+| 方向导数与梯度  | 第11题   | 2025年第13题                             | ★★★★☆ |
+| 函数最值与不等式 | 第13题   | 一元与多元微分学中的通用考法                        | ★★★★☆ |
+| 无穷级数     | 第14题   | 2023年第4题、2024年第3题、2025年第2题、2026年第2题   | ★★★★★ |
+
+特别值得关注的是，2025年第13题又考查了方向导数，但这次变成三元函数，并且提供的方向向量不是单位向量。这正是第11题的自然升级。
+
+而2026年第2题的幂级数，继续考查收敛域问题，但增加了通项奇偶变化的结构。
+
+所以，复习不能只记住2022年的具体计算结果，而应该掌握对应的判断框架。
+
+**2. 线性代数高频题型**
+
+| 题型         | 2022年 | 其他年份相关真题                            | 复习优先级 |
+| ---------- | ----- | ----------------------------------- | ----- |
+| 特征值与相似对角化  | 第5题   | 2023年第6题、2026年第15题                  | ★★★★★ |
+| 方程组同解      | 第6题   | 2025年第15题                           | ★★★★★ |
+| 分块矩阵及秩     | 第6题   | 2023年第5题                            | ★★★★★ |
+| 向量组线性相关与等价 | 第7题   | 2023年第7题、2024年第6题、2025年第6题、2026年第6题 | ★★★★★ |
+| 矩阵运算及逆矩阵   | 第15题  | 2021年第7题、2026年第5题                   | ★★★★☆ |
+
+其中最值得重点复习的是**矩阵的秩、方程组的解、向量组的线性表示**。
+
+因为这三块知识在本质上是相通的。
+
+如果能把这张关系图理解透彻，很多看上去完全不同的线代选择题，最终都会归结为相同的几个基本定理。
+
+**3. 概率论高频题型**
+
+| 题型        | 2022年 | 其他年份相关真题                      | 复习优先级 |
+| --------- | ----- | ----------------------------- | ----- |
+| 期望、方差、协方差 | 第8题   | 2021年第9、16题、2025年第8题、2026年第8题 | ★★★★★ |
+| 样本均值及数字特征 | 第9题   | 2021年第9题、2023年第9、10题          | ★★★★★ |
+| 条件分布与协方差  | 第10题  | 2024年第9题                      | ★★★★★ |
+| 条件概率与独立性  | 第16题  | 2021年第8题、2024年第16题、2025年第16题  | ★★★★★ |
+
+这里尤其推荐把第10题与2024年第9题放在一起复习。
+
+2022年给的是条件正态分布，2024年给的是条件均匀分布。虽然分布类型变了，但解题的核心仍然是先从条件分布得到
+
+$$
+E(Y\mid X),
+$$
+
+再利用
+
+$$
+E(Y)=E[E(Y\mid X)],
+$$
+
+以及
+
+$$
+E(XY)=E[XE(Y\mid X)].
+$$
+
+这才是真正能够跨年份迁移的解题方法。
+
+### 考前必须掌握的客观题通用技巧
+
+**1. 概念判断题：优先检查定理的适用条件**
+
+对应本卷第1、3、5、6题。
+
+命题人经常将正确的定理删除一个关键前提，从而构造错误选项。
+
+| 正确结论            | 容易被偷换成的错误结论     |
+| --------------- | --------------- |
+| 可导必连续           | 连续必可导           |
+| 不同特征值对应特征向量线性无关 | 任意不同的特征向量都线性无关  |
+| 两个满秩的同维方阵列向量组等价 | 两个任意同秩向量组必等价    |
+| 独立且二阶矩存在可以推出不相关 | 不相关必独立          |
+| 级数收敛必有通项趋于零     | 通项趋于零必收敛        |
+| 可微时方向导数由梯度计算    | 仅有偏导数就能直接使用梯度公式 |
+
+看到“必然”“一定”“充分必要”等词时，要特别关注是否缺少条件。
+
+**2. 特殊值法：用最简单的对象排除错误结论**
+
+本卷第3、5、6、7题尤其适合这种方法。
+
+| 问题类型     | 优先尝试的特殊值                    |
+| -------- | --------------------------- |
+| 数列收敛性    | $(-1)^n$、$1/n$、常数数列 |
+| 函数极限与连续性 | 常数函数、分段函数、振荡函数              |
+| 奇偶性与反函数  | $x,-x$                  |
+| 矩阵可逆与同解  | $O,E$、低阶奇异矩阵            |
+| 特征值与对角化  | 对角矩阵、Jordan型矩阵              |
+| 含参数向量组   | $0,1,-1$、使行列式为零的特殊值     |
+
+需要注意：对于要求“一定成立”的命题，一个反例就能将其推翻；但是验证一个特殊值成立，不能证明命题对所有情况成立。
+
+**3. 计算题：不要盲目展开，先识别结构**
+
+| 看到的结构            | 应该立刻想到     |
+| ---------------- | ---------- |
+| $xz_x+yz_y$  | 齐次函数欧拉公式   |
+| 多个定积分比较大小        | 定积分保序性、放缩  |
+| 分块矩阵乘未知向量        | 将未知向量分块    |
+| $\ln x$ 乘幂函数 | 分部积分       |
+| 恒成立的不等式          | 分离参数、求最值   |
+| 级数含阶乘            | 比值判别法      |
+| 矩阵方程含逆矩阵         | 左乘或右乘相应矩阵  |
+| $D(aX+bY+c)$ | 方差与协方差公式   |
+| 给出条件分布           | 条件期望与全方差公式 |
+| 条件事件包含目标事件       | 简化条件概率分子   |
+
+考场上真正节约时间的，不是算得特别快，而是发现哪些运算根本不需要做。
+
+### 2022年客观题考前必背公式清单
+
+下面这些公式对应本卷全部16道题。最后几天可以集中默写一遍，检查自己是否能够在不看解析的情况下独立使用。
+
+**高等数学**
+
+**等价无穷小：**
+
+$$
+\ln(1+x)\sim x, \qquad e^x-1\sim x, \qquad \sin x\sim x.
+$$
+
+适用于 $x\to0$。
+
+**欧拉齐次函数公式：**
+
+$$
+F(tx,ty)=t^kF(x,y) \Longrightarrow xF_x+yF_y=kF.
+$$
+
+要求函数可微，并在相应区域内满足齐次关系。
+
+**方向导数：**
+
+$$
+D_{\boldsymbol e}f =\nabla f\cdot\boldsymbol e, \qquad \|\boldsymbol e\|=1.
+$$
+
+**最大方向导数：**
+
+$$
+\max D_{\boldsymbol e}f=\|\nabla f\|.
+$$
+
+**分部积分：**
+
+$$
+\int u\,\mathrm dv=uv-\int v\,\mathrm du.
+$$
+
+**常见放缩：**
+
+$$
+\ln(1+x)\leq x,\qquad x>-1,
+$$
+
+$$
+x^2+y^2\leq(x+y)^2,\qquad xy\geq0.
+$$
+
+**重要指数极限：**
+
+$$
+\lim_{n\to\infty} \left(1+\frac1n\right)^n=e.
+$$
+
+**比值判别法：**
+
+$$
+\lim_{n\to\infty}\frac{u_{n+1}}{u_n}<1 \Longrightarrow \sum u_n\text{ 收敛}.
+$$
+
+适用于最终为正的通项。
+
+**线性代数**
+
+**相似对角化充要条件：**
+
+$$
+A\text{ 可相似对角化} \iff A\text{ 有 }n\text{ 个线性无关的特征向量}.
+$$
+
+**特征子空间维数：**
+
+$$
+\dim\ker(A-\lambda E) =n-r(A-\lambda E).
+$$
+
+**齐次方程组基础解系向量个数：**
+
+$$
+n-r(A).
+$$
+
+**向量组等价充要条件：**
+
+$$
+r(A)=r(B)=r(A,B).
+$$
+
+**矩阵方程：**
+
+$$
+AX=B\Longrightarrow X=A^{-1}B,
+$$
+
+$$
+XA=B\Longrightarrow X=BA^{-1}.
+$$
+
+要求 $A$ 可逆。
+
+**概率论与数理统计**
+
+**方差定义：**
+
+$$
+D(X)=E(X^2)-[E(X)]^2.
+$$
+
+**线性组合方差：**
+
+$$
+D(aX+bY+c) =a^2D(X)+b^2D(Y)+2ab\operatorname{Cov}(X,Y).
+$$
+
+**协方差：**
+
+$$
+\operatorname{Cov}(X,Y) =E(XY)-E(X)E(Y).
+$$
+
+**相关系数：**
+
+$$
+\rho_{XY} =\frac{\operatorname{Cov}(X,Y)} {\sqrt{D(X)D(Y)}}.
+$$
+
+**全期望公式：**
+
+$$
+E(Y)=E[E(Y\mid X)].
+$$
+
+**全方差公式：**
+
+$$
+D(Y)=E[D(Y\mid X)]+D[E(Y\mid X)].
+$$
+
+**切比雪夫不等式：**
+
+$$
+P\{|X-E(X)|\geq\varepsilon\} \leq\frac{D(X)}{\varepsilon^2}.
+$$
+
+**独立同分布样本均值的方差：**
+
+$$
+D(\overline X)=\frac{\sigma^2}{n}.
+$$
+
+**条件概率：**
+
+$$
+P(A\mid B)=\frac{P(AB)}{P(B)}.
+$$
+
+**概率加法公式：**
+
+$$
+P(A\cup B)=P(A)+P(B)-P(AB).
+$$
+
+### 最后几天如何通过这套真题提分
+
+**第一优先级：必须拿下的基础题，共40分**
+
+| 题号   | 必须掌握的方法      |
+| ---- | ------------ |
+| 第1题  | 极限与函数值的区别    |
+| 第2题  | 复合函数求导与齐次结构  |
+| 第5题  | 相似对角化的充要条件   |
+| 第8题  | 线性组合方差公式     |
+| 第11题 | 最大方向导数就是梯度模长 |
+| 第12题 | 分部积分         |
+| 第15题 | 矩阵方程消去逆矩阵    |
+| 第16题 | 条件概率与事件加法    |
+
+这些题的计算量普遍较小，掌握公式和适用条件后，应该尽量做到快速、准确。
+
+**第二优先级：需要熟练套路的题，共25分**
+
+| 题号   | 核心套路        |
+| ---- | ----------- |
+| 第3题  | 构造正负交替数列    |
+| 第4题  | 利用中间量比较被积函数 |
+| 第7题  | 行列式与特殊参数    |
+| 第9题  | 整体替换随机变量    |
+| 第14题 | 比值判别法及端点判断  |
+
+这些题往往不是公式不知道，而是看到题目后没有及时想到正确的方法。
+
+**第三优先级：重点突破的综合题，共15分**
+
+| 题号   | 核心能力           |
+| ---- | -------------- |
+| 第6题  | 将分块矩阵转化为方程组    |
+| 第10题 | 利用条件分布求无条件数字特征 |
+| 第13题 | 将多元恒成立问题放缩降维   |
+
+这三道题特别适合在看完解析后，合上答案独立重新推导。
+
+**建议的复习时间分配**
+
+| 复习阶段 | 建议用时  | 任务              |
+| ---- | ----- | --------------- |
+| 第一遍  | 25分钟  | 浏览16题考点、答案及核心公式 |
+| 第二遍  | 40分钟  | 不看解析，独立重做       |
+| 第三遍  | 25分钟  | 专门复习错题和反例       |
+| 第四遍  | 15分钟  | 默写公式、定理和适用条件    |
+| 合计   | 105分钟 | 完成一次系统复盘        |
+
+这套题最值得吸收的不是繁琐的计算技巧，而是以下几个思维习惯：**概念题找反例，积分比较做放缩，线代题找秩和解空间，概率题先确定随机变量，再求数字特征。**
+
+以上已经完整覆盖2022年考研数学一全部10道选择题、6道填空题，共80分，无题目遗漏。16道答案均与查阅的公开参考答案一致。关于资料限制，你提供的是题目文字版而非原卷扫描解析版，因此不能保证个别错误选项的排版与原始印刷试卷完全一致；本文的计算和推导为独立完成，复习优先级与难度属于基于题型及2021—2026年真题对照作出的教学判断，并非官方考频统计。
+
+## 六、解答题复习总结
+
+### 结合历年真题总结命题规律
+
+对照 2021—2026 年六套试卷，可以看到2022年的这些解答题并不是孤立的，许多核心方法在其他年份反复出现。
+
+| 核心题型     | 其他年份相关真题                                          | 共通知识              |
+| -------- | ------------------------------------------------- | ----------------- |
+| 一阶微分方程   | 2023年第17题、2026年第18题涉及微分方程                         | 标准形式、解的结构、初值条件    |
+| 二重积分     | 2021年第20题、2024年第17题                               | 区域分析、极坐标          |
+| 曲线与曲面积分  | 2021年第20题、2023年第19题、2024年第20题、2025年第20题、2026年第19题 | 格林、高斯、斯托克斯公式及积分转换 |
+| 导数与积分不等式 | 2024年第19题、2025年第19题、2026年第20题                     | 中值定理、泰勒公式、辅助函数    |
+| 特征值与特征向量 | 2021年第21题、2024年第21题、2025年第21题                     | 特征结构、矩阵变换         |
+| 参数估计     | 2024年第22题、2026年第22题                               | 最大似然估计、无偏性、方差     |
+
+尤其是线性代数解答题，虽然外在形式可能是二次型、矩阵高次幂、向量关系或矩阵分解，但很多时候核心仍然是寻找矩阵的特殊结构。
+
+概率论解答题则应当把概率密度、随机变量函数、数字特征、样本分布、参数估计这些知识连起来复习，而不是孤立记忆公式。
+
+### 考前必须形成的六个解题条件反射
+
+| 看到题目中的什么条件                       | 应该立即想到什么方法       |
+| -------------------------------- | ---------------- |
+| $y'+P(x)y=Q(x)$              | 一阶线性方程、积分因子、观察特解 |
+| $\dfrac{(ax+by)^2}{x^2+y^2}$ | 零次齐次函数、极坐标       |
+| 空间闭合曲线与曲面边界                      | 斯托克斯公式、全微分       |
+| $f''(x)\geq0$ 与区间中点          | 切线不等式、对称构造、泰勒展开  |
+| 矩阵各行或各列成比例                       | 低秩结构、迹、快速求特征值    |
+| 独立样本与未知参数                        | 似然函数乘积、取对数、求导    |
+
+这六种条件反射，基本就涵盖了2022年整套解答题最重要的解题突破口。
+
+### 最后几天的复习与考场拿分策略
+
+如果复习时间有限，建议按照以下优先顺序训练，而不是平均分配时间。
+
+| 题号   | 考前应达到的水平            | 建议训练用时  |
+| ---- | ------------------- | ------- |
+| 第17题 | 独立完整求解              | 7—10分钟  |
+| 第18题 | 正确画图、熟练使用极坐标        | 8—12分钟  |
+| 第19题 | 掌握全微分和斯托克斯两种方法      | 8—12分钟  |
+| 第20题 | 至少独立证明一个方向，争取完成两个方向 | 12—18分钟 |
+| 第21题 | 熟练完成特征值、正交化及方程组     | 10—12分钟 |
+| 第22题 | 熟练完成全部计算            | 8—10分钟  |
+
+以上时间是建议的训练目标，并非官方规定。
+
+**考场遇到不会做的解答题**
+
+不要只写最终答案，也不要写大量与题目无关的公式。应该尽量把题目推进到自己能够完成的最后一步。
+
+| 题型     | 最低限度应争取写出的步骤          |
+| ------ | --------------------- |
+| 微分方程   | 标准形式、积分因子、通解框架        |
+| 二重积分   | 区域图、积分范围、坐标变换         |
+| 曲线曲面积分 | 对应积分公式、偏导数、投影区域       |
+| 证明题    | 中点或辅助函数构造、相关定理、完成一个方向 |
+| 线性代数   | 对应矩阵、矩阵的秩、特征值或特征方程    |
+| 参数估计   | 概率密度、似然函数、对数似然函数      |
+
+**最终掌握程度自检**
+
+- 能不看公式表推导一阶线性微分方程的积分因子。
+- 能区分垂直、水平、斜渐近线。
+- 能根据不等式画出二重积分区域，并正确写出极坐标范围。
+- 能默写格林公式、高斯公式和斯托克斯公式。
+- 能从第二类曲线积分中识别全微分。
+- 能利用切线不等式证明凸函数相关积分不等式。
+- 能使用对称区间和泰勒公式提取二阶导数。
+- 能快速求秩为1的实对称矩阵的特征值。
+- 能独立完成施密特正交化和正交对角化。
+- 能区分二次型的标准形与规范形。
+- 能正确写出不同参数形式的指数分布密度。
+- 能完成最大似然估计及估计量的方差计算。
+
+**2022年数学一解答题最值得学习的地方，是如何利用数学结构减少计算量。** 第17题观察特解，第18题利用极坐标约分，第19题凑全微分，第20题利用对称性消去一次项，第21题利用低秩矩阵，第22题利用尺度变换。
+
+如果能真正掌握这六种思想，收获就不只是会做这一套真题，而是能够将这些方法迁移到其他年份大量同类型的解答题中。
