@@ -127,15 +127,32 @@ describe('study module metadata structure', () => {
     expect(coursesExamMeta.pages).toEqual(['index']);
   });
 
-  it('keeps politics reviews and essay summaries in order', () => {
+  it('keeps politics reviews, past-exam analysis and essay summaries in order', () => {
     expect(politicsMeta.pages).toEqual([
       'index',
       'special-review',
+      'past-exam-analysis',
       'essay-summary',
       'xiao-1000-notes',
       'beisong-shouce',
       '27肖帽子题背诵版',
     ]);
+    const analysis = join(docsRoot, 'politics', 'past-exam-analysis');
+    const groups = [
+      ['marxism-principles', 6], ['mao-zedong-thought', 4],
+      ['xi-jinping-thought', 6], ['modern-chinese-history', 6],
+      ['ideology-morality-law', 4],
+    ] as const;
+    expect(readJson(join(analysis, 'meta.json')).pages).toEqual(['index', ...groups.map(([slug]) => slug)]);
+    const analysisLanding = readFileSync(join(analysis, 'index.mdx'), 'utf8');
+    for (const [slug, count] of groups) {
+      expect(analysisLanding).toContain(`/docs/politics/past-exam-analysis/${slug}/01/`);
+      const chapters = Array.from({length: count}, (_, i) => String(i + 1).padStart(2, '0'));
+      expect(readJson(join(analysis, slug, 'meta.json')).pages).toEqual(chapters);
+      for (const chapter of chapters) {
+        expect(readFileSync(join(analysis, slug, chapter + '.mdx'), 'utf8')).toMatch(/^---\ntitle: /u);
+      }
+    }
     const essays = ['34-mayuan', '35-maozhongte', '36-shigang', '37-sixiufazhi', '38-dangdai'];
     const essayRoot = join(docsRoot, 'politics', 'essay-summary');
     expect(readJson(join(essayRoot, 'meta.json')).pages).toEqual(['index', ...essays]);
