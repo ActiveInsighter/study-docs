@@ -285,3 +285,12 @@ describe('fill-in reference answer formatting', () => {
     expect(renderAndroidMarkdown(raw, metadata)).toContain(':::solution 参考答案\n\n' + answer + '\n\n:::');
   });
 });
+
+it('keeps the typeset display answer separate from original input keys and aliases', async () => {
+  const source = '<Question type="blank"><Blank answer="pi/4" aliases={["π/4"]} kind="math" answerDisplay="\\frac{\\pi}{4}" /></Question>';
+  const { renderAndroidMarkdown } = await import('../lib/markdown-export.mjs');
+  const old = renderAndroidMarkdown(source.replace(/ answerDisplay="[^"]+"/, ''), metadata);
+  const out = renderAndroidMarkdown(source, metadata);
+  expect(out).toContain('**答案：** $\\frac{\\pi}{4}$');
+  expect(out.split('\n').find(line => line.startsWith(':::question'))).toBe(old.split('\n').find(line => line.startsWith(':::question')));
+});

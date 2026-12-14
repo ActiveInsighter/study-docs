@@ -56,6 +56,7 @@ describe('study module metadata structure', () => {
       'mind-maps',
       'visualizations',
       '题目分析',
+      'past-exam-analysis',
       '解题方法',
       '考前21记',
       'pre-exam-summary',

@@ -1,6 +1,6 @@
 {
   "title": "数学",
-  "description": "高等数学、线性代数与概率论及数理统计的公式速查、思维导图、可视化、题目分析、解题方法与考前21记",
+  "description": "高等数学、线性代数与概率论及数理统计的公式速查、思维导图、可视化、题目分析、真题分析、解题方法与考前21记",
   "root": true,
   "pages": [
     "index",
@@ -8,6 +8,7 @@
     "mind-maps",
     "visualizations",
     "题目分析",
+    "past-exam-analysis",
     "解题方法",
     "考前21记",
     "pre-exam-summary"

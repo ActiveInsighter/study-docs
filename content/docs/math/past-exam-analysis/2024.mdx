@@ -1,0 +1,6278 @@
+---
+title: 2024 年数学一
+description: 选择题、填空题与解答题逐题精讲，附考点归纳和复习总结。
+---
+
+全卷 22 题、150 分。先做题，再展开参考解析；解析与步骤分提示不是官方评分细则。
+
+## 一、选择题（第 1—10 题）
+
+每题 5 分，共 50 分。
+
+<Question id="math1-2024-analysis-01" type="single" number={1} points={5} tags="来源:2024考研数学一, 考点:变上限积分的奇偶性">
+
+已知函数
+
+$$
+f(x)=\int_0^x e^{\cos t}\,\mathrm dt,
+$$
+
+$$
+g(x)=\int_0^{\sin x}e^{t^2}\,\mathrm dt,
+$$
+
+则：
+
+<Option>
+
+$f(x)$ 为奇函数，$g(x)$ 为偶函数
+
+</Option>
+
+<Option>
+
+$f(x)$ 为偶函数，$g(x)$ 为奇函数
+
+</Option>
+
+<Option correct>
+
+两者均为奇函数
+
+</Option>
+
+<Option>
+
+两者均为周期函数
+
+</Option>
+
+<Solution>
+
+**考点：变上限积分、复合函数奇偶性、周期性。**
+
+### 必须掌握的基础知识 [!toc]
+
+设
+
+$$
+F(x)=\int_0^x h(t)\,\mathrm dt,
+$$
+
+其中 $h(t)$ 在关于原点对称的区间上连续，则有以下规律：
+
+| 被积函数 $h(x)$ | 变上限积分 $F(x)$ |
+| --------------- | ---------------- |
+| 奇函数             | 偶函数              |
+| 偶函数             | 奇函数              |
+
+为什么积分以后奇偶性会发生改变？
+
+令 $t=-u$，则
+
+$$
+\begin{aligned} F(-x) &=\int_0^{-x}h(t)\,\mathrm dt\\ &=-\int_0^x h(-u)\,\mathrm du. \end{aligned}
+$$
+
+若 $h$ 为偶函数，则
+
+$$
+F(-x)=-F(x).
+$$
+
+若 $h$ 为奇函数，则
+
+$$
+F(-x)=F(x).
+$$
+
+注意：这个结论的关键条件是**积分下限为0**。
+
+### 完整解题过程 [!toc]
+
+对于第一个函数，因为
+
+$$
+\cos(-t)=\cos t,
+$$
+
+所以
+
+$$
+e^{\cos(-t)}=e^{\cos t}.
+$$
+
+被积函数为偶函数，因此
+
+$$
+f(-x)=-f(x).
+$$
+
+所以 $f(x)$ 是奇函数。
+
+对于第二个函数，先定义
+
+$$
+H(u)=\int_0^u e^{t^2}\,\mathrm dt.
+$$
+
+由于 $e^{t^2}$ 为偶函数，因此 $H(u)$ 为奇函数。
+
+原函数可以写成
+
+$$
+g(x)=H(\sin x).
+$$
+
+又因为 $\sin x$ 为奇函数，所以
+
+$$
+\begin{aligned} g(-x) &=H(\sin(-x))\\ &=H(-\sin x)\\ &=-H(\sin x)\\ &=-g(x). \end{aligned}
+$$
+
+因此，两者都是奇函数。
+
+$$
+\boxed{\text{C}}
+$$
+
+### 选项辨析与考场速解 [!toc]
+
+A、B 错在没有正确判断变上限积分的奇偶性。
+
+D 需要特别注意：$g(x)$ 的确是周期函数，因为
+
+$$
+g(x+2\pi)=g(x).
+$$
+
+但
+
+$$
+f'(x)=e^{\cos x}>0.
+$$
+
+所以 $f(x)$ 严格单调递增，不可能是周期函数。
+
+另外，公开试卷中也存在将D项写为“两者均为偶函数”的版本，不影响正确答案。
+
+### 同类题通用套路 [!toc]
+
+遇到
+
+$$
+F(x)=\int_0^{\varphi(x)}h(t)\,\mathrm dt,
+$$
+
+按照两步判断：
+
+需要记住，非零周期函数的原函数不一定具有周期性。若 $h(x)$ 以 $T$ 为周期，则
+
+$$
+F(x+T)-F(x)=\int_0^T h(t)\,\mathrm dt.
+$$
+
+只有一个周期上的积分为零时，$F(x)$ 才以 $T$ 为周期。
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2024-analysis-02" type="single" number={2} points={5} tags="来源:2024考研数学一, 考点:第二类曲面积分的投影计算">
+
+设 $P=P(x,y,z)$、$Q=Q(x,y,z)$ 为连续函数，$\Sigma$ 为曲面
+
+$$
+z=\sqrt{1-x^2-y^2}, \qquad x\leqslant0,\ y\geqslant0
+$$
+
+的上侧，求
+
+$$
+I=\iint_\Sigma P\,\mathrm dy\,\mathrm dz +Q\,\mathrm dz\,\mathrm dx.
+$$
+
+投影到 $xOy$ 平面后，对应的被积函数是（ ）。
+
+<Option correct>
+
+$\dfrac{x}{z}P+\dfrac{y}{z}Q$
+
+</Option>
+
+<Option>
+
+$-\dfrac{x}{z}P+\dfrac{y}{z}Q$
+
+</Option>
+
+<Option>
+
+$\dfrac{x}{z}P-\dfrac{y}{z}Q$
+
+</Option>
+
+<Option>
+
+$-\dfrac{x}{z}P-\dfrac{y}{z}Q$
+
+</Option>
+
+<Solution>
+
+**考点：有向曲面积分、法向量、投影法、方向符号。**
+
+这里保留了你的资料中 $x\leqslant0$ 的条件，公开参考卷也有 $x\geqslant0$ 的版本。两者只改变投影区域，不改变本题所考查的转换公式。
+
+### 基础知识：两类曲面积分的区别 [!toc]
+
+第一类曲面积分是对曲面面积的积分：
+
+$$
+\iint_\Sigma f(x,y,z)\,\mathrm dS.
+$$
+
+第二类曲面积分是对有向面积的积分：
+
+$$
+\iint_\Sigma P\,\mathrm dy\,\mathrm dz +Q\,\mathrm dz\,\mathrm dx +R\,\mathrm dx\,\mathrm dy.
+$$
+
+它可以理解为向量场穿过曲面的通量。
+
+两者之间的联系是
+
+$$
+\iint_\Sigma (P\cos\alpha+Q\cos\beta+R\cos\gamma) \,\mathrm dS,
+$$
+
+其中 $\cos\alpha,\cos\beta,\cos\gamma$ 是曲面指定方向的单位法向量的方向余弦。
+
+最重要的区别是：**第一类曲面积分与曲面方向无关，第二类曲面积分改变方向后整体变号。**
+
+### 高频公式：投影法 [!toc]
+
+若曲面方程为
+
+$$
+z=z(x,y),
+$$
+
+且取上侧，则
+
+$$
+\boxed{ \begin{aligned} &\iint_\Sigma P\,\mathrm dy\,\mathrm dz +Q\,\mathrm dz\,\mathrm dx +R\,\mathrm dx\,\mathrm dy\\ &=\iint_D(-Pz_x-Qz_y+R)\,\mathrm dx\,\mathrm dy. \end{aligned} }
+$$
+
+其中 $D$ 是曲面在 $xOy$ 面上的投影区域，右侧的 $P,Q,R$ 均应代入曲面方程。
+
+如果取下侧，整个积分再乘以 $-1$。
+
+这个公式来自曲面的向上法向量
+
+$$
+\boldsymbol n=(-z_x,-z_y,1).
+$$
+
+第三个分量为正，说明它指向上侧。
+
+### 完整解题过程 [!toc]
+
+根据球面方程，
+
+$$
+x^2+y^2+z^2=1.
+$$
+
+分别对 $x,y$ 求偏导：
+
+$$
+2x+2zz_x=0,
+$$
+
+$$
+2y+2zz_y=0.
+$$
+
+因此
+
+$$
+z_x=-\frac{x}{z}, \qquad z_y=-\frac{y}{z}.
+$$
+
+代入上侧投影公式，得到
+
+$$
+\begin{aligned} I &=\iint_D(-Pz_x-Qz_y)\,\mathrm dx\,\mathrm dy\\ &=\iint_D \left(\frac{x}{z}P+\frac{y}{z}Q\right) \mathrm dx\,\mathrm dy. \end{aligned}
+$$
+
+因此选
+
+$$
+\boxed{\text{A}}.
+$$
+
+球面边界上 $z=0$，投影公式可以在内部使用，边界处按相应的广义积分理解，不影响结论。
+
+### 更适合考场的法向量速解 [!toc]
+
+球面
+
+$$
+x^2+y^2+z^2=1
+$$
+
+的外法向量可以取为
+
+$$
+(x,y,z).
+$$
+
+由于这里是上半球的上侧，外法向量符合指定方向。
+
+将法向量的第三个分量归一为1：
+
+$$
+\left(\frac{x}{z},\frac{y}{z},1\right).
+$$
+
+所以直接得到
+
+$$
+I=\iint_D \left(P\frac{x}{z}+Q\frac{y}{z}\right) \mathrm dx\,\mathrm dy.
+$$
+
+不用实际计算积分，就能选A。
+
+### 易错点与同类题迁移 [!toc]
+
+假如 $x\leqslant0$，那么 $x/z$ 本身已经是非正数，不能因为 $x$ 为负就人为给它再加一个负号。
+
+常用的三种投影公式为：
+
+| 曲面形式           | 指定正向             | 被积函数               |
+| -------------- | ---------------- | ------------------ |
+| $z=z(x,y)$ | 法向量 $z$ 分量为正 | $-Pz_x-Qz_y+R$ |
+| $x=x(y,z)$ | 法向量 $x$ 分量为正 | $P-Qx_y-Rx_z$  |
+| $y=y(z,x)$ | 法向量 $y$ 分量为正 | $-Py_x+Q-Ry_z$ |
+
+如果指定相反方向，则整体变号。
+
+**考前重点：第二类曲面积分最容易丢分的地方不是积分计算，而是投影方向和法向量符号。**
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2024-analysis-03" type="single" number={3} points={5} tags="来源:2024考研数学一, 考点:已知幂级数和函数，求偶数项系数之和">
+
+已知幂级数
+
+$$
+\sum_{n=0}^{\infty}a_nx^n
+$$
+
+的和函数为
+
+$$
+\ln(2+x),
+$$
+
+求
+
+$$
+\sum_{n=0}^{\infty}na_{2n}.
+$$
+
+<Option correct>
+
+$-\dfrac16$
+
+</Option>
+
+<Option>
+
+$-\dfrac13$
+
+</Option>
+
+<Option>
+
+$\dfrac16$
+
+</Option>
+
+<Option>
+
+$\dfrac13$
+
+</Option>
+
+<Solution>
+
+**考点：麦克劳林展开、幂级数求和、奇偶项分离。**
+
+### 基础知识 [!toc]
+
+首先必须记住对数函数的麦克劳林展开式：
+
+$$
+\ln(1+x) =\sum_{n=1}^{\infty} \frac{(-1)^{n-1}}n x^n.
+$$
+
+即
+
+$$
+\ln(1+x) =x-\frac{x^2}{2}+\frac{x^3}{3} -\frac{x^4}{4}+\cdots.
+$$
+
+在 $|x|\lt1$ 时成立，完整收敛域为 $(-1,1]$。
+
+还需要掌握等比级数：
+
+$$
+\sum_{n=0}^{\infty}q^n=\frac1{1-q}, \qquad |q|\lt1.
+$$
+
+特别注意从 $n=0$ 开始还是从 $n=1$ 开始。
+
+### 解法一：直接展开，最容易理解 [!toc]
+
+原和函数写成
+
+$$
+\ln(2+x) =\ln2+\ln\left(1+\frac x2\right).
+$$
+
+利用标准展开式：
+
+$$
+\ln(2+x)=\ln2+ \sum_{n=1}^{\infty} \frac{(-1)^{n-1}}{n2^n}x^n.
+$$
+
+比较同次幂系数可知
+
+$$
+a_0=\ln2,
+$$
+
+$$
+a_n=\frac{(-1)^{n-1}}{n2^n}, \qquad n\geqslant1.
+$$
+
+因为要求的是偶数项系数，所以把下标 $n$ 换成 $2n$：
+
+$$
+a_{2n} =\frac{(-1)^{2n-1}}{2n2^{2n}} =-\frac1{2n4^n}.
+$$
+
+因此
+
+$$
+na_{2n}=-\frac1{2\cdot4^n}.
+$$
+
+由于 $n=0$ 的项为零，
+
+$$
+\begin{aligned} \sum_{n=0}^{\infty}na_{2n} &=-\frac12\sum_{n=1}^{\infty} \left(\frac14\right)^n\\ &=-\frac12\cdot \frac{\frac14}{1-\frac14}\\ &=-\frac16. \end{aligned}
+$$
+
+故选
+
+$$
+\boxed{\text{A}}.
+$$
+
+### 解法二：奇偶项分离，值得掌握的通法 [!toc]
+
+设
+
+$$
+F(x)=\sum_{n=0}^{\infty}a_nx^n.
+$$
+
+则
+
+$$
+F(-x)=\sum_{n=0}^{\infty}(-1)^na_nx^n.
+$$
+
+两式相加，可以消去奇数次项：
+
+$$
+F(x)+F(-x)= 2\sum_{n=0}^{\infty}a_{2n}x^{2n}.
+$$
+
+两边求导：
+
+$$
+F'(x)-F'(-x) =4\sum_{n=1}^{\infty}na_{2n}x^{2n-1}.
+$$
+
+令 $x=1$，得到
+
+$$
+\sum_{n=0}^{\infty}na_{2n} =\frac{F'(1)-F'(-1)}4.
+$$
+
+本题中
+
+$$
+F'(x)=\frac1{2+x}.
+$$
+
+因此
+
+$$
+\begin{aligned} \sum_{n=0}^{\infty}na_{2n} &=\frac14\left(\frac13-1\right)\\ &=-\frac16. \end{aligned}
+$$
+
+这里的幂级数收敛半径为2，所以在 $x=\pm1$ 处逐项求导、代值都没有问题。
+
+### 选项陷阱 [!toc]
+
+C、D 都是正数，可以直接排除，因为
+
+$$
+a_{2n}<0,\qquad n\geqslant1.
+$$
+
+B 容易来自把
+
+$$
+2n
+$$
+
+错误地写成 $n$，从而漏掉系数 $1/2$。
+
+### 同类题通用技巧 [!toc]
+
+| 题目中的特征                | 首先考虑的方法            |
+| --------------------- | ------------------ |
+| 已知和函数，要求 $a_n$    | 泰勒展开、比较系数          |
+| 只求偶数项 $a_{2n}$   | $F(x)+F(-x)$   |
+| 只求奇数项 $a_{2n+1}$ | $F(x)-F(-x)$   |
+| 系数乘上 $n$          | 逐项求导               |
+| 系数除以 $n+1$        | 逐项积分               |
+| 求所有系数之和               | 令 $x=1$，先检查收敛性 |
+
+这类题目的核心不是记答案，而是学会通过求导、积分和奇偶项分离改变级数的系数结构。
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2024-analysis-04" type="single" number={4} points={5} tags="来源:2024考研数学一, 考点:函数极限、连续、可导与导数极限">
+
+设 $f(x)$ 在 $(-1,1)$ 内有定义，且
+
+$$
+\lim_{x\to0}f(x)=0.
+$$
+
+判断下列哪个命题正确。
+
+<Option>
+
+若 $\lim\limits_{x\to0}\dfrac{f(x)}x=m$，则 $f'(0)=m$
+
+</Option>
+
+<Option correct>
+
+若 $f'(0)=m$，则 $\lim\limits_{x\to0}\dfrac{f(x)}x=m$
+
+</Option>
+
+<Option>
+
+若 $\lim\limits_{x\to0}f'(x)=m$，则 $f'(0)=m$
+
+</Option>
+
+<Option>
+
+若 $f'(0)=m$，则 $\lim\limits_{x\to0}f'(x)=m$
+
+</Option>
+
+<Solution>
+
+**考点：导数定义、连续性的必要条件、导数极限定理、反例法。**
+
+这是本卷非常值得认真复习的一道概念题。
+
+### 基础概念必须彻底分清 [!toc]
+
+极限存在的定义关注的是某点附近的函数值：
+
+$$
+\lim_{x\to0}f(x)=L.
+$$
+
+连续要求：
+
+$$
+\lim_{x\to0}f(x)=f(0).
+$$
+
+可导要求：
+
+$$
+f'(0)=\lim_{x\to0} \frac{f(x)-f(0)}x
+$$
+
+存在。
+
+导数连续则要求：
+
+$$
+\lim_{x\to0}f'(x)=f'(0).
+$$
+
+它们的逻辑关系是
+
+以上箭头一般不能反过来。
+
+本题最关键的信息是：
+
+$$
+\lim_{x\to0}f(x)=0
+$$
+
+**不能直接推出**
+
+$$
+f(0)=0.
+$$
+
+因为题目只说有定义，没有说连续。
+
+### A选项为什么错误？ [!toc]
+
+构造函数
+
+$$
+f(x)= \begin{cases} x,&x\ne0,\\ 1,&x=0. \end{cases}
+$$
+
+显然
+
+$$
+\lim_{x\to0}f(x)=0,
+$$
+
+且
+
+$$
+\lim_{x\to0}\frac{f(x)}x=1.
+$$
+
+但是 $f(0)=1$，函数在0处不连续，因此一定不可导。
+
+所以A错误。
+
+A选项如果补充
+
+$$
+f(0)=0
+$$
+
+或者补充 $f(x)$ 在0处连续，才可以成立。
+
+### B选项为什么正确？ [!toc]
+
+已知
+
+$$
+f'(0)=m.
+$$
+
+根据可导必连续，
+
+$$
+f(0)=\lim_{x\to0}f(x)=0.
+$$
+
+根据导数定义：
+
+$$
+\begin{aligned} m &=f'(0)\\ &=\lim_{x\to0} \frac{f(x)-f(0)}x\\ &=\lim_{x\to0}\frac{f(x)}x. \end{aligned}
+$$
+
+因此B正确。
+
+### C选项为什么错误？ [!toc]
+
+仍然使用A选项的反例：
+
+$$
+f(x)= \begin{cases} x,&x\ne0,\\ 1,&x=0. \end{cases}
+$$
+
+当 $x\ne0$ 时，
+
+$$
+f'(x)=1.
+$$
+
+因此
+
+$$
+\lim_{x\to0}f'(x)=1.
+$$
+
+但是 $f'(0)$ 不存在。
+
+所以C错误。
+
+这里考的是导数极限定理的适用条件：
+
+若 $f(x)$ 在 $x_0$ 处连续，在其去心邻域内可导，且
+
+$$
+\lim_{x\to x_0}f'(x)=A,
+$$
+
+其中 $A$ 为有限数，则
+
+$$
+f'(x_0)=A.
+$$
+
+**连续性不能省略。**
+
+### D选项为什么错误？ [!toc]
+
+考研非常经典的反例：
+
+$$
+f(x)= \begin{cases} x^2\sin\dfrac1x,&x\ne0,\\ 0,&x=0. \end{cases}
+$$
+
+首先，
+
+$$
+f'(0)=\lim_{x\to0} x\sin\frac1x=0.
+$$
+
+但是当 $x\ne0$ 时，
+
+$$
+f'(x)=2x\sin\frac1x-\cos\frac1x.
+$$
+
+第一项趋于0，第二项不断振荡，因此
+
+$$
+\lim_{x\to0}f'(x)
+$$
+
+不存在。
+
+说明函数可以可导，但导函数不连续。
+
+所以D错误。
+
+### 考前必须记住的反例库 [!toc]
+
+| 函数                           | 能说明的问题    |
+| ---------------------------- | --------- |
+| $\lvert x\rvert$         | 连续不一定可导   |
+| $x^2\sin(1/x)$，在0处补定义为0  | 可导不一定导数连续 |
+| $\sin(1/x)$              | 有界不一定存在极限 |
+| 去心邻域为 $x$，但 $f(0)=1$ | 极限存在不一定连续 |
+| $x\sin(1/x)$，在0处补定义为0    | 连续但可以不可导  |
+
+**考场技巧：看到题干只说“有定义”，立即检查是否缺少连续性；看到“可导”，才可以自动使用连续性。**
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2024-analysis-05" type="single" number={5} points={5} tags="来源:2024考研数学一, 考点:矩阵的秩与线性方程组的几何意义">
+
+三张平面为
+
+$$
+\pi_i:a_ix+b_iy+c_iz=d_i, \quad i=1,2,3.
+$$
+
+记
+
+$$
+\alpha_i=(a_i,b_i,c_i),
+$$
+
+$$
+\beta_i=(a_i,b_i,c_i,d_i).
+$$
+
+若
+
+$$
+r\begin{pmatrix} \alpha_1\\\alpha_2\\\alpha_3 \end{pmatrix}=m, \qquad r\begin{pmatrix} \beta_1\\\beta_2\\\beta_3 \end{pmatrix}=n,
+$$
+
+根据题目附图判断 $m,n$。图示关系：三张不同平面具有一条公共交线。
+
+![三个平面的位置关系示意图](https://cdn-zt.sczxst.cn/imgs/neem_math/ee849b6757bbfd4b2f06c32fbae0de6c80e8afdf6b32ed389900f04e714c2c41.webp)
+
+[查看三个平面的位置关系示意图](https://cdn-zt.sczxst.cn/imgs/neem_math/ee849b6757bbfd4b2f06c32fbae0de6c80e8afdf6b32ed389900f04e714c2c41.webp)
+
+<Option>
+
+$m=1,n=2$
+
+</Option>
+
+<Option correct>
+
+$m=n=2$
+
+</Option>
+
+<Option>
+
+$m=2,n=3$
+
+</Option>
+
+<Option>
+
+$m=n=3$
+
+</Option>
+
+<Solution>
+
+**考点：系数矩阵的秩、增广矩阵的秩、解空间维数。**
+
+附图显示三张不同平面具有一条公共交线。
+
+### 基础知识：把几何问题翻译成方程组问题 [!toc]
+
+三张平面的公共点，实际上就是方程组
+
+$$
+\begin{cases} a_1x+b_1y+c_1z=d_1,\\ a_2x+b_2y+c_2z=d_2,\\ a_3x+b_3y+c_3z=d_3 \end{cases}
+$$
+
+的解。
+
+记
+
+$$
+A= \begin{pmatrix} a_1&b_1&c_1\\ a_2&b_2&c_2\\ a_3&b_3&c_3 \end{pmatrix},
+$$
+
+$$
+\boldsymbol b= \begin{pmatrix}d_1\\d_2\\d_3\end{pmatrix}.
+$$
+
+那么题目实际上给出
+
+$$
+r(A)=m, \qquad r(A,\boldsymbol b)=n.
+$$
+
+对于含有 $N$ 个未知数的非齐次线性方程组 $A\boldsymbol x=\boldsymbol b$，有以下判定定理：
+
+| 秩的关系                               | 解的情况                   |
+| ---------------------------------- | ---------------------- |
+| $r(A)\ne r(A,\boldsymbol b)$   | 无解                     |
+| $r(A)=r(A,\boldsymbol b)=N$    | 唯一解                    |
+| $r(A)=r(A,\boldsymbol b)=r<N$ | 无穷多解，有 $N-r$ 个自由变量 |
+
+### 完整解题过程 [!toc]
+
+根据原图，三个平面存在公共交线。
+
+因此方程组有解，必然满足
+
+$$
+r(A)=r(A,\boldsymbol b).
+$$
+
+也就是
+
+$$
+m=n.
+$$
+
+可以直接排除A、C。
+
+又因为公共交集是一条直线，直线只有一个独立的参数，所以
+
+$$
+3-r(A)=1.
+$$
+
+于是
+
+$$
+r(A)=2.
+$$
+
+因此
+
+$$
+\boxed{m=n=2}.
+$$
+
+选B。
+
+### 特殊值法：构造具体平面 [!toc]
+
+为了理解这一关系，可以构造三张具有共同交线的平面：
+
+$$
+\pi_1:x=0,
+$$
+
+$$
+\pi_2:y=0,
+$$
+
+$$
+\pi_3:x+y=0.
+$$
+
+三张平面的公共交线是 $z$ 轴。
+
+系数矩阵为
+
+$$
+A=\begin{pmatrix} 1&0&0\\ 0&1&0\\ 1&1&0 \end{pmatrix}.
+$$
+
+第三行是前两行之和，因此
+
+$$
+r(A)=2.
+$$
+
+增广矩阵增加的是零列，所以其秩仍为2。
+
+这就是本题几何关系的一种具体实例。
+
+### 同类题总结 [!toc]
+
+三元线性方程组的几何意义：
+
+| 三平面的公共交集      | 系数矩阵秩 | 增广矩阵秩 |
+| ------------- | ----- | ----- |
+| 一个平面          | 1     | 1     |
+| 一条直线          | 2     | 2     |
+| 一个点           | 3     | 3     |
+| 没有公共点，法向量组秩为1 | 1     | 2     |
+| 没有公共点，法向量组秩为2 | 2     | 3     |
+
+注意：三个平面两两相交，不代表一定存在公共交线。例如三张平面可能围成一个无限延伸的三棱柱状区域，此时没有共同交点。
+
+**快速记忆：有解看两秩相等；公共交集的维数等于未知数个数减去系数矩阵的秩。**
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2024-analysis-06" type="single" number={6} points={5} tags="来源:2024考研数学一, 考点:三个向量相关，但任意两个向量无关">
+
+设
+
+$$
+\alpha_1= \begin{pmatrix} a\\1\\-1\\1 \end{pmatrix}, \quad \alpha_2= \begin{pmatrix} 1\\1\\b\\a \end{pmatrix}, \quad \alpha_3= \begin{pmatrix} 1\\a\\-1\\1 \end{pmatrix}.
+$$
+
+若三个向量线性相关，且任意两个向量均线性无关，则：
+
+<Option>
+
+$a=1,\ b\ne-1$
+
+</Option>
+
+<Option>
+
+$a=1,\ b=-1$
+
+</Option>
+
+<Option>
+
+$a\ne-2,\ b=2$
+
+</Option>
+
+<Option correct>
+
+$a=-2,\ b=2$
+
+</Option>
+
+<Solution>
+
+**考点：线性相关与线性无关、线性表示、极大线性无关组。**
+
+### 基础知识 [!toc]
+
+向量组
+
+$$
+\alpha_1,\alpha_2,\ldots,\alpha_n
+$$
+
+线性相关，意味着存在一组不全为零的系数，使得
+
+$$
+k_1\alpha_1+\cdots+k_n\alpha_n=0.
+$$
+
+对于本题，三个向量相关，而任意两个无关，因此
+
+$$
+r(\alpha_1,\alpha_2,\alpha_3)=2.
+$$
+
+任意两个向量都可以构成一个极大线性无关组，剩余向量必能由这两个向量唯一线性表示。
+
+更进一步，如果存在非零的线性关系
+
+$$
+k_1\alpha_1+k_2\alpha_2+k_3\alpha_3=0,
+$$
+
+则三个系数均不能为零，否则就会导致其中两个向量相关。
+
+### 考场第一步：直接排除A、B [!toc]
+
+观察 $\alpha_1,\alpha_3$。
+
+当 $a=1$ 时，
+
+$$
+\alpha_1=\alpha_3= \begin{pmatrix} 1\\1\\-1\\1 \end{pmatrix}.
+$$
+
+此时这两个向量显然相关。
+
+因此
+
+$$
+a\ne1.
+$$
+
+直接排除A、B。
+
+这一操作几乎不需要计算。
+
+### 完整解法：利用线性表示 [!toc]
+
+由于 $\alpha_1,\alpha_3$ 线性无关，而三个向量相关，所以可以设
+
+$$
+\alpha_2=s\alpha_1+t\alpha_3.
+$$
+
+逐个分量比较：
+
+$$
+\begin{cases} as+t=1,\\ s+at=1,\\ -s-t=b,\\ s+t=a. \end{cases}
+$$
+
+将前两个方程相加：
+
+$$
+(a+1)(s+t)=2.
+$$
+
+再利用第四个方程：
+
+$$
+s+t=a.
+$$
+
+得到
+
+$$
+a(a+1)=2.
+$$
+
+整理：
+
+$$
+a^2+a-2=0.
+$$
+
+即
+
+$$
+(a+2)(a-1)=0.
+$$
+
+所以
+
+$$
+a=-2\quad\text{或}\quad a=1.
+$$
+
+前面已经排除了 $a=1$，故
+
+$$
+a=-2.
+$$
+
+由第三、第四个方程：
+
+$$
+b=-s-t=-a=2.
+$$
+
+因此
+
+$$
+\boxed{a=-2,\quad b=2}.
+$$
+
+选D。
+
+验证一下，此时 $s=t=-1$，即
+
+$$
+\alpha_1+\alpha_2+\alpha_3=0.
+$$
+
+同时三个向量均非零，任意两个均不成比例，满足题意。
+
+### 解法二：初等行变换 [!toc]
+
+也可以构造矩阵
+
+$$
+M=(\alpha_1,\alpha_2,\alpha_3) = \begin{pmatrix} a&1&1\\ 1&1&a\\ -1&b&-1\\ 1&a&1 \end{pmatrix},
+$$
+
+利用
+
+$$
+r(M)=2
+$$
+
+求参数。
+
+但这是四行三列矩阵，如果盲目进行消元，计算量相对更大。本题的向量分量具有明显对称结构，使用线性表示更方便。
+
+### 同类题的通用解题方法 [!toc]
+
+遇到“三个向量线性相关，但任意两个无关”，立刻得到
+
+$$
+r=2.
+$$
+
+随后有三种常用方法：
+
+| 方法             | 适用情况       |
+| -------------- | ---------- |
+| 比较向量是否成比例      | 快速排除特殊参数   |
+| 设一个向量由另外两个线性表示 | 向量分量具有明显结构 |
+| 行变换或三阶子式为零     | 参数较多、结构不明显 |
+
+特别注意，三个向量相关不等于其中必有两个相关。例如
+
+$$
+(1,0),\quad(0,1),\quad(1,1)
+$$
+
+三者相关，但任意两个都无关。
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2024-analysis-07" type="single" number={7} points={5} tags="来源:2024考研数学一, 考点:特征向量、矩阵的幂与矩阵的迹">
+
+设 $A$ 是秩为2的三阶矩阵，非零向量 $\alpha$ 满足
+
+$$
+A\alpha=0.
+$$
+
+对任意满足
+
+$$
+\beta^{\mathrm T}\alpha=0
+$$
+
+的向量 $\beta$，都有
+
+$$
+A\beta=\beta.
+$$
+
+判断以下结论：
+
+<Option correct>
+
+$A^3$ 的迹为2
+
+</Option>
+
+<Option>
+
+$A^3$ 的迹为5
+
+</Option>
+
+<Option>
+
+$A^2$ 的迹为8
+
+</Option>
+
+<Option>
+
+$A^2$ 的迹为9
+
+</Option>
+
+<Solution>
+
+**考点：特征值、特征子空间、正交补、矩阵对角化。**
+
+### 基础知识 [!toc]
+
+若存在非零向量 $\alpha$，使
+
+$$
+A\alpha=\lambda\alpha,
+$$
+
+则称 $\lambda$ 为 $A$ 的特征值，$\alpha$ 为其对应的特征向量。
+
+如果
+
+$$
+A\alpha=\lambda\alpha,
+$$
+
+那么
+
+$$
+A^k\alpha=\lambda^k\alpha.
+$$
+
+因此，若 $A$ 的全部特征值按代数重数计为
+
+$$
+\lambda_1,\lambda_2,\ldots,\lambda_n,
+$$
+
+则
+
+$$
+\boxed{ \operatorname{tr}(A^k) =\lambda_1^k+\lambda_2^k+\cdots+\lambda_n^k }.
+$$
+
+这个结论不要求矩阵一定能够对角化。
+
+### 寻找突破口 [!toc]
+
+题目中的
+
+$$
+A\alpha=0
+$$
+
+其实就是
+
+$$
+A\alpha=0\alpha.
+$$
+
+所以 $\alpha$ 是特征值0对应的特征向量。
+
+而
+
+$$
+A\beta=\beta
+$$
+
+就是
+
+$$
+A\beta=1\beta.
+$$
+
+因此所有满足
+
+$$
+\beta^{\mathrm T}\alpha=0
+$$
+
+的非零向量都是特征值1对应的特征向量。
+
+接下来只需要确定这样的线性无关向量有几个。
+
+### 完整解题过程 [!toc]
+
+由于 $\alpha\ne0$，方程
+
+$$
+\beta^{\mathrm T}\alpha=0
+$$
+
+相当于一个三元一次齐次线性方程，其系数矩阵秩为1。
+
+所以其解空间维数为
+
+$$
+3-1=2.
+$$
+
+可以选出两个线性无关的向量
+
+$$
+\beta_1,\beta_2,
+$$
+
+满足
+
+$$
+A\beta_1=\beta_1,
+$$
+
+$$
+A\beta_2=\beta_2.
+$$
+
+因此 $A$ 有三个线性无关的特征向量，其全部特征值为
+
+$$
+0,\quad1,\quad1.
+$$
+
+于是
+
+$$
+\operatorname{tr}(A^3) =0^3+1^3+1^3=2.
+$$
+
+所以
+
+$$
+\boxed{\text{A}}.
+$$
+
+事实上，对于任意正整数 $k$，都有
+
+$$
+\operatorname{tr}(A^k)=2.
+$$
+
+公开试卷也有将C、D写为 $A^5$ 的迹分别为7、9的版本，依然只有A正确。
+
+### 深层理解：这其实是一个投影矩阵 [!toc]
+
+本题的矩阵 $A$ 会将沿着 $\alpha$ 的分量消去，而保留所有垂直于 $\alpha$ 的分量。
+
+因此它是向 $\alpha$ 的正交补空间进行正交投影的矩阵。
+
+可以进一步得到
+
+$$
+A=I-\frac{\alpha\alpha^{\mathrm T}} {\alpha^{\mathrm T}\alpha}.
+$$
+
+并且
+
+$$
+A^2=A.
+$$
+
+这种满足
+
+$$
+A^2=A
+$$
+
+的矩阵称为幂等矩阵。
+
+幂等矩阵具有以下重要性质：
+
+$$
+\lambda\in\{0,1\},
+$$
+
+$$
+\operatorname{tr}(A)=r(A),
+$$
+
+$$
+A^k=A,\qquad k\geqslant1.
+$$
+
+### 考场特殊值法 [!toc]
+
+取
+
+$$
+\alpha= \begin{pmatrix}1\\0\\0\end{pmatrix}.
+$$
+
+则垂直于 $\alpha$ 的向量都是
+
+$$
+\beta= \begin{pmatrix}0\\s\\t\end{pmatrix}.
+$$
+
+可以构造满足题意的矩阵
+
+$$
+A= \begin{pmatrix} 0&0&0\\ 0&1&0\\ 0&0&1 \end{pmatrix}.
+$$
+
+显然
+
+$$
+A^k=A,\qquad \operatorname{tr}(A^k)=2.
+$$
+
+该特殊例子可以快速排除其他选项；完整证明则说明这个结论对所有满足条件的矩阵都成立。
+
+**考前重点：看到 $A\alpha=k\alpha$，第一反应应当是特征值，而不是矩阵乘法计算。**
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2024-analysis-08" type="single" number={8} points={5} tags="来源:2024考研数学一, 考点:独立正态随机变量的线性组合">
+
+设随机变量 $X,Y$ 相互独立，且
+
+$$
+X\sim N(0,2), \qquad Y\sim N(-2,2).
+$$
+
+若
+
+$$
+P\{2X+Y<a\}=P\{X>Y\},
+$$
+
+则求 $a$。
+
+<Option>
+
+$-2-\sqrt{10}$
+
+</Option>
+
+<Option correct>
+
+$-2+\sqrt{10}$
+
+</Option>
+
+<Option>
+
+$-2-\sqrt6$
+
+</Option>
+
+<Option>
+
+$-2+\sqrt6$
+
+</Option>
+
+<Solution>
+
+**考点：正态分布的再生性、标准化、分布函数的单调性。**
+
+### 基础知识：正态分布的线性组合 [!toc]
+
+若
+
+$$
+X\sim N(\mu_1,\sigma_1^2),
+$$
+
+$$
+Y\sim N(\mu_2,\sigma_2^2),
+$$
+
+且 $X,Y$ 相互独立，则
+
+$$
+aX+bY\sim N(a\mu_1+b\mu_2,\, a^2\sigma_1^2+b^2\sigma_2^2).
+$$
+
+注意，数学期望中的系数不需要平方，方差中的系数必须平方。
+
+对于一般随机变量，
+
+$$
+D(aX+bY)=a^2D(X)+b^2D(Y) +2ab\operatorname{Cov}(X,Y).
+$$
+
+只有在协方差为零的情况下，才能消去最后的交叉项。
+
+正态分布的标准化公式为：
+
+$$
+X\sim N(\mu,\sigma^2) \Longrightarrow \frac{X-\mu}{\sigma}\sim N(0,1).
+$$
+
+设标准正态分布函数为 $\Phi(x)$，则
+
+$$
+P(X\leqslant x) =\Phi\left(\frac{x-\mu}{\sigma}\right).
+$$
+
+同时，
+
+$$
+1-\Phi(x)=\Phi(-x).
+$$
+
+### 完整解题过程 [!toc]
+
+首先计算左侧的随机变量。
+
+因为
+
+$$
+E(2X+Y)=2\times0-2=-2,
+$$
+
+$$
+D(2X+Y)=2^2\times2+2=10.
+$$
+
+所以
+
+$$
+2X+Y\sim N(-2,10).
+$$
+
+从而
+
+$$
+P(2X+Y<a) =\Phi\left(\frac{a+2}{\sqrt{10}}\right).
+$$
+
+再处理右侧：
+
+$$
+P(X>Y)=P(X-Y>0).
+$$
+
+因为
+
+$$
+E(X-Y)=0-(-2)=2,
+$$
+
+$$
+D(X-Y)=2+2=4,
+$$
+
+所以
+
+$$
+X-Y\sim N(2,4).
+$$
+
+于是
+
+$$
+\begin{aligned} P(X>Y) &=P(X-Y>0)\\ &=1-\Phi\left(\frac{0-2}{2}\right)\\ &=1-\Phi(-1)\\ &=\Phi(1). \end{aligned}
+$$
+
+根据题意，
+
+$$
+\Phi\left(\frac{a+2}{\sqrt{10}}\right) =\Phi(1).
+$$
+
+由于标准正态分布函数严格单调递增，
+
+$$
+\frac{a+2}{\sqrt{10}}=1.
+$$
+
+解得
+
+$$
+\boxed{a=-2+\sqrt{10}}.
+$$
+
+所以选B。
+
+### 考场速解与选项排除 [!toc]
+
+第一步，看 $2X+Y$ 的方差：
+
+$$
+D(2X+Y)=4\times2+2=10.
+$$
+
+因此本题应该出现 $\sqrt{10}$，先排除C、D。
+
+第二步，注意 $X-Y$ 的均值为2，大于0，因此
+
+$$
+P(X-Y>0)>\frac12.
+$$
+
+根据正态分布的对称性，要使
+
+$$
+P(2X+Y<a)>\frac12,
+$$
+
+必须有
+
+$$
+a>-2.
+$$
+
+所以排除A，选B。
+
+### 高频易错点 [!toc]
+
+| 易错操作                    | 正确操作                     |
+| ----------------------- | ------------------------ |
+| 把 $N(0,2)$ 中的2当成标准差 | 2是方差，标准差是 $\sqrt2$   |
+| $D(2X)=2D(X)$       | $D(2X)=4D(X)$        |
+| $D(X-Y)=D(X)-D(Y)$  | 独立时，方差相加                 |
+| 标准化时除以方差                | 应除以标准差                   |
+| 忘记上尾概率变号                | $1-\Phi(x)=\Phi(-x)$ |
+
+这一类题不需要查正态分布表。只要两个概率都化为标准正态分布函数，就可以利用其严格单调性直接比较参数。
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2024-analysis-09" type="single" number={9} points={5} tags="来源:2024考研数学一, 考点:条件概率密度与协方差">
+
+随机变量 $X$ 的概率密度为
+
+$$
+f_X(x)= \begin{cases} 2(1-x),&0<x<1,\\ 0,&\text{其他}. \end{cases}
+$$
+
+在 $X=x$ 的条件下，$Y$ 在区间 $(x,1)$ 上服从均匀分布，求
+
+$$
+\operatorname{Cov}(X,Y).
+$$
+
+<Option>
+
+$-\dfrac1{36}$
+
+</Option>
+
+<Option>
+
+$-\dfrac1{72}$
+
+</Option>
+
+<Option>
+
+$\dfrac1{72}$
+
+</Option>
+
+<Option correct>
+
+$\dfrac1{36}$
+
+</Option>
+
+<Solution>
+
+**考点：条件分布、条件期望、联合概率密度、协方差。**
+
+这是本卷概率论选择题中综合性较强的一题。
+
+### 基础知识 [!toc]
+
+协方差的计算公式：
+
+$$
+\boxed{ \operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y) }.
+$$
+
+条件概率密度公式：
+
+$$
+f_{Y|X}(y|x) =\frac{f_{X,Y}(x,y)}{f_X(x)},
+$$
+
+其中 $f_X(x)>0$。
+
+因此
+
+$$
+\boxed{ f_{X,Y}(x,y) =f_X(x)f_{Y|X}(y|x) }.
+$$
+
+这与离散型条件概率公式本质相同：
+
+$$
+P(AB)=P(A)P(B|A).
+$$
+
+如果随机变量
+
+$$
+Y\sim U(a,b),
+$$
+
+则
+
+$$
+f_Y(y)=\frac1{b-a}, \qquad a<y<b,
+$$
+
+且
+
+$$
+E(Y)=\frac{a+b}{2},
+$$
+
+$$
+D(Y)=\frac{(b-a)^2}{12}.
+$$
+
+### 解法一：利用联合概率密度，最基础的做法 [!toc]
+
+已知在 $X=x$ 的条件下，
+
+$$
+Y\mid X=x\sim U(x,1).
+$$
+
+所以条件概率密度为
+
+$$
+f_{Y|X}(y|x)= \begin{cases} \dfrac1{1-x},&x<y<1,\\ 0,&\text{其他}. \end{cases}
+$$
+
+由乘法公式，
+
+$$
+f_{X,Y}(x,y) =2(1-x)\cdot\frac1{1-x}=2.
+$$
+
+因此联合密度为
+
+$$
+f_{X,Y}(x,y)= \begin{cases} 2,&0<x<y<1,\\ 0,&\text{其他}. \end{cases}
+$$
+
+它在单位正方形内、直线 $y=x$ 上方的三角形区域上均匀分布。
+
+可以检验归一性：
+
+$$
+\int_0^1\mathrm dx\int_x^1 2\,\mathrm dy =1.
+$$
+
+**第一步：计算 $E(X)$。**
+
+$$
+\begin{aligned} E(X) &=\int_0^1 2x(1-x)\,\mathrm dx\\ &=2\left(\frac12-\frac13\right)\\ &=\frac13. \end{aligned}
+$$
+
+**第二步：计算 $E(Y)$。**
+
+先求边缘密度：
+
+$$
+f_Y(y)=\int_0^y2\,\mathrm dx=2y, \quad 0<y<1.
+$$
+
+因此
+
+$$
+E(Y)=\int_0^1 2y^2\,\mathrm dy=\frac23.
+$$
+
+**第三步：计算 $E(XY)$。**
+
+$$
+\begin{aligned} E(XY) &=\int_0^1\mathrm dx\int_x^1 2xy\,\mathrm dy\\ &=\int_0^1x(1-x^2)\,\mathrm dx\\ &=\frac12-\frac14\\ &=\frac14. \end{aligned}
+$$
+
+最后，
+
+$$
+\begin{aligned} \operatorname{Cov}(X,Y) &=\frac14-\frac13\cdot\frac23\\ &=\frac14-\frac29\\ &=\frac1{36}. \end{aligned}
+$$
+
+故选
+
+$$
+\boxed{\text{D}}.
+$$
+
+### 解法二：条件期望，计算量更小 [!toc]
+
+条件期望公式：
+
+$$
+E(Y)=E[E(Y|X)].
+$$
+
+这是全期望公式，也叫迭代期望公式。
+
+本题中
+
+$$
+Y\mid X=x\sim U(x,1).
+$$
+
+因此
+
+$$
+E(Y|X=x)=\frac{x+1}{2}.
+$$
+
+写成随机变量的形式：
+
+$$
+E(Y|X)=\frac{X+1}{2}.
+$$
+
+利用条件期望的性质，可以得到
+
+$$
+\operatorname{Cov}(X,Y) =\operatorname{Cov}(X,E(Y|X)).
+$$
+
+于是
+
+$$
+\begin{aligned} \operatorname{Cov}(X,Y) &=\operatorname{Cov} \left(X,\frac{X+1}{2}\right)\\ &=\frac12D(X). \end{aligned}
+$$
+
+现在只需计算 $X$ 的方差。
+
+前面已经得到
+
+$$
+E(X)=\frac13.
+$$
+
+又有
+
+$$
+\begin{aligned} E(X^2) &=\int_0^1 2x^2(1-x)\,\mathrm dx\\ &=2\left(\frac13-\frac14\right)\\ &=\frac16. \end{aligned}
+$$
+
+所以
+
+$$
+D(X)=\frac16-\frac19=\frac1{18}.
+$$
+
+最终
+
+$$
+\operatorname{Cov}(X,Y) =\frac12\cdot\frac1{18} =\boxed{\frac1{36}}.
+$$
+
+该方法只需要计算一维积分。
+
+### 一个非常实用的推广结论 [!toc]
+
+如果已知
+
+$$
+E(Y|X)=aX+b,
+$$
+
+那么只要有关二阶矩存在，就有
+
+$$
+\boxed{ \operatorname{Cov}(X,Y)=aD(X) }.
+$$
+
+因此：
+
+- 若 $a>0$，且 $D(X)>0$，则协方差为正；
+- 若 $a<0$，且 $D(X)>0$，则协方差为负；
+- 若 $a=0$，则协方差为零，但不一定独立。
+
+本题中 $X$ 增大时，$Y$ 的条件平均值也增大，所以协方差必然为正，可以提前排除A、B。
+
+### 易错点 [!toc]
+
+特别注意：
+
+$$
+f_{Y|X}(y|x)
+$$
+
+是条件概率密度，不是 $Y$ 的边缘概率密度。
+
+另外，积分区域是
+
+$$
+0<x<y<1,
+$$
+
+而不是整个单位正方形。
+
+对于涉及二维随机变量的题目，很多计算错误其实都是积分区域写错造成的。
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2024-analysis-10" type="single" number={10} points={5} tags="来源:2024考研数学一, 考点:两个独立指数随机变量之差的绝对值">
+
+设随机变量 $X,Y$ 相互独立，并且都服从参数为 $\lambda$ 的指数分布。
+
+令
+
+$$
+Z=|X-Y|.
+$$
+
+下列哪个随机变量与 $Z$ 同分布？
+
+<Option>
+
+$X+Y$
+
+</Option>
+
+<Option>
+
+$\dfrac{X+Y}{2}$
+
+</Option>
+
+<Option>
+
+$2X$
+
+</Option>
+
+<Option correct>
+
+$X$
+
+</Option>
+
+<Solution>
+
+**考点：指数分布、二维随机变量函数的分布、独立同分布、分布函数法。**
+
+### 指数分布的基础知识 [!toc]
+
+若
+
+$$
+X\sim\operatorname{Exp}(\lambda), \qquad \lambda>0,
+$$
+
+则概率密度为
+
+$$
+f_X(x)= \begin{cases} \lambda e^{-\lambda x},&x>0,\\ 0,&x\leqslant0. \end{cases}
+$$
+
+分布函数为
+
+$$
+F_X(x)= \begin{cases} 1-e^{-\lambda x},&x>0,\\ 0,&x\leqslant0. \end{cases}
+$$
+
+尾概率为
+
+$$
+\boxed{P(X>x)=e^{-\lambda x}}, \qquad x\geqslant0.
+$$
+
+数学期望与方差为
+
+$$
+E(X)=\frac1\lambda, \qquad D(X)=\frac1{\lambda^2}.
+$$
+
+指数分布还有一个重要特征：无记忆性。
+
+$$
+P(X>s+t\mid X>s)=P(X>t), \qquad s,t\geqslant0.
+$$
+
+### 寻找解题突破口 [!toc]
+
+题目要求判断两个随机变量是否同分布。
+
+最可靠的方法是求 $Z$ 的分布函数或尾概率。
+
+由于
+
+$$
+Z=|X-Y|\geqslant0,
+$$
+
+当 $z\geqslant0$ 时，考虑
+
+$$
+P(Z>z).
+$$
+
+绝对值不等式可以拆成两个互斥事件：
+
+$$
+|X-Y|>z
+$$
+
+等价于
+
+$$
+X>Y+z \quad\text{或}\quad Y>X+z.
+$$
+
+又因为 $X,Y$ 独立同分布，两者的地位完全对称，所以
+
+$$
+P(Z>z)=2P(X>Y+z).
+$$
+
+### 完整解题过程 [!toc]
+
+利用独立性，
+
+$$
+\begin{aligned} P(X>Y+z) &=\int_0^\infty P(X>y+z)f_Y(y)\,\mathrm dy\\ &=\int_0^\infty e^{-\lambda(y+z)} \lambda e^{-\lambda y}\,\mathrm dy\\ &=\lambda e^{-\lambda z} \int_0^\infty e^{-2\lambda y}\,\mathrm dy\\ &=\lambda e^{-\lambda z} \cdot\frac1{2\lambda}\\ &=\frac12e^{-\lambda z}. \end{aligned}
+$$
+
+因此
+
+$$
+P(Z>z)=e^{-\lambda z}.
+$$
+
+于是
+
+$$
+F_Z(z)= \begin{cases} 1-e^{-\lambda z},&z\geqslant0,\\ 0,&z<0. \end{cases}
+$$
+
+这与 $X$ 的分布函数完全相同。
+
+所以
+
+$$
+Z\sim\operatorname{Exp}(\lambda).
+$$
+
+即
+
+$$
+\boxed{|X-Y|\overset d=X}.
+$$
+
+正确答案为D。
+
+### 进一步理解：为什么还是指数分布？ [!toc]
+
+可以把 $X,Y$ 想象成两个独立、寿命规律相同的元件的失效时间。
+
+假设先观察到其中一个元件失效，那么两个元件失效时刻的差值，就是另一个尚未失效元件的剩余寿命。
+
+指数分布具有无记忆性，因此这个剩余寿命仍服从原来的指数分布。
+
+这就是本题结论背后的概率意义。
+
+### 选项辨析 [!toc]
+
+既然
+
+$$
+Z\sim\operatorname{Exp}(\lambda),
+$$
+
+就有
+
+$$
+E(Z)=\frac1\lambda, \qquad D(Z)=\frac1{\lambda^2}.
+$$
+
+逐个比较：
+
+| 随机变量                 | 数学期望                 | 方差                        |
+| -------------------- | -------------------- | ------------------------- |
+| $Z$              | $\dfrac1\lambda$ | $\dfrac1{\lambda^2}$  |
+| $X+Y$            | $\dfrac2\lambda$ | $\dfrac2{\lambda^2}$  |
+| $\dfrac{X+Y}{2}$ | $\dfrac1\lambda$ | $\dfrac1{2\lambda^2}$ |
+| $2X$             | $\dfrac2\lambda$ | $\dfrac4{\lambda^2}$  |
+| $X$              | $\dfrac1\lambda$ | $\dfrac1{\lambda^2}$  |
+
+A、C 的期望已经不同，B 的期望虽然相同，但方差不同。
+
+这里必须注意：
+
+**期望、方差不同，可以证明不同分布；但期望、方差相同，一般不能证明同分布。**
+
+### 同类题常考结论 [!toc]
+
+对于独立同分布的指数随机变量
+
+$$
+X,Y\sim\operatorname{Exp}(\lambda),
+$$
+
+有以下关系：
+
+| 随机变量            | 分布或结论                                          |
+| --------------- | ---------------------------------------------- |
+| $cX,\ c>0$  | $\operatorname{Exp}(\lambda/c)$            |
+| $\min(X,Y)$ | $\operatorname{Exp}(2\lambda)$             |
+| $\max(X,Y)$ | 分布函数为 $(1-e^{-\lambda z})^2,\ z\geqslant0$ |
+| $X+Y$       | 密度为 $\lambda^2ze^{-\lambda z},\ z>0$       |
+| $\vert X-Y\vert $   | $\operatorname{Exp}(\lambda)$              |
+
+这些结论可以作为考场速解工具，但要注意前提是 $X,Y$ 独立，且最后一条要求两者指数分布的参数相同。
+
+填空题没有选项可以用于反推，因此更需要保证公式准确和计算完整。2024年的六道填空题大多具有明确的解题套路，掌握后可以比较稳定地拿分。
+
+</Solution>
+
+</Question>
+
+## 二、填空题（第 11—16 题）
+
+每题 5 分，共 30 分。
+
+<Question id="math1-2024-analysis-11" type="blank" number={11} points={5} tags="来源:2024考研数学一, 考点:幂指函数极限">
+
+若
+
+$$
+\lim_{x\to0} \frac{(1+ax^2)^{\sin x}-1}{x^3}=6,
+$$
+
+求 $a$。
+
+<Blank answer="6" kind="math" />。
+
+<Solution>
+
+**考点：等价无穷小、指数与对数转换、泰勒展开。**
+
+**参考答案：**
+
+$$
+\boxed{6}.
+$$
+
+### 基础知识 [!toc]
+
+对于幂指函数
+
+$$
+u(x)^{v(x)},
+$$
+
+最常见的处理方式是
+
+$$
+u(x)^{v(x)}=e^{v(x)\ln u(x)},
+$$
+
+其中底数必须为正。
+
+常见等价无穷小包括
+
+$$
+\sin x\sim x,
+$$
+
+$$
+\ln(1+x)\sim x,
+$$
+
+$$
+e^x-1\sim x,
+$$
+
+均在 $x\to0$ 时成立。
+
+因此对于
+
+$$
+(1+u)^{v}-1,
+$$
+
+若 $u\to0$，且 $v\ln(1+u)\to0$，则在相应的非零条件下可以使用
+
+$$
+(1+u)^v-1 \sim v\ln(1+u) \sim vu.
+$$
+
+更稳妥的统一写法是利用泰勒展开或连续延拓的比值公式。
+
+### 解法一：等价无穷小 [!toc]
+
+将原式改写为
+
+$$
+\lim_{x\to0} \frac{e^{\sin x\ln(1+ax^2)}-1}{x^3}.
+$$
+
+若 $a=0$，原极限为0，不满足题意，因此可以先排除 $a=0$。
+
+当 $a\ne0$ 时，
+
+$$
+\sin x\ln(1+ax^2)\to0.
+$$
+
+于是
+
+$$
+e^{\sin x\ln(1+ax^2)}-1 \sim\sin x\ln(1+ax^2).
+$$
+
+再利用
+
+$$
+\sin x\sim x,
+$$
+
+$$
+\ln(1+ax^2)\sim ax^2,
+$$
+
+得到
+
+$$
+\begin{aligned} \lim_{x\to0} \frac{(1+ax^2)^{\sin x}-1}{x^3} &=\lim_{x\to0} \frac{x\cdot ax^2}{x^3}\\ &=a. \end{aligned}
+$$
+
+根据题意，
+
+$$
+a=6.
+$$
+
+### 解法二：泰勒展开 [!toc]
+
+分别展开：
+
+$$
+\sin x=x+O(x^3),
+$$
+
+$$
+\ln(1+ax^2)=ax^2+O(x^4).
+$$
+
+两式相乘：
+
+$$
+\sin x\ln(1+ax^2) =ax^3+O(x^5).
+$$
+
+利用
+
+$$
+e^u-1=u+O(u^2),
+$$
+
+得到
+
+$$
+(1+ax^2)^{\sin x}-1 =ax^3+O(x^5).
+$$
+
+所以原极限等于 $a$，从而
+
+$$
+\boxed{a=6}.
+$$
+
+### 考场速解与同类题迁移 [!toc]
+
+看到
+
+$$
+(1+ax^2)^{\sin x}-1,
+$$
+
+先估计无穷小的阶数：
+
+$$
+\underbrace{ax^2}_{\text{二阶}} \cdot \underbrace{\sin x}_{\text{一阶}} \sim ax^3.
+$$
+
+刚好与分母 $x^3$ 同阶，因此直接得到极限为 $a$。
+
+例如，
+
+$$
+\lim_{x\to0} \frac{(1+bx^3)^{\tan x}-1}{x^4} =b.
+$$
+
+这一类题通常不适合反复使用洛必达法则，因为对幂指函数求导会产生大量复杂项。
+
+**重要提醒：等价无穷小可以直接用于乘除结构，但加减结构中如果主要项发生抵消，必须使用更高阶的泰勒展开。**
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2024-analysis-12" type="blank" number={12} points={5} tags="来源:2024考研数学一, 考点:多元复合函数的二阶导数">
+
+设 $f(u,v)$ 具有二阶连续偏导数，且
+
+$$
+\left.\mathrm df\right|_{(1,1)} =3\,\mathrm du+4\,\mathrm dv.
+$$
+
+令
+
+$$
+y=f(\cos x,1+x^2).
+$$
+
+求
+
+$$
+\left.\frac{\mathrm d^2y}{\mathrm dx^2}\right|_{x=0}.
+$$
+
+<Blank answer="5" kind="math" />。
+
+<Solution>
+
+**考点：全微分、链式法则、二阶复合求导。**
+
+**参考答案：**
+
+$$
+\boxed{5}.
+$$
+
+### 基础知识：从全微分读取偏导数 [!toc]
+
+二元函数的全微分公式为
+
+$$
+\mathrm df=f_u\,\mathrm du+f_v\,\mathrm dv.
+$$
+
+因此题目告诉我们
+
+$$
+f_u(1,1)=3,
+$$
+
+$$
+f_v(1,1)=4.
+$$
+
+但没有给出二阶偏导数。
+
+这正是本题的突破口：题目要求二阶导数，却只给出一阶偏导数，意味着二阶偏导数对应的项在指定点处会全部消失。
+
+### 一阶与二阶复合求导公式 [!toc]
+
+设
+
+$$
+y=f(u(x),v(x)).
+$$
+
+则一阶导数为
+
+$$
+y'=f_u u'+f_v v'.
+$$
+
+继续求导：
+
+$$
+\boxed{ y''=f_{uu}(u')^2 +2f_{uv}u'v' +f_{vv}(v')^2 +f_uu'' +f_vv'' }.
+$$
+
+其中最后两项应理解为
+
+$$
+f_u\cdot u''+f_v\cdot v''.
+$$
+
+中间的混合偏导数可以合并，是因为题目已知 $f$ 具有二阶连续偏导数，所以
+
+$$
+f_{uv}=f_{vu}.
+$$
+
+### 完整解题过程 [!toc]
+
+令
+
+$$
+u=\cos x,\qquad v=1+x^2.
+$$
+
+则
+
+$$
+u'=-\sin x,\qquad v'=2x,
+$$
+
+$$
+u''=-\cos x,\qquad v''=2.
+$$
+
+当 $x=0$ 时，
+
+$$
+u=1,\qquad v=1,
+$$
+
+$$
+u'=0,\qquad v'=0,
+$$
+
+$$
+u''=-1,\qquad v''=2.
+$$
+
+代入二阶复合求导公式：
+
+$$
+\begin{aligned} y''(0) ={}&f_{uu}(1,1)\cdot0 +2f_{uv}(1,1)\cdot0\\ &+f_{vv}(1,1)\cdot0\\ &+f_u(1,1)(-1) +f_v(1,1)\cdot2. \end{aligned}
+$$
+
+因此
+
+$$
+y''(0)=-3+8=5.
+$$
+
+即
+
+$$
+\boxed{5}.
+$$
+
+### 解法二：利用多元泰勒展开 [!toc]
+
+因为 $f$ 可微，在 $(1,1)$ 附近，
+
+$$
+\begin{aligned} f(u,v) ={}&f(1,1)+3(u-1)+4(v-1)\\ &+o\left(\sqrt{(u-1)^2+(v-1)^2}\right). \end{aligned}
+$$
+
+又因为
+
+$$
+\cos x-1=-\frac{x^2}{2}+o(x^2),
+$$
+
+$$
+v-1=x^2,
+$$
+
+所以
+
+$$
+\begin{aligned} y &=f(1,1)-\frac32x^2+4x^2+o(x^2)\\ &=f(1,1)+\frac52x^2+o(x^2). \end{aligned}
+$$
+
+由于本题中的 $y$ 二阶可导，可以与一元泰勒展开比较：
+
+$$
+y(x)=y(0)+y'(0)x +\frac{y''(0)}2x^2+o(x^2).
+$$
+
+比较二次项系数：
+
+$$
+\frac{y''(0)}2=\frac52.
+$$
+
+所以
+
+$$
+y''(0)=5.
+$$
+
+### 考场快捷公式 [!toc]
+
+若在某一点 $x=x_0$ 满足
+
+$$
+u'(x_0)=v'(x_0)=0,
+$$
+
+则所有含有二阶偏导数的项均消失。
+
+因此
+
+$$
+\boxed{ y''(x_0) =f_u u''(x_0)+f_v v''(x_0) }.
+$$
+
+这道题最好先求内层函数在指定点处的一阶导数，再决定是否需要完整展开二阶求导公式。
+
+常见错误是直接把 $f_u,f_v$ 当常数进行求导。一般情况下这是不正确的，本题只是因为相关项恰好在 $x=0$ 处为零。
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2024-analysis-13" type="blank" number={13} points={5} tags="来源:2024考研数学一, 考点:傅里叶余弦级数与极限">
+
+已知
+
+$$
+f(x)=x+1,
+$$
+
+且在 $x\in[0,\pi]$ 上，
+
+$$
+f(x)=\frac{a_0}{2} +\sum_{n=1}^{\infty}a_n\cos nx.
+$$
+
+求
+
+$$
+\lim_{n\to\infty}n^2\sin a_{2n-1}.
+$$
+
+<Blank answerDisplay="-\frac1\pi" answer="-1/pi" kind="math" />。
+
+<Solution>
+
+**考点：半区间余弦展开、傅里叶系数、分部积分、等价无穷小。**
+
+**参考答案：**
+
+$$
+\boxed{-\frac1\pi}.
+$$
+
+### 傅里叶级数基础知识 [!toc]
+
+周期为 $2l$ 的函数，其傅里叶级数形式为
+
+$$
+\frac{a_0}{2} +\sum_{n=1}^{\infty} \left( a_n\cos\frac{n\pi x}{l} +b_n\sin\frac{n\pi x}{l} \right).
+$$
+
+系数分别为
+
+$$
+a_n=\frac1l\int_{-l}^l f(x)\cos\frac{n\pi x}{l}\,\mathrm dx,
+$$
+
+$$
+b_n=\frac1l\int_{-l}^l f(x)\sin\frac{n\pi x}{l}\,\mathrm dx.
+$$
+
+若只给出 $f(x)$ 在 $[0,l]$ 上的表达式，可以进行奇延拓或偶延拓。
+
+| 延拓方式 | 得到的级数 |
+| ---- | ----- |
+| 偶延拓  | 余弦级数  |
+| 奇延拓  | 正弦级数  |
+
+对于半区间余弦级数，
+
+$$
+\boxed{ a_n=\frac2l\int_0^l f(x)\cos\frac{n\pi x}{l}\,\mathrm dx }.
+$$
+
+本题中 $l=\pi$，所以
+
+$$
+\boxed{ a_n=\frac2\pi\int_0^\pi f(x)\cos nx\,\mathrm dx }.
+$$
+
+### 完整解题过程 [!toc]
+
+代入 $f(x)=x+1$：
+
+$$
+a_n=\frac2\pi\int_0^\pi(x+1)\cos nx\,\mathrm dx.
+$$
+
+对于 $n\geqslant1$，常数项的积分为
+
+$$
+\int_0^\pi\cos nx\,\mathrm dx =\left.\frac{\sin nx}{n}\right|_0^\pi=0.
+$$
+
+因此
+
+$$
+a_n=\frac2\pi\int_0^\pi x\cos nx\,\mathrm dx.
+$$
+
+使用分部积分：
+
+$$
+\begin{aligned} \int_0^\pi x\cos nx\,\mathrm dx &=\left.\frac{x\sin nx}{n}\right|_0^\pi -\frac1n\int_0^\pi\sin nx\,\mathrm dx\\ &=\left.\frac{\cos nx}{n^2}\right|_0^\pi\\ &=\frac{(-1)^n-1}{n^2}. \end{aligned}
+$$
+
+故
+
+$$
+a_n=\frac{2[(-1)^n-1]}{\pi n^2}.
+$$
+
+分奇偶讨论：
+
+$$
+a_n= \begin{cases} 0,&n\text{ 为偶数},\\ -\dfrac4{\pi n^2},&n\text{ 为奇数}. \end{cases}
+$$
+
+题目要求的是 $a_{2n-1}$，因此
+
+$$
+a_{2n-1} =-\frac4{\pi(2n-1)^2}.
+$$
+
+显然
+
+$$
+a_{2n-1}\to0.
+$$
+
+利用
+
+$$
+\sin a_{2n-1}\sim a_{2n-1},
+$$
+
+得到
+
+$$
+\begin{aligned} \lim_{n\to\infty}n^2\sin a_{2n-1} &=\lim_{n\to\infty} n^2a_{2n-1}\\ &=-\frac4\pi \lim_{n\to\infty}\frac{n^2}{(2n-1)^2}\\ &=-\frac4\pi\cdot\frac14\\ &=-\frac1\pi. \end{aligned}
+$$
+
+最终答案：
+
+$$
+\boxed{-\frac1\pi}.
+$$
+
+### 本题的易错点 [!toc]
+
+第一，容易忘记半区间展开的系数是
+
+$$
+\frac2\pi,
+$$
+
+而不是 $\frac1\pi$。
+
+第二，把 $a_{2n-1}$ 错误地写成
+
+$$
+-\frac4{\pi n^2}.
+$$
+
+这里必须把原公式中的所有下标 $n$ 替换成 $2n-1$。
+
+第三，忘记
+
+$$
+\frac{n^2}{(2n-1)^2}\to\frac14.
+$$
+
+第四，本题要求的是傅里叶系数的极限，不是级数在某一点的和，所以不必使用傅里叶级数收敛定理去计算函数值。
+
+### 考前复习策略 [!toc]
+
+傅里叶级数主要应掌握三个题型：
+
+| 题型           | 解题重点             |
+| ------------ | ---------------- |
+| 求傅里叶系数       | 系数公式、奇偶性、分部积分    |
+| 求级数在某点的和     | 周期性、左右极限平均值      |
+| 利用傅里叶级数求数项级数 | 选择合适的 $x$ 代入 |
+
+在满足狄利克雷收敛条件时，傅里叶级数的和函数满足
+
+$$
+S(x)=\frac{f(x^-)+f(x^+)}2.
+$$
+
+如果 $f$ 在该点连续，则
+
+$$
+S(x)=f(x).
+$$
+
+在跳跃间断点处，不能直接使用函数定义的单点值。
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2024-analysis-14" type="blank" number={14} points={5} tags="来源:2024考研数学一, 考点:特殊形式的一阶微分方程">
+
+求微分方程
+
+$$
+y'=\frac1{(x+y)^2}
+$$
+
+满足初始条件
+
+$$
+y(1)=0
+$$
+
+的解。
+
+<Blank answerDisplay="\arctan(x+y)-y=\frac\pi4" answer="arctan(x+y)-y=pi/4" kind="text" aliases={["x=tan(y+pi/4)-y", "y=arctan(x+y)-pi/4", "arctan(x+y)=y+pi/4"]} />。
+
+<Solution>
+
+**考点：变量代换、可分离变量方程、反函数求导、初始条件。**
+
+**参考答案：**
+
+$$
+\boxed{\arctan(x+y)-y=\frac\pi4}.
+$$
+
+等价地，在经过初始点的解支上，可以写为
+
+$$
+\boxed{x=\tan\left(y+\frac\pi4\right)-y}.
+$$
+
+### 识别微分方程类型 [!toc]
+
+原方程的右侧同时含有 $x$ 和 $y$，看起来无法直接分离变量。
+
+但观察发现，它们不是分别出现，而是以组合形式
+
+$$
+x+y
+$$
+
+出现。
+
+对于
+
+$$
+y'=F(ax+by+c),
+$$
+
+常用代换为
+
+$$
+u=ax+by+c.
+$$
+
+因为
+
+$$
+u'=a+by'=a+bF(u),
+$$
+
+这样就把原来的二变量关系转化成只含 $u$ 的可分离变量方程。
+
+### 解法一：标准变量代换 [!toc]
+
+令
+
+$$
+u=x+y.
+$$
+
+则
+
+$$
+u'=1+y'=1+\frac1{u^2}.
+$$
+
+即
+
+$$
+\frac{\mathrm du}{\mathrm dx} =\frac{u^2+1}{u^2}.
+$$
+
+分离变量：
+
+$$
+\frac{u^2}{u^2+1}\,\mathrm du=\mathrm dx.
+$$
+
+注意分式可以拆解为
+
+$$
+\frac{u^2}{u^2+1} =1-\frac1{1+u^2}.
+$$
+
+两边积分：
+
+$$
+u-\arctan u=x+C.
+$$
+
+代回 $u=x+y$：
+
+$$
+x+y-\arctan(x+y)=x+C.
+$$
+
+整理：
+
+$$
+y-\arctan(x+y)=C.
+$$
+
+代入初始条件 $x=1,y=0$：
+
+$$
+C=-\arctan1=-\frac\pi4.
+$$
+
+所以
+
+$$
+y-\arctan(x+y)=-\frac\pi4.
+$$
+
+即
+
+$$
+\boxed{\arctan(x+y)-y=\frac\pi4}.
+$$
+
+### 解法二：交换自变量与因变量 [!toc]
+
+本题还有一个比较简洁的思路。
+
+已知
+
+$$
+\frac{\mathrm dy}{\mathrm dx} =\frac1{(x+y)^2}.
+$$
+
+在方程有定义的地方，该导数为正，因此局部可以把 $x$ 看成 $y$ 的函数。
+
+于是
+
+$$
+\frac{\mathrm dx}{\mathrm dy} =(x+y)^2.
+$$
+
+令
+
+$$
+u=x+y,
+$$
+
+则
+
+$$
+\frac{\mathrm du}{\mathrm dy} =\frac{\mathrm dx}{\mathrm dy}+1 =u^2+1.
+$$
+
+分离变量：
+
+$$
+\frac{\mathrm du}{1+u^2}=\mathrm dy.
+$$
+
+积分得到
+
+$$
+\arctan u=y+C.
+$$
+
+代回：
+
+$$
+\arctan(x+y)=y+C.
+$$
+
+根据初始条件，
+
+$$
+C=\frac\pi4.
+$$
+
+所以直接得到答案。
+
+### 验证答案 [!toc]
+
+由
+
+$$
+\arctan(x+y)-y=\frac\pi4
+$$
+
+两边对 $x$ 求导：
+
+$$
+\frac{1+y'}{1+(x+y)^2}-y'=0.
+$$
+
+移项：
+
+$$
+1+y'=y'+y'(x+y)^2.
+$$
+
+因此
+
+$$
+y'=\frac1{(x+y)^2}.
+$$
+
+初始条件也满足，说明答案正确。
+
+注意原方程要求 $x+y\ne0$。经过初始点的解支满足 $x+y>0$，其最大存在区间为
+
+$$
+x\in\left(\frac\pi4,+\infty\right).
+$$
+
+一般填空题只需写出满足初值的隐式解，不必额外求最大存在区间。
+
+### 同类题型辨析 [!toc]
+
+| 微分方程形式                 | 常用方法              |
+| ---------------------- | ----------------- |
+| $y'=f(x)g(y)$      | 分离变量              |
+| $y'=F(ax+by+c)$    | 令 $u=ax+by+c$ |
+| $y'=F(y/x)$        | 令 $u=y/x$     |
+| $y'+P(x)y=Q(x)$    | 一阶线性微分方程          |
+| $y'+P(x)y=Q(x)y^n$ | 伯努利方程             |
+
+不要见到所有一阶微分方程都直接套一阶线性方程公式。先判断结构，往往比计算更重要。
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2024-analysis-15" type="blank" number={15} points={5} tags="来源:2024考研数学一, 考点:矩阵不等式与二次型半正定">
+
+设实矩阵
+
+$$
+A=\begin{pmatrix} a+1&a\\ a&a \end{pmatrix}.
+$$
+
+若对任意实向量
+
+$$
+\alpha=\begin{pmatrix}x_1\\x_2\end{pmatrix}, \qquad \beta=\begin{pmatrix}y_1\\y_2\end{pmatrix},
+$$
+
+都有
+
+$$
+(\alpha^{\mathrm T}A\beta)^2 \leqslant \alpha^{\mathrm T}A\alpha \cdot \beta^{\mathrm T}A\beta,
+$$
+
+求 $a$ 的取值范围。
+
+<Blank answer="a≥0" kind="text" aliases={["a>=0", "a\\geq0", "[0,+∞)", "[0,+infty)"]} />。
+
+<Solution>
+
+**考点：实对称矩阵、二次型、半正定矩阵、柯西—施瓦茨不等式。**
+
+这道题的形式虽然陌生，但实际上是线性代数中的二次型与基本不等式相结合。
+
+**参考答案：**
+
+$$
+\boxed{a\geqslant0}.
+$$
+
+### 基础知识：柯西不等式 [!toc]
+
+对于任意两个实向量 $\alpha,\beta$，普通柯西不等式为
+
+$$
+(\alpha^{\mathrm T}\beta)^2 \leqslant (\alpha^{\mathrm T}\alpha) (\beta^{\mathrm T}\beta).
+$$
+
+展开来看就是
+
+$$
+\left(\sum_{i=1}^n x_iy_i\right)^2 \leqslant \left(\sum_{i=1}^n x_i^2\right) \left(\sum_{i=1}^n y_i^2\right).
+$$
+
+本题实际上是在每个向量内积中增加了矩阵 $A$。
+
+若 $A$ 是实对称半正定矩阵，则存在实矩阵 $B$，使
+
+$$
+A=B^{\mathrm T}B.
+$$
+
+于是
+
+$$
+\alpha^{\mathrm T}A\beta =(B\alpha)^{\mathrm T}(B\beta).
+$$
+
+对 $B\alpha,B\beta$ 使用普通柯西不等式，就可以得到题目中的不等式。
+
+### 解法一：特殊值法确定必要条件 [!toc]
+
+题目要求对于任意向量都成立。
+
+出现“任意向量”这样的条件时，应该优先考虑代入特殊向量。
+
+取
+
+$$
+\alpha=\begin{pmatrix}1\\0\end{pmatrix}, \qquad \beta=\begin{pmatrix}0\\1\end{pmatrix}.
+$$
+
+计算：
+
+$$
+\alpha^{\mathrm T}A\beta=a,
+$$
+
+$$
+\alpha^{\mathrm T}A\alpha=a+1,
+$$
+
+$$
+\beta^{\mathrm T}A\beta=a.
+$$
+
+代入原不等式：
+
+$$
+a^2\leqslant a(a+1).
+$$
+
+整理得
+
+$$
+a\geqslant0.
+$$
+
+这一步说明 $a\geqslant0$ 是必要条件。
+
+接下来还需要证明它是充分条件，才能确定完整的参数范围。
+
+### 证明充分性：配方法 [!toc]
+
+计算二次型：
+
+$$
+\begin{aligned} \alpha^{\mathrm T}A\alpha &=(a+1)x_1^2+2ax_1x_2+ax_2^2\\ &=x_1^2+a(x_1+x_2)^2. \end{aligned}
+$$
+
+当 $a\geqslant0$ 时，
+
+$$
+\alpha^{\mathrm T}A\alpha\geqslant0.
+$$
+
+同理，
+
+$$
+\beta^{\mathrm T}A\beta =y_1^2+a(y_1+y_2)^2.
+$$
+
+而
+
+$$
+\alpha^{\mathrm T}A\beta =x_1y_1+a(x_1+x_2)(y_1+y_2).
+$$
+
+令
+
+$$
+\boldsymbol u= \begin{pmatrix} x_1\\ \sqrt a(x_1+x_2) \end{pmatrix},
+$$
+
+$$
+\boldsymbol v= \begin{pmatrix} y_1\\ \sqrt a(y_1+y_2) \end{pmatrix}.
+$$
+
+原不等式就变成
+
+$$
+(\boldsymbol u^{\mathrm T}\boldsymbol v)^2 \leqslant (\boldsymbol u^{\mathrm T}\boldsymbol u) (\boldsymbol v^{\mathrm T}\boldsymbol v),
+$$
+
+这正是柯西不等式，所以恒成立。
+
+因此
+
+$$
+\boxed{a\in[0,+\infty)}.
+$$
+
+### 解法二：二阶矩阵的行列式恒等式 [!toc]
+
+对于任意二阶实对称矩阵 $A$，存在如下恒等式：
+
+$$
+\boxed{ \begin{aligned} &(\alpha^{\mathrm T}A\alpha) (\beta^{\mathrm T}A\beta) -(\alpha^{\mathrm T}A\beta)^2\\ &=\det(A)(x_1y_2-x_2y_1)^2. \end{aligned} }
+$$
+
+这个公式不是凭空得到的。
+
+令
+
+$$
+M=(\alpha,\beta) =\begin{pmatrix} x_1&y_1\\ x_2&y_2 \end{pmatrix}.
+$$
+
+则
+
+$$
+M^{\mathrm T}AM= \begin{pmatrix} \alpha^{\mathrm T}A\alpha& \alpha^{\mathrm T}A\beta\\ \beta^{\mathrm T}A\alpha& \beta^{\mathrm T}A\beta \end{pmatrix}.
+$$
+
+由于 $A$ 为对称矩阵，
+
+$$
+\alpha^{\mathrm T}A\beta =\beta^{\mathrm T}A\alpha.
+$$
+
+对两边取行列式：
+
+$$
+\det(M^{\mathrm T}AM) =\det(A)\det(M)^2.
+$$
+
+又因为
+
+$$
+\det(A)=a(a+1)-a^2=a,
+$$
+
+所以原不等式等价于
+
+$$
+a(x_1y_2-x_2y_1)^2\geqslant0.
+$$
+
+由于要求对所有实向量成立，所以必须且只需
+
+$$
+\boxed{a\geqslant0}.
+$$
+
+这是本题最简洁、最完整的解法之一。
+
+### 特别重要的易错点 [!toc]
+
+不能简单地认为题目中的不等式一定要求 $A$ 正定。
+
+例如，当 $a=0$ 时，
+
+$$
+A=\begin{pmatrix} 1&0\\0&0 \end{pmatrix}.
+$$
+
+矩阵不是正定矩阵，但原不等式仍然成立，实际上恒取等号。
+
+另外，对于一般实对称矩阵，负半定矩阵也满足这种形式的柯西不等式。因为将矩阵整体乘以 $-1$，原不等式两边都不会改变。
+
+因此不能不加分析地把这种不等式与正定性直接画等号。
+
+### 二次型考前必备知识 [!toc]
+
+对于实对称矩阵 $A$：
+
+| 类型  | 二次型条件                                       | 特征值条件      |
+| --- | ------------------------------------------- | ---------- |
+| 正定  | 对非零 $x$，$x^{\mathrm T}Ax>0$         | 全部特征值为正    |
+| 半正定 | 对任意 $x$，$x^{\mathrm T}Ax\geqslant0$ | 全部特征值非负    |
+| 负定  | 对非零 $x$，$x^{\mathrm T}Ax<0$         | 全部特征值为负    |
+| 半负定 | 对任意 $x$，$x^{\mathrm T}Ax\leqslant0$ | 全部特征值非正    |
+| 不定  | 二次型可以取正值也可以取负值                              | 同时存在正、负特征值 |
+
+正定性的顺序主子式判别法是：
+
+$$
+\Delta_1>0,\quad \Delta_2>0,\quad\ldots,\quad \Delta_n>0.
+$$
+
+但对于半正定，不能仅把顺序主子式判别法中的严格大于号改成大于等于号。半正定应检查所有主子式非负，或使用特征值、配方法等进行判断。
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2024-analysis-16" type="blank" number={16} points={5} tags="来源:2024考研数学一, 考点:独立重复试验与条件概率">
+
+设每次随机试验成功的概率为 $p$，现进行三次独立重复试验。
+
+已知在至少成功一次的条件下，三次全部成功的概率为
+
+$$
+\frac4{13}.
+$$
+
+求 $p$。
+
+<Blank answerDisplay="\frac{2}{3}" answer="2/3" kind="math" />。
+
+<Solution>
+
+**考点：伯努利试验、二项分布、条件概率、对立事件。**
+
+**参考答案：**
+
+$$
+\boxed{\frac23}.
+$$
+
+### 基础知识：伯努利试验 [!toc]
+
+如果每次试验只存在成功和失败两种结果，并且各次试验独立、成功概率均为 $p$，则 $n$ 次试验中成功次数 $X$ 服从二项分布：
+
+$$
+X\sim B(n,p).
+$$
+
+其概率质量函数为
+
+$$
+P(X=k)= \binom nk p^k(1-p)^{n-k}, \qquad k=0,1,\ldots,n.
+$$
+
+数学期望与方差为
+
+$$
+E(X)=np,
+$$
+
+$$
+D(X)=np(1-p).
+$$
+
+条件概率公式为
+
+$$
+P(A|B)=\frac{P(A\cap B)}{P(B)}, \qquad P(B)>0.
+$$
+
+### 寻找突破口 [!toc]
+
+题目出现两个事件：
+
+全部成功：
+
+$$
+A=\{X=3\}.
+$$
+
+至少成功一次：
+
+$$
+B=\{X\geqslant1\}.
+$$
+
+由于全部成功一定意味着至少成功一次，所以
+
+$$
+A\subseteq B.
+$$
+
+于是
+
+$$
+A\cap B=A.
+$$
+
+因此条件概率可以简化为
+
+$$
+P(A|B)=\frac{P(A)}{P(B)}.
+$$
+
+### 完整解题过程 [!toc]
+
+三次试验全部成功的概率为
+
+$$
+P(A)=p^3.
+$$
+
+至少成功一次的概率，最好利用对立事件计算：
+
+$$
+P(B)=1-(1-p)^3.
+$$
+
+所以
+
+$$
+\frac{p^3}{1-(1-p)^3} =\frac4{13}.
+$$
+
+展开分母：
+
+$$
+1-(1-p)^3=3p-3p^2+p^3.
+$$
+
+因此
+
+$$
+\frac{p^3}{3p-3p^2+p^3} =\frac4{13}.
+$$
+
+由于条件概率存在，所以 $p>0$，可以约去一个 $p$：
+
+$$
+\frac{p^2}{3-3p+p^2} =\frac4{13}.
+$$
+
+交叉相乘：
+
+$$
+13p^2=12-12p+4p^2.
+$$
+
+整理：
+
+$$
+9p^2+12p-12=0.
+$$
+
+两边除以3：
+
+$$
+3p^2+4p-4=0.
+$$
+
+因式分解：
+
+$$
+(3p-2)(p+2)=0.
+$$
+
+所以
+
+$$
+p=\frac23 \quad\text{或}\quad p=-2.
+$$
+
+因为概率必须满足
+
+$$
+0<p\leqslant1,
+$$
+
+舍去负根。
+
+最终
+
+$$
+\boxed{p=\frac23}.
+$$
+
+### 考场快速验证 [!toc]
+
+代入
+
+$$
+p=\frac23,
+$$
+
+则全部成功概率为
+
+$$
+p^3=\frac8{27}.
+$$
+
+至少成功一次的概率为
+
+$$
+1-\left(\frac13\right)^3 =\frac{26}{27}.
+$$
+
+所以
+
+$$
+P(A|B) =\frac{\frac8{27}}{\frac{26}{27}} =\frac4{13}.
+$$
+
+完全符合题意。
+
+### 同类题型推广 [!toc]
+
+如果进行 $n$ 次独立重复试验，那么
+
+$$
+P(\text{全部成功}\mid\text{至少成功一次}) =\boxed{ \frac{p^n}{1-(1-p)^n} }.
+$$
+
+对于其他常见描述：
+
+| 事件             | 概率                            |
+| -------------- | ----------------------------- |
+| 全部成功           | $p^n$                     |
+| 全部失败           | $(1-p)^n$                 |
+| 至少成功一次         | $1-(1-p)^n$               |
+| 恰好成功一次         | $np(1-p)^{n-1}$           |
+| 至少失败一次         | $1-p^n$                   |
+| 恰好成功 $k$ 次 | $\binom nkp^k(1-p)^{n-k}$ |
+
+这一类题目最关键的不是数学运算，而是把题目的自然语言正确转换成事件关系。
+
+</Solution>
+
+</Question>
+
+## 三、解答题（第 17—22 题）
+
+共 70 分。
+
+<Question id="math1-2024-analysis-17" type="essay" number={17} points={10} tags="来源:2024考研数学一, 考点:二重积分的计算">
+
+已知平面区域
+
+$$
+D=\left\{(x,y)\mid \sqrt{1-y^2}\leqslant x\leqslant1, -1\leqslant y\leqslant1 \right\}
+$$
+
+计算
+
+$$
+I=\iint_D\frac{x}{\sqrt{x^2+y^2}} \,\mathrm dx\,\mathrm dy.
+$$
+
+<Solution>
+
+**核心考点：积分区域分析、积分次序、凑微分、对称性。**
+
+### 基础知识与重要公式 [!toc]
+
+#### 知识点一：X型与Y型积分区域 [!toc]
+
+如果积分区域可以写成
+
+$$
+D=\{(x,y)\mid c\leq y\leq d, \varphi_1(y)\leq x\leq\varphi_2(y)\},
+$$
+
+则称为Y型区域，二重积分可以化为
+
+$$
+\iint_D f(x,y)\,\mathrm dx\,\mathrm dy = \int_c^d\mathrm dy \int_{\varphi_1(y)}^{\varphi_2(y)} f(x,y)\,\mathrm dx.
+$$
+
+其本质是：固定 $y$，先沿水平方向对 $x$ 积分，再对 $y$ 积分。
+
+本题已经直接给出了Y型区域，因此不需要额外转换积分次序。
+
+#### 知识点二：常见凑微分公式 [!toc]
+
+必须熟练掌握：
+
+$$
+\frac{\mathrm d}{\mathrm dx} \sqrt{x^2+a^2} =\frac{x}{\sqrt{x^2+a^2}}.
+$$
+
+因此
+
+$$
+\int\frac{x}{\sqrt{x^2+a^2}}\,\mathrm dx =\sqrt{x^2+a^2}+C.
+$$
+
+另外一个常见公式是
+
+$$
+\begin{aligned} \int\sqrt{x^2+a^2}\,\mathrm dx ={}&\frac{x}{2}\sqrt{x^2+a^2}\\ &+\frac{a^2}{2} \ln\left|x+\sqrt{x^2+a^2}\right|+C. \end{aligned}
+$$
+
+其中 $a\neq0$。
+
+### 如何找到解题突破口？ [!toc]
+
+看到被积函数
+
+$$
+\frac{x}{\sqrt{x^2+y^2}}
+$$
+
+很多同学会因为出现 $x^2+y^2$，立即想到极坐标。
+
+但本题更重要的特征是：
+
+$$
+\boxed{ \frac{x}{\sqrt{x^2+y^2}} =\frac{\partial}{\partial x} \sqrt{x^2+y^2} }
+$$
+
+而且积分区域已经给出了 $x$ 的上下限。
+
+尤其是下限
+
+$$
+x=\sqrt{1-y^2}
+$$
+
+代入根式后恰好有
+
+$$
+\sqrt{x^2+y^2}=1.
+$$
+
+**因此直接使用直角坐标、先对 $x$ 积分，是本题最自然且计算量最小的方法。**
+
+### 标准解法与完整计算 [!toc]
+
+根据积分区域，
+
+$$
+\begin{aligned} I &=\int_{-1}^{1}\mathrm dy \int_{\sqrt{1-y^2}}^1 \frac{x}{\sqrt{x^2+y^2}}\,\mathrm dx\\ &=\int_{-1}^{1} \left[\sqrt{x^2+y^2}\right] _{x=\sqrt{1-y^2}}^{x=1} \,\mathrm dy\\ &=\int_{-1}^{1} \left(\sqrt{1+y^2}-1\right)\mathrm dy. \end{aligned}
+$$
+
+由于被积函数为偶函数，
+
+$$
+I=2\int_0^1\sqrt{1+y^2}\,\mathrm dy-2.
+$$
+
+利用积分公式：
+
+$$
+\int\sqrt{1+y^2}\,\mathrm dy = \frac12 \left[ y\sqrt{1+y^2} +\ln\left(y+\sqrt{1+y^2}\right) \right]+C.
+$$
+
+代入得到
+
+$$
+\begin{aligned} I &=\left[ y\sqrt{1+y^2} +\ln\left(y+\sqrt{1+y^2}\right) \right]_0^1-2\\ &=\sqrt2+\ln(1+\sqrt2)-2. \end{aligned}
+$$
+
+所以最终答案为
+
+$$
+\boxed{ I=\sqrt2+\ln(1+\sqrt2)-2 }
+$$
+
+#### 如果忘记根式积分公式怎么办？ [!toc]
+
+可以利用分部积分现场推导。
+
+设
+
+$$
+J=\int\sqrt{1+y^2}\,\mathrm dy.
+$$
+
+分部积分：
+
+$$
+\begin{aligned} J &=y\sqrt{1+y^2} -\int\frac{y^2}{\sqrt{1+y^2}}\,\mathrm dy\\ &=y\sqrt{1+y^2} -\int\frac{1+y^2-1}{\sqrt{1+y^2}}\,\mathrm dy\\ &=y\sqrt{1+y^2}-J +\int\frac{\mathrm dy}{\sqrt{1+y^2}}. \end{aligned}
+$$
+
+因此
+
+$$
+2J=y\sqrt{1+y^2} +\ln\left(y+\sqrt{1+y^2}\right)+C.
+$$
+
+即得到前面的公式。
+
+### 第二种解法：极坐标法 [!toc]
+
+本题也可以使用极坐标，但计算更繁琐。
+
+积分区域是矩形
+
+$$
+0\leq x\leq1,\qquad -1\leq y\leq1
+$$
+
+中位于单位圆外部的部分。
+
+由于区域与被积函数均关于 $x$ 轴对称，只需计算第一象限的部分，再乘以2。
+
+令
+
+$$
+x=r\cos\theta,\qquad y=r\sin\theta,
+$$
+
+则
+
+$$
+\frac{x}{\sqrt{x^2+y^2}}=\cos\theta, \qquad \mathrm dx\,\mathrm dy=r\,\mathrm dr\,\mathrm d\theta.
+$$
+
+第一象限内，径向下限均为 $r=1$，但上限必须分段：
+
+当 $0\leq\theta\leq\frac{\pi}{4}$ 时，
+
+$$
+1\leq r\leq\frac1{\cos\theta}.
+$$
+
+当 $\frac{\pi}{4}\leq\theta\leq\frac{\pi}{2}$ 时，
+
+$$
+1\leq r\leq\frac1{\sin\theta}.
+$$
+
+于是
+
+$$
+\begin{aligned} I={}&2\int_0^{\pi/4}\mathrm d\theta \int_1^{\sec\theta}r\cos\theta\,\mathrm dr\\ &+2\int_{\pi/4}^{\pi/2}\mathrm d\theta \int_1^{\csc\theta}r\cos\theta\,\mathrm dr. \end{aligned}
+$$
+
+先对 $r$ 积分，
+
+$$
+\begin{aligned} I={}&\int_0^{\pi/4} (\sec\theta-\cos\theta)\,\mathrm d\theta\\ &+\int_{\pi/4}^{\pi/2} \left( \frac{\cos\theta}{\sin^2\theta} -\cos\theta \right)\mathrm d\theta. \end{aligned}
+$$
+
+因此
+
+$$
+\begin{aligned} I={}& [\ln(\sec\theta+\tan\theta)-\sin\theta]_0^{\pi/4}\\ &+[-\csc\theta-\sin\theta]_{\pi/4}^{\pi/2}\\ ={}&\sqrt2+\ln(1+\sqrt2)-2. \end{aligned}
+$$
+
+两种方法结果一致，但考场上显然更推荐第一种。
+
+### 常见错误与步骤分 [!toc]
+
+| 易错点                     | 正确做法                                         |
+| ----------------------- | -------------------------------------------- |
+| 出现 $x^2+y^2$ 就使用极坐标 | 先检查能否直接凑微分                                   |
+| 将积分区域误认为半圆内部            | 本题是单位圆外部的矩形区域                                |
+| 极坐标不分段                  | 上限分别由 $x=1$ 和 $y=1$ 决定               |
+| 使用极坐标忘记雅可比因子            | 面积元素为 $r\,\mathrm dr\,\mathrm d\theta$ |
+| 根式积分公式漏掉对数项             | 用分部积分重新推导                                    |
+
+如果考试中忘记了最后一个积分公式，至少要正确写出
+
+$$
+I=2\int_0^1\sqrt{1+y^2}\,\mathrm dy-2.
+$$
+
+这已经完成了二重积分的区域分析、积分次序选择和内层积分，是重要的潜在得分步骤。
+
+### 同类题通用套路 [!toc]
+
+二重积分坐标系选择的判断顺序：
+
+**本题最重要的经验：不要因为某个公式看起来适用，就忽略更加简单的直接计算方法。**
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2024-analysis-18" type="essay" number={18} points={12} tags="来源:2024考研数学一, 考点:切平面与二元函数的闭区域最值">
+
+设
+
+$$
+f(x,y)=x^3+y^3-(x+y)^2+3,
+$$
+
+曲面 $z=f(x,y)$ 在 $(1,1,1)$ 处的切平面为 $T$，$T$ 与三个坐标面所围有界区域在 $xOy$ 面的投影为 $D$。
+
+求：
+
+（1）$T$ 的方程；
+
+（2）$f(x,y)$ 在 $D$ 上的最大值和最小值。
+
+<Solution>
+
+**核心考点：偏导数、切平面方程、驻点、边界最值、对称性降维。**
+
+### 基础知识与重要公式 [!toc]
+
+#### 知识点一：切平面方程 [!toc]
+
+对于曲面
+
+$$
+z=f(x,y),
+$$
+
+若函数在 $(x_0,y_0)$ 处可微，则切平面方程为
+
+$$
+\boxed{ z-z_0=f_x(x_0,y_0)(x-x_0) +f_y(x_0,y_0)(y-y_0) }
+$$
+
+如果曲面以隐式方程
+
+$$
+F(x,y,z)=0
+$$
+
+给出，且该点附近 $F$ 连续可微、梯度不为零，则切平面方程为
+
+$$
+\begin{aligned} &F_x(x_0,y_0,z_0)(x-x_0)\\ +{}&F_y(x_0,y_0,z_0)(y-y_0)\\ +{}&F_z(x_0,y_0,z_0)(z-z_0)=0. \end{aligned}
+$$
+
+这两个公式本质上是一回事。
+
+#### 知识点二：闭区域上的最值 [!toc]
+
+二元连续函数在有界闭区域上一定能取得最大值和最小值。
+
+若函数在区域内部可微，那么内部最值点必须满足
+
+$$
+\begin{cases} f_x(x,y)=0,\\ f_y(x,y)=0. \end{cases}
+$$
+
+但是，这仅仅是内部极值的必要条件。
+
+**闭区域最值必须同时考察内部驻点、边界驻点和边界端点。**
+
+### 第一问：求切平面 [!toc]
+
+分别求偏导数：
+
+$$
+f_x=3x^2-2(x+y),
+$$
+
+$$
+f_y=3y^2-2(x+y).
+$$
+
+在点 $(1,1)$ 处，
+
+$$
+f_x(1,1)=3-4=-1,
+$$
+
+$$
+f_y(1,1)=3-4=-1.
+$$
+
+因此切平面方程为
+
+$$
+z-1=-(x-1)-(y-1).
+$$
+
+整理得
+
+$$
+\boxed{T:x+y+z=3}.
+$$
+
+### 第二问：确定积分区域 [!toc]
+
+切平面分别与三个坐标轴交于
+
+$$
+(3,0,0),\quad(0,3,0),\quad(0,0,3).
+$$
+
+与三个坐标面围成一个四面体，其在 $xOy$ 平面上的投影为
+
+$$
+\boxed{ D=\{(x,y)\mid x\geq0,\ y\geq0,\ x+y\leq3\} }.
+$$
+
+这是顶点为
+
+$$
+(0,0),\quad(3,0),\quad(0,3)
+$$
+
+的直角三角形区域。
+
+注意：这里要求的是原函数 $f(x,y)$ 在三角形区域上的最值，而不是切平面所对应函数的最值。
+
+### 标准解法：内部与边界分别讨论 [!toc]
+
+#### 第一步：求区域内部驻点 [!toc]
+
+令
+
+$$
+\begin{cases} 3x^2-2x-2y=0,\\ 3y^2-2x-2y=0. \end{cases}
+$$
+
+两式相减：
+
+$$
+3(x^2-y^2)=0.
+$$
+
+即
+
+$$
+(x-y)(x+y)=0.
+$$
+
+因为区域内部满足 $x>0,y>0$，所以
+
+$$
+x=y.
+$$
+
+代入第一个方程：
+
+$$
+3x^2-4x=0,
+$$
+
+即
+
+$$
+x(3x-4)=0.
+$$
+
+舍去不属于内部的 $x=0$，得到内部驻点
+
+$$
+\left(\frac43,\frac43\right).
+$$
+
+对应函数值为
+
+$$
+\begin{aligned} f\left(\frac43,\frac43\right) &=2\left(\frac43\right)^3 -\left(\frac83\right)^2+3\\ &=\frac{128}{27}-\frac{192}{27} +\frac{81}{27}\\ &=\frac{17}{27}. \end{aligned}
+$$
+
+#### 第二步：讨论边界 $y=0$ [!toc]
+
+此时
+
+$$
+f(x,0)=x^3-x^2+3,\qquad 0\leq x\leq3.
+$$
+
+记
+
+$$
+g(x)=x^3-x^2+3.
+$$
+
+求导：
+
+$$
+g'(x)=3x^2-2x=x(3x-2).
+$$
+
+内部驻点为
+
+$$
+x=\frac23.
+$$
+
+所以需要比较
+
+$$
+g(0)=3,
+$$
+
+$$
+g(3)=27-9+3=21,
+$$
+
+$$
+g\left(\frac23\right) =\frac8{27}-\frac49+3 =\frac{77}{27}.
+$$
+
+#### 第三步：讨论边界 $x=0$ [!toc]
+
+由于
+
+$$
+f(x,y)=f(y,x),
+$$
+
+利用对称性直接得到相同结果：
+
+$$
+f\left(0,\frac23\right)=\frac{77}{27},
+$$
+
+$$
+f(0,3)=21,\qquad f(0,0)=3.
+$$
+
+#### 第四步：讨论边界 $x+y=3$ [!toc]
+
+令
+
+$$
+y=3-x,\qquad 0\leq x\leq3.
+$$
+
+则
+
+$$
+\begin{aligned} f(x,3-x) &=x^3+(3-x)^3-9+3\\ &=9x^2-27x+21. \end{aligned}
+$$
+
+记
+
+$$
+h(x)=9x^2-27x+21.
+$$
+
+求导：
+
+$$
+h'(x)=18x-27.
+$$
+
+令其为零，得到
+
+$$
+x=\frac32,\qquad y=\frac32.
+$$
+
+对应函数值为
+
+$$
+f\left(\frac32,\frac32\right)=\frac34.
+$$
+
+#### 第五步：比较全部候选值 [!toc]
+
+| 候选点                   | 函数值         |
+| --------------------- | ----------- |
+| $(0,0)$           | $3$     |
+| $(3,0),(0,3)$     | $21$    |
+| $(2/3,0),(0,2/3)$ | $77/27$ |
+| $(3/2,3/2)$       | $3/4$   |
+| $(4/3,4/3)$       | $17/27$ |
+
+因此
+
+$$
+\boxed{f_{\max}=21}
+$$
+
+在 $(3,0)$、$(0,3)$ 处取得；
+
+$$
+\boxed{f_{\min}=\frac{17}{27}}
+$$
+
+在 $\left(\frac43,\frac43\right)$ 处取得。
+
+### 更快的解法：利用对称结构降维 [!toc]
+
+这是本题非常值得掌握的一种方法。
+
+观察到
+
+$$
+x^3+y^3=(x+y)^3-3xy(x+y).
+$$
+
+令
+
+$$
+s=x+y,\qquad p=xy.
+$$
+
+那么
+
+$$
+f=s^3-3sp-s^2+3.
+$$
+
+由于 $x,y\geq0$，且 $x+y\leq3$，所以
+
+$$
+0\leq s\leq3,
+$$
+
+$$
+0\leq p\leq\frac{s^2}{4}.
+$$
+
+对于固定的 $s$，函数关于 $p$ 单调不增。
+
+于是
+
+$$
+f\leq s^3-s^2+3,
+$$
+
+等号在 $xy=0$ 时可以取得。
+
+同时
+
+$$
+\begin{aligned} f&\geq s^3-3s\cdot\frac{s^2}{4}-s^2+3\\ &=\frac{s^3}{4}-s^2+3, \end{aligned}
+$$
+
+等号在 $x=y$ 时可以取得。
+
+问题就变成两个一元函数的最值问题。
+
+设
+
+$$
+g(s)=s^3-s^2+3.
+$$
+
+则
+
+$$
+g'(s)=s(3s-2).
+$$
+
+在 $[0,3]$ 上比较驻点与端点，得到
+
+$$
+g_{\max}=g(3)=21.
+$$
+
+再设
+
+$$
+h(s)=\frac14s^3-s^2+3.
+$$
+
+则
+
+$$
+h'(s)=\frac34s^2-2s =\frac{s(3s-8)}4.
+$$
+
+所以当
+
+$$
+s=\frac83
+$$
+
+时取得最小值
+
+$$
+h\left(\frac83\right)=\frac{17}{27}.
+$$
+
+此时必须满足 $x=y$，即
+
+$$
+x=y=\frac43.
+$$
+
+**这一方法不需要逐条讨论三条边界，也能严格证明全局最值。**
+
+### 易错点与得分策略 [!toc]
+
+最常见的错误是只计算驻点
+
+$$
+\left(\frac43,\frac43\right)
+$$
+
+就认为已经求出了最大值和最小值。实际上，本题最大值恰好在边界顶点取得。
+
+如果考试时间不足，优先写出切平面、区域 $D$、驻点方程、内部驻点与对应函数值，再列出边界上的一元函数。这些都是关键演算步骤。
+
+此外，求闭区域最值时，不一定需要计算二阶偏导数判别式。只要完整找出候选点并比较函数值即可。
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2024-analysis-19" type="essay" number={19} points={12} tags="来源:2024考研数学一, 考点:泰勒公式与不等式证明">
+
+设 $f(x)$ 二阶可导，
+
+$$
+f'(0)=f'(1),\qquad |f''(x)|\leq1.
+$$
+
+证明：
+
+（1）当 $x\in(0,1)$ 时，
+
+$$
+|f(x)-f(0)(1-x)-f(1)x| \leq\frac{x(1-x)}2.
+$$
+
+（2）
+
+$$
+\left| \int_0^1 f(x)\,\mathrm dx -\frac{f(0)+f(1)}2 \right| \leq\frac1{12}.
+$$
+
+<Solution>
+
+**核心考点：泰勒中值定理、辅助函数、放缩法、积分不等式、罗尔定理。**
+
+这是本套试卷最值得反复研究的证明题。它考查的不是复杂运算，而是如何根据结论反推出证明方法。
+
+### 首先理解题目究竟在证明什么 [!toc]
+
+连接曲线上的两个端点
+
+$$
+(0,f(0)),\qquad(1,f(1)),
+$$
+
+得到一条直线，其方程为
+
+$$
+L(x)=(1-x)f(0)+xf(1).
+$$
+
+因此第一问实际上是在估计曲线与割线之间的误差：
+
+$$
+|f(x)-L(x)|.
+$$
+
+第二问则是在估计曲线积分与割线积分之间的误差。
+
+因为
+
+$$
+\int_0^1 L(x)\,\mathrm dx =\frac{f(0)+f(1)}2,
+$$
+
+所以第二问本质上就是第一问在整个区间上的积分。
+
+这正是数值积分中**梯形公式误差估计**所涉及的数学思想。
+
+### 基础知识与重要定理 [!toc]
+
+#### 知识点一：带拉格朗日余项的泰勒公式 [!toc]
+
+若函数满足相应的二阶可导条件，则
+
+$$
+\boxed{ f(x)=f(a)+f'(a)(x-a) +\frac{f''(\xi)}2(x-a)^2 }
+$$
+
+其中 $\xi$ 位于 $a$ 与 $x$ 之间。
+
+如果题目给出了
+
+$$
+|f''(x)|\leq M,
+$$
+
+便可以直接得到泰勒余项的估计：
+
+$$
+|f(x)-f(a)-f'(a)(x-a)| \leq\frac M2(x-a)^2.
+$$
+
+这里需要的是能够控制误差的拉格朗日余项，而不是单纯的佩亚诺余项
+
+$$
+o((x-a)^2).
+$$
+
+因为题目要求在整个区间上证明具体的不等式，而不是只研究某一点附近的极限。
+
+#### 知识点二：积分绝对值不等式 [!toc]
+
+对于可积函数，
+
+$$
+\boxed{ \left|\int_a^b g(x)\,\mathrm dx\right| \leq\int_a^b|g(x)|\,\mathrm dx }
+$$
+
+这是将点态不等式转化为积分不等式的基本工具。
+
+### 如何找到第一问的突破口？ [!toc]
+
+题目存在三个明显的提示：
+
+| 题目条件或结论                    | 应联想到的方法      |
+| -------------------------- | ------------ |
+| 二阶可导                       | 二阶泰勒公式       |
+| $\vert f''(x)\vert \leq1$      | 泰勒余项估计       |
+| $f'(0)=f'(1)$          | 消去泰勒展开中的一阶导数 |
+| 出现 $f(0)$ 与 $f(1)$ | 分别在两个端点展开    |
+| 出现 $x(1-x)$            | 利用端点距离构造权重   |
+
+最关键的问题是：最终结论中没有 $f'(0)$ 或 $f'(1)$，但是题目特意告诉我们两者相等。
+
+因此自然想到分别在 $0$、$1$ 两处进行泰勒展开，然后消掉一阶导数项。
+
+### 第一问：标准泰勒公式证明 [!toc]
+
+对于任意 $x\in(0,1)$，在 $0$ 处展开：
+
+$$
+f(x)=f(0)+xf'(0) +\frac{x^2}{2}f''(\xi_1),
+$$
+
+其中
+
+$$
+0<\xi_1<x.
+$$
+
+在 $1$ 处展开：
+
+$$
+f(x)=f(1)+(x-1)f'(1) +\frac{(x-1)^2}{2}f''(\xi_2),
+$$
+
+其中
+
+$$
+x<\xi_2<1.
+$$
+
+将第一式乘以 $1-x$，第二式乘以 $x$，得到
+
+$$
+\begin{aligned} (1-x)f(x) ={}&(1-x)f(0)\\ &+x(1-x)f'(0)\\ &+\frac{x^2(1-x)}2f''(\xi_1), \end{aligned}
+$$
+
+以及
+
+$$
+\begin{aligned} xf(x) ={}&xf(1)+x(x-1)f'(1)\\ &+\frac{x(x-1)^2}{2}f''(\xi_2). \end{aligned}
+$$
+
+两式相加，由于
+
+$$
+f'(0)=f'(1),
+$$
+
+所以
+
+$$
+x(1-x)f'(0)+x(x-1)f'(1)=0.
+$$
+
+于是
+
+$$
+\begin{aligned} &f(x)-(1-x)f(0)-xf(1)\\ ={}&\frac{x^2(1-x)}2f''(\xi_1) +\frac{x(1-x)^2}2f''(\xi_2). \end{aligned}
+$$
+
+提取公因式：
+
+$$
+\begin{aligned} &f(x)-(1-x)f(0)-xf(1)\\ ={}&\frac{x(1-x)}2 \left[xf''(\xi_1)+(1-x)f''(\xi_2)\right]. \end{aligned}
+$$
+
+两边取绝对值，并利用
+
+$$
+|f''(\xi_1)|\leq1,\qquad |f''(\xi_2)|\leq1,
+$$
+
+得到
+
+$$
+\begin{aligned} &|f(x)-(1-x)f(0)-xf(1)|\\ &\leq\frac{x(1-x)}2 \left[x+(1-x)\right]\\ &=\frac{x(1-x)}2. \end{aligned}
+$$
+
+即
+
+$$
+\boxed{ |f(x)-f(0)(1-x)-f(1)x| \leq\frac{x(1-x)}2 }.
+$$
+
+第一问得证。
+
+### 为什么恰好乘以 $1-x$ 和 $x$？ [!toc]
+
+这是证明题中最重要的构造技巧。
+
+假设我们将两条泰勒展开式分别乘以 $A$、$B$，希望满足：
+
+$$
+A+B=1,
+$$
+
+使得左边相加仍然是 $f(x)$。
+
+又希望一阶导数项消去：
+
+$$
+Ax+B(x-1)=0.
+$$
+
+由第一个方程 $A=1-B$，代入第二个方程：
+
+$$
+(1-B)x+B(x-1)=0,
+$$
+
+化简得到
+
+$$
+x-B=0.
+$$
+
+所以
+
+$$
+B=x,\qquad A=1-x.
+$$
+
+因此这个看似巧妙的构造，其实完全可以通过目标反推出来。
+
+**不会构造辅助式时，不妨设未知系数，再根据需要消去的项建立方程。**
+
+### 第二问：由第一问积分 [!toc]
+
+由第一问，
+
+$$
+|f(x)-(1-x)f(0)-xf(1)| \leq\frac{x(1-x)}2.
+$$
+
+注意到
+
+$$
+\int_0^1(1-x)\,\mathrm dx=\frac12,
+$$
+
+$$
+\int_0^1x\,\mathrm dx=\frac12.
+$$
+
+于是
+
+$$
+\begin{aligned} &\left| \int_0^1 f(x)\,\mathrm dx -\frac{f(0)+f(1)}2 \right|\\ ={}&\left| \int_0^1 [f(x)-(1-x)f(0)-xf(1)] \,\mathrm dx \right|\\ \leq{}& \int_0^1 |f(x)-(1-x)f(0)-xf(1)| \,\mathrm dx\\ \leq{}& \frac12\int_0^1x(1-x)\,\mathrm dx\\ ={}&\frac12\left[ \frac{x^2}{2}-\frac{x^3}{3} \right]_0^1\\ ={}&\frac1{12}. \end{aligned}
+$$
+
+因此
+
+$$
+\boxed{ \left|\int_0^1 f(x)\,\mathrm dx -\frac{f(0)+f(1)}2\right| \leq\frac1{12} }.
+$$
+
+第二问得证。
+
+### 拓展解法：构造辅助函数，连续使用罗尔定理 [!toc]
+
+实际上，本题第一问在不使用 $f'(0)=f'(1)$ 的情况下，也可以证明。
+
+这是因为它属于更一般的线性插值误差问题。
+
+固定任意 $x\in(0,1)$，记
+
+$$
+L(t)=(1-t)f(0)+tf(1).
+$$
+
+构造辅助函数
+
+$$
+F(t)=f(t)-L(t)-At(t-1),
+$$
+
+其中选择
+
+$$
+A=\frac{f(x)-L(x)}{x(x-1)}.
+$$
+
+这样就有
+
+$$
+F(0)=F(x)=F(1)=0.
+$$
+
+连续使用两次罗尔定理，可知存在
+
+$$
+\xi\in(0,1),
+$$
+
+使得
+
+$$
+F''(\xi)=0.
+$$
+
+而
+
+$$
+F''(t)=f''(t)-2A.
+$$
+
+所以
+
+$$
+A=\frac{f''(\xi)}2.
+$$
+
+从而
+
+$$
+f(x)-L(x) =\frac{f''(\xi)}2x(x-1).
+$$
+
+取绝对值得
+
+$$
+|f(x)-L(x)| \leq\frac{x(1-x)}2.
+$$
+
+这是一条比利用端点导数相等更加一般的证明路径。
+
+#### 一般化结论 [!toc]
+
+如果在 $[a,b]$ 上满足相应的二阶可导条件，并且
+
+$$
+|f''(x)|\leq M,
+$$
+
+记端点连线为
+
+$$
+L(x)= \frac{b-x}{b-a}f(a) +\frac{x-a}{b-a}f(b),
+$$
+
+那么
+
+$$
+\boxed{ |f(x)-L(x)| \leq\frac M2(x-a)(b-x) }.
+$$
+
+进一步积分得到
+
+$$
+\boxed{ \left| \int_a^b f(x)\,\mathrm dx -\frac{b-a}{2}[f(a)+f(b)] \right| \leq\frac{M(b-a)^3}{12} }.
+$$
+
+考研不一定要求直接记住这两个结论，但必须理解其构造方法。
+
+### 考场如何尽量拿步骤分？ [!toc]
+
+如果第一问完全不会，可以先分别在 $0$、$1$ 处写出带拉格朗日余项的泰勒展开，并标明中间点所在范围。
+
+如果仍然想不到如何消去导数，**可以暂时跳过第一问，直接使用第一问给出的结论证明第二问**。
+
+题目已经给出了第一问需要证明的不等式，你可以在第二问中写“由（1）可知”，再完成积分估计。即使第一问没有完整证明，第二问的正确推导仍然具有独立得分的可能。
+
+这是考研证明题非常实用的抢分策略。
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2024-analysis-20" type="essay" number={20} points={12} tags="来源:2024考研数学一, 考点:斯托克斯公式与空间曲线积分">
+
+已知有向曲线 $L$ 为球面
+
+$$
+x^2+y^2+z^2=2x
+$$
+
+与平面
+
+$$
+2x-z-1=0
+$$
+
+的交线，从 $z$ 轴正向往 $z$ 轴负向看去为逆时针方向。
+
+计算曲线积分
+
+$$
+I=\oint_L (6xyz-yz^2)\,\mathrm dx +2x^2z\,\mathrm dy +xyz\,\mathrm dz.
+$$
+
+<Solution>
+
+**核心考点：第二类曲线积分、斯托克斯公式、曲面定向、第二类曲面积分的投影法、椭圆面积。**
+
+### 基础知识：三个重要积分公式的区别 [!toc]
+
+| 公式     | 主要适用对象      | 转化方式      |
+| ------ | ----------- | --------- |
+| 格林公式   | 平面闭曲线积分     | 曲线积分变二重积分 |
+| 斯托克斯公式 | 空间闭曲线积分     | 曲线积分变曲面积分 |
+| 高斯公式   | 闭曲面的第二类曲面积分 | 曲面积分变三重积分 |
+
+本题是三维空间中的闭合曲线，并且同时出现
+
+$$
+\mathrm dx,\quad \mathrm dy,\quad \mathrm dz,
+$$
+
+因此首先考虑斯托克斯公式。
+
+#### 斯托克斯公式 [!toc]
+
+设向量场
+
+$$
+\mathbf F=(P,Q,R),
+$$
+
+则
+
+$$
+\boxed{ \oint_L\mathbf F\cdot\mathrm d\mathbf r =\iint_\Sigma (\nabla\times\mathbf F)\cdot\mathbf n\,\mathrm dS }.
+$$
+
+其中 $L$ 是曲面 $\Sigma$ 的有向边界，两者方向符合右手法则，且向量场满足相应的连续可微条件。
+
+展开形式为
+
+$$
+\begin{aligned} &\oint_L P\,\mathrm dx+Q\,\mathrm dy+R\,\mathrm dz\\ ={}&\iint_\Sigma (R_y-Q_z)\,\mathrm dy\,\mathrm dz\\ &+(P_z-R_x)\,\mathrm dz\,\mathrm dx\\ &+(Q_x-P_y)\,\mathrm dx\,\mathrm dy. \end{aligned}
+$$
+
+#### 第二类曲面积分的投影公式 [!toc]
+
+若曲面为
+
+$$
+z=z(x,y),
+$$
+
+且取上侧，则
+
+$$
+\boxed{ \iint_\Sigma P\,\mathrm dy\,\mathrm dz +Q\,\mathrm dz\,\mathrm dx +R\,\mathrm dx\,\mathrm dy = \iint_D(-Pz_x-Qz_y+R) \,\mathrm dx\,\mathrm dy }.
+$$
+
+若取下侧，则整体变号。
+
+### 如何找到解题突破口？ [!toc]
+
+本题的球面可以整理为
+
+$$
+(x-1)^2+y^2+z^2=1.
+$$
+
+所以它是球心为 $(1,0,0)$、半径为1的球面。
+
+这个球面与平面
+
+$$
+z=2x-1
+$$
+
+相交，交线是一个圆。
+
+虽然可以对圆进行参数化，但这样会出现大量三角函数与多项式的乘积。
+
+**斯托克斯公式最大的优势，是可以选择任何以该闭曲线为边界、满足公式条件的曲面。**
+
+因此，不需要选择球面上的曲面，而应直接选择平面
+
+$$
+z=2x-1
+$$
+
+被交线围成的圆盘。
+
+这样法向量是常向量，计算大幅简化。
+
+### 标准解法：斯托克斯公式 [!toc]
+
+#### 第一步：判断曲面方向 [!toc]
+
+题目规定从 $z$ 轴正向往负向看，曲线为逆时针方向。
+
+依据右手法则，所选曲面的法向量应具有正的 $z$ 分量，即取上侧。
+
+平面
+
+$$
+z=2x-1
+$$
+
+满足
+
+$$
+z_x=2,\qquad z_y=0.
+$$
+
+因此向上的面积向量为
+
+$$
+\mathbf n\,\mathrm dS =(-2,0,1)\,\mathrm dx\,\mathrm dy.
+$$
+
+#### 第二步：计算旋度 [!toc]
+
+记
+
+$$
+P=6xyz-yz^2,
+$$
+
+$$
+Q=2x^2z,
+$$
+
+$$
+R=xyz.
+$$
+
+则
+
+$$
+R_y=xz,\qquad Q_z=2x^2,
+$$
+
+所以
+
+$$
+R_y-Q_z=xz-2x^2.
+$$
+
+同理，
+
+$$
+P_z=6xy-2yz,\qquad R_x=yz,
+$$
+
+所以
+
+$$
+P_z-R_x=6xy-3yz.
+$$
+
+最后，
+
+$$
+Q_x=4xz,\qquad P_y=6xz-z^2,
+$$
+
+所以
+
+$$
+Q_x-P_y=z^2-2xz.
+$$
+
+因此
+
+$$
+\nabla\times\mathbf F = \begin{pmatrix} xz-2x^2\\ 6xy-3yz\\ z^2-2xz \end{pmatrix}.
+$$
+
+#### 第三步：转化为二重积分 [!toc]
+
+利用投影公式，
+
+$$
+\begin{aligned} I &=\iint_D \left[-2(xz-2x^2) +(z^2-2xz)\right] \,\mathrm dx\,\mathrm dy\\ &=\iint_D (4x^2-4xz+z^2) \,\mathrm dx\,\mathrm dy\\ &=\iint_D(2x-z)^2\,\mathrm dx\,\mathrm dy. \end{aligned}
+$$
+
+由平面方程
+
+$$
+2x-z=1,
+$$
+
+立即得到
+
+$$
+\boxed{ I=\iint_D1\,\mathrm dx\,\mathrm dy }.
+$$
+
+至此，空间曲线积分就变成了平面投影区域的面积。
+
+这是整道题最巧妙、最关键的一步。
+
+#### 第四步：求投影区域 [!toc]
+
+将
+
+$$
+z=2x-1
+$$
+
+代入球体不等式
+
+$$
+x^2+y^2+z^2\leq2x.
+$$
+
+得到
+
+$$
+x^2+y^2+(2x-1)^2\leq2x.
+$$
+
+展开整理：
+
+$$
+5x^2-6x+y^2+1\leq0.
+$$
+
+配方：
+
+$$
+5\left(x-\frac35\right)^2+y^2 \leq\frac45.
+$$
+
+化为椭圆标准形式：
+
+$$
+\boxed{ \frac{\left(x-\frac35\right)^2} {\frac4{25}} +\frac{y^2}{\frac45} \leq1 }.
+$$
+
+两条半轴长度分别为
+
+$$
+a=\frac25,\qquad b=\frac2{\sqrt5}.
+$$
+
+利用椭圆面积公式
+
+$$
+S=\pi ab,
+$$
+
+得到
+
+$$
+S_D=\pi\cdot\frac25\cdot\frac2{\sqrt5} =\frac{4\pi}{5\sqrt5}.
+$$
+
+所以最终答案为
+
+$$
+\boxed{ I=\frac{4\pi}{5\sqrt5} =\frac{4\sqrt5\pi}{25} }.
+$$
+
+### 第二种解法：降维后直接使用格林公式 [!toc]
+
+因为曲线 $L$ 位于平面
+
+$$
+z=2x-1
+$$
+
+上，所以沿曲线有
+
+$$
+\mathrm dz=2\,\mathrm dx.
+$$
+
+于是
+
+$$
+\begin{aligned} I &=\oint_L (6xyz-yz^2+2xyz)\,\mathrm dx\\ &\qquad+2x^2z\,\mathrm dy\\ &=\oint_L (8xyz-yz^2)\,\mathrm dx +2x^2z\,\mathrm dy. \end{aligned}
+$$
+
+将 $z=2x-1$ 代入系数，令
+
+$$
+\widetilde P(x,y) =8xy(2x-1)-y(2x-1)^2,
+$$
+
+$$
+\widetilde Q(x,y) =2x^2(2x-1).
+$$
+
+空间曲线积分便化为投影椭圆上的平面曲线积分：
+
+$$
+I=\oint_{\partial D} \widetilde P\,\mathrm dx +\widetilde Q\,\mathrm dy.
+$$
+
+由于投影曲线方向为逆时针，使用格林公式：
+
+$$
+I=\iint_D \left( \frac{\partial\widetilde Q}{\partial x} -\frac{\partial\widetilde P}{\partial y} \right)\mathrm dx\,\mathrm dy.
+$$
+
+其中
+
+$$
+\widetilde Q_x =4x(2x-1)+4x^2 =12x^2-4x,
+$$
+
+$$
+\widetilde P_y =8x(2x-1)-(2x-1)^2 =12x^2-4x-1.
+$$
+
+因此
+
+$$
+\widetilde Q_x-\widetilde P_y=1.
+$$
+
+从而
+
+$$
+I=S_D=\frac{4\pi}{5\sqrt5}.
+$$
+
+这一方法对于忘记斯托克斯公式、但熟悉格林公式的同学很有价值。
+
+### 易错点与考场抢分 [!toc]
+
+| 易错点           | 正确处理                                          |
+| ------------- | --------------------------------------------- |
+| 选择球面进行曲面积分    | 优先选择简单的平面圆盘                                   |
+| 忽略曲线方向        | 本题取曲面上侧                                       |
+| 旋度三个分量顺序错误    | 按 $R_y-Q_z,P_z-R_x,Q_x-P_y$ 计算            |
+| 把空间圆面积当成投影面积  | 本题投影区域是椭圆                                     |
+| 平面方程代入错误      | $2x-z=1$                                  |
+| 法向量归一化后漏掉面积因子 | 可直接使用 $(-z_x,-z_y,1)\mathrm dx\mathrm dy$ |
+
+不会完成最后计算时，至少应该写出正确的斯托克斯公式、旋度和曲面的方向。若已经推导到
+
+$$
+I=\iint_D1\,\mathrm dx\,\mathrm dy,
+$$
+
+则主要的积分变换已经完成，最后只剩下解析几何计算。
+
+### 空间积分题的通用判断方法 [!toc]
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2024-analysis-21" type="essay" number={21} points={12} tags="来源:2024考研数学一, 考点:矩阵的幂与数列递推">
+
+已知数列 $\{x_n\},\{y_n\},\{z_n\}$ 满足
+
+$$
+x_0=-1,\qquad y_0=0,\qquad z_0=2,
+$$
+
+且
+
+$$
+\begin{cases} x_n=-2x_{n-1}+2z_{n-1},\\ y_n=-2y_{n-1}-2z_{n-1},\\ z_n=-6x_{n-1}-3y_{n-1}+3z_{n-1}. \end{cases}
+$$
+
+记
+
+$$
+\alpha_n= \begin{pmatrix} x_n\\y_n\\z_n \end{pmatrix}.
+$$
+
+写出满足
+
+$$
+\alpha_n=A\alpha_{n-1}
+$$
+
+的矩阵 $A$，并求
+
+$$
+A^n,\qquad x_n,y_n,z_n \quad(n=1,2,\ldots).
+$$
+
+<Solution>
+
+**核心考点：特征值、特征向量、相似对角化、矩阵高次幂、线性递推关系。**
+
+### 基础知识与重要公式 [!toc]
+
+#### 知识点一：矩阵递推 [!toc]
+
+若
+
+$$
+\alpha_n=A\alpha_{n-1},
+$$
+
+则不断递推得到
+
+$$
+\begin{aligned} \alpha_n &=A\alpha_{n-1}\\ &=A^2\alpha_{n-2}\\ &=\cdots\\ &=A^n\alpha_0. \end{aligned}
+$$
+
+因此
+
+$$
+\boxed{\alpha_n=A^n\alpha_0}.
+$$
+
+多个数列之间相互耦合的递推问题，就可以转化为矩阵乘方问题。
+
+#### 知识点二：相似对角化 [!toc]
+
+若矩阵 $A$ 存在 $n$ 个线性无关的特征向量，组成可逆矩阵
+
+$$
+P=(\xi_1,\xi_2,\ldots,\xi_n),
+$$
+
+那么
+
+$$
+P^{-1}AP=\Lambda,
+$$
+
+其中
+
+$$
+\Lambda=\operatorname{diag} (\lambda_1,\lambda_2,\ldots,\lambda_n).
+$$
+
+从而
+
+$$
+A=P\Lambda P^{-1},
+$$
+
+$$
+\boxed{A^n=P\Lambda^nP^{-1}}.
+$$
+
+而对角矩阵的幂非常简单：
+
+$$
+\Lambda^n= \operatorname{diag} (\lambda_1^n,\lambda_2^n,\ldots,\lambda_n^n).
+$$
+
+特别注意：
+
+**具有三个不同特征值的三阶矩阵一定可以相似对角化。**
+
+但能够相似对角化的矩阵，不一定具有三个不同的特征值。
+
+### 第一步：写出递推矩阵 [!toc]
+
+直接按照递推式中的系数排列：
+
+$$
+\begin{pmatrix} x_n\\y_n\\z_n \end{pmatrix} = \begin{pmatrix} -2&0&2\\ 0&-2&-2\\ -6&-3&3 \end{pmatrix} \begin{pmatrix} x_{n-1}\\y_{n-1}\\z_{n-1} \end{pmatrix}.
+$$
+
+所以
+
+$$
+\boxed{ A= \begin{pmatrix} -2&0&2\\ 0&-2&-2\\ -6&-3&3 \end{pmatrix} }.
+$$
+
+### 第二步：求矩阵的特征值 [!toc]
+
+计算特征行列式：
+
+$$
+|\lambda E-A| = \begin{vmatrix} \lambda+2&0&-2\\ 0&\lambda+2&2\\ 6&3&\lambda-3 \end{vmatrix}.
+$$
+
+按第一行展开：
+
+$$
+\begin{aligned} |\lambda E-A| &=(\lambda+2) [(\lambda+2)(\lambda-3)-6]\\ &\quad+12(\lambda+2)\\ &=(\lambda+2) [(\lambda+2)(\lambda-3)+6]\\ &=(\lambda+2)(\lambda^2-\lambda)\\ &=\lambda(\lambda-1)(\lambda+2). \end{aligned}
+$$
+
+令其为零，得到三个特征值
+
+$$
+\boxed{\lambda_1=0,\quad \lambda_2=1,\quad\lambda_3=-2}.
+$$
+
+因为三个特征值互不相同，所以 $A$ 可以相似对角化。
+
+### 第三步：求特征向量 [!toc]
+
+#### 对应 $\lambda_1=0$ [!toc]
+
+求解
+
+$$
+A\xi=0.
+$$
+
+即
+
+$$
+\begin{cases} -2u+2w=0,\\ -2v-2w=0,\\ -6u-3v+3w=0. \end{cases}
+$$
+
+由前两式，
+
+$$
+u=w,\qquad v=-w.
+$$
+
+取 $w=1$，得到
+
+$$
+\boxed{ \xi_1= \begin{pmatrix}1\\-1\\1\end{pmatrix} }.
+$$
+
+#### 对应 $\lambda_2=1$ [!toc]
+
+求解
+
+$$
+(A-E)\xi=0.
+$$
+
+由前两行得到
+
+$$
+\begin{cases} -3u+2w=0,\\ -3v-2w=0. \end{cases}
+$$
+
+取 $w=3$，得到
+
+$$
+\boxed{ \xi_2= \begin{pmatrix}2\\-2\\3\end{pmatrix} }.
+$$
+
+#### 对应 $\lambda_3=-2$ [!toc]
+
+求解
+
+$$
+(A+2E)\xi=0.
+$$
+
+得到
+
+$$
+w=0,\qquad 2u+v=0.
+$$
+
+取 $u=1$，得到
+
+$$
+\boxed{ \xi_3= \begin{pmatrix}1\\-2\\0\end{pmatrix} }.
+$$
+
+### 第四步：相似对角化并计算 $A^n$ [!toc]
+
+令
+
+$$
+P=(\xi_1,\xi_2,\xi_3) = \begin{pmatrix} 1&2&1\\ -1&-2&-2\\ 1&3&0 \end{pmatrix}.
+$$
+
+则
+
+$$
+P^{-1}AP= \begin{pmatrix} 0&0&0\\ 0&1&0\\ 0&0&-2 \end{pmatrix}.
+$$
+
+通过初等行变换或伴随矩阵公式，可以得到
+
+$$
+P^{-1}= \begin{pmatrix} 6&3&-2\\ -2&-1&1\\ -1&-1&0 \end{pmatrix}.
+$$
+
+因此，当 $n\geq1$ 时，
+
+$$
+\begin{aligned} A^n ={}& \begin{pmatrix} 1&2&1\\ -1&-2&-2\\ 1&3&0 \end{pmatrix}\\ &\cdot \begin{pmatrix} 0&0&0\\ 0&1&0\\ 0&0&(-2)^n \end{pmatrix} \begin{pmatrix} 6&3&-2\\ -2&-1&1\\ -1&-1&0 \end{pmatrix}. \end{aligned}
+$$
+
+为了减少书写量，记
+
+$$
+t=(-2)^n.
+$$
+
+矩阵乘法化简得到
+
+$$
+\boxed{ A^n= \begin{pmatrix} -4-t&-2-t&2\\ 4+2t&2+2t&-2\\ -6&-3&3 \end{pmatrix} }.
+$$
+
+即
+
+$$
+\boxed{ A^n= \begin{pmatrix} -4-(-2)^n&-2-(-2)^n&2\\ 4+2(-2)^n&2+2(-2)^n&-2\\ -6&-3&3 \end{pmatrix} }
+$$
+
+其中 $n\geq1$。
+
+### 第五步：求三个数列的通项公式 [!toc]
+
+因为
+
+$$
+\alpha_0= \begin{pmatrix} -1\\0\\2 \end{pmatrix},
+$$
+
+所以
+
+$$
+\alpha_n=A^n\alpha_0.
+$$
+
+代入：
+
+$$
+\begin{aligned} \alpha_n &= \begin{pmatrix} -4-t&-2-t&2\\ 4+2t&2+2t&-2\\ -6&-3&3 \end{pmatrix} \begin{pmatrix} -1\\0\\2 \end{pmatrix}\\ &= \begin{pmatrix} 8+t\\ -8-2t\\ 12 \end{pmatrix}. \end{aligned}
+$$
+
+所以
+
+$$
+\boxed{x_n=8+(-2)^n},
+$$
+
+$$
+\boxed{y_n=-8+(-2)^{n+1}},
+$$
+
+$$
+\boxed{z_n=12},
+$$
+
+其中
+
+$$
+n=1,2,\ldots.
+$$
+
+### 如何快速检查计算是否正确？ [!toc]
+
+令 $n=1$。
+
+由递推关系直接计算：
+
+$$
+x_1=-2(-1)+2(2)=6,
+$$
+
+$$
+y_1=-2(0)-2(2)=-4,
+$$
+
+$$
+z_1=-6(-1)-3(0)+3(2)=12.
+$$
+
+代入通项公式：
+
+$$
+x_1=8-2=6,
+$$
+
+$$
+y_1=-8+4=-4,
+$$
+
+$$
+z_1=12.
+$$
+
+完全一致。
+
+考场上求矩阵幂与数列通项，强烈建议代入 $n=1$ 检查一次，可以迅速发现符号错误。
+
+特别注意：本题通项公式只适用于 $n\geq1$，不能直接代入 $n=0$。这是因为对角矩阵中包含零特征值。
+
+### 更快的方法：凯莱—哈密顿定理与矩阵多项式 [!toc]
+
+如果不想计算三个特征向量及逆矩阵，也可以直接利用特征值求矩阵幂。
+
+由特征多项式
+
+$$
+p(\lambda)=\lambda(\lambda-1)(\lambda+2),
+$$
+
+根据凯莱—哈密顿定理，
+
+$$
+A(A-E)(A+2E)=O.
+$$
+
+因此
+
+$$
+A^3+A^2-2A=O.
+$$
+
+也就是说，任意高次幂都可以化成 $E,A,A^2$ 的线性组合。
+
+对于 $n\geq1$，可以设
+
+$$
+A^n=a_nA^2+b_nA.
+$$
+
+为什么没有单位矩阵项？因为对应零特征值时，两边都应取零。
+
+分别代入另外两个特征值 $1,-2$，得到
+
+$$
+\begin{cases} a_n+b_n=1,\\ 4a_n-2b_n=(-2)^n. \end{cases}
+$$
+
+解得
+
+$$
+a_n=\frac{2+(-2)^n}{6},
+$$
+
+$$
+b_n=\frac{4-(-2)^n}{6}.
+$$
+
+所以
+
+$$
+\boxed{ A^n= \frac{2+(-2)^n}{6}A^2 +\frac{4-(-2)^n}{6}A }.
+$$
+
+计算
+
+$$
+A^2= \begin{pmatrix} -8&-6&2\\ 12&10&-2\\ -6&-3&3 \end{pmatrix},
+$$
+
+代入即可得到前面完全相同的矩阵幂。
+
+这一方法实际上是利用特征值进行多项式插值。本题有三个不同特征值，因而可以直接这样处理；如果特征值重复且矩阵不可对角化，就不能简单地只代入不同特征值求系数。
+
+### 只求数列时的快速技巧 [!toc]
+
+如果题目只要求数列通项，而不要求具体的 $A^n$，可以将初始向量表示为特征向量的线性组合。
+
+本题有
+
+$$
+\alpha_0=-10\xi_1+4\xi_2+\xi_3.
+$$
+
+那么
+
+$$
+\begin{aligned} \alpha_n &=A^n\alpha_0\\ &=-10\cdot0^n\xi_1 +4\cdot1^n\xi_2 +(-2)^n\xi_3\\ &=4\xi_2+(-2)^n\xi_3. \end{aligned}
+$$
+
+直接得到
+
+$$
+\alpha_n= \begin{pmatrix} 8\\-8\\12 \end{pmatrix} +(-2)^n \begin{pmatrix} 1\\-2\\0 \end{pmatrix}.
+$$
+
+这能够避免完整计算逆矩阵。
+
+不过原题明确要求 $A^n$，所以本题不能只写出这个递推通项。
+
+### 常见错误与得分步骤 [!toc]
+
+| 易错点           | 正确做法                                       |
+| ------------- | ------------------------------------------ |
+| 把递推系数按列排列     | 每条递推式对应矩阵的一行                               |
+| 特征向量和特征值顺序不一致 | $P$ 的列顺序与 $\Lambda$ 对应             |
+| 把相似对角化当成正交对角化 | 一般矩阵使用 $P^{-1}$，不是 $P^{\mathrm T}$ |
+| 忽略零特征值        | 通项适用范围为 $n\geq1$                       |
+| 只求通项，不求矩阵幂    | 原题要求两部分结果                                  |
+| 高次幂符号算错       | 代入 $n=1$ 验算                            |
+
+如果不会求 $P^{-1}$，至少写出正确的
+
+$$
+A^n=P\Lambda^nP^{-1}
+$$
+
+以及 $P,\Lambda$ 的具体表达式，再尝试计算
+
+$$
+\alpha_n=A^n\alpha_0.
+$$
+
+不要因为最后的矩阵乘法困难，就放弃前面的特征值与特征向量计算。
+
+</Solution>
+
+</Question>
+
+<Question id="math1-2024-analysis-22" type="essay" number={22} points={12} tags="来源:2024考研数学一, 考点:最大次序统计量、无偏估计与均方误差">
+
+设总体 $X$ 服从 $(0,\theta)$ 上的均匀分布，$\theta>0$ 为未知参数。
+
+$X_1,X_2,\ldots,X_n$ 为来自总体 $X$ 的简单随机样本，记
+
+$$
+X_{(n)}=\max(X_1,X_2,\ldots,X_n),
+$$
+
+$$
+T_c=cX_{(n)}.
+$$
+
+（1）求 $c$，使得 $T_c$ 为 $\theta$ 的无偏估计；
+
+（2）记
+
+$$
+h(c)=E(T_c-\theta)^2,
+$$
+
+求 $c$，使得 $h(c)$ 取得最小值。
+
+<Solution>
+
+**核心考点：均匀分布、最大值的分布、数学期望、参数估计、无偏性、均方误差最优化。**
+
+### 基础知识：为什么最大值能够估计参数？ [!toc]
+
+假设总体服从
+
+$$
+U(0,10).
+$$
+
+抽取一组样本：
+
+$$
+2.3,\quad5.6,\quad8.7,\quad9.2.
+$$
+
+样本最大值为9.2。
+
+由于总体的右端点是10，随着样本数量增多，最大值通常会越来越接近10。
+
+但是样本最大值一般小于总体上界，所以直接使用最大值估计 $\theta$，会产生系统性的低估。
+
+本题第一问就是找到一个放大系数 $c$，对样本最大值进行无偏修正。
+
+第二问则要求在允许存在偏差的情况下，使总体的平均平方误差尽可能小。
+
+### 知识点一：均匀分布 [!toc]
+
+若
+
+$$
+X\sim U(a,b),
+$$
+
+则概率密度为
+
+$$
+f_X(x)= \begin{cases} \dfrac1{b-a},&a<x<b,\\ 0,&\text{其他}. \end{cases}
+$$
+
+数学期望与方差为
+
+$$
+E(X)=\frac{a+b}{2},
+$$
+
+$$
+D(X)=\frac{(b-a)^2}{12}.
+$$
+
+本题中
+
+$$
+X\sim U(0,\theta),
+$$
+
+所以
+
+$$
+f_X(x)= \begin{cases} \dfrac1\theta,&0<x<\theta,\\ 0,&\text{其他}. \end{cases}
+$$
+
+对应分布函数为
+
+$$
+F_X(x)= \begin{cases} 0,&x\leq0,\\ \dfrac{x}{\theta},&0<x<\theta,\\ 1,&x\geq\theta. \end{cases}
+$$
+
+### 知识点二：最大值与最小值的分布 [!toc]
+
+设 $X_1,\ldots,X_n$ 独立同分布，分布函数均为 $F(x)$。
+
+记
+
+$$
+M=\max(X_1,\ldots,X_n).
+$$
+
+最大值不超过 $x$，等价于所有样本均不超过 $x$，因此
+
+$$
+\begin{aligned} F_M(x) &=P(M\leq x)\\ &=P(X_1\leq x,\ldots,X_n\leq x)\\ &=[F(x)]^n. \end{aligned}
+$$
+
+所以
+
+$$
+\boxed{F_M(x)=[F(x)]^n}.
+$$
+
+若总体是连续型随机变量，概率密度为 $f(x)$，则
+
+$$
+\boxed{f_M(x)=n[F(x)]^{n-1}f(x)}.
+$$
+
+同理，若
+
+$$
+m=\min(X_1,\ldots,X_n),
+$$
+
+则
+
+$$
+\boxed{F_m(x)=1-[1-F(x)]^n},
+$$
+
+$$
+\boxed{f_m(x)=n[1-F(x)]^{n-1}f(x)}.
+$$
+
+这两个公式都依赖样本之间的独立性。
+
+### 第一步：求样本最大值的分布 [!toc]
+
+令
+
+$$
+M=X_{(n)}.
+$$
+
+因为是简单随机样本，具有独立同分布性质，所以
+
+$$
+F_M(x)=[F_X(x)]^n.
+$$
+
+因此
+
+$$
+F_M(x)= \begin{cases} 0,&x\leq0,\\ \left(\dfrac{x}{\theta}\right)^n, &0<x<\theta,\\ 1,&x\geq\theta. \end{cases}
+$$
+
+求导得到概率密度：
+
+$$
+\boxed{ f_M(x)= \begin{cases} \dfrac{nx^{n-1}}{\theta^n}, &0<x<\theta,\\ 0,&\text{其他}. \end{cases} }
+$$
+
+这一步是两问共同的基础。
+
+### 第一问：求无偏估计 [!toc]
+
+无偏估计的定义是
+
+$$
+\boxed{E(\hat\theta)=\theta}.
+$$
+
+本题估计量为
+
+$$
+T_c=cM.
+$$
+
+所以只需求出 $E(M)$。
+
+根据数学期望公式：
+
+$$
+\begin{aligned} E(M) &=\int_0^\theta x\cdot\frac{nx^{n-1}}{\theta^n} \,\mathrm dx\\ &=\frac n{\theta^n} \int_0^\theta x^n\,\mathrm dx\\ &=\frac n{\theta^n} \frac{\theta^{n+1}}{n+1}\\ &=\frac n{n+1}\theta. \end{aligned}
+$$
+
+从而
+
+$$
+E(T_c)=cE(M) =\frac{cn}{n+1}\theta.
+$$
+
+要求无偏，必须满足
+
+$$
+\frac{cn}{n+1}\theta=\theta.
+$$
+
+由于 $\theta>0$，得到
+
+$$
+\boxed{c=\frac{n+1}{n}}.
+$$
+
+即无偏估计量为
+
+$$
+\boxed{ T=\frac{n+1}{n}X_{(n)} }.
+$$
+
+### 第二问：使均方误差最小 [!toc]
+
+#### 什么是均方误差？ [!toc]
+
+均方误差（MSE）定义为
+
+$$
+\operatorname{MSE}(\hat\theta) =E[(\hat\theta-\theta)^2].
+$$
+
+一个估计量的均方误差同时包含随机波动和系统偏差。
+
+重要公式：
+
+$$
+\boxed{ \operatorname{MSE}(\hat\theta) =D(\hat\theta) +[E(\hat\theta)-\theta]^2 }.
+$$
+
+因此，无偏估计不一定具有最小的均方误差。
+
+#### 计算二阶矩 [!toc]
+
+为了求
+
+$$
+E[(cM-\theta)^2],
+$$
+
+需要计算 $E(M^2)$。
+
+由概率密度公式，
+
+$$
+\begin{aligned} E(M^2) &=\int_0^\theta x^2\frac{nx^{n-1}}{\theta^n} \,\mathrm dx\\ &=\frac n{\theta^n} \int_0^\theta x^{n+1}\,\mathrm dx\\ &=\frac n{\theta^n} \frac{\theta^{n+2}}{n+2}\\ &=\frac n{n+2}\theta^2. \end{aligned}
+$$
+
+因此
+
+$$
+\boxed{E(M^2)=\frac n{n+2}\theta^2}.
+$$
+
+#### 展开均方误差 [!toc]
+
+$$
+\begin{aligned} h(c) &=E[(cM-\theta)^2]\\ &=c^2E(M^2)-2c\theta E(M)+\theta^2\\ &=\frac{n\theta^2}{n+2}c^2 -\frac{2n\theta^2}{n+1}c+\theta^2. \end{aligned}
+$$
+
+即
+
+$$
+h(c)=\theta^2 \left( \frac n{n+2}c^2 -\frac{2n}{n+1}c+1 \right).
+$$
+
+这是关于 $c$ 的开口向上的二次函数。
+
+求导：
+
+$$
+h'(c)=\theta^2 \left( \frac{2n}{n+2}c-\frac{2n}{n+1} \right).
+$$
+
+令
+
+$$
+h'(c)=0,
+$$
+
+得到
+
+$$
+\frac{c}{n+2}=\frac1{n+1}.
+$$
+
+所以
+
+$$
+\boxed{c=\frac{n+2}{n+1}}.
+$$
+
+又因为
+
+$$
+h''(c)=\frac{2n\theta^2}{n+2}>0,
+$$
+
+故该点为全局最小值点。
+
+最终答案：
+
+$$
+\boxed{ c_{\mathrm{MSE}}=\frac{n+2}{n+1} }.
+$$
+
+### 快速解法：直接使用二次函数顶点公式 [!toc]
+
+对于任意具有有限二阶矩、且 $E(M^2)>0$ 的统计量 $M$，考虑
+
+$$
+h(c)=E[(cM-\theta)^2].
+$$
+
+展开：
+
+$$
+h(c)=c^2E(M^2)-2c\theta E(M)+\theta^2.
+$$
+
+根据二次函数顶点公式，
+
+$$
+\boxed{ c_{\min} =\frac{\theta E(M)}{E(M^2)} }.
+$$
+
+本题直接代入：
+
+$$
+\begin{aligned} c_{\min} &=\frac{\theta\cdot\frac n{n+1}\theta} {\frac n{n+2}\theta^2}\\ &=\frac{n+2}{n+1}. \end{aligned}
+$$
+
+与此同时，无偏估计的系数满足
+
+$$
+\boxed{ c_{\mathrm{unbiased}} =\frac{\theta}{E(M)} }.
+$$
+
+这两个公式可以推广至其他形如 $cT$ 的参数估计问题，但要检查最终系数是否仍然含有未知参数。
+
+### 深入理解：为什么两问答案不同？ [!toc]
+
+本题两个系数分别为
+
+$$
+c_1=\frac{n+1}{n}=1+\frac1n,
+$$
+
+$$
+c_2=\frac{n+2}{n+1}=1+\frac1{n+1}.
+$$
+
+显然
+
+$$
+c_1>c_2>1.
+$$
+
+也就是说，使均方误差最小的系数，比无偏修正的系数稍小。
+
+对于第二问得到的估计量，
+
+$$
+\begin{aligned} E(T_{c_2}) &=\frac{n+2}{n+1} \cdot\frac n{n+1}\theta\\ &=\frac{n(n+2)}{(n+1)^2}\theta\\ &=\left(1-\frac1{(n+1)^2}\right)\theta. \end{aligned}
+$$
+
+因此它存在负偏差：
+
+$$
+\operatorname{Bias}(T_{c_2}) =-\frac{\theta}{(n+1)^2}.
+$$
+
+但它的均方误差更小。
+
+进一步计算可得
+
+$$
+D(M) =E(M^2)-[E(M)]^2 =\frac{n\theta^2}{(n+1)^2(n+2)}.
+$$
+
+三种估计方式的比较如下：
+
+| 估计方式     | 估计量                     | 均方误差                                |
+| -------- | ----------------------- | ----------------------------------- |
+| 直接使用最大值  | $M$                 | $\dfrac{2\theta^2}{(n+1)(n+2)}$ |
+| 无偏估计     | $\dfrac{n+1}{n}M$   | $\dfrac{\theta^2}{n(n+2)}$      |
+| 最小均方误差估计 | $\dfrac{n+2}{n+1}M$ | $\dfrac{\theta^2}{(n+1)^2}$     |
+
+这道题体现了统计学中一个非常重要的思想：
+
+**估计量没有偏差，不代表它的总体估计效果一定最好。有时允许少量偏差，可以降低方差，从而减少整体误差。**
+
+### 同类题通用公式 [!toc]
+
+对于均匀分布
+
+$$
+X_i\sim U(0,\theta)
+$$
+
+的独立同分布样本，最大值 $M$ 的任意非负整数阶矩均为
+
+$$
+\boxed{ E(M^k)=\frac{n}{n+k}\theta^k }.
+$$
+
+推导如下：
+
+$$
+\begin{aligned} E(M^k) &=\frac n{\theta^n} \int_0^\theta x^{n+k-1}\,\mathrm dx\\ &=\frac n{n+k}\theta^k. \end{aligned}
+$$
+
+因此只需要令 $k=1,2$，便可以快速得到本题所需要的一阶矩和二阶矩。
+
+#### 参数估计题的通用解题流程 [!toc]
+
+### 常见错误与步骤分 [!toc]
+
+最重要的错误是将样本最大值的分布误认为均匀分布。
+
+虽然每个 $X_i$ 都服从均匀分布，但是
+
+$$
+\max(X_1,\ldots,X_n)
+$$
+
+一般并不服从均匀分布。
+
+其次，要区分
+
+$$
+E(M^2)
+$$
+
+与
+
+$$
+[E(M)]^2.
+$$
+
+两者只有在随机变量几乎处处为常数等特殊情况下才会相等。
+
+如果考试时不会完成第二问，务必先求出最大值的分布函数、密度函数和一阶矩。这样通常就能完成第一问。再写出二阶矩与均方误差的展开式，尽可能取得第二问的过程分。
+
+</Solution>
+
+</Question>
+
+## 四、答案速查与考点分布
+
+<Accordions>
+
+<Accordion title="客观题考点与答案速览">
+
+
+| 题号 | 核心考点           | 答案                              | 复习优先级 |
+| -- | -------------- | ------------------------------- | ----- |
+| 1  | 变上限积分、奇偶性      | C                               | ★★★   |
+| 2  | 第二类曲面积分、投影法    | A                               | ★★★   |
+| 3  | 幂级数展开与求和       | A                               | ★★★   |
+| 4  | 极限、连续、可导的关系    | B                               | ★★★   |
+| 5  | 矩阵的秩、方程组的几何意义  | B                               | ★★★   |
+| 6  | 向量组线性相关        | D                               | ★★★   |
+| 7  | 特征值、特征向量、矩阵的迹  | A                               | ★★★   |
+| 8  | 正态分布、随机变量线性组合  | B                               | ★★★   |
+| 9  | 条件分布、数学期望、协方差  | D                               | ★★★   |
+| 10 | 指数分布、随机变量函数的分布 | D                               | ★★★   |
+| 11 | 幂指函数极限         | $6$                         | ★★★   |
+| 12 | 多元复合函数求二阶导数    | $5$                         | ★★★   |
+| 13 | 傅里叶余弦级数        | $-\dfrac1\pi$               | ★★    |
+| 14 | 一阶微分方程、变量代换    | $\arctan(x+y)-y=\dfrac\pi4$ | ★★★   |
+| 15 | 二次型、半正定、柯西不等式  | $a\geq 0$                   | ★★★   |
+| 16 | 独立重复试验、条件概率    | $\dfrac23$                  | ★★★   |
+
+这里的星级是根据知识点的通用性、历年题型的重复性和考前提分价值给出的复习建议，并非对所有历年试卷进行统计后得到的精确考频。
+
+2024 年客观题的知识结构为：
+
+| 科目       | 对应题号      | 分值  |
+| -------- | --------- | --- |
+| 高等数学     | 1—4、11—14 | 40分 |
+| 线性代数     | 5—7、15    | 20分 |
+| 概率论与数理统计 | 8—10、16   | 20分 |
+| 合计       | 16题       | 80分 |
+
+这一年的客观题尤其重视基础概念的准确理解、公式的适用条件，以及能否识别题目背后隐藏的常规数学结构。不少题目看起来比较陌生，但找到突破口以后，实际计算量并不大。
+
+</Accordion>
+
+<Accordion title="解答题考点总览">
+
+| 题号 | 所属章节     | 核心考点            | 主观难度 | 复习优先级 |
+| -- | -------- | --------------- | ---- | ----- |
+| 17 | 二重积分     | 积分区域、直角坐标、极坐标   | 简单   | ★★★★★ |
+| 18 | 多元函数微分学  | 切平面、闭区域最值       | 中等   | ★★★★★ |
+| 19 | 一元函数微分学  | 中值定理、不等式证明、辅助函数 | 较难   | ★★★★★ |
+| 20 | 曲线与曲面积分  | 斯托克斯公式、投影法      | 中等偏难 | ★★★★★ |
+| 21 | 线性代数     | 相似对角化、矩阵的幂、数列递推 | 中等   | ★★★★★ |
+| 22 | 概率论与数理统计 | 次序统计量、无偏估计、均方误差 | 中等   | ★★★★★ |
+
+从这套试卷来看，解答题非常强调**基础知识之间的综合运用，以及选择恰当方法减少计算量的能力**。特别是第17题、第20题和第21题，方法选择正确能够节省大量时间。
+
+</Accordion>
+
+</Accordions>
+
+## 五、客观题复习总结
+
+### 2024年客观题背后的通用解题套路
+
+以上16道题虽然涉及多个章节，但其解题思路可以归纳为以下几类。
+
+#### 1. 看到题目特征，立即想到对应方法
+
+| 题目特征                  | 第一反应             | 对应真题 |
+| --------------------- | ---------------- | ---- |
+| 从0开始的变上限积分            | 被积函数奇偶性反转        | 第1题  |
+| 第二类曲面积分的上侧            | 向上法向量、投影公式       | 第2题  |
+| 幂级数系数乘 $n$        | 逐项求导             | 第3题  |
+| 幂级数取偶数项               | $F(x)+F(-x)$ | 第3题  |
+| 函数仅有定义，没有说连续          | 检查单点函数值          | 第4题  |
+| 三个平面具有公共交线            | 方程组有一个自由变量       | 第5题  |
+| 三个向量相关，任意两个无关         | 秩为2，线性表示         | 第6题  |
+| $A\alpha=k\alpha$ | 特征值与特征向量         | 第7题  |
+| 两个正态分布的概率相等           | 标准化、比较参数         | 第8题  |
+| 已知条件均匀分布              | 条件密度或条件期望        | 第9题  |
+| 独立同分布且出现绝对值           | 对称性、尾概率          | 第10题 |
+| 幂指函数减1                | 转化为 $e^u-1$  | 第11题 |
+| 复合函数二阶求导              | 先判断内层一阶导数是否为0    | 第12题 |
+| 半区间余弦级数               | 偶延拓系数公式          | 第13题 |
+| 微分方程出现 $x+y$      | 令 $u=x+y$    | 第14题 |
+| 不等式对任意向量成立            | 特殊向量、二次型、柯西不等式   | 第15题 |
+| 至少成功一次                | 对立事件             | 第16题 |
+
+真正熟练以后，读完题目就应该能够大致判断采用什么方法，而不是从众多公式中漫无目的地尝试。
+
+#### 2. 选择题最实用的五种速解方法
+
+| 方法     | 本卷实例      | 适用情况             |
+| ------ | --------- | ---------------- |
+| 特殊值法   | 第6、7题     | 条件具有任意性，选项为一般性结论 |
+| 反例法    | 第4题       | 判断充分条件、必要条件、命题正误 |
+| 符号排除法  | 第2、3、8、9题 | 选项包含正负号、大小关系     |
+| 几何转化法  | 第5题       | 矩阵秩、方程组、向量空间     |
+| 公式结构识别 | 第1、7、8题   | 题目条件与某个定理形式高度一致  |
+
+需要注意，特殊值法可以非常有效地排除错误选项，但某个特殊例子成立通常不能证明一个一般命题成立。对于填空题中的参数范围，也要检查必要性与充分性，例如第15题。
+
+### 考前必须彻底分清的易混概念
+
+#### 高等数学
+
+| 易混概念        | 正确理解           |
+| ----------- | -------------- |
+| 函数极限存在与连续   | 连续还要求极限等于该点函数值 |
+| 可导与导数连续     | 可导不保证导数连续      |
+| 奇函数的变上限积分   | 从0开始积分得到偶函数    |
+| 周期函数与其原函数   | 原函数不一定具有周期性    |
+| 第一类与第二类曲面积分 | 第二类积分具有方向性     |
+| 等价无穷小与泰勒展开  | 加减抵消时通常需要更高阶展开 |
+| 偏导数与复合函数导数  | 复合函数求导必须使用链式法则 |
+
+#### 线性代数
+
+| 易混概念           | 正确理解                 |
+| -------------- | -------------------- |
+| 向量组相关与其中两个向量相关 | 前者不一定推出后者            |
+| 系数矩阵与增广矩阵的秩    | 两秩相等是方程组有解的条件        |
+| 矩阵的迹与矩阵的秩      | 一般没有相等关系，幂等矩阵等特殊情况例外 |
+| 特征值0与矩阵秩       | 0的几何重数等于零空间维数        |
+| 正定与半正定         | 正定不允许非零向量使二次型为0      |
+| 正定与矩阵可逆        | 正定矩阵必可逆，但可逆矩阵不一定正定   |
+
+#### 概率论与数理统计
+
+| 易混概念       | 正确理解                   |
+| ---------- | ---------------------- |
+| 独立与不相关     | 独立且二阶矩存在可推出不相关，反之一般不成立 |
+| 方差与标准差     | 标准差是方差的平方根             |
+| 联合密度与条件密度  | 二者相差相应的边缘密度因子          |
+| 同分布与独立     | 是两个不同的概念               |
+| 期望方差相同与同分布 | 期望方差相同不能保证同分布          |
+| 至少一次与恰好一次  | 至少一次包含所有成功次数大于等于1的情况   |
+| 条件概率与联合概率  | 条件概率需要除以条件事件概率         |
+
+### 考纲常规题型与考前复习优先级
+
+结合本卷知识分布、这些知识点在历年数学一中的常见出题形式，以及考前复习的投入产出比，可以按照下面的顺序复习。
+
+这里的优先级属于定性复习建议，并非逐年统计得出的精确出现次数。
+
+| 优先级 | 知识模块           | 本卷对应题目 |
+| --- | -------------- | ------ |
+| S   | 极限、等价无穷小、泰勒展开  | 11     |
+| S   | 连续、可导、导数概念     | 4      |
+| S   | 多元复合函数求导       | 12     |
+| S   | 线性相关、矩阵秩、线性方程组 | 5、6    |
+| S   | 特征值、特征向量       | 7      |
+| S   | 正态分布、期望、方差、协方差 | 8、9    |
+| S   | 条件概率、独立重复试验    | 16     |
+| A   | 变上限积分与奇偶性      | 1      |
+| A   | 幂级数与和函数        | 3      |
+| A   | 第二类曲面积分        | 2      |
+| A   | 指数分布及随机变量函数的分布 | 10     |
+| A   | 一阶微分方程         | 14     |
+| A   | 二次型与矩阵不等式      | 15     |
+| B   | 傅里叶级数          | 13     |
+
+S表示优先确保掌握的基础和通用能力，A表示需要进行专项复习的重要考点，B表示相对独立的专题。B级不代表可以放弃，尤其是傅里叶级数这种公式相对固定的题型，考前仍然值得复习。
+
+特别是第4、5、6、7、12、15题，计算量不算大，却很容易因为概念、条件或公式记忆不准确而失去全部5分。这类题是考前查漏补缺的重要对象。
+
+### 考前核心公式速记表
+
+#### 高等数学公式
+
+| 知识点      | 核心公式                                                                                      |
+| -------- | ----------------------------------------------------------------------------------------- |
+| 变上限积分求导  | $\dfrac{\mathrm d}{\mathrm dx}\int_0^{u(x)}f(t)\,\mathrm dt=f(u(x))u'(x)$            |
+| 导数定义     | $f'(x_0)=\lim\limits_{h\to0}\dfrac{f(x_0+h)-f(x_0)}h$                                |
+| 曲面积分上侧投影 | $-Pz_x-Qz_y+R$                                                                        |
+| 对数级数     | $\ln(1+x)=\sum\limits_{n=1}^\infty\dfrac{(-1)^{n-1}x^n}{n}$                          |
+| 幂级数偶数项   | $\dfrac{F(x)+F(-x)}2$                                                                 |
+| 幂指函数转换   | $u^v=e^{v\ln u}$                                                                      |
+| 半区间余弦系数  | $a_n=\dfrac2l\int_0^l f(x)\cos\dfrac{n\pi x}{l}\,\mathrm dx$                         |
+| 一阶线性方程   | $y=e^{-\int P\,\mathrm dx}\left(\int Qe^{\int P\,\mathrm dx}\,\mathrm dx+C\right)$ |
+
+其中级数、求导和积分公式均应在相应的收敛性、连续性、可导性条件下使用。
+
+#### 线性代数公式
+
+| 知识点           | 核心公式                                                  |
+| ------------- | ----------------------------------------------------- |
+| 方程组有解         | $r(A)=r(A,b)$                                     |
+| 齐次方程组基础解系向量个数 | $n-r(A)$                                          |
+| 特征值定义         | $A\alpha=\lambda\alpha,\ \alpha\ne0$              |
+| 特征值与迹         | $\operatorname{tr}(A)=\sum\limits_i\lambda_i$     |
+| 特征值与行列式       | $\det A=\prod\limits_i\lambda_i$                  |
+| 矩阵幂的迹         | $\operatorname{tr}(A^k)=\sum\limits_i\lambda_i^k$ |
+| 实对称矩阵正交对角化    | $Q^{\mathrm T}AQ=\Lambda$                         |
+| 二次型正定         | $x^{\mathrm T}Ax>0,\ x\ne0$                       |
+
+#### 概率论公式
+
+| 知识点     | 核心公式                                                      |
+| ------- | --------------------------------------------------------- |
+| 条件概率    | $P(A\mid B)=\dfrac{P(AB)}{P(B)}$                         |
+| 条件密度    | $f_{Y\mid X}(y\mid x)=\dfrac{f(x,y)}{f_X(x)}$              |
+| 数学期望    | $E[g(X)]=\int g(x)f_X(x)\,\mathrm dx$                |
+| 方差      | $D(X)=E(X^2)-[E(X)]^2$                                |
+| 协方差     | $\operatorname{Cov}(X,Y)=E(XY)-E(X)E(Y)$              |
+| 线性组合方差  | $D(aX+bY)=a^2D(X)+b^2D(Y)+2ab\operatorname{Cov}(X,Y)$ |
+| 正态分布标准化 | $Z=\dfrac{X-\mu}{\sigma}$                             |
+| 全期望公式   | $E(Y)=E[E(Y\mid X)]$                                     |
+| 指数分布尾概率 | $P(X>x)=e^{-\lambda x},\ x\geqslant0$                 |
+| 二项分布    | $P(X=k)=\binom nkp^k(1-p)^{n-k}$                      |
+
+### 考场时间分配与最后几天的提分建议
+
+2024年数学一客观题共16题、80分，占整张试卷150分的约53.3%。因此，稳定提高客观题正确率，对总分影响非常明显。
+
+#### 1. 客观题时间分配
+
+| 部分          | 建议时间    |
+| ----------- | ------- |
+| 第1—4题：高数选择  | 15—20分钟 |
+| 第5—7题：线代选择  | 10—12分钟 |
+| 第8—10题：概率选择 | 10—15分钟 |
+| 第11—16题：填空题 | 20—25分钟 |
+| 合计          | 55—72分钟 |
+
+这只是考场时间预算，可根据个人熟练程度调整，不需要为了满足单题时间而打断已经接近完成的计算。
+
+#### 2. 两轮做题策略
+
+第一轮优先完成突破口明确的题目。例如本卷第1、2、5、6、7、8、11、12、16题。掌握相应公式以后，这九道题共计45分，通常不需要特别复杂的计算。
+
+第二轮再处理计算稍多或暂时没有思路的题目，例如第3、9、10、13、14、15题，并检查第4题这类容易遗漏定理条件的概念题。
+
+选择题如果计算长时间没有进展，可以尝试特殊值、符号判断和选项反推；填空题则优先检查是否选错了方法。
+
+#### 3. 最后几天的复习检查清单
+
+- 不看答案，能够独立判断第1题两种积分函数的奇偶性。
+- 能够默写第二类曲面积分的上侧投影公式。
+- 能够使用泰勒展开以及幂级数奇偶项分离技巧。
+- 能够为第4题的三个错误选项分别构造反例。
+- 能够从平面公共交集判断系数矩阵和增广矩阵的秩。
+- 能够处理三个向量相关、任意两个无关的题型。
+- 能够利用特征值直接计算矩阵高次幂的迹。
+- 能够正确计算正态随机变量线性组合的均值和方差。
+- 能够从条件密度求联合密度，并计算协方差。
+- 能够使用尾概率求指数随机变量函数的分布。
+- 能够快速处理幂指函数极限。
+- 能够正确计算多元复合函数的二阶导数。
+- 能够默写傅里叶正弦、余弦级数的系数公式。
+- 能够识别并求解特殊形式的一阶微分方程。
+- 能够区分二次型正定、半正定及其判别条件。
+- 能够独立处理二项分布和条件概率问题。
+
+### 最终答案汇总
+
+**选择题：**
+
+| 题号 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| -- | - | - | - | - | - | - | - | - | - | -- |
+| 答案 | C | A | A | B | B | D | A | B | D | D  |
+
+**填空题：**
+
+| 题号 | 答案                              |
+| -- | ------------------------------- |
+| 11 | $6$                         |
+| 12 | $5$                         |
+| 13 | $-\dfrac1\pi$               |
+| 14 | $\arctan(x+y)-y=\dfrac\pi4$ |
+| 15 | $a\geqslant0$               |
+| 16 | $\dfrac23$                  |
+
+**完整性与资料说明：** 本次已覆盖2024年数学一全部10道选择题、6道填空题，无遗漏，答案也已与公开参考答案核对。你提供的文件为题目版，因此解析部分采用独立推导，并参考了公开解析。第1、2、7题在不同公开版本中存在个别选项或条件的文字差异，正文中已分别说明，不影响正确答案。
+
+**这套试卷最值得吸收的经验是：考研数学的客观题不仅考计算能力，更考查能否准确识别数学结构，以及是否真正理解公式和定理的使用条件。**
+
+考前不要仅仅把这些题重新计算一遍。更有效的方式是遮住解析，重新阅读每道题的条件，尝试在30秒内说出它的核心考点、第一步应该做什么、为什么使用这种方法，以及最容易出现的错误。
+
+如果能做到这一点，就说明你掌握的不只是2024年的16道题，而是这16道题背后可以反复迁移使用的一系列解题方法。
+
+## 六、解答题复习总结
+
+### 2024年数学一解答题最终答案汇总
+
+| 题号    | 分值 | 最终答案                                                    |
+| ----- | -- | ------------------------------------------------------- |
+| 17    | 10 | $\sqrt2+\ln(1+\sqrt2)-2$                            |
+| 18（1） | —  | $x+y+z=3$                                           |
+| 18（2） | —  | 最大值 $21$，最小值 $17/27$                            |
+| 19（1） | —  | 误差不超过 $x(1-x)/2$                                    |
+| 19（2） | —  | 积分误差不超过 $1/12$                                      |
+| 20    | 12 | $\dfrac{4\sqrt5\pi}{25}$                            |
+| 21    | 12 | $x_n=8+(-2)^n$，$y_n=-8+(-2)^{n+1}$，$z_n=12$ |
+| 22（1） | —  | $c=\dfrac{n+1}{n}$                                  |
+| 22（2） | —  | $c=\dfrac{n+2}{n+1}$                                |
+
+第18、19、22题各12分，第17—22题合计70分。
+
+第21题的矩阵幂单独记忆：
+
+$$
+\boxed{ A^n= \begin{pmatrix} -4-(-2)^n&-2-(-2)^n&2\\ 4+2(-2)^n&2+2(-2)^n&-2\\ -6&-3&3 \end{pmatrix} }
+$$
+
+其中 $n\geq1$。
+
+以上题目条件、分值和计算结果也已与公开的2024年数学一试题及参考解析PDF第8—12页进行交叉核对，结果一致。
+
+### 结合历年真题总结高频命题规律
+
+对照 2021—2026 年真题，可以发现这几类题具有很强的可迁移性。
+
+以下考点的重要程度是根据这些年份的题目分布及知识点通用性做出的定性判断，并非完整历年考频统计。
+
+#### 高频考点一：二重积分与坐标系选择
+
+重要程度：★★★★★
+
+看到
+
+$$
+x^2+y^2
+$$
+
+不代表一定使用极坐标。
+
+真正决定计算方法的是被积函数与积分区域是否能够相互配合。
+
+| 题目特征                 | 优先方法   |
+| -------------------- | ------ |
+| 分子是根号内部的导数           | 凑微分    |
+| 圆形或圆环形区域             | 极坐标    |
+| 被积函数关于某变量为奇函数        | 对称性    |
+| 积分限复杂、内层积分困难         | 交换积分次序 |
+| 出现 $x+y,x-y$ 的组合 | 考虑变量替换 |
+
+2024年第17题就是典型的“直角坐标比极坐标更简单”。
+
+#### 高频考点二：多元函数最值
+
+重要程度：★★★★★
+
+必须区分四类问题。
+
+| 题型     | 对应方法           |
+| ------ | -------------- |
+| 无条件极值  | 驻点与二阶偏导判别法     |
+| 条件极值   | 拉格朗日乘数法或直接代入   |
+| 闭区域最值  | 内部驻点、边界、顶点综合比较 |
+| 对称结构最值 | 换元、不等式、降维      |
+
+2021年第19题考查空间曲线上的条件最值，2024年第18题考查闭区域最值，2026年第17题考查无条件极值。
+
+因此，不能只会机械使用二阶偏导判别式，必须先识别题型。
+
+#### 高频考点三：中值定理与证明题
+
+重要程度：★★★★★
+
+| 结论中的特征      | 优先联想到          |
+| ----------- | -------------- |
+| 两个函数值之差     | 拉格朗日中值定理       |
+| 存在某点使导数等于零  | 罗尔定理           |
+| 两组函数值变化量之比  | 柯西中值定理         |
+| 已知高阶导数或其界限  | 泰勒公式           |
+| 结论包含积分误差    | 积分中值定理或积分放缩    |
+| 存在某点使二阶导数为零 | 两次罗尔定理         |
+| 函数的凹凸性      | 一阶导数单调性、二阶导数符号 |
+
+2022年第20题、2024年第19题、2025年第19题及2026年第20题都说明，证明题的核心是理解定理的适用条件并构造合适的函数，而不是背诵固定题目。
+
+#### 高频考点四：格林、斯托克斯、高斯公式
+
+重要程度：★★★★★
+
+数学一尤其需要熟练掌握空间积分。
+
+三大公式可以统一理解为：利用区域与边界之间的关系，把难算的积分转化为更容易计算的积分。
+
+考场上首先判断：
+
+$$
+\boxed{ \begin{array}{c} \text{平面闭曲线}\longrightarrow\text{格林公式}\\[4pt] \text{空间闭曲线}\longrightarrow\text{斯托克斯公式}\\[4pt] \text{空间闭曲面}\longrightarrow\text{高斯公式} \end{array} }
+$$
+
+其中，斯托克斯公式中选择简单曲面、高斯公式中补齐曲面、格林公式中补齐曲线，都是必须掌握的技巧。
+
+2022年第19题和2024年第20题涉及斯托克斯公式，2025年第20题涉及曲面积分及高斯公式，2026年第19题涉及曲线积分与格林公式。
+
+#### 高频考点五：特征值与相似对角化
+
+重要程度：★★★★★
+
+线性代数解答题中，特征值是连接多个考点的核心。
+
+| 题目要求       | 对应关系                          |
+| ---------- | ----------------------------- |
+| 求矩阵高次幂     | $A^n=P\Lambda^nP^{-1}$    |
+| 求矩阵的迹      | 特征值之和                         |
+| 求行列式       | 特征值之积                         |
+| 判断对称矩阵的正定性 | 特征值全部为正                       |
+| 正交化二次型     | $Q^{\mathrm T}AQ=\Lambda$ |
+| 判断能否相似对角化  | 是否具有足够的线性无关特征向量               |
+| 多变量线性递推    | $\alpha_n=A^n\alpha_0$    |
+
+2021年第21题考查正交对角化与正定矩阵，2022年第21题考查二次型的正交变换，2024年第21题考查矩阵幂与数列递推。
+
+这些题虽然形式不同，但底层知识高度重合。
+
+#### 高频考点六：数理统计与参数估计
+
+重要程度：★★★★★
+
+本章必须熟练掌握下面五组公式。
+
+**无偏性：**
+
+$$
+E(\hat\theta)=\theta.
+$$
+
+**方差：**
+
+$$
+D(\hat\theta) =E(\hat\theta^2)-[E(\hat\theta)]^2.
+$$
+
+**均方误差：**
+
+$$
+\operatorname{MSE}(\hat\theta) =D(\hat\theta)+\operatorname{Bias}^2(\hat\theta).
+$$
+
+**似然函数（独立同分布样本）：**
+
+$$
+L(\theta)=\prod_{i=1}^n f(x_i;\theta).
+$$
+
+**次序统计量：**
+
+$$
+F_{\max}(x)=F^n(x),
+$$
+
+$$
+F_{\min}(x)=1-[1-F(x)]^n.
+$$
+
+2022年第22题考查指数分布的最大似然估计，2024年第22题考查最大次序统计量、无偏估计与均方误差，2026年第22题考查最小次序统计量与参数估计。
+
+这些题目的共同基础都是概率分布、数学期望和参数估计的基本定义。
+
+### 考前最后几天必须掌握的公式
+
+| 知识点    | 核心公式                                                                                                                        |
+| ------ | --------------------------------------------------------------------------------------------------------------------------- |
+| 根式积分   | $\displaystyle \int\frac{x}{\sqrt{x^2+a^2}}\mathrm dx=\sqrt{x^2+a^2}+C$                                                 |
+| 切平面    | $z-z_0=f_x(x-x_0)+f_y(y-y_0)$                                                                                           |
+| 泰勒公式   | $\displaystyle f(x)=f(a)+f'(a)(x-a)+\frac{f''(\xi)}2(x-a)^2$                                                            |
+| 积分放缩   | $\displaystyle \left\vert \int_a^b f(x)\mathrm dx\right\vert \leq\int_a^b\vert f(x)\vert \mathrm dx$                                    |
+| 格林公式   | $\displaystyle \oint_L P\mathrm dx+Q\mathrm dy=\iint_D(Q_x-P_y)\mathrm dx\mathrm dy$                                    |
+| 斯托克斯公式 | $\displaystyle \oint_L\mathbf F\cdot\mathrm d\mathbf r=\iint_\Sigma(\nabla\times\mathbf F)\cdot\mathbf n\,\mathrm dS$ |
+| 曲面上侧投影 | $\mathbf n\mathrm dS=(-z_x,-z_y,1)\mathrm dx\mathrm dy$                                                                 |
+| 椭圆面积   | $S=\pi ab$                                                                                                              |
+| 矩阵幂    | $A^n=P\Lambda^nP^{-1}$                                                                                                  |
+| 矩阵递推   | $\alpha_n=A^n\alpha_0$                                                                                                  |
+| 最大值分布  | $F_M(x)=F^n(x)$                                                                                                         |
+| 最小值分布  | $F_m(x)=1-[1-F(x)]^n$                                                                                                   |
+| 无偏估计   | $E(\hat\theta)=\theta$                                                                                                  |
+| 均方误差   | $\operatorname{MSE}=D(\hat\theta)+[E(\hat\theta)-\theta]^2$                                                             |
+
+### 考场做题顺序与抢分策略
+
+如果以2024年这套试卷为训练对象，我建议按照以下优先顺序进行解答题练习。
+
+| 优先顺序 | 题号   | 建议用时    | 原因          |
+| ---- | ---- | ------- | ----------- |
+| 1    | 第17题 | 5—8分钟   | 计算简单，容易拿满分  |
+| 2    | 第22题 | 10—12分钟 | 解题流程固定      |
+| 3    | 第18题 | 10—15分钟 | 基础扎实即可完成    |
+| 4    | 第21题 | 12—18分钟 | 方法固定，但存在计算量 |
+| 5    | 第20题 | 10—15分钟 | 关键是选对曲面和方向  |
+| 6    | 第19题 | 12—18分钟 | 辅助式构造有一定难度  |
+
+上述时间是练习建议，不是官方标准，也应根据你自己的高数、线代和概率掌握情况调整。
+
+#### 不会做完整题目时，应该写什么？
+
+| 题号 | 优先写出的关键步骤                  |
+| -- | -------------------------- |
+| 17 | 正确写出累次积分，并完成内层积分           |
+| 18 | 求出切平面、区域 $D$、内部驻点与边界函数 |
+| 19 | 写出两端点泰勒展开；独立完成第二问          |
+| 20 | 写出斯托克斯公式、旋度、法向量、投影区域       |
+| 21 | 写出递推矩阵、特征值、特征向量、对角化公式      |
+| 22 | 写出最大值分布函数、密度函数、一阶矩与二阶矩     |
+
+实际步骤分取决于正式评分细则，上表是根据数学解答题的关键推导步骤给出的抢分建议，并非官方评分标准。
+
+### 考前自测清单
+
+复习完本套试卷后，不看解析，检查自己能否独立完成以下任务：
+
+- 看见二重积分，能够判断直角坐标和极坐标哪个更简单。
+- 熟练写出显式曲面和隐式曲面的切平面方程。
+- 求闭区域最值时，不遗漏边界和顶点。
+- 根据二阶导数的界限想到带拉格朗日余项的泰勒公式。
+- 能够利用两条泰勒展开式消去一阶导数。
+- 能够将点态不等式转化为积分不等式。
+- 能够正确区分格林、斯托克斯、高斯公式。
+- 能够判断空间曲线方向所对应的曲面法向。
+- 独立完成三阶矩阵的相似对角化。
+- 熟练利用特征值计算矩阵高次幂。
+- 能够独立推导最大值和最小值的分布函数。
+- 能够区分无偏估计、方差和均方误差。
+
+**考前最值得反复练习的，不是把这6道题的答案记住，而是记住每道题的第一个突破口。**
+
+第17题是凑微分，第18题是内部与边界分类，第19题是双端点泰勒展开，第20题是选取平面使用斯托克斯公式，第21题是相似对角化，第22题是先求最大值的分布。
+
+只要能够在考场上迅速识别这些结构，即使题目更换了函数、矩阵、参数或积分区域，也能够沿着相同的解题逻辑完成推导。
+
+**资料核对说明：**&#x2060;本次已覆盖你提供文件中的2024年第17—22题，无遗漏。这6道题在指定文件中没有独立附图和参考解析；我另外核对了[公开试题及参考答案PDF](https://doc.kmf.com/ky_material/c0/d4/c0d41f37f2f2ecffea7f4f9232369234.pdf)，其中的题目条件与最终答案均得到核实。文中的拓展解法、考场策略及复习优先级属于补充教学分析。
