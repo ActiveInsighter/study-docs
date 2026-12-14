@@ -3,8 +3,6 @@ title: 考研英语词卡
 description: 1,779 张结构化词卡，按重要性顺序拆成 8 个可复习单元。
 ---
 
-import { kaoyanWordModules } from '../../../../data/vocabulary/kaoyan-word-cards.mjs';
-
 这套词卡来自四份互不重复的 JSON 导出。数据按重要性从高到低合并，保留每个单词的音标、词性释义、义项频次、例句与中文翻译；每个单元控制在约 225 张卡片，方便分次复习和定位。
 
 <Callout type="info" title="建议用法">
@@ -12,16 +10,46 @@ import { kaoyanWordModules } from '../../../../data/vocabulary/kaoyan-word-cards
 </Callout>
 
 <Cards>
-  {kaoyanWordModules.map((module) => (
-    <Card
-      key={module.slug}
-      href={`/docs/english/vocabulary/${module.slug}`}
-      title={module.title}
-      description={module.description}
-    >
-      {module.count} 张卡片 · {module.firstWord} → {module.lastWord}
-    </Card>
-  ))}
+  <Card href="/docs/english/vocabulary/module-01" title="01 · 极高频起步" description="第 1–225 张 · 重要性 123–20">
+
+225 张卡片 · social → legal
+
+  </Card>
+  <Card href="/docs/english/vocabulary/module-02" title="02 · 核心高频" description="第 226–450 张 · 重要性 20–12">
+
+225 张卡片 · regulation → brand
+
+  </Card>
+  <Card href="/docs/english/vocabulary/module-03" title="03 · 高频阅读" description="第 451–675 张 · 重要性 12–9">
+
+225 张卡片 · dismiss → specialize
+
+  </Card>
+  <Card href="/docs/english/vocabulary/module-04" title="04 · 高频巩固" description="第 676–900 张 · 重要性 9–7">
+
+225 张卡片 · apparent → furthermore
+
+  </Card>
+  <Card href="/docs/english/vocabulary/module-05" title="05 · 中频核心" description="第 901–1125 张 · 重要性 7–5">
+
+225 张卡片 · globe → band
+
+  </Card>
+  <Card href="/docs/english/vocabulary/module-06" title="06 · 中频扩展" description="第 1126–1350 张 · 重要性 5–4">
+
+225 张卡片 · barely → dilemma
+
+  </Card>
+  <Card href="/docs/english/vocabulary/module-07" title="07 · 低频补强" description="第 1351–1575 张 · 重要性 4–3">
+
+225 张卡片 · discount → prescribe
+
+  </Card>
+  <Card href="/docs/english/vocabulary/module-08" title="08 · 低频收束" description="第 1576–1779 张 · 重要性 3">
+
+204 张卡片 · remedy → squeeze
+
+  </Card>
 </Cards>
 
 ## 复习路径

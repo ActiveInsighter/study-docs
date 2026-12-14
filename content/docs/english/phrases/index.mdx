@@ -3,8 +3,6 @@ title: 考研短语卡片
 description: 680 张结构化短语卡片，按重要性顺序拆成 4 个可复习单元。
 ---
 
-import { phraseModules } from '../../../../data/vocabulary/phrase-cards.mjs';
-
 这组卡片集中整理考研英语中常见的固定搭配、句型和介词短语。短语会保留语法提示、中文释义、义项频次、例句与中文翻译，按原始重要性拆成 4 个单元。
 
 <Callout type="info" title="建议用法">
@@ -12,16 +10,26 @@ import { phraseModules } from '../../../../data/vocabulary/phrase-cards.mjs';
 </Callout>
 
 <Cards>
-  {phraseModules.map((module) => (
-    <Card
-      key={module.slug}
-      href={`/docs/english/phrases/${module.slug}`}
-      title={module.title}
-      description={module.description}
-    >
-      {module.count} 张卡片 · {module.firstWord} → {module.lastWord}
-    </Card>
-  ))}
+  <Card href="/docs/english/phrases/module-01" title="01 · 核心短语" description="第 1–170 张 · 重要性 120–7">
+
+170 张卡片 · such as → move on
+
+  </Card>
+  <Card href="/docs/english/phrases/module-02" title="02 · 高频搭配" description="第 171–340 张 · 重要性 7–4">
+
+170 张卡片 · vulnerable to → in essence
+
+  </Card>
+  <Card href="/docs/english/phrases/module-03" title="03 · 阅读短语" description="第 341–510 张 · 重要性 4–3">
+
+170 张卡片 · filled with → take pride in
+
+  </Card>
+  <Card href="/docs/english/phrases/module-04" title="04 · 补充短语" description="第 511–680 张 · 重要性 3">
+
+170 张卡片 · anticipation of → as a result of
+
+  </Card>
 </Cards>
 
 ## 复习路径
