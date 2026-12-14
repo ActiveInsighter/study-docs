@@ -120,6 +120,12 @@ describe('static docs build', () => {
     expect(markdown).not.toContain('{/*');
   });
 
+  it('preserves bare autolinks in exported table cells without source positions', async () => {
+    const source = '| 类型 | URL |\n| --- | --- |\n| 链接 | https://example.com |';
+    const result = await renderStaticMarkdown(source, { title: '示例', url: '/docs/example' });
+    expect(result).toContain('| 链接 | https://example.com |');
+  });
+
   it('keeps titles of Callout and Card components and leaves code fences untouched', async () => {
     const markdown = await renderStaticMarkdown(
       [
