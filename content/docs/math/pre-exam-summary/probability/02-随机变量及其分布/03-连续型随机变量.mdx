@@ -316,21 +316,23 @@ $$
 
 不要直接对原正态密度进行积分。
 
-<Question id="math-method-1213-continuous-random-variable-01" type="essay" tags="来源:2006年数学一、三, 科目:概率论与数理统计, 考点:连续型随机变量">
+<Question id="math-method-1213-continuous-random-variable-01" type="single" tags="来源:2006年数学一、三, 科目:概率论与数理统计, 考点:连续型随机变量">
 
-设
-
-$$
-X\sim N(\mu_1,\sigma_1^2),\qquad Y\sim N(\mu_2,\sigma_2^2).
-$$
-
-已知
+设随机变量 $X$ 服从正态分布 $N(\mu_1,\sigma_1^2)$，$Y$ 服从正态分布 $N(\mu_2,\sigma_2^2)$，且
 
 $$
-P(|X-\mu_1|<1)> P(|Y-\mu_2|<1),
+P\{|X-\mu_1|<1\}>P\{|Y-\mu_2|<1\},
 $$
 
-判断两个分布参数的大小关系。
+则必有（　）。
+
+<Option correct>$\sigma_1<\sigma_2$</Option>
+
+<Option>$\sigma_1>\sigma_2$</Option>
+
+<Option>$\mu_1<\mu_2$</Option>
+
+<Option>$\mu_1>\mu_2$</Option>
 
 <Solution>
 
@@ -372,21 +374,23 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-continuous-random-variable-02" type="essay" tags="来源:2016年数学一, 科目:概率论与数理统计, 考点:连续型随机变量">
+<Question id="math-method-1213-continuous-random-variable-02" type="single" tags="来源:2016年数学一, 科目:概率论与数理统计, 考点:连续型随机变量">
 
-设
-
-$$
-X\sim N(\mu,\sigma^2),
-$$
-
-记
+设随机变量 $X\sim N(\mu,\sigma^2)$（$\sigma>0$），记
 
 $$
-p=P(X\leq\mu+\sigma^2).
+p=P\{X\le\mu+\sigma^2\},
 $$
 
-判断 $p$ 随参数变化的规律。
+则（　）。
+
+<Option>$p$ 随着 $\mu$ 的增加而增加</Option>
+
+<Option correct>$p$ 随着 $\sigma$ 的增加而增加</Option>
+
+<Option>$p$ 随着 $\mu$ 的增加而减少</Option>
+
+<Option>$p$ 随着 $\sigma$ 的增加而减少</Option>
 
 <Solution>
 
@@ -427,21 +431,29 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-continuous-random-variable-03" type="essay" tags="来源:2004年数学一、三, 科目:概率论与数理统计, 考点:连续型随机变量">
+<Question id="math-method-1213-continuous-random-variable-03" type="single" tags="来源:2004年数学一、三, 科目:概率论与数理统计, 考点:连续型随机变量">
 
-设 $X\sim N(0,1)$，定义上侧分位数 $u_\alpha$ 满足
+设随机变量 $X$ 服从正态分布 $N(0,1)$。对给定的 $\alpha$（$0<\alpha<1$），数 $u_\alpha$ 满足
 
 $$
-P(X>u_\alpha)=\alpha.
+P\{X>u_\alpha\}=\alpha.
 $$
 
 若
 
 $$
-P(|X|<x)=\alpha,
+P\{|X|<x\}=\alpha,
 $$
 
-求 $x$。
+则 $x$ 等于（　）。
+
+<Option>$u_{\alpha/2}$</Option>
+
+<Option>$u_{1-\alpha/2}$</Option>
+
+<Option correct>$u_{(1-\alpha)/2}$</Option>
+
+<Option>$u_{1-\alpha}$</Option>
 
 <Solution>
 
@@ -537,21 +549,23 @@ $$
 
 注意，作差时方差依然相加。
 
-<Question id="math-method-1213-continuous-random-variable-04" type="essay" tags="来源:2024年数学一, 科目:概率论与数理统计, 考点:连续型随机变量">
+<Question id="math-method-1213-continuous-random-variable-04" type="single" tags="来源:2024年数学一, 科目:概率论与数理统计, 考点:连续型随机变量">
 
-设随机变量 $X,Y$ 相互独立，且
-
-$$
-X\sim N(0,2),\qquad Y\sim N(-2,2).
-$$
-
-若
+设随机变量 $X,Y$ 相互独立，$X$ 服从 $N(0,2)$ 的正态分布，$Y$ 服从 $N(-2,2)$ 的正态分布。若
 
 $$
-P(2X+Y<a)=P(X>Y),
+P\{2X+Y<a\}=P\{X>Y\},
 $$
 
-求 $a$。
+则 $a=$（　）。
+
+<Option>$-2-\sqrt{10}$</Option>
+
+<Option correct>$-2+\sqrt{10}$</Option>
+
+<Option>$-2-\sqrt6$</Option>
+
+<Option>$-2+\sqrt6$</Option>
 
 <Solution>
 
@@ -645,21 +659,23 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-continuous-random-variable-05" type="essay" tags="来源:2019年数学一、三, 科目:概率论与数理统计, 考点:连续型随机变量">
+<Question id="math-method-1213-continuous-random-variable-05" type="single" tags="来源:2019年数学一、三, 科目:概率论与数理统计, 考点:连续型随机变量">
 
-设 $X,Y$ 相互独立，且均服从
-
-$$
-N(\mu,\sigma^2).
-$$
-
-判断
+设随机变量 $X,Y$ 相互独立，且都服从正态分布 $N(\mu,\sigma^2)$，则
 
 $$
-P(|X-Y|<1)
+P\{|X-Y|<1\}
 $$
 
-与哪些参数有关。
+（　）。
+
+<Option correct>与 $\mu$ 无关，而与 $\sigma^2$ 有关</Option>
+
+<Option>与 $\mu$ 有关，而与 $\sigma^2$ 无关</Option>
+
+<Option>与 $\mu,\sigma^2$ 都有关</Option>
+
+<Option>与 $\mu,\sigma^2$ 都无关</Option>
 
 <Solution>
 
@@ -803,13 +819,17 @@ $$
 
 指数分布的考查方式相对固定，投入很少的复习时间，就能掌握较大一类题目。
 
-<Question id="math-method-1213-continuous-random-variable-07" type="essay" tags="来源:2013年数学一, 科目:概率论与数理统计, 考点:连续型随机变量">
+<Question id="math-method-1213-continuous-random-variable-07" type="blank" tags="来源:2013年数学一, 科目:概率论与数理统计, 考点:连续型随机变量">
 
-设 $Y$ 服从参数为1的指数分布，$a>0$，求
+设随机变量 $Y$ 服从参数为 $1$ 的指数分布，$a$ 为常数且大于零，则
 
 $$
-P(Y\leq a+1\mid Y>a).
+P\{Y\le a+1\mid Y>a\}=
 $$
+
+<Blank answer="1-((1)/(e))" kind="math" />
+
+.
 
 <Solution>
 
@@ -851,13 +871,23 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-continuous-random-variable-08" type="essay" tags="来源:2012年数学一, 科目:概率论与数理统计, 考点:连续型随机变量">
+<Question id="math-method-1213-continuous-random-variable-08" type="single" tags="来源:2012年数学一, 科目:概率论与数理统计, 考点:连续型随机变量">
 
-设 $X,Y$ 相互独立，分别服从参数为1和4的指数分布，求
+设随机变量 $X,Y$ 相互独立，且分别服从参数为 $1$ 与参数为 $4$ 的指数分布，则
 
 $$
-P(X<Y).
+P\{X<Y\}=
 $$
+
+（　）。
+
+<Option correct>$\dfrac15$</Option>
+
+<Option>$\dfrac13$</Option>
+
+<Option>$\dfrac25$</Option>
+
+<Option>$\dfrac45$</Option>
 
 <Solution>
 
@@ -1013,19 +1043,27 @@ $$
 | $X^2+Y^2<c^2$        | 圆的内部               |
 | $\|X-Y\|<c$          | 两条平行直线之间           |
 
-<Question id="math-method-1213-continuous-random-variable-09" type="essay" tags="来源:2003年数学一, 科目:概率论与数理统计, 考点:连续型随机变量">
+<Question id="math-method-1213-continuous-random-variable-09" type="blank" tags="来源:2003年数学一, 科目:概率论与数理统计, 考点:连续型随机变量">
 
 设二维随机变量 $(X,Y)$ 的概率密度为
 
 $$
-f(x,y)= \begin{cases} 6x,&0\leq x<y\leq1,\\ 0,&\text{其他}. \end{cases}
+f(x,y)=
+\begin{cases}
+6x,&0\le x<y\le1,\\
+0,&\text{其他}.
+\end{cases}
 $$
 
-求
+则
 
 $$
-P(X+Y\leq1).
+P\{X+Y\le1\}=
 $$
+
+<Blank answer="((1)/(4))" kind="math" />
+
+.
 
 <Solution>
 
@@ -1231,15 +1269,9 @@ $$
 | 联合密度、事件区域 | 事件概率 | 二重积分 |
 | 两个边缘密度且独立 | 联合密度 | 相乘   |
 
-<Question id="math-method-1213-continuous-random-variable-11" type="essay" tags="来源:1998年数学一, 科目:概率论与数理统计, 考点:连续型随机变量">
+<Question id="math-method-1213-continuous-random-variable-11" type="blank" tags="来源:1998年数学一, 科目:概率论与数理统计, 考点:连续型随机变量">
 
-设区域 $D$ 由
-
-$$
-y=\frac1x,\quad y=0,\quad x=1,\quad x=e^2
-$$
-
-围成，二维随机变量 $(X,Y)$ 在区域 $D$ 上服从均匀分布，求 $f_X(2)$。
+设 $D$ 由曲线 $y=\dfrac1x$ 及直线 $y=0$、$x=1$、$x=e^2$ 所围成。二维随机变量 $(X,Y)$ 在区域 $D$ 上服从均匀分布，则 $(X,Y)$ 关于 $X$ 的边缘概率密度在 $x=2$ 处的值为 <Blank answer="((1)/(4))" kind="math" />。
 
 <Solution>
 
@@ -1643,19 +1675,23 @@ $$
 
 另外，仅知道 $X,Y$ 各自服从正态分布，并不意味着 $(X,Y)$ 联合服从二维正态分布。
 
-<Question id="math-method-1213-continuous-random-variable-14" type="essay" tags="来源:2015年数学一、三, 科目:概率论与数理统计, 考点:连续型随机变量">
+<Question id="math-method-1213-continuous-random-variable-14" type="blank" tags="来源:2015年数学一、三, 科目:概率论与数理统计, 考点:连续型随机变量">
 
-设
-
-$$
-(X,Y)\sim N(1,0;1,1;0),
-$$
-
-求
+设二维随机变量 $(X,Y)$ 服从正态分布
 
 $$
-P(XY-Y<0).
+N(1,0;1,1;0),
 $$
+
+则
+
+$$
+P\{XY-Y<0\}=
+$$
+
+<Blank answer="((1)/(2))" kind="math" />
+
+.
 
 <Solution>
 
@@ -1759,17 +1795,28 @@ $$
 
 ### 9.1 分段密度的归一化
 
-<Question id="math-method-1213-continuous-random-variable-15" type="essay" tags="来源:2010年数学一、三, 科目:概率论与数理统计, 考点:连续型随机变量">
+<Question id="math-method-1213-continuous-random-variable-15" type="single" tags="来源:2010年数学一、三, 科目:概率论与数理统计, 考点:连续型随机变量">
 
-设 $f_1(x)$ 为标准正态分布的概率密度，$f_2(x)$ 为 $[-1,3]$ 上均匀分布的概率密度。
-
-若
+设 $f_1(x)$ 为标准正态分布的概率密度，$f_2(x)$ 为 $[-1,3]$ 上均匀分布的概率密度。若
 
 $$
-f(x)= \begin{cases} af_1(x),&x\leq0,\\ bf_2(x),&x>0, \end{cases}
+f(x)=
+\begin{cases}
+a f_1(x),&x\le0,\\
+b f_2(x),&x>0,
+\end{cases}
+\qquad (a>0,b>0)
 $$
 
-其中 $a,b>0$，求 $a,b$ 满足的关系。
+为概率密度，则 $a,b$ 应满足（　）。
+
+<Option correct>$2a+3b=4$</Option>
+
+<Option>$3a+2b=4$</Option>
+
+<Option>$a+b=1$</Option>
+
+<Option>$a+b=2$</Option>
 
 <Solution>
 
@@ -1819,25 +1866,29 @@ $$
 
 ### 9.2 密度对称性与尾概率
 
-<Question id="math-method-1213-continuous-random-variable-16" type="essay" tags="来源:2018年数学一、三, 科目:概率论与数理统计, 考点:连续型随机变量">
+<Question id="math-method-1213-continuous-random-variable-16" type="single" tags="来源:2018年数学一、三, 科目:概率论与数理统计, 考点:连续型随机变量">
 
-已知
+$f(x)$ 为某分布的密度函数，且
 
 $$
 f(1+x)=f(1-x),
 $$
 
-且
+又
 
 $$
-\int_0^2f(x)\,\mathrm dx=0.6.
+\int_0^2 f(x)\,dx=0.6,
 $$
 
-求
+则 $P\{X<0\}=$（　）。
 
-$$
-P(X<0).
-$$
+<Option correct>$0.2$</Option>
+
+<Option>$0.3$</Option>
+
+<Option>$0.4$</Option>
+
+<Option>$0.5$</Option>
 
 <Solution>
 
@@ -1869,15 +1920,17 @@ $$
 
 ### 9.3 利用分布函数构造概率密度
 
-<Question id="math-method-1213-continuous-random-variable-17" type="essay" tags="来源:2011年数学一、三, 科目:概率论与数理统计, 考点:连续型随机变量">
+<Question id="math-method-1213-continuous-random-variable-17" type="single" tags="来源:2011年数学一、三, 科目:概率论与数理统计, 考点:连续型随机变量">
 
-设 $F_1(x),F_2(x)$ 为两个分布函数，相应的概率密度 $f_1(x),f_2(x)$ 连续。
+设 $F_1(x),F_2(x)$ 为两个分布函数，其相应的概率密度 $f_1(x),f_2(x)$ 是连续函数，则必为概率密度的是（　）。
 
-判断以下表达式是否一定是概率密度：
+<Option>$f_1(x)f_2(x)$</Option>
 
-$$
-g(x)=f_1(x)F_2(x)+f_2(x)F_1(x).
-$$
+<Option>$2f_2(x)F_1(x)$</Option>
+
+<Option>$f_1(x)F_2(x)$</Option>
+
+<Option correct>$f_1(x)F_2(x)+f_2(x)F_1(x)$</Option>
 
 <Solution>
 
@@ -1955,19 +2008,23 @@ $$
 
 当已知分布函数、尾概率，或者很容易算出分布函数时，这种方法通常比直接写二重积分更快捷。
 
-<Question id="math-method-1213-continuous-random-variable-18" type="essay" tags="来源:2026年数学三, 科目:概率论与数理统计, 考点:连续型随机变量">
+<Question id="math-method-1213-continuous-random-variable-18" type="single" tags="来源:2026年数学三, 科目:概率论与数理统计, 考点:连续型随机变量">
 
-设 $X,Y$ 独立同分布，概率密度为
-
-$$
-f(x)= \begin{cases} \dfrac1{(1+x)^2},&x>0,\\ 0,&x\leq0. \end{cases}
-$$
-
-求
+设随机变量 $X$ 与 $Y$ 独立同分布，$X$ 的概率密度为
 
 $$
-P(XY\leq1).
+f(x)=\begin{cases}\dfrac1{(1+x)^2},&x>0,\\0,&x\le0.\end{cases}
 $$
+
+则 $P\{XY\le1\}=$（ ）。
+
+<Option>$\frac34$</Option>
+
+<Option correct>$\frac12$</Option>
+
+<Option>$\frac13$</Option>
+
+<Option>$\frac16$</Option>
 
 <Solution>
 

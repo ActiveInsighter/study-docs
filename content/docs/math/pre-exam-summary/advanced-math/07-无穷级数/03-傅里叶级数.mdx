@@ -374,25 +374,15 @@ E -->|不连续| G["计算左右极限的平均值"]
 
 ### 2025 年数学一填空题
 
-<Question id="math-method-1213-series-3-01" type="essay" number={false} tags="来源:2025年考研, 科目:高等数学, 考点:傅里叶级数">
+<Question id="math-method-1213-series-3-01" type="blank" number={false} tags="来源:2025年考研, 科目:高等数学, 考点:傅里叶级数">
 
 已知函数
 
 $$
-f(x)= \begin{cases} 0,&0\leq x<\dfrac12,\\ x^2,&\dfrac12\leq x\leq1 \end{cases}
+f(x) = \begin{cases} 0, & 0 \leqslant x < \frac{1}{2}, \\ x^2, & \frac{1}{2} \leqslant x \leqslant 1 \end{cases}
 $$
 
-的傅里叶级数为
-
-$$
-\sum_{n=1}^{\infty}b_n\sin n\pi x
-$$
-
-设其和函数为 $S(x)$，求
-
-$$
-S\left(-\frac72\right)
-$$
+的傅里叶级数为 $\sum_{n=1}^\infty b_n \sin n\pi x$, $S(x)$ 为 $\sum_{n=1}^\infty b_n \sin n\pi x$ 的和函数，则 $S\left(-\frac{7}{2}\right) =$ <Blank answer="((1)/(8))" kind="math" />。
 
 <Solution>
 
@@ -458,29 +448,18 @@ $$
 
 ### 2013 年数学一选择题
 
-<Question id="math-method-1213-series-3-02" type="essay" number={false} tags="来源:2013年考研, 科目:高等数学, 考点:傅里叶级数">
+<Question id="math-method-1213-series-3-02" type="single" number={false} tags="来源:2013年考研, 科目:高等数学, 考点:傅里叶级数">
 
-设
+设 $f(x) = \left|x - \frac{1}{2}\right|, x \in [0, 1], b_n = 2 \int_0^1 f(x) \sin n\pi x \, dx \, (n = 1, 2, \cdots)$,
+令 $S(x) = \sum_{n=1}^\infty b_n \sin n\pi x$, 则 $S\left(-\frac{9}{4}\right) = (\quad)$.
 
-$$
-f(x)=\left|x-\frac12\right|, \qquad x\in[0,1]
-$$
+<Option>$\frac{3}{4}$</Option>
 
-$$
-b_n=2\int_0^1f(x)\sin n\pi x\,dx
-$$
+<Option>$\frac{1}{4}$</Option>
 
-令
+<Option correct>$-\frac{1}{4}$</Option>
 
-$$
-S(x)=\sum_{n=1}^{\infty}b_n\sin n\pi x
-$$
-
-求
-
-$$
-S\left(-\frac94\right)
-$$
+<Option>$-\frac{3}{4}$</Option>
 
 <Solution>
 
@@ -528,29 +507,27 @@ $$
 
 ### 1999 年数学一选择题
 
-<Question id="math-method-1213-series-3-03" type="essay" number={false} tags="来源:1999年考研, 科目:高等数学, 考点:傅里叶级数">
+<Question id="math-method-1213-series-3-03" type="single" number={false} tags="来源:1999年考研, 科目:高等数学, 考点:傅里叶级数">
 
 设
 
 $$
-f(x)= \begin{cases} x,&0\leq x\leq\dfrac12,\\ 2-2x,&\dfrac12<x<1 \end{cases}
+f(x) = \begin{cases} x, & 0 \leqslant x \leqslant \frac{1}{2}, \\ 2-2x, & \frac{1}{2} < x < 1, \end{cases}
 $$
 
 $$
-S(x)=\frac{a_0}{2} +\sum_{n=1}^{\infty}a_n\cos n\pi x
+S(x) = \frac{a_0}{2} + \sum_{n=1}^{\infty} a_n \cos n\pi x, -\infty < x < +\infty,
 $$
 
-其中
+其中 $a_n = 2 \int_{0}^{1} f(x) \cos n\pi x \, dx \, (n = 0, 1, 2, \cdots)$, 则 $S\left(-\frac{5}{2}\right)$ 等于 ( ).
 
-$$
-a_n=2\int_0^1f(x)\cos n\pi x\,dx
-$$
+<Option>$\frac{1}{2}$</Option>
 
-求
+<Option>$-\frac{1}{2}$</Option>
 
-$$
-S\left(-\frac52\right)
-$$
+<Option correct>$\frac{3}{4}$</Option>
+
+<Option>$-\frac{3}{4}$</Option>
 
 <Solution>
 
@@ -598,15 +575,15 @@ $$
 
 ### 1988 年数学一填空题
 
-<Question id="math-method-1213-series-3-04" type="essay" number={false} tags="来源:1988年考研, 科目:高等数学, 考点:傅里叶级数">
+<Question id="math-method-1213-series-3-04" type="blank" number={false} tags="来源:1988年考研, 科目:高等数学, 考点:傅里叶级数">
 
-设 $f(x)$ 是周期为 $2$ 的周期函数，在区间 $(-1,1]$ 上定义为
+设 $f(x)$ 是周期为 2 的周期函数, 它在区间 $(-1,1]$ 上定义为
 
 $$
-f(x)= \begin{cases} 2,&-1<x\leq0,\\ x^3,&0<x\leq1 \end{cases}
+f(x) = \begin{cases} 2, & -1 < x \leqslant 0, \\ x^3, & 0 < x \leqslant 1, \end{cases}
 $$
 
-求其傅里叶级数在 $x=1$ 处的收敛值。
+则 $f(x)$ 的傅里叶级数在 $x=1$ 处收敛于 <Blank answer="((3)/(2))" kind="math" /> 。
 
 <Solution>
 
@@ -726,25 +703,10 @@ $$
 
 ### 2024 年数学一填空题
 
-<Question id="math-method-1213-series-3-05" type="essay" number={false} tags="来源:2024年考研, 科目:高等数学, 考点:傅里叶级数">
+<Question id="math-method-1213-series-3-05" type="blank" number={false} tags="来源:2024年考研, 科目:高等数学, 考点:傅里叶级数">
 
-若
-
-$$
-f(x)=x+1
-$$
-
-且
-
-$$
-f(x)=\frac{a_0}{2} +\sum_{n=1}^{\infty}a_n\cos nx, \qquad x\in[0,\pi]
-$$
-
-求
-
-$$
-\lim_{n\to\infty}n^2\sin a_{2n-1}
-$$
+若函数 $f(x) = x + 1$, 若 $f(x) = \frac{a_0}{2} + \sum_{n=1}^\infty a_n \cos nx, x \in [0, \pi]$, 则极
+限 $\lim_{n \to \infty} n^2 \sin a_{2n-1} =$ <Blank answer="-((1)/(pi))" kind="math" />.
 
 <Solution>
 
@@ -878,15 +840,9 @@ $$
 
 ### 2003 年数学一填空题
 
-<Question id="math-method-1213-series-3-06" type="essay" number={false} tags="来源:2003年考研, 科目:高等数学, 考点:傅里叶级数">
+<Question id="math-method-1213-series-3-06" type="blank" number={false} tags="来源:2003年考研, 科目:高等数学, 考点:傅里叶级数">
 
-设
-
-$$
-x^2=\sum_{n=0}^{\infty}a_n\cos nx, \qquad -\pi\leq x\leq\pi
-$$
-
-求 $a_2$。
+设 $x^2 = \sum_{n=0}^{\infty} a_n \cos nx \, (-\pi \leqslant x \leqslant \pi)$, 则 $a_2 =$ <Blank answer="1" kind="math" /> 。
 
 <Solution>
 
@@ -1000,25 +956,10 @@ $$
 
 ### 2023 年数学一填空题
 
-<Question id="math-method-1213-series-3-07" type="essay" number={false} tags="来源:2023年考研, 科目:高等数学, 考点:傅里叶级数">
+<Question id="math-method-1213-series-3-07" type="blank" number={false} tags="来源:2023年考研, 科目:高等数学, 考点:傅里叶级数">
 
-设 $f(x)$ 是周期为 $2$ 的周期函数，且
-
-$$
-f(x)=1-x,\qquad x\in[0,1]
-$$
-
-若
-
-$$
-f(x)=\frac{a_0}{2} +\sum_{n=1}^{\infty}a_n\cos n\pi x
-$$
-
-求
-
-$$
-\sum_{n=1}^{\infty}a_{2n}
-$$
+设 $f(x)$ 是周期为 $2$ 的周期函数，且 $f(x) = 1 - x, x \in [0, 1]$, 若
+$f(x) = \frac{a_0}{2} + \sum_{n=1}^\infty a_n \cos n\pi x$, 则 $\sum_{n=1}^\infty a_{2n} =$ <Blank answer="0" kind="math" />.
 
 <Solution>
 

@@ -1201,41 +1201,33 @@ $$
 
 以下全部选自指定核心真题文档，不额外引入模拟题。按照知识点的重要程度而非年份排列，重点掌握每道题背后的通用方法。
 
-<Question id="math-method-1213-matrix-rank-01" type="essay" tags="来源:2025年数学一, 科目:线性代数, 考点:秩">
+<Question id="math-method-1213-matrix-rank-01" type="single" tags="来源:2025年数学一, 科目:线性代数, 考点:秩">
 
-设 $A,B,C$ 为 $n$ 阶矩阵，且：
-
-$$
-r(A)+r(B)+r(C)=r(ABC)+2n
-$$
-
-考察下列结论：
-
-①
+设 $A,B,C$ 为 $n$ 阶矩阵，且
 
 $$
-r(ABC)+n=r(AB)+r(C)
+r(A)+r(B)+r(C)=r(ABC)+2n.
 $$
 
-②
+考察以下结论：
 
-$$
-r(AB)+n=r(A)+r(B)
-$$
+① $r(ABC)+n=r(AB)+r(C)$；
 
-③
+② $r(AB)+n=r(A)+r(B)$；
 
-$$
-r(A)=r(B)=r(C)=n
-$$
+③ $r(A)=r(B)=r(C)=n$；
 
-④
+④ $r(AB)=r(BC)=n$。
 
-$$
-r(AB)=r(BC)=n
-$$
+必然成立的是（ ）。
 
-必然成立的是哪些？
+<Option correct>①②</Option>
+
+<Option>①③</Option>
+
+<Option>②④</Option>
+
+<Option>③④</Option>
 
 <Solution>
 
@@ -1379,29 +1371,33 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-matrix-rank-02" type="essay" tags="来源:2023年数学一, 科目:线性代数, 考点:秩">
+<Question id="math-method-1213-matrix-rank-02" type="single" tags="来源:2023年数学一, 科目:线性代数, 考点:秩">
 
-已知 $n$ 阶矩阵 $A,B,C$ 满足：
-
-$$
-ABC=O
-$$
-
-记：
+已知 $n$ 阶矩阵 $A,B,C$ 满足
 
 $$
-M_1= \begin{pmatrix} O&A\\ BC&E \end{pmatrix}
+ABC=O,
 $$
 
-$$
-M_2= \begin{pmatrix} AB&C\\ O&E \end{pmatrix}
-$$
+$E$ 为 $n$ 阶单位矩阵。记矩阵
 
 $$
-M_3= \begin{pmatrix} E&AB\\ AB&O \end{pmatrix}
+M_1=\begin{pmatrix}O&A\\BC&E\end{pmatrix},
+\qquad
+M_2=\begin{pmatrix}AB&C\\O&E\end{pmatrix},
+\qquad
+M_3=\begin{pmatrix}E&AB\\AB&O\end{pmatrix}
 $$
 
-三个矩阵的秩分别为 $r_1,r_2,r_3$，比较其大小。
+的秩分别为 $r_1,r_2,r_3$，则（ ）。
+
+<Option>$r_1\le r_2\le r_3$</Option>
+
+<Option correct>$r_1\le r_3\le r_2$</Option>
+
+<Option>$r_3\le r_1\le r_2$</Option>
+
+<Option>$r_2\le r_1\le r_3$</Option>
 
 <Solution>
 
@@ -1759,15 +1755,23 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-matrix-rank-05" type="essay" tags="来源:2004年数学一 / 数学二, 科目:线性代数, 考点:秩">
+<Question id="math-method-1213-matrix-rank-05" type="single" tags="来源:2004年数学一 / 数学二, 科目:线性代数, 考点:秩">
 
-设 $A,B$ 是满足：
+设 $A,B$ 为满足
 
 $$
 AB=O
 $$
 
-的任意两个非零矩阵，问它们的哪种向量组一定线性相关？
+的任意两个非零矩阵，则必有（ ）。
+
+<Option correct>$A$ 的列向量组线性相关，$B$ 的行向量组线性相关</Option>
+
+<Option>$A$ 的列向量组线性相关，$B$ 的列向量组线性相关</Option>
+
+<Option>$A$ 的行向量组线性相关，$B$ 的行向量组线性相关</Option>
+
+<Option>$A$ 的行向量组线性相关，$B$ 的列向量组线性相关</Option>
 
 <Solution>
 
@@ -1860,21 +1864,23 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-matrix-rank-06" type="essay" tags="来源:2010年数学一, 科目:线性代数, 考点:秩">
+<Question id="math-method-1213-matrix-rank-06" type="single" tags="来源:2010年数学一, 科目:线性代数, 考点:秩">
 
-设：
-
-$$
-A_{m\times n},\qquad B_{n\times m}
-$$
-
-且：
+设 $A$ 为 $m\times n$ 矩阵，$B$ 为 $n\times m$ 矩阵，$E$ 为 $m$ 阶单位矩阵。若
 
 $$
-AB=E_m
+AB=E,
 $$
 
-求 $r(A)$ 和 $r(B)$。
+则（ ）。
+
+<Option correct>$r(A)=m,\ r(B)=m$</Option>
+
+<Option>$r(A)=m,\ r(B)=n$</Option>
+
+<Option>$r(A)=n,\ r(B)=m$</Option>
+
+<Option>$r(A)=n,\ r(B)=n$</Option>
 
 <Solution>
 
@@ -1984,13 +1990,15 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-matrix-rank-07" type="essay" tags="来源:2012年数学一, 科目:线性代数, 考点:秩">
+<Question id="math-method-1213-matrix-rank-07" type="blank" tags="来源:2012年数学一, 科目:线性代数, 考点:秩">
 
-设 $x$ 为三维单位向量，$E$ 为三阶单位矩阵，求：
+设 $x$ 为三维单位向量，$E$ 为三阶单位矩阵，则矩阵
 
 $$
-r(E-xx^{\mathrm T})
+E-xx^{\mathrm T}
 $$
+
+的秩为 <Blank answer="2" kind="math" />。
 
 <Solution>
 
@@ -2094,21 +2102,29 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-matrix-rank-08" type="essay" tags="来源:2024年数学二, 科目:线性代数, 考点:秩">
+<Question id="math-method-1213-matrix-rank-08" type="single" tags="来源:2024年数学二, 科目:线性代数, 考点:秩">
 
-设 $A$ 为四阶矩阵，$A^*$ 为其伴随矩阵，满足：
-
-$$
-A(A-A^*)=O
-$$
-
-且：
+$A$ 为四阶矩阵，$A^*$ 为 $A$ 的伴随矩阵。若
 
 $$
-A\neq A^*
+A(A-A^*)=O,
 $$
 
-求 $r(A)$ 可能的取值。
+且
+
+$$
+A\ne A^*,
+$$
+
+则 $r(A)$ 可能为（ ）。
+
+<Option>$0$ 或 $1$</Option>
+
+<Option>$1$ 或 $3$</Option>
+
+<Option>$2$ 或 $3$</Option>
+
+<Option correct>$1$ 或 $2$</Option>
 
 <Solution>
 
@@ -2264,21 +2280,27 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-matrix-rank-09" type="essay" tags="来源:2003年数学三, 科目:线性代数, 考点:秩">
+<Question id="math-method-1213-matrix-rank-09" type="single" tags="来源:2003年数学三, 科目:线性代数, 考点:秩">
 
-设：
-
-$$
-A=\begin{pmatrix} a&b&b\\ b&a&b\\ b&b&a \end{pmatrix}
-$$
-
-若：
+设三阶矩阵
 
 $$
-r(A^*)=1
+A=\begin{pmatrix}
+a&b&b\\
+b&a&b\\
+b&b&a
+\end{pmatrix}.
 $$
 
-求参数 $a,b$ 满足的条件。
+若 $A$ 的伴随矩阵的秩为 $1$，则必有（ ）。
+
+<Option>$a=b$ 或 $a+2b=0$</Option>
+
+<Option>$a=b$ 或 $a+2b\ne0$</Option>
+
+<Option correct>$a\ne b$ 且 $a+2b=0$</Option>
+
+<Option>$a\ne b$ 且 $a+2b\ne0$</Option>
 
 <Solution>
 

@@ -1113,21 +1113,25 @@ $$
 
 重要程度：★★★★★
 
-<Question id="math-method-1213-point-estimation-05" type="essay" tags="来源:2014年数学一、三, 科目:概率论与数理统计, 考点:点估计">
+<Question id="math-method-1213-point-estimation-05" type="blank" tags="来源:2014年数学一、三, 科目:概率论与数理统计, 考点:点估计">
 
-总体概率密度为：
+设总体 $X$ 的概率密度为
 
 $$
-f(x;\theta)= \begin{cases} \dfrac{2x}{3\theta^2},&\theta<x<2\theta,\\ 0,&\text{其他}. \end{cases}
+f(x;\theta)=
+\begin{cases}
+\dfrac{2x}{3\theta^2},&\theta<x<2\theta,\\
+0,&\text{其他},
+\end{cases}
 $$
 
-若：
+其中 $\theta$ 为未知参数，$X_1,X_2,\cdots,X_n$ 为来自总体 $X$ 的简单随机样本。若
 
 $$
 c\sum_{i=1}^nX_i^2
 $$
 
-为 $\theta^2$ 的无偏估计量，求 $c$。
+是 $\theta^2$ 的无偏估计量，则 $c=$ <Blank answer="((2)/(5n))" kind="math" />。
 
 <Solution>
 
@@ -1181,17 +1185,23 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-point-estimation-06" type="essay" tags="来源:2023年数学一、三, 科目:概率论与数理统计, 考点:点估计">
+<Question id="math-method-1213-point-estimation-06" type="single" tags="来源:2023年数学一、三, 科目:概率论与数理统计, 考点:点估计">
 
-设 $X_1,X_2$ 来自正态总体 $N(\mu,\sigma^2)$。
-
-若：
+设 $X_1,X_2$ 为来自总体 $N(\mu,\sigma^2)$ 的简单随机样本，其中 $\sigma>0$ 是未知参数。记
 
 $$
-\hat\sigma=a|X_1-X_2|
+\hat\sigma_1=a|X_1-X_2|
 $$
 
-是 $\sigma$ 的无偏估计量，求 $a$。
+是 $\sigma$ 的无偏估计量，即 $E(\hat\sigma_1)=\sigma$，则 $a=$（　）。
+
+<Option correct>$\dfrac{\sqrt\pi}{2}$</Option>
+
+<Option>$\dfrac{\sqrt{2\pi}}{2}$</Option>
+
+<Option>$\sqrt\pi$</Option>
+
+<Option>$\sqrt{2\pi}$</Option>
 
 <Solution>
 

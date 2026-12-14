@@ -358,15 +358,15 @@ $$
 
 ## 四、核心题型一：识别标准分布与二阶矩计算
 
-<Question id="math-method-1213-expectation-variance-01" type="essay" tags="来源:2010年数学一, 科目:概率论与数理统计, 考点:期望与方差">
+<Question id="math-method-1213-expectation-variance-01" type="blank" tags="来源:2010年数学一, 科目:概率论与数理统计, 考点:期望与方差">
 
 设随机变量 $X$ 的概率分布为
 
 $$
-P(X=k)=\frac C{k!},\qquad k=0,1,2,\ldots
+P\{X=k\}=\frac{C}{k!},\qquad k=0,1,2,\ldots,
 $$
 
-求 $E(X^2)$。
+则 $E(X^2)=$ <Blank answer="2" kind="math" />。
 
 <Solution>
 
@@ -976,19 +976,21 @@ $$
 
 **注意：关于** $1/2$ **对称不代表** $E(X^3)=0$**。只有中心化之后的奇数阶矩才一定为0。**
 
-<Question id="math-method-1213-expectation-variance-06" type="essay" tags="来源:2023年数学一、三, 科目:概率论与数理统计, 考点:期望与方差">
+<Question id="math-method-1213-expectation-variance-06" type="single" tags="来源:2023年数学一、三, 科目:概率论与数理统计, 考点:期望与方差">
 
-设
-
-$$
-X\sim P(1)
-$$
-
-求
+设随机变量 $X$ 服从参数为 $1$ 的泊松分布，则
 
 $$
-E[|X-E(X)|]
+E\left[\left|X-E(X)\right|\right]=（\quad）.
 $$
+
+<Option>$\dfrac1e$</Option>
+
+<Option>$\dfrac12$</Option>
+
+<Option correct>$\dfrac2e$</Option>
+
+<Option>$1$</Option>
 
 <Solution>
 
@@ -1291,15 +1293,15 @@ $$
 
 最后一项非常重要，它反映不同分布的均值之间的差异。
 
-<Question id="math-method-1213-expectation-variance-08" type="essay" tags="来源:2017年数学一, 科目:概率论与数理统计, 考点:期望与方差">
+<Question id="math-method-1213-expectation-variance-08" type="blank" tags="来源:2017年数学一, 科目:概率论与数理统计, 考点:期望与方差">
 
-设随机变量 $X$ 的分布函数为
+设随机变量 $X$ 的分布函数
 
 $$
-F(x)=0.5\Phi(x) +0.5\Phi\left(\frac{x-4}{2}\right)
+F(x)=0.5\Phi(x)+0.5\Phi\left(\frac{x-4}{2}\right),
 $$
 
-其中 $\Phi(x)$ 为标准正态分布函数，求 $E(X)$。
+其中 $\Phi(x)$ 为标准正态分布函数，则 $E(X)=$ <Blank answer="2" kind="math" />。
 
 <Solution>
 
@@ -1347,23 +1349,29 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-expectation-variance-09" type="essay" tags="来源:2014年数学一, 科目:概率论与数理统计, 考点:期望与方差">
+<Question id="math-method-1213-expectation-variance-09" type="single" tags="来源:2014年数学一, 科目:概率论与数理统计, 考点:期望与方差">
 
-设连续型随机变量 $X_1,X_2$ 相互独立且方差均存在，密度分别为 $f_1(x),f_2(x)$。
-
-随机变量 $Y_1$ 的密度为
+设连续型随机变量 $X_1$ 与 $X_2$ 相互独立，且方差均存在，$X_1$ 与 $X_2$ 的概率密度分别为 $f_1(x),f_2(x)$。随机变量 $Y_1$ 的概率密度为
 
 $$
-f_{Y_1}(y)=\frac12[f_1(y)+f_2(y)]
+f_{Y_1}(y)=\frac12[f_1(y)+f_2(y)],
 $$
 
-另一个随机变量为
+随机变量
 
 $$
-Y_2=\frac12(X_1+X_2)
+Y_2=\frac12(X_1+X_2),
 $$
 
-比较 $E(Y_1),E(Y_2)$ 和 $D(Y_1),D(Y_2)$ 的大小。
+则（　）。
+
+<Option>$E(Y_1)>E(Y_2),\ D(Y_1)>D(Y_2)$</Option>
+
+<Option>$E(Y_1)=E(Y_2),\ D(Y_1)=D(Y_2)$</Option>
+
+<Option>$E(Y_1)=E(Y_2),\ D(Y_1)<D(Y_2)$</Option>
+
+<Option correct>$E(Y_1)=E(Y_2),\ D(Y_1)>D(Y_2)$</Option>
 
 <Solution>
 
@@ -1453,25 +1461,27 @@ $$
 
 ## 八、核心题型五：线性组合方差与混合矩
 
-<Question id="math-method-1213-expectation-variance-10" type="essay" tags="来源:2022年数学一, 科目:概率论与数理统计, 考点:期望与方差">
+<Question id="math-method-1213-expectation-variance-10" type="single" tags="来源:2022年数学一, 科目:概率论与数理统计, 考点:期望与方差">
 
-设
-
-$$
-X\sim U(0,3),\qquad Y\sim P(2)
-$$
-
-且
+设随机变量
 
 $$
-\operatorname{Cov}(X,Y)=-1
+X\sim U(0,3),\qquad Y\sim P(2),\qquad \operatorname{Cov}(X,Y)=-1,
 $$
 
-求
+则
 
 $$
-D(2X-Y+1)
+D(2X-Y+1)=（\quad）.
 $$
+
+<Option>$1$</Option>
+
+<Option>$5$</Option>
+
+<Option correct>$9$</Option>
+
+<Option>$12$</Option>
 
 <Solution>
 
@@ -1509,19 +1519,27 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-expectation-variance-11" type="essay" tags="来源:2015年数学一, 科目:概率论与数理统计, 考点:期望与方差">
+<Question id="math-method-1213-expectation-variance-11" type="single" tags="来源:2015年数学一, 科目:概率论与数理统计, 考点:期望与方差">
 
-设 $X,Y$ 不相关，且
-
-$$
-E(X)=2,\qquad E(Y)=1,\qquad D(X)=3
-$$
-
-求
+设随机变量 $X,Y$ 不相关，且
 
 $$
-E[X(X+Y-2)]
+E(X)=2,\qquad E(Y)=1,\qquad D(X)=3,
 $$
+
+则
+
+$$
+E[X(X+Y-2)]=（\quad）.
+$$
+
+<Option>$-3$</Option>
+
+<Option>$3$</Option>
+
+<Option>$-5$</Option>
+
+<Option correct>$5$</Option>
 
 <Solution>
 
@@ -1641,15 +1659,23 @@ $$
 
 ### 8.2 两道2011年数学一真题速解
 
-<Question id="math-method-1213-expectation-variance-12" type="essay" tags="来源:2011年数学一, 科目:概率论与数理统计, 考点:期望与方差">
+<Question id="math-method-1213-expectation-variance-12" type="single" tags="来源:2011年数学一, 科目:概率论与数理统计, 考点:期望与方差">
 
-设 $X,Y$ 相互独立，令
+设随机变量 $X$ 与 $Y$ 相互独立，且 $E(X)$ 与 $E(Y)$ 存在，记
 
 $$
-U=\max\{X,Y\},\qquad V=\min\{X,Y\}
+U=\max\{X,Y\},\qquad V=\min\{X,Y\},
 $$
 
-求 $E(UV)$。
+则 $E(UV)=$（　）。
+
+<Option>$E(U)\cdot E(V)$</Option>
+
+<Option correct>$E(X)\cdot E(Y)$</Option>
+
+<Option>$E(U)\cdot E(Y)$</Option>
+
+<Option>$E(X)\cdot E(V)$</Option>
 
 <Solution>
 
@@ -1691,15 +1717,23 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-expectation-variance-13" type="essay" tags="来源:2011年数学一、三, 科目:概率论与数理统计, 考点:期望与方差">
+<Question id="math-method-1213-expectation-variance-13" type="blank" tags="来源:2011年数学一、三, 科目:概率论与数理统计, 考点:期望与方差">
 
-若
+设二维随机变量 $(X,Y)$ 服从正态分布
 
 $$
-(X,Y)\sim N(\mu,\mu;\sigma^2,\sigma^2;0)
+N(\mu,\mu;\sigma^2,\sigma^2;0),
 $$
 
-求 $E(XY^2)$。
+则
+
+$$
+E(XY^2)=
+$$
+
+<Blank answer="\mu(\mu^2+\sigma^2)" kind="text" placeholder="输入文字或 LaTeX" />
+
+.
 
 <Solution>
 
@@ -1725,21 +1759,17 @@ $$
 
 ## 九、核心题型六：平方损失与最值
 
-<Question id="math-method-1213-expectation-variance-14" type="essay" tags="来源:2026年数学一, 科目:概率论与数理统计, 考点:期望与方差">
+<Question id="math-method-1213-expectation-variance-14" type="single" tags="来源:2026年数学一, 科目:概率论与数理统计, 考点:期望与方差">
 
-设
+设随机变量 $X\sim N(1,2)$，令 $f(t)=E[(X+t)^2]$，则 $f(t)$ 的最小值点与最小值分别为（ ）。
 
-$$
-X\sim N(1,2)
-$$
+<Option>$1,\ 2$</Option>
 
-令
+<Option>$1,\ 4$</Option>
 
-$$
-f(t)=E[(X+t)^2]
-$$
+<Option correct>$-1,\ 2$</Option>
 
-求最小值点与最小值。
+<Option>$-1,\ 4$</Option>
 
 <Solution>
 
@@ -1911,9 +1941,9 @@ $$
 
 ### 10.2 成对样本的期望与方差
 
-<Question id="math-method-1213-expectation-variance-16" type="essay" tags="来源:2021年数学一、三, 科目:概率论与数理统计, 考点:期望与方差">
+<Question id="math-method-1213-expectation-variance-16" type="single" tags="来源:2021年数学一、三, 科目:概率论与数理统计, 考点:期望与方差">
 
-设 $(X_i,Y_i)$ 为来自二维正态总体
+设 $(X_1,Y_1),(X_2,Y_2),\ldots,(X_n,Y_n)$ 为来自总体
 
 $$
 N(\mu_1,\mu_2;\sigma_1^2,\sigma_2^2,\rho)
@@ -1922,10 +1952,24 @@ $$
 的简单随机样本，令
 
 $$
-\hat\theta=\overline X-\overline Y
+\theta=\mu_1-\mu_2,\qquad
+\overline X=\frac1n\sum_{i=1}^nX_i,\qquad
+\overline Y=\frac1n\sum_{i=1}^nY_i,
 $$
 
-求其期望和方差。
+$$
+\hat\theta=\overline X-\overline Y,
+$$
+
+则（　）。
+
+<Option>$E(\hat\theta)=\theta,\ D(\hat\theta)=\dfrac{\sigma_1^2+\sigma_2^2}{n}$</Option>
+
+<Option>$E(\hat\theta)\ne\theta,\ D(\hat\theta)=\dfrac{\sigma_1^2+\sigma_2^2}{n}$</Option>
+
+<Option correct>$E(\hat\theta)=\theta,\ D(\hat\theta)=\dfrac{\sigma_1^2+\sigma_2^2-2\rho\sigma_1\sigma_2}{n}$</Option>
+
+<Option>$E(\hat\theta)\ne\theta,\ D(\hat\theta)=\dfrac{\sigma_1^2+\sigma_2^2-2\rho\sigma_1\sigma_2}{n}$</Option>
 
 <Solution>
 

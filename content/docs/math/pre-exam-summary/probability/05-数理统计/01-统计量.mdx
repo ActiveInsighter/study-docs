@@ -906,29 +906,29 @@ $$
 
 ## 六、历年真题精讲：$t$ 分布的构造
 
-<Question id="math-method-1213-sampling-statistics-04" type="essay" points={4} tags="来源:2018年数学三, 科目:概率论与数理统计, 考点:统计量">
+<Question id="math-method-1213-sampling-statistics-04" type="single" points={4} tags="来源:2018年数学三, 科目:概率论与数理统计, 考点:统计量">
 
-设 $X_1,\ldots,X_n$ 来自总体 $N(\mu,\sigma^2)$，记
-
-$$
-S=\sqrt{\frac1{n-1} \sum_{i=1}^n(X_i-\overline X)^2},
-$$
+已知 $X_1,X_2,\cdots,X_n$ 为来自总体 $X\sim N(\mu,\sigma^2)$ 的简单随机样本，
 
 $$
-S^*=\sqrt{\frac1{n-1} \sum_{i=1}^n(X_i-\mu)^2}.
-$$
-
-判断以下两个统计量是否服从 $t$ 分布：
-
-$$
-T_1=\frac{\sqrt n(\overline X-\mu)}{S},
+\overline X=\frac1n\sum_{i=1}^nX_i,
 $$
 
 $$
-T_2=\frac{\sqrt n(\overline X-\mu)}{S^*}.
+S=\sqrt{\frac1{n-1}\sum_{i=1}^n(X_i-\overline X)^2},
+\qquad
+S^*=\sqrt{\frac1{n-1}\sum_{i=1}^n(X_i-\mu)^2},
 $$
 
-这里将原选择题归纳成两个统计量进行对比。
+则（　）。
+
+<Option>$\dfrac{\sqrt n(\overline X-\mu)}{S}\sim t(n)$</Option>
+
+<Option correct>$\dfrac{\sqrt n(\overline X-\mu)}{S}\sim t(n-1)$</Option>
+
+<Option>$\dfrac{\sqrt n(\overline X-\mu)}{S^*}\sim t(n)$</Option>
+
+<Option>$\dfrac{\sqrt n(\overline X-\mu)}{S^*}\sim t(n-1)$</Option>
 
 <Solution>
 
@@ -1110,15 +1110,23 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-sampling-statistics-06" type="essay" points={4} tags="来源:2012年数学三, 科目:概率论与数理统计, 考点:统计量">
+<Question id="math-method-1213-sampling-statistics-06" type="single" points={4} tags="来源:2012年数学三, 科目:概率论与数理统计, 考点:统计量">
 
-设 $X_1,X_2,X_3,X_4$ 来自总体 $N(1,\sigma^2)$，求
+设 $X_1,X_2,X_3,X_4$ 为来自总体 $N(1,\sigma^2)$（$\sigma>0$）的简单随机样本，则
 
 $$
-T=\frac{X_1-X_2}{|X_3+X_4-2|}
+\frac{X_1-X_2}{|X_3+X_4-2|}
 $$
 
-的分布。
+的分布为（　）。
+
+<Option>$N(0,1)$</Option>
+
+<Option correct>$t(1)$</Option>
+
+<Option>$\chi^2(1)$</Option>
+
+<Option>$F(1,1)$</Option>
 
 <Solution>
 
@@ -1249,17 +1257,17 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-sampling-statistics-08" type="essay" points={4} tags="来源:2005年数学一, 科目:概率论与数理统计, 考点:统计量">
+<Question id="math-method-1213-sampling-statistics-08" type="single" points={4} tags="来源:2005年数学一, 科目:概率论与数理统计, 考点:统计量">
 
-设 $X_1,\ldots,X_n$ 是来自标准正态总体的简单随机样本。
+设 $X_1,X_2,\cdots,X_n$（$n\ge2$）为来自总体 $N(0,1)$ 的简单随机样本，$\overline X$ 为样本均值，$S^2$ 为样本方差，则（　）。
 
-真题正确选项中的统计量为：
+<Option>$n\overline X\sim N(0,1)$</Option>
 
-$$
-W=\frac{(n-1)X_1^2} {\sum_{i=2}^nX_i^2}.
-$$
+<Option>$nS^2\sim\chi^2(n)$</Option>
 
-判断其分布。
+<Option>$\dfrac{(n-1)\overline X}{S}\sim t(n-1)$</Option>
+
+<Option correct>$\dfrac{(n-1)X_1^2}{\displaystyle\sum_{i=2}^nX_i^2}\sim F(1,n-1)$</Option>
 
 <Solution>
 
@@ -1307,21 +1315,17 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-sampling-statistics-09" type="essay" points={4} tags="来源:2003年数学一, 科目:概率论与数理统计, 考点:统计量">
+<Question id="math-method-1213-sampling-statistics-09" type="single" points={4} tags="来源:2003年数学一, 科目:概率论与数理统计, 考点:统计量">
 
-设
+设随机变量 $X\sim t(n)$（$n>1$），$Y=1/X^2$，则（　）。
 
-$$
-X\sim t(n),
-$$
+<Option>$Y\sim\chi^2(n)$</Option>
 
-求
+<Option>$Y\sim\chi^2(n-1)$</Option>
 
-$$
-Y=\frac1{X^2}
-$$
+<Option correct>$Y\sim F(n,1)$</Option>
 
-的分布。
+<Option>$Y\sim F(1,n)$</Option>
 
 <Solution>
 
@@ -1347,25 +1351,27 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-sampling-statistics-10" type="essay" points={4} tags="来源:2013年数学一, 科目:概率论与数理统计, 考点:统计量">
+<Question id="math-method-1213-sampling-statistics-10" type="single" points={4} tags="来源:2013年数学一, 科目:概率论与数理统计, 考点:统计量">
 
-设
-
-$$
-X\sim t(n),\qquad Y\sim F(1,n).
-$$
-
-已知：
+设随机变量 $X\sim t(n)$，$Y\sim F(1,n)$，给定 $\alpha$（$0<\alpha<0.5$），常数 $c$ 满足
 
 $$
-P(X>c)=\alpha, \qquad 0<\alpha<0.5.
+P\{X>c\}=\alpha,
 $$
 
-求：
+则
 
 $$
-P(Y>c^2).
+P\{Y>c^2\}=(\ \ ).
 $$
+
+<Option>$\alpha$</Option>
+
+<Option>$1-\alpha$</Option>
+
+<Option correct>$2\alpha$</Option>
+
+<Option>$1-2\alpha$</Option>
 
 <Solution>
 
@@ -1439,15 +1445,17 @@ $$
 
 ## 八、近年补充考点：经验分布函数
 
-<Question id="math-method-1213-sampling-statistics-11" type="essay" points={5} tags="来源:2025年数学三, 科目:概率论与数理统计, 考点:统计量">
+<Question id="math-method-1213-sampling-statistics-11" type="single" points={5} tags="来源:2025年数学三, 科目:概率论与数理统计, 考点:统计量">
 
-设总体 $X$ 的分布函数为 $F(x)$，$X_1,\ldots,X_n$ 为来自总体的简单随机样本，经验分布函数为 $F_n(x)$。
+设总体 $X$ 的分布函数为 $F(x)$，$X_1,\ldots,X_n$ 为来自该总体的简单随机样本，$F_n(x)$ 为样本经验分布函数。对于给定 $x$，且 $0<F(x)<1$，$D[F_n(x)]=$（ ）。
 
-对于固定的 $x$，求：
+<Option>$F(x)[1-F(x)]$</Option>
 
-$$
-D[F_n(x)].
-$$
+<Option>$[F(x)]^2$</Option>
+
+<Option correct>$\frac1nF(x)[1-F(x)]$</Option>
+
+<Option>$\frac1n[F(x)]^2$</Option>
 
 <Solution>
 

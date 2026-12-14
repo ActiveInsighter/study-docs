@@ -478,19 +478,9 @@ $$
 
 ## 四、高频真题精讲：协方差基础运算
 
-<Question id="math-method-1213-covariance-correlation-01" type="essay" tags="来源:2026年数学一与数学三, 科目:概率论与数理统计, 考点:独立与乘积期望">
+<Question id="math-method-1213-covariance-correlation-01" type="blank" tags="来源:2026年数学一与数学三, 科目:概率论与数理统计, 考点:独立与乘积期望">
 
-设：
-
-$$
-X\sim P(1),\qquad Y\sim P(3)
-$$
-
-且 $X$ 与 $Y-X$ 相互独立，求：
-
-$$
-E(XY)
-$$
+设随机变量 $X\sim P(1)$、$Y\sim P(3)$，且 $X$ 与 $Y-X$ 相互独立。求 $E(XY)=$ <Blank answer="4" kind="math" />。
 
 <Solution>
 
@@ -568,15 +558,25 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-covariance-correlation-02" type="essay" tags="来源:2000年数学一, 科目:概率论与数理统计, 考点:和差不相关">
+<Question id="math-method-1213-covariance-correlation-02" type="single" tags="来源:2000年数学一, 科目:概率论与数理统计, 考点:和差不相关">
 
-设 $(X,Y)$ 服从二维正态分布，令：
+设二维随机变量 $(X,Y)$ 服从二维正态分布，则随机变量
 
 $$
-U=X+Y,\qquad V=X-Y
+\xi=X+Y,
+\qquad
+\eta=X-Y
 $$
 
-求 $U,V$ 不相关的充分必要条件。
+不相关的充分必要条件为（　）。
+
+<Option>$E(X)=E(Y)$</Option>
+
+<Option correct>$E(X^2)-[E(X)]^2=E(Y^2)-[E(Y)]^2$</Option>
+
+<Option>$E(X^2)=E(Y^2)$</Option>
+
+<Option>$E(X^2)+[E(X)]^2=E(Y^2)+[E(Y)]^2$</Option>
 
 <Solution>
 
@@ -615,15 +615,15 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-covariance-correlation-03" type="essay" tags="来源:2023年数学三, 科目:概率论与数理统计, 考点:和差相关系数">
+<Question id="math-method-1213-covariance-correlation-03" type="blank" tags="来源:2023年数学三, 科目:概率论与数理统计, 考点:和差相关系数">
 
-设 $X,Y$ 独立，且：
+设随机变量 $X,Y$ 相互独立，且
 
 $$
-X\sim B(1,p),\qquad Y\sim B(2,p)
+X\sim B(1,p),\qquad Y\sim B(2,p),\qquad p\in(0,1),
 $$
 
-求 $X+Y$ 与 $X-Y$ 的相关系数。
+则 $X+Y$ 与 $X-Y$ 的相关系数为 <Blank answer="-((1)/(3))" kind="math" />。
 
 <Solution>
 
@@ -645,21 +645,17 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-covariance-correlation-04" type="essay" tags="来源:2020年数学一, 科目:概率论与数理统计, 考点:函数协方差">
+<Question id="math-method-1213-covariance-correlation-04" type="blank" tags="来源:2020年数学一, 科目:概率论与数理统计, 考点:函数协方差">
 
-设：
-
-$$
-X\sim U\left(-\frac\pi2,\frac\pi2\right)
-$$
-
-且：
+设 $X$ 服从区间 $\left(-\dfrac\pi2,\dfrac\pi2\right)$ 上的均匀分布，$Y=\sin X$，则
 
 $$
-Y=\sin X
+\operatorname{Cov}(X,Y)=
 $$
 
-求 $\operatorname{Cov}(X,Y)$。
+<Blank answer="((2)/(pi))" kind="math" />
+
+.
 
 <Solution>
 
@@ -849,21 +845,17 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-covariance-correlation-06" type="essay" tags="来源:2008年数学一与数学三, 科目:概率论与数理统计, 考点:完全相关">
+<Question id="math-method-1213-covariance-correlation-06" type="single" tags="来源:2008年数学一与数学三, 科目:概率论与数理统计, 考点:完全相关">
 
-已知：
+设随机变量 $X\sim N(0,1)$，$Y\sim N(1,4)$，且相关系数 $\rho_{XY}=1$，则（　）。
 
-$$
-X\sim N(0,1),\qquad Y\sim N(1,4)
-$$
+<Option>$P\{Y=-2X-1\}=1$</Option>
 
-且：
+<Option>$P\{Y=2X-1\}=1$</Option>
 
-$$
-\rho_{XY}=1
-$$
+<Option>$P\{Y=-2X+1\}=1$</Option>
 
-求 $X,Y$ 的确定关系。
+<Option correct>$P\{Y=2X+1\}=1$</Option>
 
 <Solution>
 
@@ -893,9 +885,17 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-covariance-correlation-07" type="essay" tags="来源:2012年数学一, 科目:概率论与数理统计, 考点:完全负相关">
+<Question id="math-method-1213-covariance-correlation-07" type="single" tags="来源:2012年数学一, 科目:概率论与数理统计, 考点:完全负相关">
 
-将长度为1米的木棒随机截成两段，求两段长度的相关系数。
+将长度为 $1\text{ m}$ 的木棒随机地截成两段，则两段长度的相关系数为（　）。
+
+<Option>$1$</Option>
+
+<Option>$\dfrac12$</Option>
+
+<Option>$-\dfrac12$</Option>
+
+<Option correct>$-1$</Option>
 
 <Solution>
 
@@ -1033,21 +1033,23 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-covariance-correlation-09" type="essay" tags="来源:2022年数学一, 科目:概率论与数理统计, 考点:条件正态">
+<Question id="math-method-1213-covariance-correlation-09" type="single" tags="来源:2022年数学一, 科目:概率论与数理统计, 考点:条件正态">
 
-设：
-
-$$
-X\sim N(0,1)
-$$
-
-在 $X=x$ 的条件下：
+设随机变量 $X\sim N(0,1)$；若在 $X=x$ 的条件下，随机变量
 
 $$
-Y\mid X=x\sim N(x,1)
+Y\sim N(x,1),
 $$
 
-求 $X,Y$ 的相关系数。
+则 $X$ 与 $Y$ 的相关系数为（　）。
+
+<Option>$\dfrac14$</Option>
+
+<Option>$\dfrac12$</Option>
+
+<Option>$\dfrac{\sqrt3}{3}$</Option>
+
+<Option correct>$\dfrac{\sqrt2}{2}$</Option>
 
 <Solution>
 
@@ -1161,21 +1163,31 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-covariance-correlation-10" type="essay" tags="来源:2024年数学一, 科目:概率论与数理统计, 考点:条件均匀分布">
+<Question id="math-method-1213-covariance-correlation-10" type="single" tags="来源:2024年数学一, 科目:概率论与数理统计, 考点:条件均匀分布">
 
-设 $X$ 的密度为：
-
-$$
-f_X(x)= \begin{cases} 2(1-x),&0<x<1\\ 0,&\text{其他} \end{cases}
-$$
-
-在 $X=x$ 的条件下，$Y$ 在区间 $(x,1)$ 上服从均匀分布。
-
-求：
+设随机变量 $X$ 的概率密度为
 
 $$
-\operatorname{Cov}(X,Y)
+f_X(x)=
+\begin{cases}
+2(1-x),&0<x<1,\\
+0,&\text{其他},
+\end{cases}
 $$
+
+在 $X=x$ 的条件下，$Y$ 在区间 $(x,1)$ 上服从均匀分布，则
+
+$$
+\operatorname{Cov}(X,Y)=(\quad).
+$$
+
+<Option>$-\dfrac1{36}$</Option>
+
+<Option>$-\dfrac1{72}$</Option>
+
+<Option>$\dfrac1{72}$</Option>
+
+<Option correct>$\dfrac1{36}$</Option>
 
 <Solution>
 
@@ -1305,13 +1317,9 @@ $$
 
 ## 七、高频真题精讲：抽球、计数与示性变量
 
-<Question id="math-method-1213-covariance-correlation-11" type="essay" tags="来源:2021年数学一与数学三, 科目:概率论与数理统计, 考点:示性变量">
+<Question id="math-method-1213-covariance-correlation-11" type="blank" tags="来源:2021年数学一与数学三, 科目:概率论与数理统计, 考点:示性变量">
 
-甲、乙两个盒子各有2个红球、2个白球。
-
-从甲盒任取一球放入乙盒，再从乙盒任取一球。
-
-设 $X,Y$ 分别表示两次取到的红球个数，求相关系数。
+甲、乙两个盒子中各有 $2$ 个红球和 $2$ 个白球，从甲盒中任取一球，观察颜色后放入乙盒，再从乙盒中任取一球。令 $X,Y$ 分别表示从甲盒和乙盒中取到的红球个数，则 $X,Y$ 的相关系数为 <Blank answer="((1)/(5))" kind="math" />。
 
 <Solution>
 
@@ -1397,15 +1405,17 @@ $$
 
 </Question>
 
-<Question id="math-method-1213-covariance-correlation-12" type="essay" tags="来源:2016年数学一, 科目:概率论与数理统计, 考点:计数变量">
+<Question id="math-method-1213-covariance-correlation-12" type="single" tags="来源:2016年数学一, 科目:概率论与数理统计, 考点:计数变量">
 
-某试验有三个两两不相容的结果 $A_1,A_2,A_3$，各自发生的概率均为：
+随机试验 $E$ 有三种两两不相容的结果 $A_1,A_2,A_3$，且三种结果发生的概率均为 $\dfrac13$。将试验 $E$ 独立重复 $2$ 次，$X$ 表示 $2$ 次试验中结果 $A_1$ 发生的次数，$Y$ 表示 $2$ 次试验中结果 $A_2$ 发生的次数，则 $X$ 与 $Y$ 的相关系数为（　）。
 
-$$
-\frac13
-$$
+<Option correct>$-\dfrac12$</Option>
 
-独立重复试验2次，$X,Y$ 分别表示 $A_1,A_2$ 出现的次数，求相关系数。
+<Option>$-\dfrac13$</Option>
+
+<Option>$\dfrac12$</Option>
+
+<Option>$\dfrac13$</Option>
 
 <Solution>
 
@@ -1489,27 +1499,23 @@ $$
 
 ## 八、高频真题精讲：样本均值与方差最值
 
-<Question id="math-method-1213-covariance-correlation-13" type="essay" tags="来源:2004年数学一, 科目:概率论与数理统计, 考点:样本均值协方差">
+<Question id="math-method-1213-covariance-correlation-13" type="single" tags="来源:2004年数学一, 科目:概率论与数理统计, 考点:样本均值协方差">
 
-设：
-
-$$
-X_1,X_2,\ldots,X_n
-$$
-
-独立同分布，且：
+设随机变量 $X_1,X_2,\cdots,X_n(n>1)$ 独立同分布，且其方差为 $\sigma^2>0$。令
 
 $$
-D(X_i)=\sigma^2>0
+Y=\frac1n\sum_{i=1}^nX_i,
 $$
 
-样本均值为：
+则（　）。
 
-$$
-\overline X=\frac1n\sum_{i=1}^nX_i
-$$
+<Option correct>$\operatorname{Cov}(X_1,Y)=\dfrac{\sigma^2}{n}$</Option>
 
-求 $\operatorname{Cov}(X_1,\overline X)$。
+<Option>$\operatorname{Cov}(X_1,Y)=\sigma^2$</Option>
+
+<Option>$D(X_1+Y)=\dfrac{n+2}{n}\sigma^2$</Option>
+
+<Option>$D(X_1-Y)=\dfrac{n+1}{n}\sigma^2$</Option>
 
 <Solution>
 
@@ -1621,23 +1627,17 @@ $$
 
 **关键陷阱：原始样本之间独立，不代表中心化后的样本残差之间独立。**
 
-<Question id="math-method-1213-covariance-correlation-15" type="essay" tags="来源:2025年数学一, 科目:概率论与数理统计, 考点:线性组合方差最值">
+<Question id="math-method-1213-covariance-correlation-15" type="single" tags="来源:2025年数学一, 科目:概率论与数理统计, 考点:线性组合方差最值">
 
-设：
+设二维随机变量 $(X,Y)$ 服从二元正态分布 $N(0,0;1,1;\rho)$，其中 $\rho\in(-1,1)$。若 $a,b$ 为满足 $a^2+b^2=1$ 的任意实数，则 $D(aX+bY)$ 的最大值为（ ）。
 
-$$
-(X,Y)\sim N(0,0;1,1;\rho)
-$$
+<Option>$1$</Option>
 
-其中 $\rho\in(-1,1)$。
+<Option>$2$</Option>
 
-若：
+<Option correct>$1+|\rho|$</Option>
 
-$$
-a^2+b^2=1
-$$
-
-求 $D(aX+bY)$ 的最大值。
+<Option>$1+\rho^2$</Option>
 
 <Solution>
 
