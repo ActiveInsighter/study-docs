@@ -249,3 +249,39 @@ describe('question Markdown export', () => {
     expect(result).toContain('**标签：** 来源:真题');
   });
 });
+
+describe('fill-in reference answer formatting', () => {
+  it('typesets piecewise answers without changing Android grading data or solutions', async () => {
+    const latex = String.raw`\begin{cases} \dfrac12e^x, & x<0,\\ 1-\dfrac12e^{-x}, & x\ge0. \end{cases}`;
+    const prop = latex.replaceAll('&', '&amp;').replaceAll('<', '&lt;');
+    const before = [
+      '<Question id="case-answer" type="blank">',
+      '答：<Blank answer="' + prop + '" kind="text" />。',
+      '<Solution>', '', '**题型识别**', '', '$x=0$', '', '</Solution>',
+      '</Question>',
+    ].join('\n');
+    const after = before.replace('kind="text"', 'kind="text" answerFormat="math"');
+    const { renderAndroidMarkdown } = await import('../lib/markdown-export.mjs');
+    const plain = await renderStaticMarkdown(after, metadata);
+    const android = renderAndroidMarkdown(after, metadata);
+    const oldAndroid = renderAndroidMarkdown(before, metadata);
+    expect(plain).toContain('**答案：** $' + latex + '$\n\n**解析：**');
+    expect(android).toContain('**答案：** $' + latex + '$\n\n**题型识别**\n\n$x=0$');
+    const questionHeader = (output: string) => output.split('\n').find((line) => line.startsWith(':::question'));
+    expect(questionHeader(android)).toBe(questionHeader(oldAndroid));
+  });
+
+  it('formats a synthetic solution and keeps aliases, alternatives, and prose distinct', async () => {
+    const raw = [
+      '<Question id="mixed" type="blank">',
+      '<Blank answer="x_1 或者 x_2" kind="text" answerFormat="math" />',
+      '<Blank answer={"$1/2$"} kind="math" aliases={["0.5"]} />',
+      '<Blank answer="传输层" aliases={["运输层"]} />',
+      '</Question>',
+    ].join('\n');
+    const { renderAndroidMarkdown } = await import('../lib/markdown-export.mjs');
+    const answer = '**答案：** $x_1$ 或者 $x_2$；$1/2$（亦可：$0.5$）；传输层（亦可：运输层）';
+    expect(await renderStaticMarkdown(raw, metadata)).toContain(answer);
+    expect(renderAndroidMarkdown(raw, metadata)).toContain(':::solution 参考答案\n\n' + answer + '\n\n:::');
+  });
+});
