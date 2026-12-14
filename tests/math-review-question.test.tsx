@@ -34,4 +34,21 @@ describe('考前知识点总结题卡', () => {
     expect(html).toContain('<strong>答案：</strong>错误');
     expect(getPageMDXComponents('math/解题方法/example.mdx')).toBeUndefined();
   });
+  it('typesets a text-graded piecewise answer on the website', async () => {
+    const body = [
+      '<Question id="piecewise" type="blank">',
+      '',
+      '结果 <Blank kind="text" answerFormat="math" answer="\\begin{cases} x, &amp; x&lt;0,\\\\ 1-x, &amp; x\\ge0 \\end{cases}" />。',
+      '',
+      '</Question>',
+    ].join('\n');
+    const { default: Content } = await evaluate(body, runtime);
+    const components = getPageMDXComponents('math/pre-exam-summary/probability/example.mdx');
+    const html = renderToStaticMarkup(createElement(Content, { components }));
+    expect(html).toContain('<strong>填空答案：</strong>');
+    expect(html).toContain('<math');
+    expect(html).toContain('application/x-tex');
+    expect(html).not.toContain('katex-error');
+  });
+
 });

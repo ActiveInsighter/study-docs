@@ -1,9 +1,10 @@
 import { Children, isValidElement, type ReactNode } from 'react';
 import katex from 'katex';
+import { blankAnswerMathParts } from '../../lib/blank-answer-display.mjs';
 
 type Content = { children?: ReactNode };
 type ReviewOption = Content & { correct?: boolean };
-type ReviewBlank = { answer?: string; aliases?: string[]; kind?: string };
+type ReviewBlank = { answer?: string; aliases?: string[]; kind?: string; answerFormat?: string };
 
 export function Option({ children }: ReviewOption) { return <>{children}</>; }
 export function Solution({ children }: Content) { return <>{children}</>; }
@@ -12,17 +13,21 @@ export function Blank(_props: ReviewBlank) {
   return <span aria-label="填空" className="inline-block min-w-14 border-b border-current align-baseline">&nbsp;</span>;
 }
 
-function mathAnswer(value: string, kind?: string) {
-  if (kind !== 'math') return value;
-  try {
-    return <span dangerouslySetInnerHTML={{ __html: katex.renderToString(value.replace(/^\$(.*)\$$/u, '$1'), {
-      output: 'htmlAndMathml',
-      strict: 'ignore',
-      trust: false,
-    }) }} />;
-  } catch {
-    return value;
-  }
+function mathAnswer(value: string, blank: ReviewBlank) {
+  const parts = blankAnswerMathParts(value, blank.kind, blank.answerFormat);
+  if (!parts) return value;
+  return parts.map((part, i) => {
+    if (!part.math) return part.value;
+    try {
+      return <span key={i} dangerouslySetInnerHTML={{ __html: katex.renderToString(part.value, {
+        output: 'htmlAndMathml',
+        strict: 'ignore',
+        trust: false,
+      }) }} />;
+    } catch {
+      return part.value;
+    }
+  });
 }
 
 const labels = { single: '单选题', multiple: '多选题', blank: '填空题', boolean: '判断题', essay: '解答题' };
@@ -77,7 +82,7 @@ export function Question({ children, id, type = 'essay', tags, points, number, a
           <summary className="cursor-pointer text-sm font-medium">{solutions.length ? '查看参考答案与解析' : '查看参考答案'}</summary>
           {key !== undefined ? <p><strong>答案：</strong>{key}</p> : null}
           {blanks.some((blank) => blank.answer !== undefined) ? (
-            <p><strong>填空答案：</strong>{blanks.map((blank, i) => <span key={i}>{i ? '；' : ''}{blank.answer === undefined ? '—' : mathAnswer(blank.answer, blank.kind)}{blank.aliases?.length ? <>（亦可：{blank.aliases.map((alias, j) => <span key={j}>{j ? '、' : ''}{mathAnswer(alias, blank.kind)}</span>)}）</> : null}</span>)}</p>
+            <p><strong>填空答案：</strong>{blanks.map((blank, i) => <span key={i}>{i ? '；' : ''}{blank.answer === undefined ? '—' : mathAnswer(blank.answer, blank)}{blank.aliases?.length ? <>（亦可：{blank.aliases.map((alias, j) => <span key={j}>{j ? '、' : ''}{mathAnswer(alias, blank)}</span>)}）</> : null}</span>)}</p>
           ) : null}
           {Children.toArray(solutions)}
         </details>
