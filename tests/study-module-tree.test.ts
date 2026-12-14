@@ -1,6 +1,7 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { renderAndroidMarkdown } from '../lib/markdown-export.mjs';
 
 const docsRoot = join(process.cwd(), 'content', 'docs');
 
@@ -254,28 +255,20 @@ describe('study module metadata structure', () => {
     ]);
   });
 
-  it('keeps vocabulary overview cards inside the vocabulary route', () => {
-    const vocabularyIndex = readFileSync(
-      join(docsRoot, 'english', 'vocabulary', 'index.mdx'),
-      'utf8',
-    );
-
-    expect(vocabularyIndex).toContain('href={`/docs/english/vocabulary/${module.slug}`}');
-    expect(vocabularyIndex).not.toContain('href={`./${module.slug}`}');
-  });
-
-  it('keeps additional card overview links inside their own routes', () => {
-    const supplementIndex = readFileSync(
-      join(docsRoot, 'english', 'supplement-vocabulary', 'index.mdx'),
-      'utf8',
-    );
-    const phraseIndex = readFileSync(join(docsRoot, 'english', 'phrases', 'index.mdx'), 'utf8');
-
-    expect(supplementIndex).toContain(
-      'href={`/docs/english/supplement-vocabulary/${module.slug}`}',
-    );
-    expect(phraseIndex).toContain('href={`/docs/english/phrases/${module.slug}`}');
-    expect(supplementIndex).not.toContain('href={`./${module.slug}`}');
-    expect(phraseIndex).not.toContain('href={`./${module.slug}`}');
-  });
+  it.each(['vocabulary', 'supplement-vocabulary', 'phrases'])(
+    'renders every %s overview link in its own route and without raw JSX',
+    (route) => {
+      const dir = join(docsRoot, 'english', route);
+      const source = readFileSync(join(dir, 'index.mdx'), 'utf8');
+      const pages = readJson(join(dir, 'meta.json')).pages as string[];
+      const expected = pages.filter((page) => page.startsWith('module-'))
+        .map((page) => `/docs/english/${route}/${page}`);
+      expect(expected.length).toBeGreaterThan(0);
+      const links = (text: string) => [...text.matchAll(/\bhref="([^"]+)"/gu)].map((match) => match[1]);
+      expect(links(source)).toEqual(expected);
+      const android = renderAndroidMarkdown(source, { title: '目录' });
+      expect(links(android)).toEqual(expected);
+      expect(android).not.toMatch(/\{module\.|\.map\(\(module\)/u);
+    },
+  );
 });

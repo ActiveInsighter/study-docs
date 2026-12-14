@@ -3,8 +3,6 @@ title: 其他词频词卡
 description: 410 张补充词卡，按重要性顺序拆成 3 个可复习单元。
 ---
 
-import { supplementalWordModules } from '../../../../data/vocabulary/supplemental-word-cards.mjs';
-
 这组卡片补充主词表之外的高频阅读与写作词汇。数据保留原始音标、词性释义、义项频次、例句与中文翻译，并按原始顺序拆成 3 个单元。
 
 <Callout type="info" title="建议用法">
@@ -12,16 +10,21 @@ import { supplementalWordModules } from '../../../../data/vocabulary/supplementa
 </Callout>
 
 <Cards>
-  {supplementalWordModules.map((module) => (
-    <Card
-      key={module.slug}
-      href={`/docs/english/supplement-vocabulary/${module.slug}`}
-      title={module.title}
-      description={module.description}
-    >
-      {module.count} 张卡片 · {module.firstWord} → {module.lastWord}
-    </Card>
-  ))}
+  <Card href="/docs/english/supplement-vocabulary/module-01" title="01 · 补充高频" description="第 1–140 张 · 重要性 40–6">
+
+140 张卡片 · emotional → vastly
+
+  </Card>
+  <Card href="/docs/english/supplement-vocabulary/module-02" title="02 · 补充核心" description="第 141–280 张 · 重要性 6–3">
+
+140 张卡片 · virtually → behavioural
+
+  </Card>
+  <Card href="/docs/english/supplement-vocabulary/module-03" title="03 · 补充扩展" description="第 281–410 张 · 重要性 3">
+
+130 张卡片 · caffeine → unlimited
+
+  </Card>
 </Cards>
 
 ## 复习路径
