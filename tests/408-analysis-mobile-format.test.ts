@@ -16,7 +16,7 @@ const sourceParser = unified().use(remarkParse).use(remarkGfm).use(remarkMath).u
 const io = '408/essay-analysis/operating_system/05-io-management';
 
 describe('408 analysis mobile formatting', () => {
-  it('does not leave LaTeX commands in prose or use native-incompatible Mermaid state shapes', () => {
+  it('checks LaTeX, Mermaid state fallbacks, and strong boundaries across both 408 collections', () => {
     const issues: string[] = [];
     for (const folder of collections) {
       const root = join(process.cwd(), prefix, folder);
@@ -36,10 +36,35 @@ describe('408 analysis mobile formatting', () => {
             }
           }
         });
+        // These two layouts can leave literal delimiters in native Markdown.
+        // Inspect source text too: the web parser accepts some symbol boundaries
+        // that the mobile reader does not.
+        const rating = /\*\*[^*\n]+[：:]\*\*(?=[★☆])/u;
+        const adjacentStrong = /\*\*[^*\n]+\*{4}[^*\n]+\*\*/u;
+        for (const [idx, line] of body.split('\n').entries()) {
+          if (rating.test(line) || adjacentStrong.test(line)) {
+            issues.push(`${folder}/${path}:${idx + 1} ambiguous strong Markdown`);
+          }
+        }
       }
     }
     expect(issues).toEqual([]);
   }, 30_000);
+
+  it('exports the data-link priorities as bold labels followed by their original ratings', async () => {
+    const chapter = '408/essay-analysis/computer_network/03-data-link-layer';
+    const source = readFileSync(join(process.cwd(), 'content/docs', chapter + '.mdx'), 'utf8');
+    const options = { title: '第3章：数据链路层', url: '/docs/' + chapter, sourcePath: chapter + '.mdx' };
+    for (const md of [renderAndroidMarkdown(source, options), await renderStaticMarkdown(source, options)]) {
+      expect([...md.matchAll(/^\s*- \*\*大题复习优先级：\*\* (★+)$/gmu)].map(match => match[1].length))
+        .toEqual([3, 2, 3, 5, 5, 5, 2, 5]);
+      const labels: string[] = [];
+      visit(parser.parse(md), 'strong', node => {
+        visit(node, 'text', text => { if (text.value === '大题复习优先级：') labels.push(text.value); });
+      });
+      expect(labels).toHaveLength(8);
+    }
+  });
 
   it('keeps the screenshot examples as math and a compatible Mermaid chart in both exports', async () => {
     const source = readFileSync(join(process.cwd(), 'content/docs', io + '.mdx'), 'utf8');
