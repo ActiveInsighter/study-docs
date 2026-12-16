@@ -41,8 +41,9 @@ describe('408 analysis mobile formatting', () => {
         // that the mobile reader does not.
         const rating = /\*\*[^*\n]+[：:]\*\*(?=[★☆])/u;
         const adjacentStrong = /\*\*[^*\n]+\*{4}[^*\n]+\*\*/u;
+        const escapedStrong = /^\\\*\\\*[^*\\\n]+\\\*\\\*/u;
         for (const [idx, line] of body.split('\n').entries()) {
-          if (rating.test(line) || adjacentStrong.test(line)) {
+          if (rating.test(line) || adjacentStrong.test(line) || escapedStrong.test(line)) {
             issues.push(`${folder}/${path}:${idx + 1} ambiguous strong Markdown`);
           }
         }
