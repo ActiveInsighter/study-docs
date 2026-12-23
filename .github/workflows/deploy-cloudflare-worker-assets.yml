@@ -241,6 +241,7 @@ jobs:
       STATIC_DOCS_SHARD_COUNT: ${{ inputs.shards || '8' }}
       STATIC_DOCS_SHARD_INDEX: ${{ matrix.shard }}
       STATIC_DOCS_SKIP_SEARCH_BUILD: '1'
+      STATIC_DOCS_SHARD_MARKDOWN: '1'
     steps:
       - name: Checkout repository
         uses: actions/checkout@v6
@@ -333,20 +334,22 @@ jobs:
           test -d .static-docs/_next/static
           test ! -e .static-docs/search-index.json
           test ! -e .static-docs/search
-          if [[ "${STATIC_DOCS_SHARD_INDEX}" == '0' ]]; then
-            expected_pages="$(find content/docs -type f \( -name '*.md' -o -name '*.mdx' \) | wc -l | tr -d ' ')"
-            test "${markdown}" = "${expected_pages}"
-          node scripts/verify-android-markdown.mjs .static-docs "${expected_pages}"
-          else
-            test "${markdown}" = '0'
-          fi
+          test "${markdown}" -gt 0
+          mv .static-docs/doc-versions.json "/tmp/versions-${STATIC_DOCS_SHARD_INDEX}.json"
       - name: Prepare merge payload
         shell: bash
         run: |
           set -euo pipefail
           payload="/tmp/static-shard-${STATIC_DOCS_SHARD_INDEX}.tar.zst"
           manifest="/tmp/static-chunks-${STATIC_DOCS_SHARD_INDEX}.sha256"
-          { find .static-docs/_next/static -type f -print0; printf '%s\0' .static-docs/docs/__next.docs.txt; } \
+          # Next inlines small layouts into the page segment. Hash a separate
+          # layout only when emitted and require all shards to agree on mode.
+          {
+            find .static-docs/_next/static -type f -print0
+            if [[ -s .static-docs/docs/__next.docs.txt ]]; then
+              printf '%s\0' .static-docs/docs/__next.docs.txt
+            fi
+          } \
             | sort -z \
             | xargs -0 sha256sum \
             | sed 's#  .static-docs/#  #' > "${manifest}"
@@ -356,7 +359,7 @@ jobs:
             tar --zstd -cf "${payload}" \
               --exclude='.static-docs/docs/index.html' \
               --exclude='.static-docs/docs/__next.docs.txt' \
-              --exclude='*.md' \
+              .static-docs/android \
               .static-docs/docs \
               .static-docs/_next/static
           fi
@@ -368,6 +371,7 @@ jobs:
           path: |
             /tmp/static-shard-${{ matrix.shard }}.tar.zst
             /tmp/static-chunks-${{ matrix.shard }}.sha256
+            /tmp/versions-${{ matrix.shard }}.json
           compression-level: 0
           retention-days: 1
       - name: Pre-upload shard assets to Cloudflare
@@ -385,9 +389,8 @@ jobs:
             node scripts/upload-cloudflare-assets.mjs .static-docs --worker "${worker}"
           else
             # Upload exactly this shard's contribution to the merged package; shard 0
-            # owns the shared chunks, the docs entry/layout and the Markdown exports.
+            # owns the shared chunks, the docs entry and layout.
             rm -f .static-docs/docs/index.html .static-docs/docs/__next.docs.txt
-            find .static-docs/docs -type f -name '*.md' -delete
             node scripts/upload-cloudflare-assets.mjs .static-docs/docs --worker "${worker}"
           fi
 
@@ -449,6 +452,9 @@ jobs:
                       seen.setdefault(rel, digest)
                       owners.setdefault(rel, shard)
               intersections = current if intersections is None else intersections & current
+          layout = 'docs/__next.docs.txt'
+          if layout in all_paths and layout not in intersections:
+              raise SystemExit('Inconsistent layout inlining across shards')
           print(f'static_chunk_union={len(all_paths)} common_to_all={len(intersections or set())} variant_paths={len(all_paths - (intersections or set()))}')
           if conflicts:
               for rel, first, second, left, right in conflicts[:50]:
@@ -505,6 +511,8 @@ jobs:
               raise SystemExit('Shard merge produced conflicting files.')
           PY
           done
+      - name: Merge Android document hashes
+        run: node scripts/merge-doc-versions.mjs /tmp/static-shards/static-shard-*/versions-*.json
       - name: Merge dedicated search assets
         shell: bash
         run: |
@@ -555,8 +563,9 @@ jobs:
           fi
           test "${doc_routes}" = "${expected_routes}"
           test "${markdown}" = "${expected_pages}"
+          node scripts/verify-android-markdown.mjs .static-docs "${expected_pages}"
           test -s .static-docs/search-index.json
-          test -s .static-docs/docs/__next.docs.txt
+          test -s '.static-docs/docs/math/formulas/advanced-mathematics/__next.docs.$oc$slug.__PAGE__.txt'
           node scripts/verify-static-asset-references.mjs .static-docs
           echo "- Merged documentation routes: ${doc_routes}; Markdown downloads: ${markdown}" >> "${GITHUB_STEP_SUMMARY}"
       - name: Verify changed content survives warm caches
@@ -582,7 +591,9 @@ jobs:
           test -s .static-docs/.assetsignore
           test -s .static-docs/404.html
           grep -F '/docs/*/index.txt /docs/:splat/__next._full.txt 200' .static-docs/_redirects
-          grep -F '/docs/*/__next.docs.txt /docs/__next.docs.txt 200' .static-docs/_redirects
+          if [[ -s .static-docs/docs/__next.docs.txt ]]; then
+            grep -F '/docs/*/__next.docs.txt /docs/__next.docs.txt 200' .static-docs/_redirects
+          fi
           grep -Fx '/*.md' .static-docs/_headers
           grep -F 'Content-Type: text/markdown; charset=utf-8' .static-docs/_headers
           grep -Fx 'edgeone.json' .static-docs/.assetsignore
@@ -737,7 +748,7 @@ jobs:
             '/docs/math/formulas/advanced-mathematics/' \
             '/docs/math/formulas/advanced-mathematics.md' \
             '/docs/math/formulas/advanced-mathematics/index.txt' \
-            '/docs/math/formulas/advanced-mathematics/__next.docs.txt' \
+            '/docs/math/formulas/advanced-mathematics/__next._tree.txt' \
             '/blog/' \
             '/blog/chart-gallery/' \
             '/docs/408/' \

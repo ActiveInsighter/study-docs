@@ -79,30 +79,29 @@ for (const indexAlias of indexAliases) {
 }
 
 const sharedDocsAliases = initialFiles.filter((filePath) => path.basename(filePath) === '__next.docs.txt');
-if (sharedDocsAliases.length === 0) {
-  throw new Error('No __next.docs.txt payloads found; Next export layout may have changed. Refusing to deduplicate.');
-}
-
-const canonicalSource = sharedDocsAliases[0];
-const canonicalHash = await sha256(canonicalSource);
-const canonicalSize = (await stat(canonicalSource)).size;
-for (const candidate of sharedDocsAliases.slice(1)) {
-  const candidateStat = await stat(candidate);
-  if (candidateStat.size !== canonicalSize || (await sha256(candidate)) !== canonicalHash) {
-    throw new Error(`Shared docs RSC payload differs at ${candidate}. Refusing to install a global rewrite.`);
-  }
-}
-
-await mkdir(docsRoot, { recursive: true });
-if (canonicalSource !== sharedDocsCanonical) {
-  await copyFile(canonicalSource, sharedDocsCanonical);
-}
-
+// Small layouts are inlined by Next; only rewrite standalone aliases.
 let removedSharedBytes = 0;
-for (const candidate of sharedDocsAliases) {
-  if (candidate === sharedDocsCanonical) continue;
-  removedSharedBytes += (await stat(candidate)).size;
-  await rm(candidate);
+if (sharedDocsAliases.length) {
+  const canonicalSource = sharedDocsAliases[0];
+  const canonicalHash = await sha256(canonicalSource);
+  const canonicalSize = (await stat(canonicalSource)).size;
+  for (const candidate of sharedDocsAliases.slice(1)) {
+    const candidateStat = await stat(candidate);
+    if (candidateStat.size !== canonicalSize || (await sha256(candidate)) !== canonicalHash) {
+      throw new Error(`Shared docs RSC payload differs at ${candidate}. Refusing to install a global rewrite.`);
+    }
+  }
+
+  await mkdir(docsRoot, { recursive: true });
+  if (canonicalSource !== sharedDocsCanonical) {
+    await copyFile(canonicalSource, sharedDocsCanonical);
+  }
+
+  for (const candidate of sharedDocsAliases) {
+    if (candidate === sharedDocsCanonical) continue;
+    removedSharedBytes += (await stat(candidate)).size;
+    await rm(candidate);
+  }
 }
 
 const edgeOneConfig = {
@@ -111,10 +110,10 @@ const edgeOneConfig = {
       source: '/docs/*/index.txt',
       destination: '/docs/:splat/__next._full.txt',
     },
-    {
+    ...(sharedDocsAliases.length ? [{
       source: '/docs/*/__next.docs.txt',
       destination: '/docs/__next.docs.txt',
-    },
+    }] : []),
   ],
 };
 
@@ -128,4 +127,4 @@ console.log(
   `[rsc-dedupe] Collapsed ${sharedDocsAliases.length} identical __next.docs.txt payloads to one canonical copy (${formatMiB(removedSharedBytes)} removed).`,
 );
 console.log(`[rsc-dedupe] Total static RSC reduction: ${formatMiB(removedBytes)}.`);
-console.log('[rsc-dedupe] Wrote EdgeOne rewrites for both removed alias families.');
+console.log(`[rsc-dedupe] Wrote ${edgeOneConfig.rewrites.length} rewrites.`);

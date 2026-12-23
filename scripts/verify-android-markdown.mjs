@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
-import { androidMarkdownVersion } from '../lib/markdown-export.mjs';
+import { androidMarkdownVersion } from '../lib/android-markdown-version.mjs';
 
 const root = process.argv[2] ?? '.static-docs';
 const expectedCount = Number(process.argv[3]);
