@@ -8,6 +8,8 @@ export function getStaticDocsConfig() {
   return {
     output: 'export',
     trailingSlash: true,
+    // The validation job typechecks once and gates all eight shards.
+    typescript: { ignoreBuildErrors: process.env.STATIC_DOCS_SKIP_TYPECHECK === '1' },
     // All parallel exports must use the same application identity.
     // https://nextjs.org/docs/app/api-reference/config/next-config-js/generateBuildId
     generateBuildId: () => process.env.STATIC_DOCS_BUILD_ID ?? 'fumadocs-study-static-local',

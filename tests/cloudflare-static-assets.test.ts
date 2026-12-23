@@ -2,7 +2,6 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-// @ts-expect-error The deployment helper is intentionally a Node.js ESM script.
 import {
   buildChoiceAnalysisLegacyRedirects,
   buildCloudflareAssetsIgnore,
